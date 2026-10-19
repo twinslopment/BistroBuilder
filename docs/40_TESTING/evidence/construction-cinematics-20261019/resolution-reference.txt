@@ -1,0 +1,37 @@
+PASS
+CHECKS=35
+Canonical editing enabled
+Reference-quality shaders and revision initialized
+Clear canonical floor footprint found for all close comparisons
+Real preview geometry or glow exists: A_muro
+Reference capture has no financial or document mutations: A_muro
+Real preview geometry or glow exists: A_habitacion
+Reference capture has no financial or document mutations: A_habitacion
+Real preview geometry or glow exists: C_muro
+Reference capture has no financial or document mutations: C_muro
+Real preview geometry or glow exists: C_habitacion
+Reference capture has no financial or document mutations: C_habitacion
+Real preview geometry or glow exists: E_muro
+Reference capture has no financial or document mutations: E_muro
+Real preview geometry or glow exists: E_habitacion
+Reference capture has no financial or document mutations: E_habitacion
+Real preview geometry or glow exists: I_muro
+Reference capture has no financial or document mutations: I_muro
+Real preview geometry or glow exists: I_habitacion
+Reference capture has no financial or document mutations: I_habitacion
+Real preview geometry or glow exists: K_muro
+Reference capture has no financial or document mutations: K_muro
+Real preview geometry or glow exists: K_habitacion
+Reference capture has no financial or document mutations: K_habitacion
+Real preview geometry or glow exists: T_muro
+Reference capture has no financial or document mutations: T_muro
+Real preview geometry or glow exists: T_habitacion
+Reference capture has no financial or document mutations: T_habitacion
+Measuring animated style A
+Measuring animated style C
+Measuring animated style E
+Measuring animated style I
+Measuring animated style K
+Measuring animated style T
+All visual batches clean up after the native comparison
+No native shader errors, exceptions or asserts

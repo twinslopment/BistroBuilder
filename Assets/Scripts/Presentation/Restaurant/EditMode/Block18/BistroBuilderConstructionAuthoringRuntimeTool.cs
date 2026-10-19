@@ -202,6 +202,7 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
 
     private void OnDisable()
     {
+        ConstructionEffects?.StopAll();
         CancelGesture(string.Empty);
         ClearDraftOverlay();
         RestoreFurnitureInput();
@@ -210,6 +211,7 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
 
     private void Update()
     {
+        EnsureConstructionEffects();
         TickMicroFeedback();
         if ((coordinator == null || editModeService == null || interactionCamera == null) &&
             Time.unscaledTime >= nextDependencyRefreshAt)
@@ -281,6 +283,7 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
         UpdateHoverOrGesture(rawPoint);
         if (pressed) HandlePointerPressed(rawPoint);
         if (released && dragGesture) FinishDragGesture();
+        if (released) constructionPointerDown=false;
     }
 
     private bool HandleEscapeOrDelete()
@@ -326,6 +329,7 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
     }
     public void SetMode(BistroBuilderConstructionRuntimeMode next)
     {
+        if(next!=mode)ConstructionEffects?.StopAll();
         CacheDependencies();
         if (next != BistroBuilderConstructionRuntimeMode.Furniture &&
             (editModeService == null || !editModeService.IsEditModeActive))
@@ -639,6 +643,7 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
     }
     private void BeginWall(Vector2 rawPoint)
     {
+        constructionPointerDown=true;constructionPress=Mouse.current!=null?Mouse.current.position.ReadValue():Vector2.zero;
         Vector2 start = ResolvePoint(rawPoint, null, default, null);
         gesture = new ConstructionGesture();
         if (!gesture.BeginWall(coordinator.Session, queries, start, CreateWallTemplate(), out string error))
@@ -654,6 +659,7 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
 
     private void BeginRoom(Vector2 rawPoint)
     {
+        constructionPointerDown=true;constructionPress=Mouse.current!=null?Mouse.current.position.ReadValue():Vector2.zero;
         Vector2 start = ResolvePoint(rawPoint, null, default, null);
         gesture = new ConstructionGesture();
         if (!gesture.BeginRectangle(coordinator.Session, queries, start, CreateWallTemplate(),
@@ -692,6 +698,7 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
             ? PlacementFeedbackKind.Wall : PlacementFeedbackKind.Room, feedbackWalls, ValidColor,
             kind == ConstructionGestureKind.Wall ? 0.20f : 0.28f);
         RefreshAfterDraftMutation(kind == ConstructionGestureKind.Wall ? "Pared creada." : "Habitación creada.");
+        PlayConstructionEffect(feedbackWalls);
         if (kind == ConstructionGestureKind.Wall)
         {
             RefreshQueries();
@@ -714,6 +721,10 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
     private void UpdateGesture(Vector2 rawPoint)
     {
         if (!IsGestureActive()) return;
+        if(constructionPointerDown && twoClickGesture && Mouse.current!=null && Mouse.current.leftButton.isPressed &&
+            (gesture.Kind==ConstructionGestureKind.Wall || gesture.Kind==ConstructionGestureKind.Rectangle) &&
+            (Mouse.current.position.ReadValue()-constructionPress).sqrMagnitude>=64f)
+        {dragGesture=true;twoClickGesture=false;}
         BistroBuilderEditId excluded = gesture.Kind == ConstructionGestureKind.MoveWall ? selection.Id : default;
         Vector2? excludedPoint = gesture.Kind == ConstructionGestureKind.MoveJunction ? gestureAnchor : (Vector2?)null;
         Vector2 point = ResolvePoint(rawPoint, gestureAnchor, excluded, excludedPoint);
@@ -786,8 +797,10 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
             WallPose[] feedbackWalls = CopyPreviewWalls();
             if (gesture.Confirm(coordinator.TryExecute, out string error))
             {
-                StartPlacementFeedback(PlacementFeedbackKind.Move, feedbackWalls, ValidColor, 0.18f);
-                RefreshAfterDraftMutation("Movimiento aplicado al borrador.");
+                var kind=gesture.Kind;
+                StartPlacementFeedback(kind==ConstructionGestureKind.Wall?PlacementFeedbackKind.Wall:kind==ConstructionGestureKind.Rectangle?PlacementFeedbackKind.Room:PlacementFeedbackKind.Move, feedbackWalls, ValidColor, 0.18f);
+                RefreshAfterDraftMutation(kind==ConstructionGestureKind.Wall?"Pared creada por arrastre.":kind==ConstructionGestureKind.Rectangle?"Habitación creada por arrastre.":"Movimiento aplicado al borrador.");
+                if(kind==ConstructionGestureKind.Wall||kind==ConstructionGestureKind.Rectangle)PlayConstructionEffect(feedbackWalls);
             }
             else SetStatus(error);
         }
@@ -936,6 +949,7 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
         Color color = gesture.State == ConstructionGestureState.Ready ? ValidColor : InvalidColor;
         Vector2 shake = CurrentInvalidShakeOffset();
         int count = gesture.PreviewWalls.Count;
+        if (RenderConstructionEffect()) return;
 
         if (universalPreviewService != null)
         {
@@ -1264,6 +1278,7 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
 
     private void ClearPreviewLines()
     {
+        ConstructionEffects?.ClearGhost();
         universalPreviewService?.ClearOwner(
             BistroBuilderUniversalPreviewService.ConstructionOwner);
         for (int i = 0; i < previewLines.Length; i++) previewLines[i].enabled = false;
@@ -1662,6 +1677,7 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
 
     private void RefreshDraftWallVisuals()
     {
+        ConstructionEffects?.EndConfirmation();
         CacheDependencies();
         RestoreCommittedWallVisuals();
         ClearDraftWallVisuals();
@@ -1709,6 +1725,7 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
 
     private void ClearDraftWallVisuals()
     {
+        ConstructionEffects?.EndConfirmation();
         if (draftWallVisualRoot == null) return;
         for (int i = draftWallVisualRoot.childCount - 1; i >= 0; i--)
         {
@@ -1884,7 +1901,7 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
     {
         switch (value)
         {
-            case BistroBuilderConstructionRuntimeMode.Wall: return "Pared: clic inicio, mueve, clic final. Continúa encadenando.";
+            case BistroBuilderConstructionRuntimeMode.Wall: return "Pared: arrastra o marca dos extremos. Escape cancela.";
             case BistroBuilderConstructionRuntimeMode.Room: return "Espacio: clic en dos esquinas opuestas.";
             case BistroBuilderConstructionRuntimeMode.Door: return "Puerta: haz clic sobre una pared.";
             case BistroBuilderConstructionRuntimeMode.Window: return "Ventana: haz clic sobre una pared.";

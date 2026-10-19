@@ -1,0 +1,9 @@
+RESOLUTION=1920x1080
+GPU=Intel(R) Iris(R) Xe Graphics
+CPU=13th Gen Intel(R) Core(TM) i7-1355U
+MEMORY_MB=16068
+REVISION=5
+START=(4.00, 4.00)
+REVIEW_SUN_EULER=45,158,0
+CAPTURE=deterministic native Unity frames; encode at 30 FPS, slow at 15 FPS; NOT a performance measurement
+TECHNICAL_PASS_DOES_NOT_MEAN_ARTISTIC_APPROVAL

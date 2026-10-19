@@ -478,6 +478,12 @@ Se aprueba el plan maestro de evolución del Modo Edición sin reescritura total
 ## Editor V2 B3 - 06/10/2026
 B3 Selección común queda cerrado en PASS. Furniture, Construction y Surfaces proyectan su selección especializada a un contrato común con identidad, tipo y capacidades; la barra de edición usa ese contrato para habilitar acciones sin duplicar autoridades. Gate B3 28/28; regresiones B2 22/22, Core 84/84, Scene 77/77, Lifecycle 20/20 y Queen exit 0. B4 Undo/Redo global queda desbloqueado. Fuente: [Editor V2 B3 Selección común](../40_TESTING/EDITOR_V2_B3_COMMON_SELECTION_20261006.md).
 
+## Motor cinematográfico de construcción — 19/10/2026
+
+Revisión aislada A/C/E/I/K/T siguiendo las seis láminas y la especificación del creador. Contratos por efecto, configuración editable, perfiles Optimizada/Ultra, buffers reutilizados, shaders URP con sombras y geometría temporal; resultado definitivo procedente del sistema canónico. La revisión 5 corrige el tono de entrega y optimiza el frente orgánico; la 6 depura E con guía neutra y superficie provisional en planta. Doce demostraciones nativas, 24 vídeos normales/lentos, montaje y doce inspecciones 4K. 124 comprobaciones funcionales repetidas en la build 6 PASS, regresión del taller 370 PASS en la 5 sin cambios posteriores del taller y 176 comprobaciones por ejecución de captura retenida. Procedencia de cada ensamblado registrada; las cinco implementaciones sin cambios conservan evidencia de la 5 verificada por hashes.
+
+**Pendiente de revisión visual del creador.** Los 60 FPS no se consiguen en la escena medida con Iris Xe; 1440p nativo queda pendiente porque el equipo siguió renderizando a 1080p en los intentos realizados. Se verifican aparte las capturas de inspección 3840 × 2160. Sin integración en `integration/master-current-20260918`. [Diseño](../30_UI_UX/EDITOR_V2_CONSTRUCTION_EFFECTS.md) · [Matriz de doce casos, medios, métricas y límites](../40_TESTING/EDITOR_V2_CONSTRUCTION_CINEMATICS_20261019.md).
+
 ---
 
 ## SOURCE: docs/10_ARCHITECTURE/AUTHORITY_MATRIX.md
@@ -910,8 +916,8 @@ Category: CANONICAL
 
 # Bistro Builder — Editor V2 Master Plan
 
-**Estado:** PLAN CANÓNICO APROBADO · B0 PASS · GATE ASSETS4ALL → SAVIC PASS · B1 PASS · B2 PASS · B3 PASS · B4 DESBLOQUEADO
-**Fecha:** 2026-10-06
+**Estado:** PLAN CANÓNICO APROBADO · B0 PASS · GATE ASSETS4ALL → SAVIC PASS · B1 PASS · B2 PASS · B3 PASS · B4 PASS · B5 PASS · B6 PASS · B7 PASS · B8 PASS · B9 PASS · B10 DESBLOQUEADO
+**Fecha:** 2026-10-08
 **Sistema:** Bloque 18 — Modo Edición / Construcción
 **Naturaleza:** evolución controlada del editor existente; no reescritura total
 **Interacción vinculante:** [Edit Interaction Design](../ModoEdicion/EditInteractionDesign.md)
@@ -1229,6 +1235,8 @@ PASS:
 
 ### B6 — Universal Preview consolidado
 
+**Estado B6:** PASS · 37/37 · 10.000 publicaciones en 31 ms · 0 bytes asignados tras warmup · regresiones B5/B4/B3/B2/B1/Construction exit 0 · B7 DESBLOQUEADO
+
 **En cristiano:** mover una silla y construir una pared deben parecer partes del mismo juego.
 
 Trabajo:
@@ -1248,6 +1256,8 @@ PASS:
 - rendimiento representativo PASS.
 
 ### B7 — Snapping contextual
+
+**Estado B7:** PASS · 41/41 · fuzz 5.000 poses · 10.000 resolves en 71 ms · 0 bytes asignados tras warmup · B8 DESBLOQUEADO
 
 **En cristiano:** el editor entiende dónde tendría sentido colocar algo, pero nunca decide por ti ni se salta las reglas.
 
@@ -1289,6 +1299,8 @@ PASS:
 - relaciones preservadas;
 - elementos siguen pudiendo editarse individualmente.
 
+**Cierre B8 — 2026-10-08: PASS.** Editor V2 incorpora Selection Set determinista con selección primaria, Shift+selección aditiva/toggle, intersección real de capacidades, proyección de la selección explícita sobre Linked Groups y cierre transitivo de relaciones semánticas. Movimiento y rotación conservan geometría relativa sin reparenting; validación, cancelación y commit siguen pasando por Placement/BBSIS. Duplicación y eliminación de conjuntos son transaccionales y publican un único comando compuesto con rollback. Undo/Redo global trata el conjunto como una sola acción y los miembros continúan siendo editables individualmente. Gate B8: 59/59 en tres ejecuciones consecutivas, stress 10.000 poses sin GC tras warmup y regresión B1-B7/Core/Lifecycle/Scene/Queen con exit 0. Evidencia: [Editor V2 B8 Multiselección y grupos](../40_TESTING/EDITOR_V2_B8_MULTI_SELECTION_GROUPS_20261008.md).
+
 ### B9 — Catálogo escalable
 
 **En cristiano:** tener 1.000 assets no puede convertir el menú en una trituradora de FPS.
@@ -1310,7 +1322,13 @@ PASS:
 - memoria y GC medidos;
 - navegación fluida en build Windows objetivo.
 
+**Cierre B9 — 2026-10-08: PASS técnico.** Índice de 10.000 artículos, filtros, ordenación y búsqueda normalizada; tarjetas virtualizadas con pool limitado al viewport; reciclaje correcto de callbacks y favoritos; miniaturas vinculadas a demanda con caché acotada; integración en los componentes UI existentes sin cambiar el aspecto final no aprobado. Gate: 42/42 en tres ejecuciones, 300 desplazamientos reales de UI / 5.346 rebinds / ~17,9 ms, 10.000 frames sin scroll con 0 bytes asignados tras warmup; B8 regresión 74/74 y 59/59; B1–B7, Core, Lifecycle, Scene Validator y Queen PASS. Build Windows 64 bits PASS y prueba de arranque headless sin excepciones. La carga de texturas **asíncrona desde disco** requiere futuro contrato de miniaturas SAVIC; con las definiciones actuales se retrasa la vinculación Sprite, no su serialización. La medición de FPS con viewport gráfico real permanece pendiente de una prueba jugable y no se confunde con estos benchmarks. Evidencia: [Editor V2 B9 Catálogo escalable](../40_TESTING/EDITOR_V2_B9_SCALABLE_CATALOG_20261008.md).
+
 ### B10 — Sustitución inteligente
+
+**CIERRE DEL NÚCLEO B10 — 08/10/2026: PASS técnico.** Sustitución individual y múltiple, validación canónica, presupuesto económico real, Undo/Redo y rollback: 40/40 PASS. Save/Load **real en Play Mode** PASS (38 artículos, 28 enlaces mesa-silla); regresión B4+B5+B8+B9+B10: **252/252 PASS**; compilación Windows 64 bits: **PASS**. La activación gráfica final del botón de sustituir y el diseño del catálogo se resolverán dentro de `docs/ModoEdicion/EditorV2/UI/EDITOR_V2_UI_DESIGN.md` sin reabrir las autoridades de B10. No merge a maestra mientras la integración visual esté pendiente. Evidencia: `docs/40_TESTING/EDITOR_V2_B10_REPLACEMENT_20261008.md`.
+
+**Conexión UI B10 — 08/10/2026:** catálogo actual + inspector derecho conectados al contrato B8/B10. Al seleccionar muebles y después otro artículo, se presenta coste neto real y botón «Sustituir selección»; sin ejecución automática, sin creación de ghost y con rechazo explícito de candidatos incompatibles. Prueba real de clic en UI + Save/Load: PASS (`Logs/B10_CatalogWiring_Acceptance.log`). El diseño íntegro de Galería Viva no está materializado aún; el cableado se podrá conservar cuando se incorpore. Véase `docs/40_TESTING/EDITOR_V2_B10_CATALOG_WIRING_20261008.md`.
 
 **En cristiano:** cambiar esta silla por otra no obliga a recolocar todo desde cero.
 
@@ -1330,6 +1348,10 @@ PASS:
 - Save/Load mantiene el resultado.
 
 ### B11 — Diagnóstico del restaurante
+
+**CIERRE TÉCNICO B11 — 09/10/2026: PASS.** Cinco capas de análisis activables (circulación, accesibilidad, capacidad, interacción y distribución), con avisos, explicaciones, recomendaciones y localización cuando la autoridad la ofrece. QA B11 **33/33 PASS**; Play Mode con restaurante real **PASS** (38 muebles, 21 rutas, 0 mutaciones, cancelación al cerrar); regresiones B4/B5/B8/B9/B10 **252/252 PASS** y build Windows x64 **PASS**. Primer resultado visible en **1,50 s**; navegación exhaustiva progresiva en 20 pasos con **29,2 s de coste acumulado**, limitación del A* de respaldo documentada. F8 abre un visor provisional; estilo final Galería Viva queda pendiente de integración visual. Rama `feature/editor-v2`, sin merge a maestra. Evidencias: `docs/40_TESTING/EDITOR_V2_B11_DIAGNOSTICS_20261009.md`.
+
+**OPTIMIZACIÓN NAVIGATION 17 — 09/10/2026:** resuelto el cuello de botella original de búsqueda exhaustiva; **2,70–2,98 s** en tres repeticiones completas sobre las 21 rutas reales frente a **29,2 s** medidos antes. **37/37** equivalencias exactas (tipo, longitud y waypoints) frente al algoritmo anterior, más 267/267 regresiones Editor V2. Ver `docs/40_TESTING/NAVIGATION_17_EXHAUSTIVE_OPT_20261009.md`. El estrés con 50 NPC mantiene una incidencia de convergencia incluso usando el algoritmo anterior: no se declara resuelta.
 
 **En cristiano:** antes de abrir, el juego puede decirte qué parte de tu distribución va a dar problemas.
 
@@ -1615,15 +1637,15 @@ Salvo decisión posterior explícita:
 | B1 Riesgos de auditoría | PASS — 20/20 hardening + 84/84 core + 77/77 escena + 20/20 lifecycle + Queen exit 0 |
 | B2 Editor V2 Coordinator | PASS — 22/22 Coordinator + regresiones Core/Scene/Lifecycle/Queen exit 0 |
 | B3 Selección común | PASS - 28/28 + B2 22/22 + Core 84/84 + Scene 77/77 + Lifecycle 20/20 + Queen exit 0 |
-| B4 Undo/Redo global | NO INICIADO |
-| B5 Reforma transaccional | NO INICIADO |
-| B6 Universal Preview | NO INICIADO |
-| B7 Snapping contextual | NO INICIADO |
-| B8 Multiselección/grupos | NO INICIADO |
-| B9 Catálogo escalable | NO INICIADO |
-| B10 Sustitución inteligente | NO INICIADO |
-| B11 Diagnóstico | NO INICIADO |
-| B12 Plantillas | NO INICIADO |
+| B4 Undo/Redo global | PASS - 63/63 + regresiones B3 28/28 + B2 22/22 |
+| B5 Reforma transaccional | PASS - 48/48 + Discard exacto + Apply coherente + recovery de commit |
+| B6 Universal Preview | PASS — 37/37 + 10.000 updates 31 ms + 0 B alloc + regresiones B5/B4/B3/B2/B1/Construction exit 0 |
+| B7 Snapping contextual | PASS — 41/41 + 3 repeticiones + fuzz 5.000 + 10.000 resolves 71 ms + 0 B alloc + regresiones B6/B5/B4/B3/B2/B1/Construction PASS |
+| B8 Multiselección/grupos | PASS — 59/59; regresión B9 74/74 y 59/59 |
+| B9 Catálogo escalable | PASS 2026-10-08 |
+| B10 Sustitución inteligente | PASS técnico 2026-10-08 — 40/40, Save/Load real PASS, conexión catálogo PASS |
+| B11 Diagnóstico | PASS técnico 2026-10-09 — 33/33, Play Mode PASS, regresión B4–B10 252/252, Windows PASS; Nav progresiva |
+| B12 Plantillas | EN DESARROLLO — **motor técnico PASS** 2026-10-09: mesa+4 sillas (topología 4/4), transacción/Undo/Redo, fallo económico 3.º cargo con 2 reembolsos, 64 inválidos rechazados en 99 ms, regresión 267/267, Save/Load general PASS y build Windows PASS; falta UI Galería Viva, Save/Load específico de la composición de 5 y ensayo válido de 64 |
 | B13 Cámara/visibilidad | NO INICIADO |
 | B14 Rendimiento | NO INICIADO |
 | B15 Queen destructiva | NO INICIADO |
@@ -2390,6 +2412,67 @@ La ausencia temporal de tiempos específicos por plato no debe bloquear el desar
 
 ---
 
+## SOURCE: docs/30_UI_UX/EDITOR_V2_CONSTRUCTION_EFFECTS.md
+
+Category: CANONICAL
+
+# Editor V2 — motor cinematográfico de construcción A, C, E, I, K y T
+
+## Decisión vigente — 19/10/2026
+
+El creador rechaza la primera aproximación visual y exige reproducciones idénticas o casi de sus seis láminas. Su documento de ejecución amplía la entrega a un motor reutilizable, perfiles, validación y doce demostraciones reales. El sexto efecto se conserva como **T · Molde evanescente**: el documento lo denomina F, pero la elección directa y la sexta imagen dicen T. No cambia la aprobación previa de las miniaturas A de herramientas.
+
+**Estado artístico de los seis efectos: PENDIENTE DE REVISIÓN VISUAL.** Compilar o superar pruebas técnicas no significa aceptación del creador. No integrar en `integration/master-current-20260918` sin autorización expresa.
+
+| Código | Implementación | Identidad de la referencia |
+|---|---|---|
+| A | `LightEffect` | Anclajes, filamento direccional con núcleo marfil y halo dorado, guía translúcida, crecimiento material y sellado de coronación. El perímetro de una habitación se traza en orden. |
+| C | `FloatingEffect` | Paneles rígidos suspendidos, anticipación acotada, trayectorias hacia la huella, desaceleración, encaje y acentos de contacto. Las separaciones de esquina se cierran. |
+| E | `FoldEffect` | Giro rígido real desde bisagras en el suelo, despliegue hacia fuera, eje discontinuo y arcos de dirección. No es un escalado de altura. El giro máximo se limita según el espacio real disponible ante cada panel. |
+| I | `StrataEffect` | Estratos volumétricos secuenciados, juntas temporales, barrido de luz y fusión continua. Cantidad, separación y solapamiento configurables. |
+| K | `ZipperEffect` | Dientes geométricos y costura móvil, guía técnica únicamente en la parte pendiente, recorrido continuo por paredes/esquinas y último pulso. No es una textura desplazándose sobre una pared completa. |
+| T | `MouldEffect` | Molde esmerilado con cierres de latón, dos frentes de materia con relieve espacial continuo, cierre central y retirada del molde. Sin humo pesado ni hileras de esferas desconectadas. |
+
+## Contratos y recursos
+
+El controlador `BistroBuilderConstructionEffects` consume `WallPose`, altura y espesor validados por el sistema canónico. `IEffect`/`Frame` y el registro por código separan secuenciación e implementación. Cada efecto vive en su propio archivo. La política común gestiona selección, anticipación, tiempo no escalado, interrupción, calidad y estado de los Renderer originales.
+
+`CinematicEffects.asset` (`BistroBuilderConstructionEffectsConfiguration`) permite editar duraciones de muro/habitación, curvas, desfase entre esquinas, filamento HDR, estratos, separación, solapamiento, elevación, dientes, relieve y bloom. Las duraciones iniciales son 1,2–1,5 s. No hay precios, IDs de construcción ni datos de gameplay en este recurso.
+
+Dos pools persistentes, para guía y confirmación, comparten materiales y geometrías. Los paneles, estratos, dientes y frentes orgánicos se escriben en un buffer opaco reutilizado por secuencia; los filamentos, nodos, anillos y acentos comparten otro buffer. Son actualizaciones geométricas acotadas mientras hay un efecto activo, con listas de capacidad conservada. La conversión de colores de material sRGB a datos lineales de vértice evita cambiar el tono al entregar el renderizado a la arquitectura real.
+
+La revisión 5 elimina cálculos repetidos sin cambiar la forma: el frente orgánico comparte una retícula de muestras entre caras contiguas, convierte el color por volumen y transforma una única normal local por cara. Esta optimización responde al coste de CPU medido del molde de habitación en la revisión 4; los resultados anteriores se conservan para comparar.
+
+Se heredan color, textura base, repetición, metalicidad y suavidad del material canónico. Las coordenadas métricas se conservan entre estratos y dientes. El objeto final mantiene también todos los mapas y propiedades propios de su material original.
+
+Los shaders URP incluyen iluminación física, sombras y profundidad; se ha comprobado el recorrido Forward+ del proyecto. La microtextura de enlucido se prepara una sola vez y usa mipmaps. El cristal utiliza la textura opaca ya disponible y filtra el grano subpíxel. La guía K no se dibuja coplanar sobre el sólido, evitando z-fighting.
+
+## Integración y autoridad
+
+`BistroBuilderConstructionAuthoringRuntimeTool` conserva `ConstructionGesture`, snapping, validación, coordinador, historial y Finance. El documento cambia inmediatamente al confirmar; la animación no retrasa el comando. Sólo se ocultan temporalmente los Renderer de la proyección correspondiente, conservando sus estados originales, incluidos los deshabilitados. El tramo final entrega la imagen al Renderer canónico y elimina la geometría temporal. El resultado definitivo usa la malla y el material verdaderos, incluidos sus encuentros, en lugar de una copia de prueba.
+
+Cancelar, deshacer, reconstruir la proyección, cambiar de herramienta, cerrar el taller, deshabilitar o destruir el presentador limpia sus temporales y restaura los estados originales. El pliegue consulta una instantánea de los límites visibles de mobiliario y arquitectura al iniciar el gesto. Su ángulo se reduce si no hay espacio para desplegar el panel; en contacto no se fuerza el giro a través de un obstáculo. Esta política es sólo visual y no decide la viabilidad del comando.
+
+No se añaden colliders, obstáculos, reservas, trabajadores, registros de guardado ni transacciones financieras. Un gesto inválido mantiene el tratamiento de error anterior. Los huecos, puertas, ventanas, módulos y movimientos conservan su flujo anterior; estas seis secuencias se aplican a muros nuevos y habitaciones rectangulares. No se afirma cobertura de animación de topologías complejas con huecos.
+
+## Revisión nativa y calidad
+
+La build de revisión mantiene un selector nativo en Construir, pruebas de muro/habitación, interruptor, regreso a la cámara general y selección Optimizada/Ultra. Las pruebas del selector son representaciones sin compra ni creación de registros; los vídeos de aceptación se graban aparte desde gestos reales, con geometría canónica al final.
+
+Optimizada conserva la geometría de las seis variantes, filamentos analíticos y un frente orgánico de 24 segmentos. Ultra añade bloom HDR contenido, más acentos y 36 segmentos orgánicos. El volumen de bloom es temporal y propio; no modifica el perfil compartido ni guarda cambios en la escena. La selección visual no es dato persistente de la partida.
+
+La captura normal es 1920 × 1080; las inspecciones de 3840 × 2160 se renderizan desde Unity con factor 2. Se distinguen expresamente las capturas por fotogramas de los tiempos reales de juego. La cámara y luz de comparación se anotan en `conditions.txt`; la luz de revisión se restaura y no altera el proyecto. No se presenta una imagen generada como prueba del motor.
+
+## Aceptación
+
+Cada una de las doce combinaciones tiene estados separados de implementación, comprobaciones técnicas ejecutadas y aprobación artística. El objetivo de 60 FPS a 1080p requiere una medición del equipo disponible y de la misma escena base: no puede deducirse de compilar, de los vídeos codificados a 30 FPS ni de los tiempos de CPU del presentador. Los resultados, diferencias conocidas y pendientes se registran en el informe de esta revisión.
+
+La entrega permanece aislada y no cierra globalmente Editor V2. La primera entrega funcional y sus métricas históricas se conservan como evidencia, sin convertirlas en aceptación de esta revisión.
+
+La revisión 6 depura E con guía neutra y superficie plegada provisional en planta. Las otras cinco implementaciones y los shaders conservan sus fuentes de revisión 5; el manifiesto distingue la procedencia de sus demostraciones. La captura nativa específica de 1440p queda pendiente: en este equipo la resolución efectiva permaneció en 1920 × 1080. Se verifican por separado las inspecciones de 3840 × 2160.
+
+---
+
 ## SOURCE: docs/30_UI_UX/NEW_GAME_APPROVED.md
 
 Category: CANONICAL
@@ -2431,6 +2514,489 @@ La barra de construcción y sus atajos se ocultan durante Nueva partida y el men
 Regresión de estas correcciones: 84 comprobaciones PASS en BistroBuilderOpeningIvorySelfTest.Run, incluyendo ocultación de la barra en Nueva partida y Atrás, recuperación de entrada al crear, iconos nativos y los tres perfiles. Capturas revisadas a 1280 y 1920 px; comprobación de encaje también a 3440 px.
 
 Build Windows de la corrección: PASS, 0 errores; 13 advertencias existentes del proyecto.
+
+---
+
+## SOURCE: docs/30_UI_UX/references/construction-effects-cinematics-20261019/ESPECIFICACION_ORIGINAL.md
+
+Category: CANONICAL
+
+# BISTRO BUILDER — SISTEMA DE EFECTOS DE CONSTRUCCIÓN CINEMATOGRÁFICOS V1
+
+> **Documento de ejecución para Codex — GPT-6.1 Sol / razonamiento Muy alto (si está disponible).**
+>
+> **Material de referencia obligatorio:** seis imágenes suministradas por el usuario, correspondientes a los efectos A, C, E, I, K y F, en ese orden. Comprueba que las seis imágenes son accesibles antes de implementar. Si no lo son, solicítalas: no inventes sus detalles ni declares haberlas analizado.
+>
+> **Alcance:** implementación real sobre el proyecto Bistro Builder, en una rama y worktree aislados. **No integrar en la rama principal sin aprobación expresa del usuario.**
+
+## ROL Y OBJETIVO
+
+Actúa como un equipo senior especializado en gráficos 3D en tiempo real, programación avanzada de Unity, shaders HLSL, geometría procedural, VFX, animación técnica y optimización gráfica para PC.
+
+Trabajas sobre el proyecto real **Bistro Builder**, desarrollado con **Unity 6000.3.19f1**.
+
+Tu misión es **diseñar, programar, integrar y validar seis efectos de construcción visualmente extraordinarios**, tomando como referencia las seis imágenes adjuntas.
+
+No quiero únicamente prototipos, aproximaciones visuales ni demostraciones aisladas. Quiero un sistema de producción, reutilizable, modular, profesional y preparado para integrarse en el **modo Edición V2**.
+
+El resultado debe tener la calidad, definición y atención al detalle propias de un videojuego comercial de alto nivel.
+
+---
+
+## 1. INSPECCIÓN DEL PROYECTO Y SEGURIDAD
+
+Antes de escribir código:
+
+1. Inspecciona el proyecto real y su arquitectura.
+2. Identifica el pipeline gráfico activo (URP, HDRP u otro).
+3. Examina la implementación actual de construcción, paredes, habitaciones, previsualización y modo Edición V2.
+4. Identifica los sistemas de placement, snapping, geometría, materiales, iluminación, undo/redo y persistencia.
+5. Comprueba qué herramientas gráficas, paquetes y shaders están disponibles.
+6. Evalúa las limitaciones reales de rendimiento y compatibilidad.
+
+La rama principal de referencia del proyecto es `integration/master-current-20260918`. Comprueba su existencia y estado antes de utilizarla.
+
+Trabaja en una **rama y worktree independientes**. No modifiques ni mezcles la rama principal y evita interferir con los trabajos paralelos de otros agentes. Inspecciona el estado del repositorio antes de intervenir y no sobrescribas cambios ajenos.
+
+Conserva absolutamente todo lo que ya funciona.
+
+**Prohibido incorporar obreros, NPCs constructores, herramientas de albañilería o animaciones de personas levantando estructuras.** Toda la construcción debe representarse mediante efectos abstractos, arquitectónicos y elegantes.
+
+## 2. OBJETIVO GRÁFICO: MÁXIMA CALIDAD
+
+Desarrolla los efectos utilizando la mejor combinación técnicamente justificada de:
+
+- C# avanzado y programación orientada a datos.
+- Shaders HLSL personalizados o Shader Graph cuando resulte apropiado.
+- Animación procedural de geometría y vértices.
+- Mesh generation, mesh deformation y revelado progresivo.
+- Iluminación emisiva y bloom controlado.
+- Partículas de precisión, destellos, estelas y elementos energéticos.
+- Interpolaciones no lineales, curvas de velocidad y animaciones secundarias.
+- Efectos de profundidad, normales y sombreado.
+- Técnicas GPU cuando aporten una mejora verificable.
+- Instancing, pooling y optimización de materiales.
+- Sincronización exacta entre efectos visuales y geometría final.
+
+No utilices recursos gráficos genéricos que hagan perder calidad al resultado.
+
+Los efectos deben soportar **1920×1080, 2560×1440 y 3840×2160** con nitidez, antialiasing adecuado y adaptación a distintas configuraciones gráficas.
+
+La máxima calidad visual debe ser compatible con el renderizado en tiempo real. No impongas supersampling extremo, ray tracing ni efectos costosos sin verificar previamente su viabilidad.
+
+Quiero detalles finos, bordes perfectamente definidos, materiales convincentes, transiciones suaves, buena respuesta a la iluminación ambiental y ausencia de parpadeos, banding, z-fighting y artefactos.
+
+## 3. LOS SEIS EFECTOS QUE DEBES DESARROLLAR
+
+### EFECTO A — TRAZO DE LUZ
+
+**Referencia:** primera imagen adjunta.
+
+**Concepto:** la construcción nace de un dibujo luminoso que se transforma en arquitectura sólida.
+
+**Secuencia:**
+
+1. Aparecen los primeros puntos de anclaje.
+2. Un trazo luminoso recorre progresivamente los bordes de la construcción.
+3. El recorrido produce una delicada estela energética.
+4. Surge una superficie arquitectónica translúcida entre los trazos.
+5. La geometría adquiere volumen y materialidad.
+6. La iluminación se concentra brevemente en las aristas.
+7. El brillo desaparece y queda la estructura definitiva.
+
+Los trazos deben tener un núcleo luminoso fino, halo suave y puntos de energía sutiles.
+
+Para habitaciones, el trazado debe recorrer el perímetro correctamente y revelar las paredes manteniendo la coherencia entre esquinas.
+
+No quiero simples líneas que aparecen de golpe. Quiero movimiento fluido, recorrido direccional, profundidad y sincronización precisa.
+
+### EFECTO C — ENSAMBLAJE FLOTANTE
+
+**Referencia:** segunda imagen.
+
+**Concepto:** los elementos arquitectónicos se ensamblan con precisión, como si estuvieran suspendidos por una fuerza invisible.
+
+**Secuencia:**
+
+1. Aparece una representación luminosa de los puntos de montaje.
+2. Los componentes quedan visualmente separados o desplazados de su posición final.
+3. Cada pieza inicia un movimiento controlado hacia su anclaje.
+4. Las piezas desaceleran de manera natural.
+5. Se produce un encaje preciso acompañado de un pequeño pulso de luz.
+6. Se completa la geometría y desaparecen las ayudas visuales.
+
+Para habitaciones, las paredes deben ensamblarse de forma coordinada, sin atravesarse ni mostrar uniones incorrectas.
+
+Utiliza interpolaciones y trayectorias elegantes, anticipación de movimiento y un asentamiento final sutil.
+
+El movimiento debe transmitir precisión arquitectónica, no piezas flotando aleatoriamente.
+
+### EFECTO E — PLIEGUE ARQUITECTÓNICO
+
+**Referencia:** tercera imagen.
+
+**Concepto:** las superficies arquitectónicas emergen mediante una transformación geométrica similar al desplegado de una estructura.
+
+**Secuencia:**
+
+1. Aparece una planta o contorno translúcido.
+2. Se iluminan las líneas que actuarán como ejes de transformación.
+3. La geometría comienza a desplegarse desde su base.
+4. Las superficies rotan y se elevan progresivamente.
+5. Las paredes alcanzan la vertical.
+6. Se alinean las esquinas y se consolida la construcción.
+7. Desaparecen las líneas auxiliares.
+
+La transformación debe presentar movimiento volumétrico real y una correcta relación entre pivotes, caras, normales y materiales.
+
+Para habitaciones, las paredes deben desplegarse de forma coordinada.
+
+No quiero un efecto de simple escalado vertical: necesito un auténtico despliegue geométrico cuando la topología lo permita.
+
+### EFECTO I — ESTRATOS EN ASCENSO
+
+**Referencia:** cuarta imagen.
+
+**Concepto:** la arquitectura aparece mediante capas horizontales que ascienden, se ensamblan y se fusionan.
+
+**Secuencia:**
+
+1. Se revela una representación del volumen final.
+2. Aparecen sucesivos estratos arquitectónicos.
+3. Cada estrato asciende o se materializa siguiendo una secuencia temporal.
+4. Una luz de progreso recorre los niveles.
+5. Los estratos forman una estructura completa.
+6. Las divisiones se fusionan hasta obtener una superficie continua.
+7. Queda únicamente la geometría definitiva.
+
+Las capas deben tener volumen, sombreado e iluminación coherentes.
+
+El sistema debe permitir ajustar cantidad de estratos, separación, velocidad y solapamiento temporal.
+
+La transición final debe ser impecable: no deben permanecer juntas visibles ni huecos.
+
+### EFECTO K — OLA DE CREMALLERA
+
+**Referencia:** quinta imagen.
+
+**Concepto:** una onda constructiva recorre la estructura y va convirtiendo su representación provisional en materia sólida.
+
+**Secuencia:**
+
+1. Aparece una superficie de guía translúcida.
+2. Se activa un frente de construcción luminoso.
+3. El frente avanza de manera continua a lo largo de la pared.
+4. Pequeños elementos geométricos se conectan siguiendo el movimiento.
+5. La zona recorrida adquiere materialidad definitiva.
+6. Una última onda energética recorre los bordes.
+7. La construcción queda completamente consolidada.
+
+No quiero una animación de textura desplazándose sobre un muro ya construido.
+
+El revelado debe tener profundidad visual y una relación coherente con el volumen, utilizando una estrategia de geometría o shader que evite artefactos.
+
+Para habitaciones, la onda debe propagarse correctamente por el perímetro y gestionar las esquinas.
+
+### EFECTO F — MATERIALIZACIÓN PROGRESIVA
+
+**Referencia:** sexta imagen.
+
+**Concepto:** la estructura emerge desde una representación casi etérea hasta adquirir una apariencia sólida, mediante una transición orgánica y controlada.
+
+**Secuencia:**
+
+1. Aparece una estructura translúcida, con sus límites arquitectónicos definidos.
+2. Se manifiestan puntos luminosos de referencia.
+3. Surgen pequeños núcleos de material.
+4. Estos núcleos crecen y se conectan progresivamente.
+5. Una transición de materia recorre las superficies.
+6. Desaparece cualquier transparencia residual.
+7. Se consolida el modelo sólido definitivo.
+
+Utiliza máscaras procedurales de alta calidad, ruido espacial coherente, disolución controlada y tratamiento preciso de bordes.
+
+Evita la apariencia de humo volumétrico pesado, niebla artificial o manchas de baja resolución.
+
+Debe parecer un proceso refinado de materialización arquitectónica, no una transición genérica de opacidad.
+
+## 4. SOPORTE DE MUROS Y HABITACIONES
+
+Todos los efectos deben funcionar sobre los elementos reales del proyecto.
+
+Como mínimo, contempla:
+
+- Muros individuales de diferentes longitudes y alturas.
+- Habitaciones rectangulares de diferentes dimensiones.
+- Diferentes espesores y materiales.
+- Esquinas y encuentros entre paredes.
+- Geometría orientada en distintas direcciones.
+- Transformaciones y coordenadas reales del mundo.
+
+Inspecciona también otras tipologías existentes, como paredes con huecos, puertas, ventanas o geometría compleja, y determina cómo tratarlas correctamente.
+
+**La geometría definitiva debe proceder del sistema de construcción existente.** Los efectos no pueden sustituir el objeto verdadero por una versión simplificada de baja calidad.
+
+Distingue rigurosamente entre la representación visual temporal y el objeto definitivo.
+
+No comprometas colliders, snapping, Navigation, guardado/carga, selección ni las reglas del modo Edición.
+
+La animación no debe provocar construcciones duplicadas, pérdida de materiales, desplazamientos finales ni inconsistencias entre representación visual y estado lógico.
+
+## 5. ARQUITECTURA DEL SISTEMA
+
+Diseña una arquitectura extensible, con responsabilidades bien separadas:
+
+- Controlador de secuencias de construcción.
+- Interfaz común para efectos.
+- Implementación individual de cada uno de los seis efectos.
+- Gestión de geometría temporal.
+- Gestión de materiales y shaders.
+- Pooling de recursos visuales.
+- Configuración de curvas y duraciones.
+- Gestión de calidad gráfica y LOD.
+- Integración con el flujo de confirmación del modo Edición V2.
+- Gestión de cancelación, interrupciones y limpieza.
+
+Los seis efectos deben poder seleccionarse independientemente mediante una configuración, sin tener que modificar código central para cambiar entre ellos.
+
+Deben ser deterministas cuando proceda, reproducibles y configurables.
+
+Incorpora un mecanismo que garantice que todos los recursos temporales se liberan correctamente incluso si la animación se interrumpe.
+
+Evita actualizaciones CPU innecesarias, asignaciones repetitivas de memoria y reconstrucciones de malla evitables.
+
+No añadas dependencias externas injustificadas.
+
+## 6. DIRECCIÓN ARTÍSTICA
+
+La identidad visual debe ser:
+
+**Elegante, sofisticada, arquitectónica, moderna, limpia y de alta precisión.**
+
+Utiliza:
+
+- Trazos finos.
+- Luz dorada o marfil cálido, configurable.
+- Halos contenidos.
+- Pequeñas partículas de acento.
+- Sombreado realista.
+- Materiales físicamente coherentes.
+- Animación suave y expresiva.
+- Transiciones temporales cuidadosamente dirigidas.
+
+No quiero explosiones, neones exagerados, partículas excesivas ni efectos de videojuego de fantasía.
+
+Los efectos deben parecer tecnologías arquitectónicas de construcción avanzadas.
+
+Estudia cuidadosamente las imágenes de referencia, pero interprétalas como secuencias animadas tridimensionales, no como ilustraciones planas.
+
+La duración inicial debe situarse aproximadamente entre **0,7 y 1,5 segundos**, configurable por efecto y tipo de construcción.
+
+El usuario debe percibir una construcción extraordinariamente fluida, sin tener que esperar innecesariamente.
+
+## 7. OPTIMIZACIÓN PROFESIONAL
+
+Bistro Builder es un juego de PC y el rendimiento es una prioridad.
+
+Antes de optimizar, mide el coste real de las soluciones propuestas.
+
+Implementa perfiles de calidad gráfica, incluyendo un perfil Ultra visualmente completo y alternativas optimizadas.
+
+Prioriza:
+
+- Eficiencia GPU.
+- Control de overdraw y transparencias.
+- Minimización de draw calls.
+- Uso responsable de buffers y materiales.
+- Pooling y reutilización de recursos.
+- Ausencia de asignaciones GC en los recorridos críticos.
+- Compatibilidad con diferentes tamaños de geometría.
+- Comportamiento estable durante construcciones consecutivas.
+
+No reduzcas la calidad visual por comodidad de implementación.
+
+Tampoco sacrifiques el rendimiento general del juego para conseguir efectos puntuales innecesariamente costosos.
+
+El objetivo es mantener **60 FPS o más a 1080p** en el hardware objetivo una vez que este se haya identificado y validado, con perfiles adaptables para resoluciones superiores.
+
+Registra tiempos de CPU, GPU, memoria y costes específicos de las animaciones, comparándolos con el comportamiento anterior.
+
+## 8. IMPLEMENTACIÓN Y VALIDACIÓN
+
+No te detengas en el diseño técnico.
+
+**Debes programar realmente el sistema.**
+
+Trabaja por iteraciones:
+
+1. Inspección y diagnóstico del proyecto.
+2. Diseño técnico y definición de interfaces.
+3. Implementación de la infraestructura común.
+4. Implementación individual de los seis efectos.
+5. Integración con los objetos reales.
+6. Pruebas automáticas y de integración.
+7. Pruebas visuales y de rendimiento.
+8. Corrección de defectos.
+9. Validación final.
+
+No consideres finalizado un efecto porque compile.
+
+Desarrolla pruebas profesionales para comprobar:
+
+- Compilación y compatibilidad con Unity.
+- Exactitud de la geometría final.
+- Coherencia de transformaciones.
+- Conservación de materiales.
+- Funcionamiento con diferentes dimensiones.
+- Comportamiento de las esquinas.
+- Repetición de animaciones sin fugas.
+- Cancelación y reinicio.
+- Integración con guardado y carga.
+- Ausencia de regresiones en el modo Edición.
+- Funcionamiento de todos los perfiles gráficos.
+- Correcta limpieza de los objetos temporales.
+- Rendimiento en escenarios representativos.
+
+Realiza pruebas visuales reales en el motor siempre que el entorno lo permita.
+
+Genera capturas comparativas y vídeos breves de cada uno de los seis efectos, aplicados tanto a muros como a habitaciones.
+
+Cuando sea viable, produce también capturas de inspección a **3840×2160**, sin confundir esa calidad de captura con los requisitos de rendimiento en tiempo real.
+
+Las capturas deben mostrar el resultado real de Unity, no imágenes generadas artificialmente.
+
+Si detectas un resultado mediocre, un efecto incoherente, un problema gráfico o una regresión, corrígelo antes de declararlo válido.
+
+Nunca declares PASS una prueba que no hayas podido ejecutar. Diferencia claramente las comprobaciones realizadas, las pendientes y los problemas encontrados.
+
+## 9. CRITERIO DE CALIDAD
+
+Quiero un sistema que pueda competir visualmente con los efectos de construcción de juegos comerciales modernos.
+
+Rechaza soluciones simplistas como:
+
+- Hacer aparecer un cubo con una interpolación de escala.
+- Aplicar únicamente un fade de transparencia.
+- Mover partículas genéricas sin relación con la geometría.
+- Sustituir animaciones geométricas por texturas animadas sin profundidad.
+- Utilizar geometría de prueba como resultado definitivo.
+- Presentar renders conceptuales como si fueran una implementación funcional.
+
+Cada efecto debe tener una personalidad reconocible y un acabado propio.
+
+La elegancia, la precisión, la legibilidad visual y la calidad del movimiento son tan importantes como la complejidad técnica.
+
+## 10. ENTREGA FINAL
+
+No mezcles automáticamente los cambios con la rama principal.
+
+Entrega:
+
+1. Código funcional y organizado.
+2. Shaders, materiales y recursos necesarios.
+3. Integración verificable con el modo Edición V2.
+4. Los seis efectos utilizables.
+5. Sistema de configuración y selección de efectos.
+6. Pruebas ejecutadas y resultados verificables.
+7. Capturas y vídeos reales de funcionamiento, cuando sea posible.
+8. Comparativa de rendimiento.
+9. Rama y commit de entrega.
+10. Relación clara de limitaciones reales pendientes.
+
+Proporciona un resumen final breve, centrado en resultados y pruebas.
+
+---
+
+## 11. REQUISITOS ADICIONALES OBLIGATORIOS: REVISIÓN VISUAL Y APROBACIÓN DEL USUARIO
+
+Estos criterios son **obligatorios**, no simples recomendaciones.
+
+### 11.1. El movimiento importa tanto como la imagen fija
+
+No basta con que una captura de pantalla sea bonita. La animación completa debe ser convincente y conservar la calidad durante toda la secuencia.
+
+- Para **cada uno de los seis efectos**, genera una demostración real de **muro** y otra de **habitación**: **12 casos visuales como mínimo**.
+- Siempre que el entorno de ejecución lo permita, entrega **vídeos grabados de Unity** que muestren el comienzo, la transición, el encaje/materialización y el estado final. Incluye, cuando sea útil, reproducción a velocidad normal y cámara lenta para inspeccionar defectos.
+- Mantén una cámara y una iluminación comparables entre versiones para facilitar la revisión.
+- Revisa el movimiento cuadro a cuadro en los efectos con transformación geométrica, con especial atención a colisiones visuales, discontinuidades, clipping, pivotes, normales, saltos de iluminación y aparición brusca de geometría.
+- Asegúrate de que el objeto final es idéntico al objeto real del proyecto y de que las ayudas visuales desaparecen completamente.
+- Si no puedes ejecutar Unity o grabar vídeo, indícalo claramente, identifica las causas y deja **pendiente la validación visual**. No presentes pruebas de código, renders sintéticos o simulaciones externas como equivalentes a una grabación real del motor.
+
+### 11.2. No rebajar efectos difíciles a sustitutos genéricos
+
+Vigila especialmente estos tres efectos:
+
+- **E — Pliegue arquitectónico:** exige despliegue espacial y rotación real alrededor de pivotes coherentes cuando la topología lo permita. Un escalado vertical no es equivalente.
+- **C — Ensamblaje flotante:** exige piezas con trayectorias, orientación, anticipación y encaje geométrico coherentes. Un desplazamiento aleatorio con fade no es equivalente.
+- **K — Ola de cremallera:** exige un frente de construcción que cambie de manera convincente la representación espacial y material de la superficie. Un desplazamiento de textura luminoso sobre un muro completamente visible no es equivalente.
+
+No marques ninguno de estos efectos como completo si has implementado solamente una aproximación provisional. Si una solución técnicamente correcta no consigue el resultado visual esperado, continúa iterando y presenta evidencia objetiva de la mejora.
+
+### 11.3. Aprobación visual explícita: condición de cierre
+
+**Las pruebas técnicas PASS no equivalen a aprobación artística.**
+
+Establece tres estados separados para cada efecto:
+
+1. **IMPLEMENTADO:** existe la implementación y está conectada al sistema.
+2. **VALIDADO TÉCNICAMENTE:** han pasado las pruebas que realmente se ejecutaron, con evidencia identificable.
+3. **APROBADO VISUALMENTE:** el usuario ha revisado la animación real y la ha aceptado expresamente.
+
+**Ningún efecto alcanzará `APROBADO VISUALMENTE` por decisión unilateral de Codex.** Hasta recibir la aprobación expresa del usuario, su estado será `PENDIENTE DE REVISIÓN VISUAL`, aunque compile, supere todas las pruebas y su vídeo parezca satisfactorio.
+
+Prepara una entrega de revisión con los seis efectos, sus 12 demostraciones, observaciones y diferencias conocidas. Espera las indicaciones del usuario para ajustes visuales. No integres en la rama principal sin autorización explícita.
+
+### 11.4. Motor reutilizable, no seis animaciones independientes
+
+No crees seis implementaciones desconectadas entre sí. Desarrolla un **motor visual de construcción reutilizable** con contratos de efecto, datos de geometría, secuenciación, políticas de calidad, gestión de temporales, configuración y pruebas comunes.
+
+Deja preparada la extensión futura a otros efectos o tipologías arquitectónicas sin necesidad de reescribir el núcleo ni interferir con la lógica del juego.
+
+## 12. CRITERIOS DE ACEPTACIÓN Y REPORTE
+
+Documenta en una matriz verificable los **seis efectos × dos tipologías (muro/habitación)**. Para cada caso registra:
+
+- Existencia e integración funcional.
+- Pruebas técnicas realmente ejecutadas y su resultado.
+- Evidencia visual real (ruta del vídeo/capturas, si existe).
+- Observaciones de calidad y problemas pendientes.
+- Estado de aprobación visual del usuario.
+- Coste medido en los escenarios y equipos de prueba disponibles.
+
+Separa cuidadosamente **hechos observados**, **objetivos de rendimiento**, **estimaciones** y **limitaciones**. No inventes FPS, resoluciones verificadas, vídeos, comandos ejecutados ni cobertura de pruebas.
+
+Si existe un bloqueo externo (sin entorno Unity, dependencias faltantes, compilación imposible, imágenes inaccesibles, hardware no identificado), deja claramente indicado lo que has podido validar y lo que no, y no lo disfraces de entrega final aprobada.
+
+## INSTRUCCIÓN FINAL
+
+**Prioriza la calidad visual real sobre la rapidez de entrega. Programa, compila, inspecciona, prueba, corrige e itera con criterio profesional.**
+
+No des por terminado el trabajo si solo has construido la infraestructura o creado una demostración parcial.
+
+El objetivo es obtener **seis efectos de construcción cinematográficos**, de máxima fidelidad visual razonable, funcionales en el juego, cuidadosamente optimizados y **preparados para revisión y aprobación visual explícita del usuario antes de su integración definitiva**.
+
+---
+
+## SOURCE: docs/30_UI_UX/references/construction-effects-cinematics-20261019/README.md
+
+Category: CANONICAL
+
+# Seis referencias de construcción del creador
+
+Archivos originales sin retoques. Su orden es A, C, E, I, K y T.
+
+| Archivo | Referencia elegida |
+|---|---|
+| A.png | Trazo de luz |
+| C.png | Ensamblaje flotante |
+| E.png | Pliegue arquitectónico |
+| I.png | Estratos en ascenso |
+| K.png | Ola de cremallera |
+| T.png | Molde evanescente |
+
+`ESPECIFICACION_ORIGINAL.md` conserva literalmente el documento entregado por el creador. Allí la sexta letra aparece como F, pero su instrucción directa y la lámina adjunta identifican T; el producto conserva **T** y aplica también los requisitos de materialización orgánica de ese documento. Esta aclaración no altera el original.
+
+Estas láminas son objetivos de dirección artística. La evidencia de implementación procede exclusivamente de los fotogramas y vídeos nativos identificados en el informe de pruebas, con estados técnicos y aprobación visual separados. Los hashes se registran en el manifiesto de entrega.
 
 ---
 
@@ -2906,6 +3472,325 @@ La deuda `Load > 5 s` continúa registrada para B14 y no invalida el cierre func
 
 ---
 
+## SOURCE: docs/40_TESTING/EDITOR_V2_B10_CATALOG_WIRING_20261008.md
+
+Category: CANONICAL
+
+# Editor V2 — B10 «Sustituir selección» en catálogo e inspector (08/10/2026)
+
+## Estado de integración
+
+**Conexión funcional implementada y verificada en Unity.** El catálogo de artículos existente y el inspector derecho invocan la fachada B8 `BistroBuilderEditorV2GroupOperationService`, que delega en las autoridades B10. No se ha implementado una segunda operación de sustitución ni se ha alterado la maqueta visual Galería Viva en el archivo `docs/ModoEdicion/EditorV2/UI/EDITOR_V2_UI_DESIGN.md`.
+
+**Límite expreso:** el diseño artístico Galería Viva (catálogo con Destacado, relacionados, marco y distribución definitivos) está aprobado como referencia, pero todavía **no existe en Unity de forma íntegra**. Esta entrega conecta el flujo funcional al inspector/catálogo de Unity actualmente materializados y deja un botón reutilizable para trasladarlo sin duplicar negocio al aspecto visual final. No se deben presentar capturas HTML como capturas del Unity runtime.
+
+## Recorrido de jugador
+
+1. Entrar en modo edición y seleccionar un mueble o varios de la misma familia mediante B8.
+2. Pulsar una tarjeta del catálogo: cuando hay selección editable, el clic prepara una **candidatura de sustitución**; no inicia un ghost de colocación ni modifica el restaurante.
+3. El inspector muestra cantidad de artículos elegidos, coste **neto** autoritativo (o «Recuperas…», o «Sin coste adicional»), y el botón miel «Sustituir selección».
+4. Si la combinación no es válida, explicar el rechazo y deshabilitar el botón, manteniendo intacta la selección. No interpretar fondos insuficientes como bloqueo de progresión.
+5. Al pulsar se recalcula el presupuesto en Finance; si ha cambiado, se exige revisar el nuevo importe y pulsar otra vez. Si permanece válido, se ejecuta una sola transacción B10, con Undo/Redo agrupado y restauración canónica de relaciones y contabilidad.
+6. Tras ejecutar se limpia la selección y no queda una colocación pendiente. Si no hay ningún mueble seleccionado, pulsar catálogo sigue utilizando el flujo anterior de crear/colocar.
+
+El control de sustitución reside en el inspector derecho y se genera una sola vez, sin búsquedas costosas por fotograma; sólo reevalúa el coste al cambiar la selección o el estado de la colocación. Utiliza superficie marfil y acción color miel, coherente con la dirección aprobada.
+
+## Archivos
+
+- `Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/RestaurantPlaceableCatalogPanel.cs`: bifurcación de tarjeta según selección, sin colocación accidental.
+- `Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/RestaurantPlaceableInspectorPanel.cs`: puntos de enlace al inspector ya existente.
+- `Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/RestaurantPlaceableInspectorPanel.Replacement.cs`: render y cotización, invalidaciones de selección, confirmación idempotente de interfaz.
+- `Assets/Editor/BistroBuilder/EditMode/BistroBuilderEditorV2B10SaveLoadPlayModeSelfTest.cs`: ejercita mediante Play Mode el clic de tarjeta y botón real, rechazo de categoría incompatible, más el Save -> Load -> Delete de partida QA.
+
+## Evidencias
+
+- Prueba en escena `Prototype_Restaurant.unity`: `Logs/B10_CatalogWiring_FinalPlay.log`; evidencia versionada `docs/40_TESTING/EDITOR_V2_B10_UI_SAVELOAD_PASS.txt`. PASS: click de catálogo, botón habilitado para la cotización válida y deshabilitado para categoría incompatible; el botón crea la sustitución, quita la selección original y no deja colocación activa; Save/Load reconstruye 38 colocables, 28 relaciones y el ID nuevo.
+- Batería canónica independiente B10: 40/40 PASS antes de enlazar la UI.
+- La validación de arte final e interacción visual a 1920×1080 y 1280×720 sigue pendiente al materializar Galería Viva. No presentar esta batería batchmode nographics como ensayo visual con monitor.
+
+## Regresión y comportamiento no determinista de QA
+
+La batería B4/B5/B8/B9/B10, repetida después de conectar la UI, acabó con **252/252 PASS**, exit code 0 para cada proceso (63+48+59+42+40). Se ejecutó con `Tools/BistroBuilder/RunEditorV2B10Regression.ps1`.
+
+**Incidencia transparente:** la primera ejecución conjunta arrojó un fallo en **B8** (`68 OK / 1 fallo`), al no hallar en los primeros 100 pares un hueco para duplicación grupal (`FootprintOutsideCandidateArea`). Una repetición independiente de B8 obtuvo **74/74 PASS** y la siguiente batería conjunta **59/59 PASS** en B8. Esta variación de escenario/prueba de estrés debe examinarse si reaparece; no se modificó ni desactivó el motor ni el caso para forzar éxito. El enlace UI B10 y el Save/Load real no fallaron.
+
+## Build Windows de cierre
+
+**Windows 64-bit PASS tras la conexión UI y protección frente a cambio de selección**, Unity 6000.3.19f1: `Logs/B10_CatalogWiring_FinalBuild.log` confirma `Build Finished, Result: Success` y `BB_PLAYTEST_BUILD_PASS`; exit code 0, tamaño de build informado 181357799 bytes y 13 warnings. Ejecutable PC: `Builds/Windows/BistroBuilder_Playtest/BistroBuilder.exe`. La compilación no sustituye una inspección gráfica presencial de la futura Galería Viva.
+
+## Convivencia
+
+No alterar ni reemplazar el diseño aprobado del otro hilo ni mezclar con la rama maestra hasta que se complete Galería Viva y su aceptación en pantalla. `BistroBuilderEditorV2GroupOperationService` es el contrato público de la futura presentación sin tocar Finance, BBSIS, historial o Save/Load.
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_B10_REPLACEMENT_20261008.md
+
+Category: CANONICAL
+
+# Editor V2 — B10 Sustitución inteligente (08/10/2026)
+
+## Estado / autoridad
+
+**B10 NÚCLEO CERRADO (PASS técnico) en la rama aislada `feature/editor-v2`.** Save/Load real en Play Mode, regresión B4–B10 y build de Windows 64 bits superados. La conexión con el botón definitivo del catálogo y el nuevo inspector continúa en el proyecto visual Editor V2: no está incluida en el cierre de las autoridades de B10. No se ha mezclado con la rama maestra.
+
+Referencias vinculantes: `docs/20_GAME_SYSTEMS/EDITOR_V2_MASTER_PLAN.md`, BBSIS/Placement, `RestaurantPlaceableLifecycleService`, `RestaurantPlacementHistoryService`, `BistroBuilderPlaceableFinanceBridge` y `restaurant.structure`. B10 no implementa un segundo motor de colocación, finanzas ni guardado.
+
+## Contrato funcional implementado
+
+- `RestaurantPlaceableCreationService.TryQuoteReplacement`: coste real = compra de destinos − ingresos netos por retiradas según Finance/ledger; aritmética de 64 bits comprobada.
+- `RestaurantPlaceableCreationService.TryReplaceBatch`: sustituye una o varias instancias preservando sus anclajes, orientaciones y jerarquía cuando la nueva geometría es válida; sólo entre categorías compatibles; rechaza jerarquías padre/hijo seleccionadas a la vez.
+- Prevalida la sustitución completa sobre la escena, aparta las instancias originales, prepara las nuevas, valida y publica el resultado únicamente cuando las operaciones espaciales superan la autoridad existente.
+- Reutiliza lifecycle/registry, validación espacial, regeneración de relaciones, Finance y el historial central. Rechaza modo edición inactivo, transacciones concurrentes y autoridad financiera no enlazada.
+- En caso de error intenta compensación económica, destrucción de provisionales y restauración de objetos anteriores; comunica explícitamente si la recuperación se queda incompleta.
+- `BistroBuilderEditorV2ReplaceHistoryCommand` representa retirada + compra como una sola operación. Undo/Redo aplica fases en orden seguro e invierte las fases completadas si una falla.
+- `BistroBuilderPlaceableFinanceBridge.Replacement` invierte conjuntamente los asientos de compra/venta en Undo/Redo sin reutilizar erróneamente una única categoría contable para ambas.
+- `BistroBuilderEditorV2GroupOperationService` publica cotización y sustitución desde la selección (sin modificar visuales pendientes de aprobación).
+- Refuerzo general de liberación de recursos del historial: las entradas de Redo descartadas no destruyen objetos que ya pertenecen a una nueva operación; cobertura en eliminación y creación individual y operaciones compuestas.
+
+## Evidencia obtenida
+
+Comando de prueba: `BistroBuilderEditorV2B10ReplacementSelfTest.RunFromCommandLine` mediante Unity 6000.3.19f1, escena real `Assets/Scenes/Prototype_Restaurant.unity`.
+
+**Resultado B10: 40 OK / 0 fallos** (`EditorV2_B10_Replacement_Report.txt`; log de Unity `Logs/B10_PaidLoop2.log`). Comprueba:
+
+- historial compuesto, orden de Undo/Redo, reintentos y fault injection con rollback;
+- rechazo de categoría incompatible sin alterar caja, objetos ni historial;
+- sustitución individual en escena, misma posición de anclaje, nuevas identidades y una única operación;
+- captura efectiva por `RestaurantStructureSaveSectionProvider`, JSON round-trip y conservación del ID/itemId del reemplazo;
+- Undo/Redo real de Finanzas y colocables;
+- sustitución simultánea de dos mesas, un único historial y Undo/Redo con recuperación de caja;
+- rama nueva tras Undo previo: descarte seguro de recursos compartidos del historial;
+- fixture financiero **temporal e in-memory** (no se modifica el catálogo): compra a **250 EUR**, gasto **25 000 céntimos**, reventa al **50 %** con recuperación de **12 500 céntimos**, varias inversiones Undo/Redo sin duplicación de movimientos.
+
+## Limitaciones verificadas / pendientes
+
+1. **Save/Load real: PASS.** Batería `BistroBuilderEditorV2B10SaveLoadPlayModeSelfTest.RunFromCommandLine` (Unity Editor Play Mode real; sin `-quit`): sustitución de silla, SaveGame -> carga real -> borrado de slot diagnóstico (950–969), 38 colocables recuperados, 28 vínculos de plazas-mesas consistentes, ID nuevo presente y antiguo ausente. Reporte: `EditorV2_B10_SaveLoadPlay_Report.txt`; log: `Logs/B10_SaveLoadPlay6.log`. El test estabiliza primero la topología de asientos; no altera una partida existente.
+2. Pendientes fuera del núcleo validado: prueba visual interactiva de jugador final y estrés B10 masivo en diferentes perfiles BBSIS, incluidos cambios grandes de dimensiones; los casos que no caben se rechazan mediante validación canónica.
+3. El backend B10 está disponible como API; **no** se ha cableado a los botones de UI porque la selección visual se define y aprueba en otro chat.
+4. No integrar en `integration/master-current-20260918` hasta enlazar y aceptar visualmente la operación en el Editor V2. La ejecución real sin UI está disponible como API en el servicio de grupos.
+
+## Regresiones
+
+Lanzador reproducible: `Tools/BistroBuilder/RunEditorV2B10Regression.ps1`. Ejecutado en serie con Unity 6000.3.19f1; cada subproceso devolvió **exit code 0** y se verificó su informe:
+
+| Bloque | Pruebas | Resultado |
+|---|---:|---|
+| B4 Historial global | 63 | PASS |
+| B5 Reforma/finanzas | 48 | PASS |
+| B8 Multiselección | 59 | PASS |
+| B9 Catálogo escalable | 42 | PASS |
+| B10 Sustitución | 40 | PASS |
+| **TOTAL** | **252** | **0 fallos** |
+
+Logs reproducibles: `Logs/EditorV2_B4_Regress_B10.log` a `Logs/EditorV2_B10_Regress_B10.log`. La prueba B10 incluye los datos financieros de 250 EUR y 50 % de reventa. Esta batería es una regresión de Editor en modo `-batchmode`, no sustituye una prueba de jugador ni una compilación Windows posterior a B10.
+
+## Compilación PC y reparación de catálogo
+
+**Windows Standalone 64 bits PASS**, Unity 6000.3.19f1: `Logs/B10_WindowsBuild.log` contiene `Build Finished, Result: Success` y `BB_PLAYTEST_BUILD_PASS`, 181348903 bytes reportados, 13 warnings, modo `FullScreenWindow` a resolución nativa. Salida: `Builds/Windows/BistroBuilder_Playtest/BistroBuilder.exe`. Las advertencias no son errores de compilación.
+
+El Save/Load real descubrió un problema preexistente de catálogo: el archivo de escena sólo tenía cuatro definiciones serializadas aunque había nueve definiciones de colocables válidas (incluida `pf_bb_chair_master_001_olive`). Se añadieron exactamente las cinco referencias omitidas a `Assets/Scenes/Prototype_Restaurant.unity` sin cambiar otros objetos. La autoridad existente para sincronizar futuras definiciones sigue siendo el instalador canónico `BistroBuilderUniversalSaveFoundationInstaller` (no se ha añadido un segundo sincronizador). Durante la ejecución headless inicial Unity bloqueó el renombrado temporal del archivo de escena, por lo que se aplicó y verificó un parche YAML acotado con copia recuperable en `Library/B10_SceneCatalogBackup_20261008.unity`. Después de esa actualización, Save/Load completó correctamente el ciclo completo. No atribuir este fallo a una pérdida de datos ni ocultarlo en auditorías.
+
+## Reglas de mantenimiento
+
+- No tocar `docs/ModoEdicion/EditorV2/UI/EDITOR_V2_UI_DESIGN.md` durante las pruebas de lógica B10.
+- Mantener la rama aislada sin mezclar otras ediciones de assets/UI ni cambios de terceros.
+- No utilizar precio simulado en runtime: el caso de 250 EUR es *únicamente* un fixture efímero de tests y llama al bridge real de Finance y a PurchaseOrder real.
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_B11_DIAGNOSTICS_20261009.md
+
+Category: CANONICAL
+
+# Editor V2 — B11: diagnóstico del restaurante
+
+**Estado: B11 PASS técnico — 2026-10-09, commit en `feature/editor-v2`.** La presentación IMGUI es provisional y el cálculo total de rutas conserva la limitación de rendimiento documentada.
+
+## Alcance técnico
+
+Diagnóstico explícito, **solo lectura**, del restaurante antes del servicio. Cinco capas filtrables: Circulación, Accesibilidad, Capacidad, Interacción e Incidencias de distribución. B11 no implementa otro sistema de navegación, capacidad ni espacio: reutiliza autoridades existentes y produce resultados homogéneos con severidad, identificador único, explicación, medida recomendada y coordenadas cuando la autoridad ofrece la localización.
+
+Autoridades:
+- **BBSIS**: `BistroBuilderSpatialAssessmentService.EvaluateCurrentLayout`, `LastLedger.records`; roles `MobilityEnvelope`, `CarryEnvelope`, `TraversalGate`, `SeatBay`, `Approach`, `WorkZone`, etc.
+- **Navigation**: `BistroBuilderNavigationService.ScanCirculationIncrementally(...)` llama a las mismas comprobaciones privadas `CheckConnection` que `EvaluateCirculationHealth()`, repartiendo las rutas cliente/entrada, cocina/mesa y almacén entre pasos; ningún cambio en el algoritmo de rutas.
+- **Placement**: `RestaurantPlacementRegistry.RegisteredFootprints`, `RestaurantPlacementValidationService.ValidateCurrentPlacement`; problemas de área, colisión, separación y restricciones.
+- **Seating**: `RestaurantSeatRegistry.RegisteredSeatCount`, `RestaurantSeatingTopologyService.UnassociatedSeatCount`.
+- **Architecture**: `BistroBuilderEditNavigationValidationProvider.Validate` sobre `BistroBuilderEditDocumentRuntimeService.GetCommittedSnapshot()`, sin publicar cambios.
+
+El componente `BistroBuilderEditorV2DiagnosisService` no utiliza `Update` ni `InvokeRepeating`: analiza bajo demanda con `TryScan(layers, out report, out error)` y, si se solicita circulación, utiliza una única corutina de revisión progresiva. Se cancela al cerrar, cambiar filtros, desactivar el componente o salir de edición. Rechaza peticiones fuera del modo edición o con capas vacías. Los hallazgos repetidos se deduplican por ID y se ordenan de forma determinista (gravedad, capa, ID). Una autoridad ausente se marca explícitamente como *no evaluada*: **nunca equivale a un diagnóstico sin problemas**.
+
+## Acceso de jugador
+
+El `BistroBuilderEditorV2DiagnosisOverlay` se instala idempotentemente en la escena de Editor V2, se muestra con **F8** y contiene capas y botón **Analizar**. Permite consultar explicaciones, soluciones y coordenadas, además de pequeños indicadores sobre la vista 3D para hallazgos localizados. No modifica ni selecciona objetos del mundo, y cerrar el panel deja el diagnóstico inactivo.
+
+**Límite UX:** es una capa funcional de Unity IMGUI para poder comprobar B11, **no el diseño gráfico definitivo Galería Viva**; trasladar el aspecto a la interfaz aprobada de Editor V2 será una tarea visual separada. No altera `docs/ModoEdicion/EditorV2/UI/EDITOR_V2_UI_DESIGN.md`.
+
+## Tests y garantías
+
+- **B11 QA 33/33 PASS**, evidencia `docs/40_TESTING/EDITOR_V2_B11_UNIT_PASS.txt`; QA de DTO reales de BBSIS, Navigation y Seating: paso bloqueado, cocina/mesa sin ruta, sillas sin mesa, sala sin asientos; severidad y soluciones correctas, localización si existe, deduplicación y filtros.
+- QA sobre escena real en Editor: entrada en modo edición, rechazo de análisis fuera de edición, falta de capas, idempotencia bootstrap y panel, bloqueo de análisis de fondo y restauración intacta de historia/poses.
+- **Play Mode real PASS**, evidencia `docs/40_TESTING/EDITOR_V2_B11_RUNTIME_PASS.txt`; QA con colocables registrados: identidad y pose de **38 objetos**, rutas de navegación, verificación del historial y el registro de plazas, informe completo con todas las capas y otro filtrado a Layout; cronometraje de análisis explícito.
+- **Regresión B4/B5/B8/B9/B10 252/252 PASS, exit 0**, evidencia `docs/40_TESTING/EDITOR_V2_B11_REGRESSION_PASS.txt`; protege historial, transacciones de reforma, multiselección, catálogo y sustitución. **Incidencia conocida:** en ocasiones el banco B8 agota la búsqueda de 100 parejas duplicables sin encontrar hueco (`FootprintOutsideCandidateArea`); el mismo banco puede pasar en ejecución aislada y en repetición conjunta. No se cambian las reglas del motor ni se oculta el fallo; puede requerir estabilizar su fixture de QA.
+- **Build Windows x64 PASS** — `Logs/EditorV2_B11_FinalWindowsBuild.log`: `Build Finished, Result: Success`, `BB_PLAYTEST_BUILD_PASS`, exit 0, 13 avisos no bloqueantes, 181376327 bytes según la salida de la build. Ejecutable: `Builds/Windows/BistroBuilder_Playtest/BistroBuilder.exe`.
+
+**Evidencia medida (Play Mode, escena real, 2026-10-09):** 38/38 artículos examinados y preservados, 21/21 rutas revisadas, sin cambios de historial, selección de capas correcta, cancelación al cerrar PASS. Diagnóstico inicial **1501 ms**, frente a **28320 ms** de la primera versión síncrona. Revisión exhaustiva de Navigation **29175 ms acumulados en 20 pasos**, no instantánea: pueden producirse pausas perceptibles mientras se revisan rutas. Esta limitación del A* de respaldo queda registrada; no se presenta el trabajo acumulado como 29 segundos ganados. El diagnóstico inicial y las capas distintas de Navigation son rápidos; las rutas progresivas muestran estado **parcial** hasta terminar y jamás anuncian falsamente que todo está correcto.
+
+Informes automáticos generados en raíz del worktree: `EditorV2_B11_Diagnosis_Report.txt`, `EditorV2_B11_RuntimePlay_Report.txt`; logs de Unity en `Logs/EditorV2_B11_*.log`. Los informes versionados que acompañan a este documento se identifican por su nombre de cierre.
+
+## Actualización posterior: optimización Navigation 17 (2026-10-09)
+
+El coste de **29.175 ms** reflejado arriba corresponde al cierre inicial B11 y ya **no es el rendimiento vigente**. La optimización de A* y dock reduce el cálculo exhaustivo a **2.983 / 2.701 / 2.951 ms** en tres ejecuciones reales consecutivas; 21 rutas y 38 muebles intactos en todas. Comparativa exacta con la implementación anterior sobre **37 casos: 37/37 PASS**, incluidas posiciones de todos los waypoints. Nav V1 44/44, Nav17 22/22 y Play Mode/SaveLoad de Nav17 también PASS. La regresión Editor V2 más reciente ha validado 267/267 PASS. Consultar `docs/40_TESTING/NAVIGATION_17_EXHAUSTIVE_OPT_20261009.md` y sus reportes reproducibles. El estrés de 50 NPC continúa presentando falta de convergencia con **ambas** variantes; se registra como riesgo abierto, no como PASS.
+
+## Convivencia / seguridad
+
+Solo rama `feature/editor-v2`, commit exclusivo de archivos B11. No merge a la rama `integration/master-current-20260918` sin integración con el diseño visual y coordinación de trabajo concurrente. No tocar `Assets/Resources/BistroBuilder/UI/Typography`, iconografía ajena ni ajustes gráficos compartidos.
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_B12_64_OPT_20261009.md
+
+Category: CANONICAL
+
+
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_B12_FINAL_VALIDATION_20261009.md
+
+Category: CANONICAL
+
+
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_B12_HARDENING_20261009.md
+
+Category: CANONICAL
+
+# Editor V2 — B12: hardening de composiciones (2026-10-09)
+
+**Rama:** `feature/editor-v2`. Motor Unity 6000.3.19f1. No merge a maestra.
+
+## Incidencias detectadas y corregidas
+
+1. Antes del hardening, la validación secuencial de provisionales no comprobaba explícitamente conflictos **entre miembros de la propia plantilla** que todavía no estaban en el registro. Se añadió prueba de huellas orientadas utilizando `RestaurantPlacementCollisionUtility.EvaluateConflict`, antes de aplicar cambios, cobrar o publicar historial.
+2. La validación de mesa con cuatro sillas inicialmente falló con `PlacementConstraintViolation`: las sillas provisionales activas eran interpretadas como obstáculos por las consultas de espacio de uso. Las instancias provisionales se desactivan inmediatamente tras materializarse; la validación y activación se ejecutan en orden: **mesa → otros muebles → sillas**, reutilizando el registro y las autoridades existentes.
+3. Antes del cambio, cada artículo se cobraba mientras se activaba. Ahora primero deben superar **todos** la activación y validación espacial y **después** se confirman los gastos, que continúan teniendo rollback específico. Una única entrada de historial compuesta agrupa los cambios. Los modelos originales nunca se alteran.
+4. Si cualquier operación falla, se invierte el ciclo de vida de las instancias activadas, se compensan gastos ya confirmados y se destruyen las provisionales. Los límites 1..64 y el permiso de edición se mantienen.
+
+## QA real con escena de 38 muebles
+
+Método: `BistroBuilderEditorV2B12RuntimeSelfTest.RunFromCommandLine`. Archivo de resultado runtime `EditorV2_B12_Runtime_Report.txt`; log `Logs/B12_FinanceRollback02.log`.
+
+- PASS: captura → JSON → recarga → resolución de ID canónico → coste → nueva colocación en posición válida → identidad propia → Undo/Redo/Undo → 38 originales intactos.
+- PASS: guardar y reabrir conjunto de dos miembros, conservando la separación geométrica y el precio agregado.
+- PASS: fixture de **mesa + cuatro sillas realmente asociadas** por `RestaurantSeatingTopologyService`. Se guarda y recarga el JSON, se libera temporalmente el espacio original con el servicio oficial de borrado grupal, se reconstruyen los cinco en el mismo sitio desde la plantilla. El nuevo grupo presenta cuatro sillas asociadas a la **mesa nueva**, no a la original. Undo/Redo y reversión de ambas transacciones dejan 38 muebles e historial idénticos a los originales.
+- PASS: 2 copias con huella coincidente rechazadas, con 0 creadas y 0 mutaciones persistentes.
+- PASS: 65 miembros rechazados por límite.
+- PASS: 64 miembros provisionales con geometría inviable rechazados, 0 nuevos, 0 historial; **99 ms** en esa ejecución. No equivale a un test de colocación válida de 64.
+- PASS: economía de fallo inyectado en el **tercer** miembro del conjunto de cinco. Se verificaron 3 intentos, 2 cargos autorizados y 2 compensaciones, 0 miembros colocados y sin nueva entrada de historial. El gate original se restablece antes de la colocación normal.
+- PASS: biblioteca JSON corrupta no se sobrescribe, permisos de modo edición, consultas de ID no existente.
+
+## Límites de la evidencia
+
+- No hay aún una prueba automatizada de **Save/Load del mundo de juego** con los cinco nuevos muebles confirmados; la persistencia comprobada es la biblioteca de plantillas, junto con el historial y las autoridades de colocación existentes.
+- No se ha validado una composición válida de 64 artículos en un restaurante real, solo un rechazo de 64; no prometer ausencia universal de picos.
+- Falta interfaz visual aprobada (Galería Viva) en las pantallas definitivas, con responsividad y pruebas manuales en Windows 1920×1080 / 1280×720. No se creó una UI gráfica improvisada.
+- La prueba destructiva de Economía utiliza un gate controlado de QA para garantizar el fallo en el tercer cargo, no un déficit real de caja configurado en la escena. Confirma reversión transaccional en ese escenario.
+
+La implementación respeta el trabajo paralelo de UI/arte/otras ramas; solo modifica el núcleo B12 y su QA.
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_B12_TEMPLATES_20261009.md
+
+Category: CANONICAL
+
+# Editor V2 — B12 Plantillas y composiciones: núcleo técnico
+
+**Fecha:** 2026-10-09
+**Rama:** `feature/editor-v2`
+**Estado:** NÚCLEO TÉCNICO VALIDADO EN PLAY MODE; integración gráfica final pendiente. QA extendida: `EDITOR_V2_B12_HARDENING_20261009.md`.
+
+## 1. Qué se ha implementado
+
+- `BistroBuilderEditorV2TemplateLibrary` guarda una selección de 1 a 64 artículos en una biblioteca independiente de la partida. Solo serializa `itemId` canónico, posición relativa al centro de la composición y rotación de cada miembro. Nunca almacena ni duplica las mallas, prefabs, texturas, ni identificadores de instancias originales. La misma plantilla puede usarse en otras partidas.
+- Persistencia versionada **JSON schema=1** bajo `Application.persistentDataPath/EditorV2/editor_v2_templates_v1.json`. Escribe primero fichero temporal y utiliza sustitución del archivo con copia `.bak` en Windows. Biblioteca corrupta o de versión desconocida: modo seguro, bloquea escritura, conserva el original. Hasta 100 plantillas, con GUID por plantilla.
+- Consultas `TryFind` devuelven copias profundas. `TryQuote` resuelve el catálogo y suma el coste en céntimos, rechazando artículos descatalogados antes de colocar.
+- `TryPlace` resuelve todos los IDs y sus posiciones/rotaciones respecto al pivote. La nueva operación `RestaurantPlaceableCreationService.TryCreateTemplateBatch` recorre **las mismas autoridades reales** de lifecycle, validación espacial, Finanzas e historial que B8; valida todos los miembros provisionales antes de activarlos y revierte todo si falla una activación, coste o comando histórico.
+- Instalación idempotente en `BistroBuilderEditorV2RuntimeBootstrap`; prohibidas las operaciones fuera del modo edición.
+
+## 2. Evidencia de Play Mode
+
+Informe: `docs/40_TESTING/EDITOR_V2_B12_RUNTIME_PASS.txt` (copia versionada de `EditorV2_B12_Runtime_Report.txt`). **Regresión completa Editor V2 B4–B10: 267/267 PASS, exit 0** (evidencia `docs/40_TESTING/EDITOR_V2_B12_REGRESSION_PASS.txt`). Banco: `BistroBuilderEditorV2B12RuntimeSelfTest.RunFromCommandLine`, en `Prototype_Restaurant.unity`, con 38 muebles reales y una biblioteca temporal de QA aislada del usuario.
+
+Verificado:
+- rechaza guardar fuera de edición;
+- guarda y relee archivo real con artículo canónico y presupuesto;
+- coloca una instancia independiente de una mesa del restaurante en espacio real válido, preserva pose y genera ID nuevo; rechaza otras posiciones cuando bloquean uso, no desactiva validación;
+- deshacer, rehacer y deshacer dejan 38 muebles y el historial exactamente como al principio;
+- dos muebles seleccionados: guardar/cargar y preservar distancia relativa y coste conjunto, **sin crear copias al guardar**;
+- borrar una plantilla y volver a cargar confirma su eliminación;
+- biblioteca JSON corrupta: no sobrescribe los datos y comunica error.
+
+**Build Windows x64 (hardening final):** `Logs/B12_Hardening_FinalWindowsBuild.log`, `Build Finished, Result: Success`, `BB_PLAYTEST_BUILD_PASS`, exit 0, 13 avisos de compilación no bloqueantes; ejecutable `Builds/Windows/BistroBuilder_Playtest/BistroBuilder.exe`. **Regresión B4–B10 267/267 PASS** con los reintentos necesarios por concurrencia de Unity documentados en `EDITOR_V2_B12_HARDENING_REGRESSION_PASS.txt`. **Save/Load general real PASS** (`EDITOR_V2_B12_SAVELOAD_AUTHORITY_PASS.txt`).
+
+## 3. Límites que impiden declarar el bloque totalmente cerrado
+
+1. **Mesa y cuatro sillas: PASS en Play Mode real.** Se captura la composición existente, guarda/carga JSON, borra temporalmente la fuente mediante la autoridad B8, coloca cinco instancias nuevas en el mismo espacio y reconstruye las cuatro asociaciones a la nueva mesa. Undo/Redo y recuperación del original: PASS, 38 muebles intactos.
+2. **Rollback económico: PASS.** Fallo inyectado en el tercer cargo después de dos pagos; 2/2 reembolsos, sin miembros ni historial nuevos.
+3. **64 componentes: prueba limitada.** El conjunto de 64 piezas con huellas coincidentes es rechazado en 99 ms, sin mutaciones. No equivale a aceptar ni medir una composición de 64 colocaciones válidas.
+4. **Persistencia del mundo no ensayada específicamente para los cinco objetos nuevos después de Save/Load completo.** La biblioteca se recarga y la propia colocación/Undo/Redo están validados. El sistema general de guardado tiene pruebas previas independientes.
+5. **Interfaz visual definitiva pendiente.** No se han creado paneles IMGUI improvisados. Capturar/guardar/colocar con previsualización, presupuesto, validaciones y responsividad debe diseñarse según Galería Viva.
+6. El controlador de selección legado de la escena de pruebas no selecciona todos los objetos; QA usa el Selection Set canónico de B8. No afirmar que todas las interacciones visuales están listas.
+
+## 4. Criterio de cierre B12
+
+**Cierre técnico condicionado a regresión y build final:** la prueba de mesa y cuatro sillas, las relaciones, los cambios financieros con rollback, la persistencia de la biblioteca y el Undo/Redo cumplen el criterio de motor. Queda pendiente una prueba Save/Load específica del mundo con los cinco nuevos muebles, el caso válido de 64 componentes y la aprobación de UI Galería Viva. No declarar terminado el apartado visual hasta que exista interfaz responsive y pruebas manuales.
+
+No se fusiona en `integration/master-current-20260918` ni se tocan iconos, tipografía o assets visuales de otros agentes.
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_B13_CAMERA_CONTEXT_20261010.md
+
+Category: CANONICAL
+
+# Editor V2 — B13: cámara por contexto y visibilidad reversible (fase técnica 1)
+
+**Fecha:** 2026-10-10 · **Rama:** `feature/editor-v2` · **Estado:** EN DESARROLLO; fase 1 implementada y QA de Play Mode.
+
+## Alcance implementado
+
+- `BistroBuilderEditorV2CameraVisibilityContext` se instala desde el bootstrap de Editor V2, sin crear otra cámara ni sustituir controladores: 369A sigue siendo el único controlador, 369B gestiona vistas y 369C la memoria por contexto.
+- Suscripción a `RestaurantEditModeService.EditModeEntered/Exited` sin sondeos permanentes; `LateUpdate` solo reintenta si la inicialización de cámara todavía está pendiente. Conserva la cámara de juego y restaura su estado al volver de edición.
+- Vista cenital de precisión `TryEnterPrecisionTopDown` y restauración `TryRestorePreviousFreeView` delegadas al servicio 369B, con transición suavizada existente.
+- API de visibilidad `TryHideObstruction(Renderer)`, `TryRestoreObstruction(Renderer)`, `RestoreAllObstructions`: solo se altera `Renderer.enabled`, guardando el valor original (incluido false); no modifica colisionadores, mallas, navegación, Save/Load, objetos o materiales. Se restaura al salir de edición, desactivar o destruir el componente. Operación idempotente.
+- El modo juego no permite ocultar; tampoco se altera la cámara si el juego arranca ya en un modo de inspección legítimo. El servicio 369C mantiene tres contextos existentes Service/Edit/Inspection.
+
+## QA y límites
+
+Prueba: `BistroBuilderEditorV2B13CameraRuntimeSelfTest.RunFromCommandLine` en `Prototype_Restaurant.unity`. Archivo `EditorV2_B13_Camera_Report.txt`. Log `Logs/B13_Camera_02.log`. Usa únicamente dos renderers provisionales de QA y no escribe la escena.
+
+Prueba real: entrada/salida de edición, guardas de modo, controlador único, vista cenital, restauración del preset, restauración de renderers inicialmente visibles/invisibles, idempotencia, memoria de cámara y salida de edición con la vista cenital activa (limpieza del override de inclinación).
+
+**No declarar B13 cerrado**: falta selección real/automatizada de paredes que obstruyen la vista, política visual de fade por pieza y no por edificio, previsualización con aprobado del usuario y verificaciones manuales a 1920×1080 y 1280×720 en build Windows. La API habilita ocultación contextual, pero todavía no elige paredes automáticamente ni aplica transparencia gradual. No debe ocultar paredes sin autorización y sin criterio de oclusión validado.
+
+Sin modificaciones en `integration/master-current-20260918`; no se han mezclado ficheros de UI de otros agentes.
+
+## Fase técnica 2 — descubrimiento geométrico seguro (2026-10-10)
+
+- Incorporada API `TryFindOccludingCandidates(cameraPosition, targetPosition, allowedCandidates, results)`. Utiliza `Physics.RaycastNonAlloc` únicamente por solicitud, no consulta cada frame y no hace `Physics.SyncTransforms` de forma global.
+- Solo propone renderers **visibles y presentes en la lista explícita autorizada** si su collider, o el de uno de sus hijos, intersecta el segmento entre cámara y objetivo. No se basa en `Renderer.bounds` ni acepta un collider ascendente del edificio entero como prueba para ocultar una pared concreta.
+- Los triggers, elementos por detrás del objetivo, fuera del segmento, duplicados y elementos fuera de la lista no producen candidatos. Los datos NaN, el modo servicio y un resultado de raycast saturado (128 impactos en buffer) devuelven falso y vacían la lista, evitando decisiones con resultados incompletos.
+- **Ningún candidato se oculta automáticamente.** La API es de lectura; la autorización del usuario, selección de paredes reales y el efecto visual/fade todavía requieren diseño y aprobación de la interfaz. La cámara 369A/B/C sigue intacta.
+- Prueba `BistroBuilderEditorV2B13CameraRuntimeSelfTest.RunFromCommandLine`, log `Logs/B13_Occlusion_Saturation02.log`, informe `EditorV2_B13_Camera_Report.txt`. PASS real Play Mode: obstáculo físico autorizado correcto, exclusion de off-axis/trigger/behind, whitelist estricta, modo normal bloqueado, NaN rechazado, saturación de 140 colliders falla con seguridad, restauración al salir y vista cenital intacta.
+- El escenario de 140 colliders se genera exclusivamente en Play Mode y se destruye; no se modifican escenas, assets visuales, finanzas ni navegación.
+- **Pendiente para PASS integral de B13:** selección automática/semiautomática de paredes reales con criterio probado, fade de pieza individual aprobado visualmente, pruebas en build Windows 1920×1080 y 1280×720. Por ahora B13 continúa EN DESARROLLO.
+
+---
+
 ## SOURCE: docs/40_TESTING/EDITOR_V2_B2_COORDINATOR_20261006.md
 
 Category: CANONICAL
@@ -3084,6 +3969,612 @@ No se ha detectado regresión del editor existente.
 **B2 = PASS.**
 
 B3 — Selección común queda desbloqueado.
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_B3_COMMON_SELECTION_20261006.md
+
+Category: CANONICAL
+
+# Editor V2 — B3 Selección común
+
+**Fecha:** 2026-10-06
+**Estado:** PASS
+**Rama:** `feature/editor-v2`
+**Base inmediata:** B2 Coordinator PASS
+
+## Objetivo
+
+Unificar el concepto de selección de Editor V2 sin sustituir las autoridades que ya seleccionan y editan mobiliario o arquitectura.
+
+B3 introduce un único idioma de selección para que UI, inspector y acciones puedan preguntar:
+
+- qué familia está seleccionada;
+- qué tipo de entidad es;
+- cuál es su identidad;
+- qué nombre debe presentar;
+- qué acciones admite;
+- si su identidad es persistente.
+
+B3 no crea una segunda selección de dominio ni ejecuta por su cuenta reglas espaciales, económicas, estructurales o de persistencia.
+
+## Principio de autoridad
+
+Las autoridades especializadas se conservan:
+
+- mobiliario: `RestaurantEditInteractionController`;
+- arquitectura: `ArchitectureSelection` dentro de `BistroBuilderConstructionAuthoringRuntimeTool`;
+- superficies: reutilizan la selección arquitectónica de habitación;
+- Editor V2: proyecta el estado anterior mediante `BistroBuilderEditorV2SelectionCoordinator`.
+
+La selección común es una proyección observable. No es el lugar donde vive la geometría ni el estado canónico del restaurante.
+
+## Modelo común
+
+Archivo:
+
+`Assets/Scripts/Application/Restaurant/EditMode/EditorV2/BistroBuilderEditorV2Selection.cs`
+
+### Tipos de selección
+
+`BistroBuilderEditorV2SelectionKind`:
+
+- None;
+- Furniture;
+- Wall;
+- Opening;
+- Room;
+- Surface.
+
+### Capacidades
+
+`BistroBuilderEditorV2SelectionCapability` es un conjunto de flags:
+
+- Inspect;
+- Move;
+- Rotate;
+- Delete;
+- Duplicate;
+- ApplySurface.
+
+El consumidor no infiere acciones por nombres, modos o GameObjects. Pregunta directamente a la selección común mediante `Supports(...)`.
+
+### Identidad
+
+`BistroBuilderEditorV2Selection` expone:
+
+- `family`;
+- `kind`;
+- `stableId`;
+- `displayName`;
+- `capabilities`;
+- `persistentIdentity`.
+
+Para mobiliario se usa `RestaurantPlaceableObject.InstanceId` cuando existe.
+
+Los objetos antiguos sin identidad persistente reciben únicamente una identidad runtime `runtime:<instanceId>` y quedan marcados con `persistentIdentity=false`. No se inventa una identidad persistente.
+
+Paredes, huecos y habitaciones usan los `BistroBuilderEditId` existentes.
+
+## Fuentes de selección
+
+Los adaptadores B2 implementan además `IBistroBuilderEditorV2SelectionSource`.
+
+### Furniture
+
+Proyecta la selección existente de `RestaurantEditInteractionController`.
+
+Capacidades:
+
+- Inspect;
+- Delete;
+- Move solo si `RestaurantEditableObject.CanMove`;
+- Rotate solo si `RestaurantEditableObject.CanRotate`;
+- Duplicate solo si existe `ItemDefinition`.
+
+Limpiar delega en `RestaurantEditInteractionController.ClearSelection()`.
+
+### Construction
+
+Proyecta `SelectedKind` y `SelectedId` de Construction Authoring.
+
+Pared:
+
+- Inspect;
+- Move;
+- Rotate;
+- Delete;
+- Duplicate.
+
+Puerta/ventana:
+
+- Inspect;
+- Delete;
+- Duplicate.
+
+Habitación:
+
+- Inspect.
+
+Limpiar delega en la selección arquitectónica existente.
+
+### Surfaces
+
+No crea selector propio.
+
+Solo una habitación arquitectónica puede proyectarse como `Surface`.
+
+Capacidades:
+
+- Inspect;
+- ApplySurface.
+
+Una pared o abertura seleccionada no se fuerza a convertirse en superficie.
+
+## Coordinador de selección
+
+`BistroBuilderEditorV2SelectionCoordinator`:
+
+- registra exactamente una fuente por familia;
+- rechaza dos fuentes para la misma familia;
+- mantiene una única proyección común;
+- publica `SelectionChanged`;
+- mantiene revisión de selección;
+- la lectura es idempotente;
+- limpia selecciones incompatibles al cambiar de autoridad;
+- limpia toda selección al salir del modo edición.
+
+### Regla Construction ↔ Surfaces
+
+Construction y Surfaces comparten la misma autoridad arquitectónica.
+
+Por tanto:
+
+- habitación → Surfaces: se conserva si sigue siendo válida;
+- pared/abertura → Surfaces: se limpia;
+- abandonar arquitectura hacia Furniture: se limpia la selección arquitectónica.
+
+No se conserva una selección incompatible por comodidad de UI.
+
+## Seleccionar no modifica
+
+Se añadieron dos APIs públicas controladas a Construction Authoring:
+
+- `TrySelectArchitecture(...)`;
+- `ClearArchitectureSelection()`.
+
+Ambas operan sobre `ArchitectureSelection`.
+
+`TrySelectArchitecture`:
+
+- valida identidad;
+- resuelve la entidad contra el Draft actual;
+- selecciona mediante la autoridad existente;
+- refresca visuales;
+- no ejecuta un comando de edición.
+
+La prueba runtime confirma que seleccionar una pared no altera:
+
+- fingerprint del Draft;
+- `DraftRevision`;
+- estado dirty previo.
+
+En mobiliario, seleccionar un artículo no:
+
+- abre una colocación;
+- mueve el objeto;
+- rota el objeto.
+
+## Integración de UI
+
+La barra de edición existente deja de decidir la disponibilidad de Eliminar, Rotar y Duplicar deduciendo manualmente si está en Furniture o Construction.
+
+`BistroBuilderUiShell.EditModeChrome` consume ahora `BistroBuilderEditorV2SelectionCoordinator` y sus capacidades.
+
+Reglas relevantes:
+
+- Mover se habilita para una selección Furniture con capacidad Move y sin colocación provisional;
+- Eliminar depende de `Delete`;
+- Rotar depende de `Rotate` o de una colocación Furniture ya activa;
+- Duplicar depende de `Duplicate`.
+
+La ejecución sigue delegada:
+
+- Furniture → servicios existentes de placement/deletion;
+- Construction → Construction Authoring.
+
+Por tanto, la UI comparte inspector lógico y acciones disponibles sin convertirse en autoridad de dominio.
+
+Undo/Redo sigue especializado en B3. Su coordinación global pertenece expresamente a B4.
+
+## Bootstrap runtime
+
+`BistroBuilderEditorV2RuntimeBootstrap` compone ahora:
+
+- Coordinator B2;
+- Furniture Adapter;
+- Construction Adapter;
+- Surfaces Adapter;
+- Selection Coordinator B3.
+
+Garantías:
+
+- scene-scoped;
+- idempotente;
+- un único Selection Coordinator;
+- no `DontDestroyOnLoad`;
+- no crea autoridades de geometría, economía o persistencia.
+
+## Gate B3
+
+Test:
+
+`BistroBuilderEditorV2B3SelectionSelfTest.cs`
+
+Resultado final:
+
+**28 OK / 0 fallos — Unity exit 0.**
+
+Casos cubiertos:
+
+1. una fuente por familia;
+2. entrada mediante autoridad existente;
+3. proyección Furniture;
+4. lectura idempotente;
+5. capacidades Furniture exactas;
+6. limpieza al abandonar Furniture;
+7. capacidades de pared;
+8. selección compatible Construction → Surfaces;
+9. selección incompatible Construction → Surfaces;
+10. rechazo de fuentes duplicadas;
+11. limpieza al salir;
+12. bootstrap real;
+13. bootstrap idempotente;
+14. tres proyecciones runtime;
+15. activación Furniture real;
+16. colocable real encontrado;
+17. selección Furniture real;
+18. selección Furniture no abre transacción ni modifica pose;
+19. capacidades derivadas de `RestaurantEditableObject`;
+20. Furniture → Construction limpia selección incompatible;
+21. Draft arquitectónico mediante autoridad existente;
+22. pared temporal de prueba solo dentro del Draft cuando la escena no contiene una;
+23. selección de pared mediante Construction;
+24. seleccionar pared no modifica Draft ni revisión;
+25. capacidades comunes de pared;
+26. Construction → Surfaces limpia pared incompatible;
+27. salida limpia;
+28. consistencia total del gate.
+
+La pared temporal del test, cuando es necesaria, se crea exclusivamente en el Draft de prueba mediante el comando arquitectónico existente y se descarta. Nunca se publica en la escena ni en Save/Load.
+
+## Regresión final sobre el árbol B3
+
+Después de conectar también la barra de edición al contrato común:
+
+- B3 Selection: **28/28 OK**, exit 0;
+- B2 Coordinator: **22/22 OK**, exit 0;
+- Core: **84/84 OK**, exit 0;
+- Scene Integration: **77/77 OK**, exit 0;
+- Runtime Lifecycle: **20/20 OK**, exit 0;
+- Queen Test: **PASS**, exit 0.
+
+El primer intento de regresión Scene devolvió exit 1 porque el comando usó por error una clase inexistente, `BistroBuilderEditBlock18SceneValidation`. No fue un fallo del producto. Repetido con la entrada real `BistroBuilderEditBlock18SceneValidator.RunFromCommandLine`, el resultado fue 77/77 y exit 0.
+
+## Decisión
+
+**B3 = PASS.**
+
+Editor V2 dispone ya de:
+
+- B2: coordinación común de herramientas;
+- B3: selección común y capacidades consumibles por UI.
+
+**B4 — Undo/Redo global queda desbloqueado.**
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_B6_UNIVERSAL_PREVIEW_20261007.md
+
+Category: CANONICAL
+
+# Editor V2 — B6 Universal Preview — Validación 2026-10-07
+
+## Resultado
+
+**PASS — 37 OK / 0 fallos.**
+
+## Cobertura validada
+
+- una sola autoridad `BistroBuilderUniversalPreviewService`;
+- un solo renderer universal;
+- un solo proxy visual de mobiliario;
+- habitación: contorno y volúmenes provisionales;
+- módulo estructural: segmento, volumen y snap universal;
+- mobiliario válido: huella, ghost de origen y snap;
+- mobiliario inválido: conflicto localizado, sin tintado total por defecto;
+- elevación y asentamiento del proxy de mobiliario;
+- superficie: contorno/cobertura provisional sin ejecutar comando;
+- puerta/ventana: preview y snap universal;
+- cancelación sin residuos;
+- preview no modifica Draft, historial ni B5;
+- documento canónico idéntico tras la prueba.
+
+## Rendimiento
+
+- 10.000 publicaciones: **31 ms**;
+- asignaciones tras warmup: **0 bytes**;
+- pool visual estable: **17 elementos**;
+- 0 objetos visuales adicionales durante el stress test.
+
+## Regresiones posteriores
+
+Todas ejecutadas dentro de Unity 6000.3.19f1 contra el worktree real `feature/editor-v2`:
+
+- B6: exit 0;
+- B5: exit 0;
+- B4: exit 0;
+- B3: exit 0;
+- B2: exit 0;
+- B1: exit 0;
+- Construction Authoring: exit 0.
+
+## Gate
+
+B6 queda cerrado. B7 — Snapping contextual queda desbloqueado.
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_B7_CONTEXTUAL_SNAPPING_20261007.md
+
+Category: CANONICAL
+
+# Editor V2 — B7 Snapping contextual — Validación 2026-10-07
+
+## Resultado
+
+**PASS — 41 OK / 0 fallos.**
+
+## Cobertura validada
+
+- providers/perfiles extensibles, sin hardcode por asset individual;
+- silla ↔ mesa con plazas reales del sistema de seating;
+- plazas ocupadas visibles pero nunca ofrecidas como candidato;
+- contratos Floor, Wall, Surface y Ceiling;
+- puertas/ventanas eligen host geométricamente compatible;
+- relaciones de conjunto mediante `relationshipKey` explícita;
+- socket relacional no captura targets genéricos;
+- un asset no puede hacerse snap a un target de su propia jerarquía;
+- target Blocked nunca se captura y una captura previa se libera si pasa a Blocked;
+- histéresis Capture/Release estable;
+- Alt permite ignorar completamente la sugerencia;
+- snapping no muta el Transform real;
+- perfil canónico resoluble desde `RestaurantPlaceableItemDefinition` / contenido SAVIC;
+- Placement/BBSIS conserva autoridad final y puede rechazar una pose sugerida;
+- integración con Universal Preview B6 conservada.
+
+## Pruebas adversariales y de propiedades
+
+- provider adversarial: candidato más cercano cambia de Available a Blocked y el núcleo conmuta al candidato seguro;
+- 5.000 poses fuzz: 0 NaN/Infinity;
+- 5.000 poses fuzz: 0 mutaciones del objeto;
+- empates de hosts resueltos de forma determinista.
+
+## Rendimiento
+
+- 10.000 resolves contextuales: **71 ms** en la ejecución final registrada;
+- asignaciones tras warmup: **0 bytes**.
+
+## Repetibilidad
+
+Tres ejecuciones finales consecutivas de B7:
+
+- B7_A: 41/41, exit 0;
+- B7_B: 41/41, exit 0;
+- B7_C: 41/41, exit 0.
+
+## Regresiones
+
+- B6: 37/37, exit 0;
+- B5: 48/48, exit 0;
+- B4: 63/63, exit 0;
+- B3: 28/28, exit 0;
+- B2: 22/22, exit 0;
+- B1: 20/20, exit 0;
+- Construction Authoring: 32/32 escenarios, 341 assertions, 0 failures, exit 0.
+
+## Gate
+
+La regla se mantiene: **Snapping propone. Placement/BBSIS valida.**
+
+B7 queda cerrado. B8 — Multiselección y grupos queda desbloqueado.
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_B8_MULTI_SELECTION_GROUPS_20261008.md
+
+Category: CANONICAL
+
+# Editor V2 — B8 Multiselección y grupos
+
+**Fecha:** 2026-10-08
+**Rama:** `feature/editor-v2`
+**Estado:** PASS
+
+## Objetivo
+
+B8 convierte la selección múltiple en una capacidad transaccional de Editor V2, no en una agrupación visual. Una operación sobre varios colocables debe conservar identidades y relaciones, validarse como conjunto, confirmar todo o nada y aparecer como una única acción en el historial global.
+
+## Implementación validada
+
+- `BistroBuilderEditorV2SelectionCoordinator` mantiene Selection Set, selección primaria, deduplicación, orden estable e intersección de capacidades.
+- Shift+selección permite añadir o retirar miembros sin convertirlos en una jerarquía temporal.
+- `BistroBuilderEditorV2ExplicitSelectionLinkedGroupProvider` proyecta la selección explícita sobre `RestaurantPlacementLinkedGroupService`.
+- Linked Groups realiza cierre transitivo, deduplicación y corte natural de ciclos entre providers semánticos.
+- Movimiento y rotación calculan poses relativas desde el snapshot inicial, evitando deriva acumulativa.
+- `RestaurantLinkedGroupPlacementConstraintRule` valida los seguidores con las autoridades de Placement/BBSIS antes de confirmar.
+- `BistroBuilderEditorV2CompoundPlaceableHistoryCommand` encapsula operaciones grupales y revierte los miembros ya aplicados si falla un hijo.
+- Duplicación y eliminación por lote reutilizan Lifecycle, Finance e History y aplican rollback si una fase falla.
+- La implementación no crea padres temporales ni modifica la jerarquía persistente de los objetos.
+- La capa visual definitiva de multiselección queda fuera de B8 y se resolverá en el diseño UI/UX de Editor V2.
+
+## Gate B8
+
+Self-test real:
+
+`BistroBuilderEditorV2B8MultiSelectionGroupsSelfTest.RunFromCommandLine`
+
+Resultado final:
+
+**59 OK / 0 fallos**
+
+La batería fue ejecutada tres veces consecutivas, las tres con exit 0.
+
+Cobertura relevante:
+
+- Selection Set válido, deduplicado y con selección primaria.
+- Orden determinista independientemente del orden de entrada.
+- Rechazo de mezcla de autoridades.
+- 1.000 miembros sin duplicados.
+- Undo/Redo compuesto.
+- fault injection de Undo y Redo con rollback.
+- grafo semántico transitivo, determinista y resistente a ciclos.
+- 10.000 transformaciones sin NaN/Infinity.
+- cancelación exacta de raíz + 24 seguidores.
+- integración real con colocables de `Prototype_Restaurant`.
+- clic + Shift+clic, toggle y recuperación del primario.
+- movimiento rígido del conjunto.
+- cancelación exacta.
+- commit real con un solo comando histórico.
+- Ctrl+Z/Ctrl+Y global sobre el grupo.
+- eliminación grupal + Undo/Redo con identidad y registro restaurados.
+- editabilidad individual después de restaurar.
+- duplicación con varios fallos previos sin estado parcial.
+- IDs nuevos y geometría relativa preservada.
+- Undo/Redo de duplicación en una sola acción.
+
+## Rendimiento
+
+- `SELECTION_1000_MS`: ~8 ms.
+- `GROUP_10000_MS`: ~40 ms.
+- `GROUP_10000_ALLOCATED_BYTES`: 0 bytes tras warmup.
+
+El presupuesto del self-test es < 3 s y < 1 MB de asignación; B8 queda ampliamente por debajo.
+
+## Regresión
+
+Después de B8 se ejecutó la cadena real de regresión:
+
+- B1: **20/20**.
+- B2: **22/22**.
+- B3: **28/28**.
+- B4: **63/63**.
+- B5: **48/48**.
+- B6: **37/37**.
+- B7: **41/41**.
+- Edit Block 18 Core: **84/84**.
+- Edit Runtime Lifecycle: **20/20**.
+- Scene Validator: **77/77**.
+- Queen Test: **PASS**, incluyendo Finance, BBSIS, Navigation, Save/Load, servicio y rollback.
+
+Todas las ejecuciones finalizaron con exit code 0.
+
+## Gate de cierre
+
+B8 queda cerrado porque la operación grupal es atómica, Undo/Redo representa una sola acción, las relaciones semánticas se conservan/reconstruyen mediante sus providers, los elementos continúan siendo editables individualmente y las regresiones permanecen verdes.
+
+**Siguiente bloque habilitado:** B9 — Catálogo escalable.
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_B9_SCALABLE_CATALOG_20261008.md
+
+Category: CANONICAL
+
+# Editor V2 — B9 Catálogo escalable
+
+**Fecha:** 2026-10-08
+**Rama:** `feature/editor-v2`
+**Estado:** PASS — B9 validado en Unity y build Windows 64 bits
+
+## Propósito
+
+Sustituir la creación masiva de GameObjects UI por virtualización real sin inventar otro
+catálogo ni cambiar las autoridades de SAVIC, Placement, Finance o Save/Load. El diseño
+gráfico final de Editor V2 sigue sujeto al documento UI/UX y a aprobación del usuario.
+
+## Implementación
+
+- Índice canónico de artículos válidos por ItemId y búsqueda multi-término, normalizada
+  para mayúsculas y diacríticos, filtrada por categoría, subcategoría, ámbito,
+  favoritos y recientes, con orden estable y modos de precio y nombre.
+- Consulta por ItemId del servicio original cambiada a diccionario O(1);
+  importante porque el inspector de colocación la utiliza cada frame.
+- ScrollRect con altura virtual y tarjetas UI en pool limitado a viewport + overscan:
+  no se instancian miles de tarjetas ni se fuerzan LayoutGroups sobre resultados ocultos.
+- Rebinding correcto al reciclar cards, botón de selección y favorito enlazados con
+  definición **actual**, no con la definición capturada anteriormente en una lambda.
+- Tamaños del grid adaptativos: dos columnas en viewport suficiente; una columna
+  con viewport compacto, sin recreación masiva.
+- Sprites de catálogo se asignan solo a las tarjetas vinculadas/visibles; memoria
+  de referencias de thumbnails cacheada con límite de 64 y invalidación en republicación.
+- Cambios publicados por CatalogChanged reconstruyen índice e invalidan solo enlaces
+  visuales relevantes: nunca reconstruyen miles de GameObjects.
+- Variantes por FurnitureFinishProfile se indexan sin ocultar ItemIds independientes;
+  la futura forma visual de elegir variantes depende de la aprobación UI/UX.
+
+## Límite explícito de las miniaturas
+
+Las definiciones actuales exponen Sprite serializado en `CatalogIcon`. B9 aplaza la
+**vinculación visual** al entrar en viewport y limita su caché, pero no descarga ni
+transmite texturas de forma asíncrona desde disco. Un streaming real de texturas
+requiere que SAVIC publique un proveedor/ruta de miniaturas apta para carga diferida.
+No se inventa tal contrato ni se ocultan artículos por ello.
+
+## Pruebas realizadas
+
+Selftest: `BistroBuilderEditorV2B9ScalableCatalogSelfTest.RunFromCommandLine`.
+
+- Dataset sintético 10.000 ScriptableObject de catálogo con ItemIds estables.
+- Búsqueda multi-término, sin acentos y con mayúsculas; ámbitos y categorías.
+- Favoritos, recientes, filtros combinados y tres tipos de ordenación.
+- Índice reconstruido con entradas repetidas, retiradas y reincorporaciones.
+- 100 búsquedas alternas en 10.000 registros.
+- ScrollRect Unity real con 10.000 items, posición final, reciclaje y callback exacto.
+- Dos y una columnas mediante anchura del viewport; recuento pool acotado.
+- Tarjetas bloqueadas durante operación de colocación.
+- 10.000 frames estables sin trabajo extra ni GC.
+- Escena real `Assets/Scenes/Prototype_Restaurant.unity`: catálogo y servicio canónicos,
+  inicialización del virtualizador, filtros sin resultados y restauración sin rebuild.
+
+Resultados de la batería ampliada B9: **42 OK / 0 fallos**.
+
+Métricas orientativas (varían según carga del PC):
+- Indexación 10.000: ~402 ms.
+- Búsqueda 10.000: ~11 ms.
+- 100 búsquedas 10.000: ~564 ms.
+- 1.000 scroll updates: ~7 ms en el escenario sintético.
+- 10.000 frames sin scroll: ~2–5 ms y 0 bytes GC tras calentamiento.
+- 300 desplazamientos del panel real con 10.000 fichas persistentes de prueba y ambos skins: ~17,9 ms en total, 5.346 rebinds, pool estable.
+- La prueba de skins descarta expresamente el falso positivo del viewport 0×0 en batchmode y exige >=100 rebinds.
+
+Estas cifras miden pruebas automatizadas del Editor y escenarios sintéticos;
+no equivalen a FPS de una build Windows.
+
+## Regresión e integración
+
+**B9:** 42/42 en tres ejecuciones consecutivas después de ampliar el test al reciclaje real de tarjetas.
+**B8:** 74/74 y 59/59 en las dos últimas ejecuciones. Se reforzó únicamente el fixture de prueba de duplicación para no depender de la primera pareja de colocables de una escena poblada. Cada destino rechazado verifica rollback sin estado parcial.
+**Regresión:** B1 20/20; B2 22/22; B3 28/28; B4 63/63; B5 48/48; B6 37/37; B7 41/41; Core 84/84; Lifecycle 20/20; Scene Validator 77/77; Queen Test PASS. Todos finalizaron con exit code 0.
+
+**Build de Windows 64 bits:** PASS. `BistroBuilderPlaytestBuild.BuildWindowsPlaytestFromCommandLine` devuelve exit 0 y `BB_PLAYTEST_BUILD_PASS` en `Logs/B9_WindowsBuild.log`. Artefacto generado: `Builds/Windows/BistroBuilder_Playtest/BistroBuilder.exe` (contenido total reportado por Unity: 181.337.959 bytes, 13 warnings). El ejecutable se inició en Windows de manera headless durante 12 segundos sin excepciones registradas y después se cerró de forma controlada. Esto valida arranque, **no** FPS gráficos ni navegación manual.
+
+La integración visual definitiva de Editor V2 sigue pendiente de aprobación UI/UX. No se han dado por medidos FPS del catálogo en una sesión de juego renderizada, ni se ha declarado streaming asincrónico de miniaturas sin contrato SAVIC.
+
+## Entrega
+
+Los archivos ajenos al Editor V2 y las aprobaciones gráficas del chat UI/UX
+no forman parte del commit B9.
 
 ---
 
@@ -3405,6 +4896,225 @@ Orden vinculante:
 **B0 PASS → cerrar Assets4All → SAVIC → validar ese gate → comenzar B1 Editor V2.**
 
 B0-KI-01 y B0-KI-02 quedan registrados como entradas de hardening para las fases posteriores.
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_CHAIR_PHOTOS_R9_WINDOWS_20261013.md
+
+Category: CANONICAL
+
+
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_CONSTRUCTION_CINEMATICS_20261019.md
+
+Category: CANONICAL
+
+# Revisión cinematográfica de construcción — 19/10/2026
+
+## Estado de entrega
+
+Motor reutilizable conectado a los gestos reales de Pared/Habitación, build de revisión 6. **IMPLEMENTADO** y comprobaciones técnicas ejecutadas **PASS**. Los doce casos continúan **PENDIENTE DE REVISIÓN VISUAL**; ninguno está aprobado artísticamente. No se afirma una reproducción idéntica ni se integra en la rama principal. El objetivo de 60 FPS no se cumple en el equipo medido.
+
+Rama `codex/construction-cinematics-v1-20261019`. Worktree `C:/Users/mruperez/.codex/worktrees/editor-v2-galeria-fiel/BistroBuilder`. La rama principal conserva `3b279d717dac843dfb3294c2efa37afebc7d95d9`. El commit de revisión se comunica junto a la entrega; no se realiza merge.
+
+La build se valida sobre el estado previo de Editor V2 existente en este worktree, que ya contenía cambios sin commit. El commit de efectos excluye esos cambios de implementación ajenos. No se ha validado que este commit aislado compile desde un checkout limpio sin ese trabajo previo; el manifiesto identifica las fuentes y el ensamblado de la build efectivamente probada.
+
+## Pruebas ejecutadas
+
+- Unity 6000.3.19f1 / URP Forward+: build Windows correcta, cero errores y doce advertencias anteriores, registradas en el log. Se conserva el aviso de script ausente en GameSystems.
+- Recorrido funcional final: **124 comprobaciones PASS**. Selección por raycast nativo, arrastre real de las seis variantes en dos tipologías, historial inmediato, restauración de Renderer, ausencia de cargos extra, interrupción de C con Undo/Redo, cancelación, cambio de modo, interruptor y desactivación.
+- Regresión del taller: **370 comprobaciones PASS en revisión 5**, cuyo taller no cambia en revisión 6. Miniaturas A originales, seis herramientas, medidas, veinte acabados, Aplicar/Descartar, Finance exacto, historial, serialización/carga y panel a 1920 × 1080 y 1280 × 720. La comparación de píxeles original se adjunta.
+- Seis procesos de captura final, cada uno con **176 comprobaciones PASS**: repiten el mismo conjunto común de 36 combinaciones de perfil/tamaño/orientación, texturas y propiedades físicas heredadas, estados habilitados/deshabilitados de Renderer, estabilidad de pools, 80 interrupciones y límites del pliegue. Cada proceso añade sus dos construcciones canónicas y sus mediciones; son comprobaciones repetidas, no 1.056 escenarios distintos.
+- Doce secuencias completas y contiguas: 24 MP4 individuales, uno normal y otro lento por caso, más un montaje. 36 capturas de fase a 1080p y doce inspecciones a 3840 × 2160, todas renderizadas por Unity.
+
+Los primeros intentos interrumpidos no se aceptaron ni mezclaron. Una prueba antigua esperaba la duración fija de V1 en vez de la configuración muro/habitación; se corrigió el verificador. El verificador del taller también coincidía con un segundo arranque opcional de preview en el fotograma 150; se retiró ese arranque de su invocación. Ambos fallos se conservaron en Logs y se repitieron las pruebas. Los procesos supervisados finales terminaron con código cero.
+
+## Matriz de doce casos
+
+[Revisión de los doce vídeos](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/REVISAR_EFECTOS.html) · [Montaje nativo](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/SEIS_EFECTOS_DOCE_CASOS.mp4).
+
+| Caso | Implementación / técnica | Evidencia real | Observación | Aprobación visual |
+|---|---|---|---|---|
+| A · muro | IMPLEMENTADO / PASS | r5 · [Normal](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/A_muro_normal.mp4) · [Lento](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/A_muro_lento.mp4) · [4K](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/A_muro_2_transformar_4K.png) | Recorrido direccional y entrega al enlucido real; halo contenido. | PENDIENTE DE REVISIÓN VISUAL |
+| A · habitacion | IMPLEMENTADO / PASS | r5 · [Normal](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/A_habitacion_normal.mp4) · [Lento](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/A_habitacion_lento.mp4) · [4K](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/A_habitacion_2_transformar_4K.png) | Recorrido direccional y entrega al enlucido real; halo contenido. | PENDIENTE DE REVISIÓN VISUAL |
+| C · muro | IMPLEMENTADO / PASS | r5 · [Normal](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/C_muro_normal.mp4) · [Lento](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/C_muro_lento.mp4) · [4K](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/C_muro_2_transformar_4K.png) | Paneles rígidos, separación de esquina y asentamiento sutil de 12,5 cm. | PENDIENTE DE REVISIÓN VISUAL |
+| C · habitacion | IMPLEMENTADO / PASS | r5 · [Normal](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/C_habitacion_normal.mp4) · [Lento](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/C_habitacion_lento.mp4) · [4K](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/C_habitacion_2_transformar_4K.png) | Paneles rígidos, separación de esquina y asentamiento sutil de 12,5 cm. | PENDIENTE DE REVISIÓN VISUAL |
+| E · muro | IMPLEMENTADO / PASS | r6 · [Normal](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/E_muro_normal.mp4) · [Lento](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/E_muro_lento.mp4) · [4K](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/E_muro_2_transformar_4K.png) | Guía neutra y superficie provisional en planta; bisagras reales; el ángulo se reduce ante obstáculos y puede quedar vertical en contacto. | PENDIENTE DE REVISIÓN VISUAL |
+| E · habitacion | IMPLEMENTADO / PASS | r6 · [Normal](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/E_habitacion_normal.mp4) · [Lento](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/E_habitacion_lento.mp4) · [4K](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/E_habitacion_2_transformar_4K.png) | Guía neutra y superficie provisional en planta; bisagras reales; el ángulo se reduce ante obstáculos y puede quedar vertical en contacto. | PENDIENTE DE REVISIÓN VISUAL |
+| I · muro | IMPLEMENTADO / PASS | r5 · [Normal](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/I_muro_normal.mp4) · [Lento](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/I_muro_lento.mp4) · [4K](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/I_muro_2_transformar_4K.png) | Doce estratos volumétricos; las juntas temporales se fusionan. | PENDIENTE DE REVISIÓN VISUAL |
+| I · habitacion | IMPLEMENTADO / PASS | r5 · [Normal](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/I_habitacion_normal.mp4) · [Lento](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/I_habitacion_lento.mp4) · [4K](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/I_habitacion_2_transformar_4K.png) | Doce estratos volumétricos; las juntas temporales se fusionan. | PENDIENTE DE REVISIÓN VISUAL |
+| K · muro | IMPLEMENTADO / PASS | r5 · [Normal](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/K_muro_normal.mp4) · [Lento](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/K_muro_lento.mp4) · [4K](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/K_muro_2_transformar_4K.png) | Frente dentado volumétrico; guía sólo delante de la costura, sin superficie coplanar. | PENDIENTE DE REVISIÓN VISUAL |
+| K · habitacion | IMPLEMENTADO / PASS | r5 · [Normal](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/K_habitacion_normal.mp4) · [Lento](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/K_habitacion_lento.mp4) · [4K](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/K_habitacion_2_transformar_4K.png) | Frente dentado volumétrico; guía sólo delante de la costura, sin superficie coplanar. | PENDIENTE DE REVISIÓN VISUAL |
+| T · muro | IMPLEMENTADO / PASS | r5 · [Normal](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/T_muro_normal.mp4) · [Lento](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/T_muro_lento.mp4) · [4K](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/T_muro_2_transformar_4K.png) | Molde esmerilado, cierres de latón y dos frentes orgánicos cerrados; mayor coste de CPU. | PENDIENTE DE REVISIÓN VISUAL |
+| T · habitacion | IMPLEMENTADO / PASS | r5 · [Normal](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/T_habitacion_normal.mp4) · [Lento](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/videos/T_habitacion_lento.mp4) · [4K](../../Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery/T_habitacion_2_transformar_4K.png) | Molde esmerilado, cierres de latón y dos frentes orgánicos cerrados; mayor coste de CPU. | PENDIENTE DE REVISIÓN VISUAL |
+
+## Condiciones y rendimiento medido
+
+Intel Core i7-1355U, Intel Iris Xe, 16.068 MB de RAM, Windows, 1920 × 1080. Plan de energía Equilibrado; lectura de batería del ensayo: 60 %, BatteryStatus=1. No se cambió la energía del equipo. Escena real con mobiliario, sombras y paneles, cámara de comparación 158°/40°, luz de revisión 45°/158°/0° restaurada al terminar. Las referencias artísticas usan otra composición e iluminación: los vídeos permiten valorar el efecto en el proyecto real.
+
+Cada caso usa exactamente las poses, altura, espesor y Renderer recién confirmados para Baseline, Optimized y Ultra. Quince fotogramas de preparación y 120 muestras por perfil; sin capturas, codificación ni escritura de CSV dentro del bucle muestreado. Baseline muestra la proyección canónica sin el efecto. Los perfiles se miden consecutivamente en un portátil de uso general: variaciones entre tramos no demuestran por sí solas una aceleración ni un coste GPU causal exacto.
+
+| Caso | Base ms mediana | Optimizada ms mediana | Ultra ms mediana | CPU propia Ultra mediana / P95 ms | GC propio máximo B |
+|---|---:|---:|---:|---:|---:|
+| A_muro | 66.14 | 74.83 | 76.36 | 0.233 / 0.421 | 0 |
+| A_habitacion | 64.69 | 59.44 | 61.69 | 0.426 / 0.733 | 0 |
+| C_muro | 63.71 | 63.06 | 52.41 | 0.209 / 0.321 | 0 |
+| C_habitacion | 46.24 | 45.10 | 44.23 | 0.314 / 0.641 | 0 |
+| E_muro | 29.40 | 30.82 | 28.89 | 0.100 / 0.204 | 0 |
+| E_habitacion | 25.86 | 26.43 | 25.89 | 0.151 / 0.356 | 0 |
+| I_muro | 51.90 | 50.62 | 49.35 | 0.371 / 0.688 | 0 |
+| I_habitacion | 52.51 | 47.94 | 45.89 | 1.043 / 1.721 | 0 |
+| K_muro | 57.69 | 56.92 | 55.57 | 0.651 / 1.002 | 0 |
+| K_habitacion | 47.16 | 47.01 | 45.99 | 0.635 / 0.988 | 0 |
+| T_muro | 30.89 | 33.83 | 33.75 | 1.188 / 2.654 | 0 |
+| T_habitacion | 28.85 | 27.89 | 30.51 | 2.348 / 6.162 | 0 |
+
+El objetivo de 16,67 ms por fotograma / 60 FPS **NO está validado ni conseguido** en esta escena de comparación; la escena base también supera ese presupuesto. Los CSV adjuntos conservan CPU de fotograma, GPU, draw calls, memoria asignada de Unity y heap Mono. La CPU propia mide sólo Render del presentador; el GC propio cero se limita a ese recorrido caliente después de preparar recursos. El contador de GC global no está disponible (`NA`), y no se ha medido directamente el overdraw. No se certifica ausencia de asignaciones en todo el juego ni memoria total del proceso.
+
+La revisión 4 se conserva en `Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery_R4_PerformanceBeforeOptimization`. La revisión 5 comparte las muestras del frente orgánico y evita conversiones/normales repetidas, conservando 24/36 segmentos según perfil. Los controles separados de pantalla completa A/T se guardan en `CinematicPerformance`; no son vídeos ni sustituyen los doce casos.
+
+## Revisión visual y límites
+
+Se revisan los fotogramas nativos de C, E y K como hojas de contacto y ampliaciones de inicio, transformación y entrega final. Las hojas son recortes escalados de las capturas originales, etiquetados fuera del render; no son una recreación del efecto. El detalle de 4K y los fotogramas originales quedan disponibles para inspección de esquinas, bisagras y frentes. No se detecta el z-fighting de la primera K ni el cambio de tono sRGB/lineal de la primera entrega. Esta revisión del agente no es aceptación artística del creador.
+
+Diferencias y límites expresos: el encaje C es sutil y configurable; E adapta la amplitud al espacio real, por lo que no reproduce un despliegue completo cuando hay obstáculos; el material final y la iluminación pertenecen al juego y no a las láminas. Se heredan color, BaseMap, repetición, metalicidad y suavidad; otros mapas autorados, como normales complejas, se conservan en el Renderer definitivo y no se reproducen íntegramente en el material temporal. Los apoyos canónicos de selección y el contexto de restaurante permanecen visibles en las grabaciones.
+
+Estas secuencias se aplican a muros nuevos y habitaciones rectangulares. Huecos, puertas, ventanas, módulos y movimientos conservan sus flujos existentes; no se certifican estas seis transformaciones sobre paredes complejas con huecos. No hay colliders nuevos, NPCs constructores, duplicación de datos ni transacciones VFX. No se afirma cobertura global de todos los sistemas del juego.
+
+Las capturas por fotogramas reproducen la curva de animación determinista a 30 FPS y a media velocidad; no representan el rendimiento en directo. Las inspecciones de 4K usan el factor 2 de ScreenCapture del motor, no garantizan 60 FPS a 4K. Se solicitaron 2560 × 1440 en dos intentos y el render efectivo permaneció en 1920 × 1080 en este equipo: la validación nativa de 1440p queda PENDIENTE. Las 35 comprobaciones del recorrido de referencia pasan a su resolución efectiva, no certifican 1440p.
+
+## Fuentes y reproducción
+
+[Diseño vigente](../30_UI_UX/EDITOR_V2_CONSTRUCTION_EFFECTS.md) · [Referencias originales](../30_UI_UX/references/construction-effects-cinematics-20261019/README.md) · [Herramientas](../../Tools/BistroBuilder/ConstructionCinematics/README.md).
+
+La escena, las tarifas y SurfaceLibrary conservan los hashes iniciales de este trabajo, que no equivalen necesariamente a los de HEAD porque el worktree ya estaba modificado. Los manifiestos adjuntos identifican fuentes, ensamblado probado, referencias y medios. La documentación global se regenera preservando el trabajo y el índice ajenos; el commit contiene sólo el alcance de esta revisión.
+
+## Procedencia del último ajuste
+
+La revisión 6 cambia únicamente el preview de E: guía neutra y superficie plegada provisional. A, C, I, K y T conservan las demostraciones y medidas de revisión 5; sus fuentes y shaders se comparan por hash contra la build actual, normalizando únicamente el identificador de revisión. E se graba y mide de nuevo en revisión 6 y se repiten las 124 comprobaciones funcionales de los seis efectos. Cada caso registra revisión y SHA del ensamblado que produjo sus fotogramas; no se presentan las grabaciones anteriores como capturadas por la última build.
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_FOOTER_R5_WINDOWS_20261012.md
+
+Category: CANONICAL
+
+
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_GALERIA_VIVA_NATIVE_20261010.md
+
+Category: CANONICAL
+
+
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_HEADER_R6_WINDOWS_20261012.md
+
+Category: CANONICAL
+
+
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_PANELS_R8_WINDOWS_20261013.md
+
+Category: CANONICAL
+
+
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_REFERENCE_R2_20261011.md
+
+Category: CANONICAL
+
+
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_REFERENCE_R3_20261011.md
+
+Category: CANONICAL
+
+
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_REFERENCE_R4_WINDOWS_20261012.md
+
+Category: CANONICAL
+
+
+
+---
+
+## SOURCE: docs/40_TESTING/EDITOR_V2_TOOLBAR_R7_WINDOWS_20261013.md
+
+Category: CANONICAL
+
+
+
+---
+
+## SOURCE: docs/40_TESTING/NAVIGATION_17_EXHAUSTIVE_OPT_20261009.md
+
+Category: CANONICAL
+
+# Navigation 17 / B11 — Optimización de cálculo exhaustivo
+**Fecha:** 2026-10-09
+**Rama:** `feature/editor-v2`
+**Ámbito:** motor real de Navigation 17, sin cambiar reglas de paso, colisiones, movilidad ni elección de mejor ruta.
+
+## 1. Diagnóstico del cuello de botella
+
+El test Play Mode de B11 (38 colocables; 21 conexiones entre entrada, mesas, cocina y almacén) tardó **29.175 ms acumulados de Navigation** antes de esta intervención. Perfil por ruta: ocho conexiones invocaban `TryBuildOperationalDockRoute`, que probaba 80 anclajes alternativos además del primer intento de ruta, llegando a **81 llamadas A*** por conexión.
+
+La primera caché local de celdas **no bastó**: una iteración tardó 37.411 ms bajo carga. No se aceptó como solución.
+
+## 2. Mejoras aceptadas y fundamento de equivalencia
+
+1. **Caché local del A***: el predicado estático de transitabilidad para cada celda se evalúa una vez dentro de la misma consulta. Conserva el trato especial del destino, el chequeo de segmentos y la semántica exacta de radio/zona.
+2. **Cota inferior admisible** para cada dock: `distanciaRecta(origen, candidato) + 0,35 × distanciaRecta(candidato, destino)`. La longitud de cualquier ruta real es mayor o igual a su distancia recta, y la penalización de congestión no es negativa; si esta cota supera el mejor resultado ya encontrado, buscar la candidata es inútil.
+3. **Ordenación de los 80 docks por cota inferior**, conservando el orden original como desempate. La búsqueda se detiene únicamente cuando las candidatas restantes ya no pueden mejorar la puntuación ganadora. No se elimina una candidata que podría mejorar el resultado.
+4. **Caché estructural de consulta de docking** con clave exacta `(posición Vector3, radio, agente)`. Se aplica solo al predicado independiente del destino y **nunca** a la excepción de cercanía al extremo. Se inicializa y vacía dentro de un `try/finally` por operación, sin utilizar geometría de consultas anteriores. Límite de memoria: 65.536 claves.
+
+No se redujeron los límites del A*, la precisión de cuadrícula, la distancia de muestreo, las restricciones ni el número total de candidatas consideradas matemáticamente posibles.
+
+## 3. Evidencia de resultado real
+
+| Prueba | Anterior | Optimizado | Integridad |
+|---|---:|---:|---|
+| Diagnóstico B11, 21 rutas de restaurante | 29.175 ms | 2.462 ms | 21/21, 38 muebles intactos, historial intacto |
+| Equivalencia exacta Play Mode, 37 casos | 41.446 ms | 3.107 ms | 37/37 PASS |
+| Tres repeticiones completas B11, 21 rutas | — | 2.983 / 2.701 / 2.951 ms | 3/3 PASS; 21/21 rutas en cada ejecución |
+
+**Equivalencia ejecutable:** `BistroBuilderEditorV2NavigationEquivalencePlayModeSelfTest.RunFromCommandLine`. Compara, para cada uno de los 21 recorridos reales y 16 variantes de destino/radio, ambos motores en el mismo fotograma: alcanzabilidad, `BistroBuilderNavigationRouteKind`, longitud (±0,001 m), número de puntos y la posición de **cada** waypoint (±0,001 m). 37 coincidencias y ninguna discrepancia; no se desplazó mobiliario ni cambió la revisión de navegación. Evidencia versionada: `docs/40_TESTING/EDITOR_V2_B11_NAV_EQUIVALENCE_PASS.txt`, Unity log `Logs/B11_NavEquivalence_37Cases.log`. Las tres repeticiones se registran en `docs/40_TESTING/EDITOR_V2_B11_NAV_OPT_THREE_RUNS.txt`; mediana Navigation 2.951 ms, máximo 2.983 ms en esas ejecuciones, sin mutaciones ni rutas omitidas.
+
+**Pruebas de componentes:** `BistroBuilderNavigationV1CoreSelfTest` **44/44 PASS** y `BistroBuilderNavigation17SelfTest` **22/22 PASS**. `BistroBuilderNavigation17PlayModeSelfTest` y `BistroBuilderNavigation17SaveLoadSelfTest`, ambos exit code 0. **Regresión Editor V2 B4–B10: 267/267 PASS, exit 0** (B4 63, B5 48, B8 74, B9 42, B10 40); evidencia `docs/40_TESTING/EDITOR_V2_B11_NAV_OPT_REGRESSION_PASS.txt`. **Build Windows x64 PASS**, `Logs/B11_NavOptimize_FinalWindowsBuild.log`, `Build Finished, Result: Success`, `BB_PLAYTEST_BUILD_PASS`, tamaño 181379399 bytes, 13 warnings no bloqueantes. Ejecutable `Builds/Windows/BistroBuilder_Playtest/BistroBuilder.exe`.
+
+### Prueba de estrés 50 NPC: incidencia diferenciada
+
+`BistroBuilderNavigation17StressSoakSelfTest` no ha pasado. Primera ejecución optimizada: 48 agentes activos al agotar drenaje, 1 interbloqueo. Comparativa con búsqueda histórica (interruptor exclusivo `UNITY_EDITOR`, restablecido después): **también falló**, con 15 agentes activos y ningún interbloqueo. Repetición optimizada: **también falló**, con 34 agentes activos, 0 interbloqueos; no hubo errores explícitos de ruta (`failed=0`) pero el tráfico no terminó. Evidencias versionadas: `docs/40_TESTING/NAVIGATION17_STRESS50_LEGACY_FAILURE_20261009.txt` y `docs/40_TESTING/NAVIGATION17_STRESS50_OPTIMIZED_REPEAT_20261009.txt`. Por tanto **no existe evidencia para afirmar que el problema sea provocado exclusivamente por la optimización**, pero tampoco para declarar estable el tráfico de 50 NPC. Es una incidencia abierta de convergencia/replanificación del sistema de agentes. No se modificó el banco de estrés ni se rebajaron criterios para lograr un PASS artificial.
+
+### Restricciones conocidas
+
+B11 reparte por corutina las 21 verificaciones y cancela al cerrar; la optimización acelera la propia autoridad Navigation y reduce los picos, pero las mediciones de una escena no equivalen a una garantía universal para cualquier layout. Continúan pendientes pruebas gráficas manuales a las resoluciones definitivas y el traslado del panel provisional a Galería Viva.
+
+## 4. Reproducción
+
+Unity 6000.3.19f1, `Prototype_Restaurant.unity`, Editor V2. Métodos CLI verificables:
+
+- `BistroBuilderEditorV2NavigationEquivalencePlayModeSelfTest.RunFromCommandLine` (**sin** `-quit`, entra y sale de Play Mode).
+- `BistroBuilderEditorV2B11RuntimePlayModeSelfTest.RunFromCommandLine` (**sin** `-quit`).
+- `BistroBuilderNavigationV1CoreSelfTest.RunFromCommandLine` y `BistroBuilderNavigation17SelfTest.RunFromCommandLine` (con `-quit`).
+- `BistroBuilderNavigation17PlayModeSelfTest.RunFromCommandLine` y `BistroBuilderNavigation17SaveLoadSelfTest.RunFromCommandLine` (sin `-quit`).
+
+No se ha tocado la rama `integration/master-current-20260918` ni archivos de fuentes/iconografía de otros agentes.
 
 ---
 
@@ -4495,6 +6205,581 @@ El sistema se considerará definitivo cuando una operación equivalente tenga el
 
 Las nuevas decisiones aprobadas se añadirán como secciones numeradas `006`, `007`, etc.
 Cada sección deberá incluir comportamiento visible, reglas, integración con sistemas existentes y criterio de aceptación.
+
+---
+
+## SOURCE: docs/ModoEdicion/EditorV2/UI/EDITOR_V2_ICON_AUDIT_20261009.md
+
+Category: SUPPORTING
+
+# Editor V2 — Inventario de iconos · 09/10/2026
+
+## Resultado de auditoría (revisión real de la rama feature/editor-v2)
+- Biblioteca SVG: `Assets/BistroBuilder/UI/Iconography/Icons/`, **82 archivos** (12 con prefijo `bb-options-`, destinados a opciones generales). Otros iconos proceden de trazados genéricos de Lucide; el nombre existente no es prueba de que el acabado artístico aprobado esté cerrado.
+- Logo oficial: asset aprobado en `Assets/Resources/BistroBuilder/UI/EditorV2/BB_Logo_Aprobado_Referencia.png`.
+- No declarar el conjunto de iconos **definitivo**: aún falta comprobar por familias el grosor, relieves, sombras, contraste, coherencia de latón/miel, tamaños y estados hover/deshabilitado en Unity.
+- **Existentes que cubren conceptos:** `table-2`, `armchair`, `wrench`, `move`, `rotate-cw`, `copy`, `trash-2`, `layout-grid`, `lamp-desk`, `flower-2`, `cooking-pot`, `warehouse`, `umbrella`, `star`, `settings`, `pencil`, `arrow-left`, `arrow-right`.
+- **Iconos específicos pendientes de diseñar/aprobar en el acabado BB:** Seleccionar (puntero propio), Superficies (capas/materiales), Snapping (imán inteligente), Vistas (cubo/vistas de cámara), Cámara/captura, Día/noche, badges propios de construcción/demolición, contadores de multiselección y los iconos ilustrados de las subfamilias que lo requieran. Una posible analogía SVG no basta para declarar el arte final. Las herramientas Snapping/Vistas continúan deshabilitadas hasta tener acciones reales.
+- Categorías visibles a revisar con su icono **en build**: Todos, Mesas, Asientos, Barra, Cocina, Almacenamiento, Iluminación, Decoración y Exterior. Reutilizar la biblioteca original cuando el resultado pase inspección; ilustrar específicamente cuando no coincida.
+
+## Regla vinculante
+Se aprueba estética mediante vista real en build. Conservar iconos funcionales validados; no introducir glifos Unicode, emojis o SVG genéricos como sustitutos artísticos definitivos. La revisión y el inventario no cambian las autoridades de catálogo, inspector ni selección B8.
+
+---
+
+## SOURCE: docs/ModoEdicion/EditorV2/UI/EDITOR_V2_UI_DESIGN.md
+
+Category: SUPPORTING
+
+# Bistro Builder — Editor V2 — Diseño UI/UX
+
+**Estado del documento:** diseño en curso; la distribución general se acepta como base revisable. Ninguna propuesta visual no ratificada se considera definitiva.
+**Inicio:** 2026-10-08
+**Rama de trabajo:** `feature/editor-v2`
+**Alcance:** especificación visual y UX, sin implementación.
+**Autoridades técnicas:** `docs/20_GAME_SYSTEMS/EDITOR_V2_MASTER_PLAN.md`; `docs/ModoEdicion/EditInteractionDesign.md`.
+
+## 0. Principios visuales vinculantes aportados por el usuario
+- PC exclusivamente; 1920×1080 y 1280×720.
+- Elegante, sobrio, comercial; marcos marfil/latón, paneles crema, relieves discretos.
+- Miel para selección; rojo reservado a acciones destructivas.
+- Recoleta en títulos e Inter en textos secundarios.
+- Iconografía original de Bistro Builder, no iconos genéricos.
+- No asumir los menús actuales ni los mockups anteriores como UI final del Editor V2.
+- Mostrar previews e imágenes al usuario antes de aprobar cada componente; no implementar hasta aprobar la UI/UX completa.
+- Restaurante/viewport protagonista y edición visual inmediata, comprensible, reversible.
+
+## 1. Estructura general — BASE ACEPTADA, REVISABLE (2026-10-08)
+La persona usuaria ha respondido: «por ahora me convence las 5 zonas y como las has definido. Avancemos».
+
+Cinco zonas:
+1. **Superior:** identidad de Editor V2, estado de la reforma, historial y acceso a Aplicar / Descartar.
+2. **Izquierda:** catálogo de artículos y acceso a herramientas de construcción sin mezclar contenido.
+3. **Centro:** restaurante 3D, selección y manipulación directas, preview y feedback.
+4. **Derecha:** inspector contextual del elemento seleccionado, ocultable cuando no es necesario.
+5. **Inferior:** herramientas de trabajo, snapping, controles de visualización y acciones permitidas.
+
+Criterios de composición aceptados como orientación, no medidas finales:
+- Se prioriza el viewport; los paneles laterales no bloquean innecesariamente el trabajo.
+- Catálogo compacto/ocultable; inspector plegable.
+- En 1920×1080, los laterales pueden convivir. En 1280×720 se evalúa compactar el inspector de inicio.
+- El panel Actividad no ocupa el lateral izquierdo mientras funciona el editor.
+- No confundir operación provisional, cambios pendientes de la reforma y restaurante confirmado.
+- Las barras son específicas del contexto de edición pero comparten identidad gráfica con el juego.
+
+## 2. Barra superior — ESTRUCTURA DE MODOS APROBADA; DISEÑO VISUAL PENDIENTE
+**Decisión aprobada 2026-10-08:** al entrar en Editor V2, desaparecen de la barra superior las diez secciones de navegación habituales del modo normal. En su lugar aparece una barra específica de reforma y edición, con una identidad de modo inequívoca. Al salir se restaura la navegación habitual. No debe confundirse visualmente el modo edición con el servicio/normal, pero mantiene la identidad gráfica del mismo juego (marfil, latón, Recoleta, Inter, iconos BB).
+La aprobación alcanza la sustitución de navegación y la diferenciación clara de modos; **no** alcanza todavía la posición, dimensión, tratamiento, iconos, colores secundarios ni distribución exacta de controles.
+Diseñar y presentar preview antes de fijar: composición, jerarquía de controles, distribución a 1920×1080 y 1280×720, estados sin cambios y con reforma pendiente, ubicación y redacción de Aplicar / Descartar / Salir y Undo / Redo, estado económico y tratamiento de iconos.
+Referencias verificadas: `Assets/Resources/BistroBuilder/UI/TopBar/BistroBuilder_NormalTopBar_v3.png`; `Assets/Resources/BistroBuilder/UI/TopBar/Parts/`; `docs/UI/NewGame/approved-reference.png`; `docs/30_UI_UX/UI_UX_DEFINITIVE.md`.
+Las referencias del modo normal indican identidad visual; no fuerzan composición ni navegación idénticas en Editor V2.
+
+## 2.1 Propuesta V2 de distribución — A REVISAR (2026-10-08)
+Esta composición se muestra al usuario para revisión; ninguna posición, medida o icono queda aprobada por el mero hecho de aparecer en el mockup.
+
+De izquierda a derecha:
+1. Marca original «Bistro Builder» y distintivo visible «MODO EDICIÓN» con tratamiento algo más marcado de latón.
+2. Restaurante activo: nombre legible; evitar menú de cambio de restaurante sin confirmar su pertinencia.
+3. Economía: «Caja disponible», «Coste de la reforma» (estimado, aún sin aplicar); valorar saldo previsto sin redundancias.
+4. Estado: número de cambios pendientes y señalización de diagnósticos, no equivalente a guardado definitivo.
+5. Historial global: Deshacer / Rehacer con disabled visible.
+6. Acciones: Descartar (destructivo, confirmación), Aplicar reforma (primaria miel/latón, solo habilitada cuando proceda), Salir (diferenciada, aviso de cambios pendientes).
+
+Responsive propuesto:
+- 1920×1080: etiquetas completas, información económica desglosada, sin sacrificar legibilidad.
+- 1280×720: misma jerarquía y acciones accesibles, abreviar información secundaria e iconos con tooltips; no ocultar Aplicar, Descartar ni Salir.
+- Mostrar ejemplo sin cambios / con cambios / con errores; no usar rojo en estados neutros.
+
+Correcciones necesarias al mockup antes de cerrar: usar realmente los recursos originales del logo y los iconos de Bistro Builder; no convertir la maqueta en una promesa de guardado automático; no inventar acciones de cámara/CAD; cifras y nombre de restaurante son ejemplos ilustrativos, nunca datos de partida.
+Las piezas de imagen generada son solo referencias conceptuales del chat; la referencia vectorial de jerarquía está en `References/BarraSuperior_V2_Layout_DRAFT.svg`.
+
+## 2.2 Identidad oficial y elección del distintivo — APROBADO EN SU ALCANCE (2026-10-08)
+- **Identidad verificada en archivos aprobados del juego:** emblema tridimensional de fachada de restaurante con tejado y tenedor superpuesto, junto a rotulación `BISTRO BUILDER` en dorado/latón sobre placa marfil. No es un logotipo tipográfico plano ni una placa nueva con la palabra «Bistro Builder» sin el edificio.
+- **Fuente gráfica canónica en la barra superior actual:** `Assets/Resources/BistroBuilder/UI/TopBar/BistroBuilder_NormalTopBar_v3.png`. La documentación `docs/30_UI_UX/UI_UX_DEFINITIVE.md` declara aprobado ese recurso visual y especifica reutilizar las partes sin repintarlas. El recorte `Assets/Resources/BistroBuilder/UI/TopBar/Parts/asset-0.png` es una textura fuente de la barra y tampoco constituye un PNG del emblema aislado.
+- **Referencias recortadas para el diseño, SIN declarar nuevas marcas oficiales:** `References/BB_Emblema_CasaTenedor_Referencia.png` y `References/BB_Logo_Aprobado_Referencia.png` (extraídas directamente del original, sin reinterpretación).
+- **Elección confirmada explícitamente:** distintivo «MODO EDICIÓN», **Opción 1 de la primera serie**, placa de latón con icono de lápiz y regla cruzados, independiente del logotipo oficial. Confirmación del usuario: «opcion 1 de la primera serie».
+- El logotipo oficial del juego se conserva sin cambios en el editor; la insignia «MODO EDICIÓN» es una pieza independiente. El arte final, proporciones, hover y responsive aún requieren preview y visto bueno específico.
+- No se han modificado componentes Unity, ni se ha añadido un sistema visual en runtime.
+
+## 3. Barra inferior — DIRECCIÓN VISUAL ACEPTADA (2026-10-08)
+**Aprobación del usuario:** «me gusta muchisimo esa barra inferior». Se consolida el tratamiento visual mostrado en la última serie de tres previews (vista completa, vista compacta y detalle ampliado): marco marfil y latón con perfiles biselados, relieve elegante, tornillería y ornamentación mínima integrada, iconos de aspecto ilustrado, rótulos muy legibles, áreas bien delimitadas. La distribución previamente aceptada mantiene tres grupos. **No se extrapola esta aprobación a las demás zonas de las previews, ni a textos técnicos o efectos no confirmados**.
+La distribución aprobada propone 3 grupos de herramientas, sin duplicar las familias de artículos del catálogo izquierdo:
+1. **Modo:** Seleccionar, Colocar, Construir, Superficies. Cambia el contexto principal y la herramienta disponible; no crea un segundo catálogo. La familia Construir abre/subordina las herramientas estructurales pertinentes, aún por diseñar.
+2. **Editar selección:** Mover, Girar, Duplicar, Eliminar. Capacidad contextual determinada por Editor V2 Selection; botones no aplicables desactivados/ocultos según se valide más adelante. Eliminar es destructiva; rojo únicamente aquí.
+3. **Ayudas:** Snapping, Cuadrícula, Vistas. Indicador activo evidente en miel. El snapping contextual B7 propone, la validación espacial decide. Cámara existente 369, sin sistema paralelo.
+
+**Dirección artística consolidada:** marco marfil/latón, biseles metálicos, profundidad de botones y relieves proporcionados al tamaño; fondo crema, miel/dorado en seleccionados, texto oscuro legible, iconos originales ilustrados siguiendo el acabado de la preview favorita. Recoleta para encabezados y rótulos de grupo; Inter para botones y ayudas. Rojo solo en Eliminar. El detalle técnico de iconos y tamaños exactos se resolverá al diseñar el resto de UI; no reintroducir botones planos ni verdes como sustitución de la selección miel.
+
+**Responsive a probar:**
+- 1920×1080: etiquetas e iconos visibles, tres grupos separados, barra inferior compacta (mockup 90 px).
+- 1280×720: reducción de anchos, mantener títulos breves y blancos de clic utilizables (mockup 76 px); sin esconder herramientas primarias. Si no caben por textos reales, reconsiderar distribución, no sobreponer elementos.
+- No replicar dinero/fecha/reloj/acciones Aplicar/Descartar en la barra inferior.
+- La escena y el catálogo/inspector incluidos en los mockups son ilustrativos y no constituyen aprobación de esas zonas.
+
+**Previews generadas para revisión del usuario en este chat** (no derivadas de Unity): `EditorV2_BarraInferior_Preview_1920.png` y `EditorV2_BarraInferior_Preview_1280.png`. La referencia del layout que queda en este worktree es `References/BarraInferior_V2_Layout_DRAFT.svg` (vector esquemático), no el PNG del chat. Ni el código C# ni la UI Unity se han modificado.
+
+## 4. Catálogo lateral e inspector derecho — CONCEPTO VISUAL ELEGIDO (2026-10-08)
+**Estado:** elegido expresamente por el usuario el concepto «Catálogo Galería Viva» junto al inspector de la imagen facilitada el 2026-10-08, y ratificado de nuevo tras revisar varias alternativas («me quedo con este, hablando solo del catálogo y panel derecho»). Esto **aprueba la referencia artística y la estructura**, no el aspecto de las barras ni la escena 3D de fondo ni las funciones aún no confirmadas.
+
+Las siguientes notas conservan la primera propuesta como registro histórico; la decisión de referencia definitiva visual es la especificada en 4.1 y las afinaciones aún pendientes están en 4.2. Se conserva la identidad aprobada de la barra inferior, no se reutilizan decisiones visuales obsoletas del editor V1.
+
+### Función y límites
+- El **Catálogo de artículos** ocupa el lateral izquierdo y sustituye al panel Actividad durante edición; catálogo de mobiliario y equipamiento, no lista de comandos de construcción.
+- **Construcción / Superficies** se acceden por la barra inferior aprobada y abren sus flujos propios; no incorporar habitaciones, paredes, puertas o ventanas como tarjetas de mobiliario sin una decisión explícita posterior.
+- Autoría e inventario de assets procedentes de SAVIC; las miniaturas y precios de los mockups son **solo ejemplos**, no catálogo real aprobado ni contratos de gameplay.
+- La capa gráfica consume las categorías, desbloqueos, costes y contratos reales; nunca deduce permisos por nombres o modelos.
+
+### Primera propuesta visual
+- Marco tallado suave marfil/latón, panel crema, sombra contenida, botones ligeramente elevados, bordes de miel para activo, Recoleta en título y sección, Inter para búsqueda, filtros, nombres y precios.
+- Cabecera **«Catálogo de artículos»** con control de compactar/ocultar y una descripción secundaria opcional. Se prioriza el espacio disponible.
+- Búsqueda con texto legible **«Buscar artículos…»**, acceso a filtros, ordenación por relevancia/precio/nombre.
+- Accesos rápidos **Todos / Favoritos / Recientes** y categorías oficiales objetivo: Todos, Mesas, Asientos, Barra, Cocina, Almacenamiento, Iluminación, Decoración, Exterior. Categorías de contenido, no duplicaciones de modos.
+- Tarjetas con miniatura nítida sobre fondo coherente, nombre, precio y favorito. El artículo activo usa borde miel y tic dentro del margen.
+- Estados diferenciados: **Seleccionado** (miel), **No disponible por progresión** (desaturado con candado/requisito), **Fondos insuficientes** (mensaje económico; no tratarlo como bloqueo de progresión), **Sin resultados**, **Cargando miniatura**, **Error de recurso** (a diseñar).
+- El clic en artículo activa la operación de colocación provisional / universal preview aprobada, pero no hace commit. Esc cancela la operación actual, no descarta la reforma global. BBSIS/Placement decide validez; el catálogo no la inventa.
+- Vertical scrolling eficiente con virtualización/caché para muchos artículos; el puntero sobre el panel bloquea interacción de mundo, zoom y edge-pan.
+- No incluir controles técnicos de posición XYZ ni escalado arbitrario en el catálogo.
+
+### Responsive a comprobar
+- **1920×1080:** panel desplegado ~400–430 px de ancho para mostrar categorías a un lado y tarjetas en **2 columnas**; el viewport sigue siendo predominante.
+- **1280×720:** panel ~295–305 px con categorías en chips compactos, resultados en **1 columna**; inspector derecho preferentemente plegado; mantener búsqueda, favoritos y acceso a filtros.
+- Compacto/oculto no altera la selección ni pierde los filtros del usuario. Scroll con listas largas; acciones principales accesibles por teclado.
+- Anchos, alturas, imágenes e iconos exactos sujetos a validación en vista real.
+
+### Referencias y alcance del mockup
+- Referencia visual en la rama: `References/CatalogoV2_Distribucion_DRAFT.svg` (esquema de composición).
+- Previews de esta conversación: `EditorV2_Catalogo_Preview_1920.png`, `EditorV2_Catalogo_Preview_1280.png`, `EditorV2_Catalogo_Detalle.png`. Estos PNG fueron generados como imágenes de revisión fuera de Unity; **no están copiados a la rama**. No se deben presentar como capturas del juego ni assets SAVIC integrados.
+- La barra inferior en las previews reproduce visualmente la referencia favorita; otras secciones alrededor son contexto, **no nuevas aprobaciones**.
+
+## 4.1 Galería Viva — REFERENCIA ARTÍSTICA Y ESTRUCTURA APROBADAS
+**Fuente:** imagen aportada y elegida expresamente por el usuario el 08/10/2026; no sustituir por «Biblioteca Viva», «Laboratorio de Estilo», otra galería o los menús viejos.
+**Catálogo lateral izquierdo:**
+- Marco marfil/latón, biseles y relieve discretos, título Recoleta «Catálogo Galería Viva», textos Inter e iconos propios de BB.
+- Cabecera con búsqueda y filtros; pestañas Todos / Favoritos / Recientes.
+- Columna vertical de categorías de artículos con selección miel; construcción arquitectónica queda fuera del catálogo de mobiliario.
+- Cuerpo de arriba abajo: fotografía comercial «Destacado» con precio y acceso a detalles; carrusel «Artículos relacionados»; cabecera «Todos los artículos» con orden; rejilla de tarjetas con miniatura, nombre legible, precio y favorito.
+- El destacado es oscuro solo por la fotografía; los controles y el resto de tarjetas mantienen superficies claras. Scroll independiente, acciones accesibles.
+**Inspector derecho:**
+- Panel claro con marco equivalente, nombre y favorito, preview grande y descripción breve.
+- Secciones Dimensiones / Rotación / Materiales / Variantes, visibles únicamente cuando el objeto y sus metadatos lo justifiquen.
+- Las reglas/estado de colocación proceden de los sistemas de validación y deben ser accesibles sin romper la jerarquía.
+**Alcance:** se aprueban el catálogo y panel derecho exclusivamente. Nada en la imagen implica aprobar barras superiores, guardado automático, precios de ejemplo, capacidades XYZ/CAD ni escenario renderizado.
+
+## 4.2 Refinamiento V3 — ESTADOS Y CRITERIOS DE RESPONSIVE ACEPTADOS COMO DIRECCIÓN; DETALLE PENDIENTE
+**Confirmación de avance:** tras explicar que las vistas de estados e inspector son complementarias, el usuario respondió «adelante, avancemos». Se conservan ambas líneas de diseño y las correcciones indicadas (miel para selección, aviso económico no destructivo sin rojo, controles únicamente cuando existen capacidades reales). No se fija por ello cada píxel, interacción o dimensión de los mockups.
+**Responsive propuesto**
+- 1920×1080: catálogo desplegado con categorías laterales y varias tarjetas según el ancho; inspector desplegado al existir selección; restaurante/viewport sigue siendo el foco.
+- 1280×720: catálogo más estrecho; búsqueda visible, destacado reducido/plegable, relacionados desplazables, rejilla adaptable a 1–2 columnas; inspector normalmente plegado y desplegable en la selección. Sin quitar funciones ni superponer barras.
+- Sin forzar medidas exactas de una imagen generada: probar escala real, contraste, legibilidad y hit targets.
+
+**Estados de tarjeta propuestos**
+- Normal: miniatura, nombre, precio, favorito.
+- Hover: iluminación miel sutil y breve elevación; nunca una selección persistente.
+- Seleccionado: borde/fondo miel y tic legible; permanece al mover el puntero.
+- Favorito: estrella de latón; acción independiente del clic de colocación.
+- Reciente: distintivo reloj discreto; no altera el precio ni bloquea el artículo.
+- Bloqueado por progresión: miniatura desaturada + candado + requisito; impide colocar.
+- Fondos insuficientes: información de coste y aviso ámbar/carbón, NO rojo; Finanzas decide la disponibilidad económica. Nunca confundir con progresión bloqueada.
+- En colocación: marca de gesto provisional y preview/ghost del BB Universal Preview System. Esc cancela solo ese gesto, no la reforma completa.
+- Vacío, miniatura cargando o fallida: explicación y placeholder útiles, sin silencio ni modales rutinarios.
+
+**Datos y visibilidad del inspector**
+- Siempre que exista artículo seleccionado: nombre, imagen/placeholder, categoría, precio cuando proceda, descripción si existe y estado de disponibilidad.
+- Dimensiones: leer dimensiones autoradas en centímetros, NO ofrecer escalado/redimensionado arbitrario solo por mostrarlas.
+- Rotación/Mover/Duplicar/Eliminar: visibles o habilitados conforme a las capacidades reales de BistroBuilderEditorV2Selection, no automáticamente por familia gráfica.
+- Materiales/acabados: aparecen solo con FurnitureFinishProfile u otro perfil válido y opciones realmente cargadas.
+- Variantes: solo cuando haya variantes reales compatibles; una mesa cuadrada no se presupone variante de una redonda.
+- Reglas y alcance espacial: proceden de InspectorRules, PlacementScope y validación del candidato; no mostrar «Listo para colocar» si no se ha validado.
+- Cada familia tiene contexto propio: mobiliario, equipamiento, arquitectura y superficies. No inventar controles de luz, gas/agua, coordenadas o escala.
+- La selección, el gesto provisional y la aplicación de reforma son estados diferentes; la UI no promete guardado automático sin respaldo técnico.
+
+**Filtros:** precio, disponibilidad, interior/exterior y estilo cuando existan datos; ordenación por relevancia, precio, nombre. Bloquear interacciones de mundo detrás de paneles, conservar selección/filtros al plegar; navegación teclado, foco visible y tooltip en iconos abreviados.
+**Pendiente de visto bueno:** tamaños definitivos, microinteracciones, comportamiento plegable, estados finales y composiciones 1920/1280. Las previews son conceptos, no pruebas de Unity.
+**Referencias presentadas en el chat:** GaleriaViva_V3_VistaAmplia.png, GaleriaViva_V3_VistaCompacta.png, GaleriaViva_V3_Estados_Articulo.png y GaleriaViva_V3_Inspector_Variantes.png. PNG no copiados a Git. Referencia vectorial versionada: References/GaleriaViva_Responsive_States_V3.svg.
+
+## 5. Herramientas de construcción — ORGANIZACIÓN APROBADA, ACABADO PENDIENTE (2026-10-08)
+**Respuesta del usuario a la propuesta de Taller:** «sí, avancemos». Se ratifica la **organización funcional/visual de áreas**: pulsar Construir sustituye temporalmente Galería Viva por Taller de construcción, el inspector cambia a contexto arquitectónico y la escena permanece protagonista. Esta aprobación no cierra iconografía, medidas, transiciones ni controles exactos de cada herramienta.
+
+### 5.1 Ámbito y fundamento técnico
+- El núcleo Construction Authoring existente tiene acciones de tipo Furniture/Select/Wall/Room/Door/Window/WallModule; las interfaces de contexto NO vuelven a implementar transacciones, coste, BBSIS, Navigation ni validación.
+- Arquitectura activa a través de **Construir** en la barra inferior ya aceptada. Construcción sustituye temporalmente al catálogo de artículos izquierdo con un panel específico denominado de forma **provisional** «Taller de construcción»; al volver a Colocar/Mobiliario reaparece «Catálogo Galería Viva». No incluir puertas/ventanas/segmentos como muebles del catálogo.
+- **Superficies** es otro contexto de la barra inferior, no una pestaña de muebles; se diseñará con el mismo sistema gráfico en su propio subbloque.
+
+### 5.2 Composición visual propuesta
+**Izquierda (Taller):** marco marfil/latón coherente con Galería Viva y barra inferior, Recoleta para encabezados, Inter para controles; acceso «Volver a artículos», alternancia Crear/Editar, cinco familias con icono específico: Habitación, Pared, Puerta, Ventana, Módulo. Herramienta activa en miel. Descripción breve y cómo iniciar el gesto; acciones inexistentes no se representan como funcionales.
+**Centro (viewport):** se conserva el restaurante como protagonista; una pared muestra volumen translúcido tenue, línea de apoyo al suelo y extremos/snapping; una habitación muestra contorno en suelo y volumen provisional de paredes. BBSIS/Placement/Construction informa qué es válido; las guías no confirman nada. Feedback contenido, sin teñir objetos enteros ni cuadrícula siempre encendida.
+**Derecha (inspector):** cambia de mobiliario a selección/trazado estructural. Presenta nombre/estado provisional, esquema breve, dimensiones informativas o calculadas, compatibilidad, zonas, conexiones, costes SOLO si Finance los publica, y diagnóstico localizado. Si faltan datos muestra pendiente, nunca un valor inventado. No duplicar Aplicar/Descartar global.
+**Inferior:** se conserva la barra aprobada MODO/EDITAR/AYUDAS; se señala Construir como modo activo. Deshacer/Rehacer globales no se sustituyen por historiales particulares. «Esc» abandona el gesto actual sin descartar la reforma.
+
+### 5.3 Reglas concretas de cada familia
+- **Pared:** marcar inicio y final del segmento. Preview de longitud y conexión, altura/grosor solo como datos si están expuestos. Snapping en vértices/segmentos según algoritmo existente. Falso que una línea provisional ya esté construida.
+- **Habitación:** delimitar el rectángulo o forma admitida por el tool. Mostrar área, perímetro y zona solo si existen datos calculables/autorados; permitir revisar antes de aceptar. Split/merge respaldados por Construction Authoring, no nuevos botones improvisados.
+- **Puerta/Ventana:** se sitúan en un segmento anfitrión válido mediante opening canónico. No permitirlos flotando; vista previa sobre pared; inspector de tipo y dimensión según datos reales.
+- **Módulo de pared:** únicamente familias/formatos publicados; no inventar curvas, cubiertas o multilayer CAD.
+- **Superficies:** herramienta separada que leerá materiales publicados y destinos válidos; la estética concreta se revisará al diseñarla.
+
+### 5.4 Responsive y estados (propuestos)
+- **1920×1080:** panel izquierdo ~455 px; inspector estructural derecho ~354 px al seleccionar/trazar; viewport amplio. Una columna de herramientas a la izquierda y estados/medidas sobre el inspector, sin popup central pesado.
+- **1280×720:** panel izquierdo ~314 px con herramientas en dos columnas; inspector plegado como pestaña vertical que se puede desplegar bajo demanda; viewport no queda atrapado entre paneles. Reservar espacio a ambas barras horizontales.
+- Activo = miel; hover = iluminación sutil; deshabilitado = crema atenuado + explicación; advertencia económica = ámbar neutral (no rojo destructivo). Conflicto geométrico se explica sin un UI de error rojo genérico. Si no hay selección ni gesto, inspector puede permanecer plegado.
+- Preview no es commit ni garantiza validez. Cancelar un gesto no equivale a Descartar reforma.
+- La tipografía Recoleta/Inter, iconos BB originales, relieve y ornamentos discretos seguirán pendientes de arte final; los símbolos vectoriales usados en la prueba son placeholders, no assets de iconografía aprobados.
+
+### 5.5 Referencias de trabajo y limitaciones de las previews
+- Previews visuales realizadas en el chat (fuera de Unity): `EditorV2_Construccion_Pared_1920.png`, `EditorV2_Construccion_Habitacion_1920.png`, `EditorV2_Construccion_Pared_1280.png`. Todavía no se han integrado como archivos PNG en Git.
+- Plano vectorial versionado y editable: `References/ConstruccionV2_Layout_DRAFT.svg`. Este plano no sustituye a los PNG de revisión.
+- El escenario usado como fondo procede de una referencia ilustrativa y conserva un gizmo de selección de mobiliario previo; **no** define el estado del editor durante construcción ni constituye una prueba de simulación de construcción.
+- Los ejemplos de 4,2 m, 12,4 m², 2,50 m y 0,12 m no fijan especificaciones de gameplay; lo que muestra Unity debe derivarse de la sesión real.
+- La parte superior y la escena de las imágenes son contexto; **no** se aprueban con esta propuesta, ni se prometen autosave, nuevas herramientas de CAD o valores económicos ficticios.
+- **Estado final de este subbloque:** organización Taller / contexto Construir **aprobada** el 08/10/2026; arte final, iconos, mediciones, microinteracciones y todos los gestos específicos permanecen pendientes de aprobación visual. No programar todavía.
+
+## 6. Selección y multiselección — HALO DE HUELLA APROBADO COMO CONCEPTO VISUAL; INSPECTOR DE GRUPO EN REVISIÓN
+**Fundamento técnico comprobado:** B8 PASS sobre Selection Coordinator / Selection Set con selección primaria, Mayús+clic aditivo/toggle, restricciones por autoridad (no mobiliario+arquitectura en la misma selección), capacidades comunes como intersección, operaciones de grupo atómicas, rollback, geometría relativa conservada e historial único. No duplicar este núcleo. Fuente técnica: docs/20_GAME_SYSTEMS/EDITOR_V2_MASTER_PLAN.md (B8) y Assets/Scripts/Application/Restaurant/EditMode/EditorV2/BistroBuilderEditorV2SelectionSet.cs.
+
+**Propuesta A — selección individual:**
+- El objeto elegido recibe contorno fino miel y una indicación de foco, sin teñir el modelo completo ni dibujar una caja CAD permanente.
+- El inspector derecho mantiene el concepto Galería Viva, con foto, nombre, propiedades con soporte real, materiales cuando proceda y acciones compatibles. La barra inferior conserva su diseño aprobado.
+- Selección ≠ inicio de arrastre: levantar/asentar solo durante manipulación real, de acuerdo con EditInteractionDesign.
+
+**Multiselección — DIRECCIÓN VISUAL APROBADA (sustituye la propuesta anterior):**
+- Referencia exacta: imagen seleccionada explícitamente por el usuario en el chat el 08/10/2026, `image(20261008-120359).png`, con mesa y dos sillas, **segunda alternativa de la última terna**.
+- **Esquinas breves de latón/miel**, ligeramente luminosas alrededor de cada artículo seleccionado. Sin recuadros completos, círculos en el suelo, perímetros ornamentales ni etiquetas 1/2/3 sobre las piezas. El modelo 3D mantiene su material y posición.
+- **Pastilla superior flotante marrón oscuro con filete fino dorado**, icono de multiselección, texto dinámico «3 artículos seleccionados» y chevrón. No ocupa todo el ancho del viewport.
+- Mayús+clic añade o retira objetos de la misma autoridad, según B8; la última selección puede ser primaria. El gizmo de mover/rotar solo aparece cuando corresponde a la herramienta o gesto, no es parte de la selección pasiva.
+- **Inspector conjunto pendiente de definición:** la imagen elegida conserva el inspector individual de la mesa; NO se interpreta como aprobación de la propuesta anterior de panel «Selección múltiple». Abrir la pastilla podría permitir ver miembros/capacidades comunes, pero exige una nueva validación visual.
+- Transformaciones de grupo solo si están soportadas por todos los miembros; conservar geometría relativa, Undo/Redo y selección individual.
+- Al transformar el conjunto, se preserva su disposición relativa. La operación es única para Undo/Redo; cada pieza sigue pudiendo seleccionarse y editarse individualmente.
+- No forzar en un grupo cambios simultáneos de materiales o dimensiones si los objetos tienen perfiles diferentes.
+
+### 6.1 Microanimación al seleccionar — APROBADA COMO BASE V1 (2026-10-08)
+**Intención del usuario:** introducir una pequeña animación al pulsar sobre un objeto. Diseñar y enseñar preview animada (o secuencia de fotogramas) antes de marcarla como definitiva.
+
+**Propuesta de tiempos iniciales para evaluar (240 ms en total):**
+- 0–80 ms: aparecen con suavidad las esquinas cortas de selección doradas; no modificar escala, rotación, posición ni materiales reales del objeto.
+- 80–180 ms: discreto brillo miel recorriendo el borde de esas esquinas; sin holograma, destello fuerte ni capa fluorescente.
+- 180–240 ms: la iluminación se asienta en estado estable persistente, sin bucles.
+- Al deseleccionar: desvanecer las marcas en ~120 ms.
+- Al añadir una pieza con Mayús+clic, animar SOLO esa pieza; las previamente seleccionadas mantienen su estado.
+- Al retirar de la selección, desvanecer solo la pieza retirada; si queda una, debe seguir habiendo selección individual sin alteración de pose.
+- Si empieza un arrastre inmediatamente, no retrasar el gesto para esperar la animación: la interacción tiene prioridad.
+- Un clic repetido sobre el mismo objeto ya seleccionado no reinicia la animación. Desactivar o reducir movimiento si hay una opción de accesibilidad para ello.
+
+**Límites vinculantes:** se animan las marcas visuales, NO se eleva ni hace saltar el mueble por seleccionarlo; cualquier elevación visual suave solo corresponde al inicio real de la operación de transporte/movimiento, siguiendo EditInteractionDesign. La UI no cambia física, selección real B8, snapping, validación ni historial.
+**Pruebas visuales pendientes:** 1920×1080 y 1280×720; uno y varios muebles; clic repetido, Mayús+clic rápido, deselección; coste gráfico insignificante en PC de especificación mínima; comparar brillo con la iluminación de un restaurante oscuro y uno claro.
+**Preview HTML interactiva realizada (2026-10-08):** `EditorV2_Seleccion_Animada_INTERACTIVA.html`, entregada en este chat como archivo autónomo; no está copiada ni integrada en Unity ni en la rama Git. El prototipo incluye escena de referencia, zonas de clic sobre mesa y dos sillas, entradas animadas en esquinas doradas, contador superior dinámico, Mayús+clic para añadir o retirar, clic en fondo o Esc para deseleccionar, desvanecido de salida, y botón «Reproducir secuencia». La selección individual también recibe la animación; no es un efecto exclusivo de la multiselección.
+**Pruebas de la preview:** mediante Chromium/Playwright, 1920×1080 y 1280×720: selección simple, entrada y asentamiento, adición sin reanimar los demás, retirada, Escape, reproducción automática, y errores JS 0; PASS en ambas resoluciones. Estas pruebas validan la **demo HTML**, no el comportamiento runtime Unity ni B8.
+**Limitaciones del mockup:** el escenario de fondo es una imagen estática de la maqueta anterior y contiene un gizmo ilustrativo; el único comportamiento interactivo representativo es la selección/microanimación de marcas, contador y actualización del inspector simulado. Sin cambios al pipeline 3D o animaciones reales de assets.
+**Decisión expresa del usuario 2026-10-08:** «me convence, no descarto futuros arreglos, pero hoy me vale. avancemos». Queda **APROBADA COMO BASE V1** la microanimación para selección simple, multiselección y deselección tal como se vio en el HTML interactivo, incluidos los tiempos orientativos de entrada ~240 ms y salida ~120 ms, sin alterar escala/posición del asset. Queda abierta a ajustes posteriores de timing, easing, intensidad y acabado. No significa implementación en Unity ni implica aprobación de otros detalles no ensayados.
+
+**Propuesta C — intento no compatible:**
+- Si se intenta Mayús+seleccionar arquitectura con una selección de mobiliario, no alterar el conjunto. Mostrar aviso ámbar/crema localizado: «No puedes combinar mobiliario y arquitectura en la misma selección».
+- Ofrecer continuidad sin modal obligatorio ni error destructivo en rojo. No inventar operaciones cruzadas ni grupos persistentes entre autoridades.
+
+**Responsive / interacción:**
+- 1920×1080: inspector de selección múltiple puede desplegarse y muestra lista y operaciones disponibles; viewport como protagonista.
+- 1280×720: inspector plegado inicialmente a rail fino, apertura contextual cuando el jugador la solicite; resumen de selección compacto sobre viewport sin cubrir búsqueda ni barra inferior.
+- El menú Galería Viva permanece disponible durante selección de mobiliario. El taller de construcción se ocupa del contexto arquitectónico; nunca mostrar ambos como catálogos principales al mismo tiempo.
+- El panel izquierdo y el inspector bloquean input de mundo bajo ellos. Esc en una manipulación cancela el gesto (no descarta reforma). Salida de selección sin gesto se definirá en revisión de microinteracciones.
+- Distinguir selección, preview de movimiento provisional y aplicación global. Miel para selección, azul/cian solo para guías justificadas de snapping; rojo reservado a acciones destructivas.
+
+**Previews para aprobación visual, generadas fuera de Unity:**
+- EditorV2_Seleccion_single_1920.png: único artículo.
+- EditorV2_Seleccion_multi_1920.png: 3 muebles e inspector conjunto.
+- EditorV2_Seleccion_conflict_1920.png: mezcla de autoridades rechazada.
+- EditorV2_Multiseleccion_Compacta_1280.png: pantalla compacta con inspector plegado.
+Los PNG se entregan en el chat; **no están almacenados dentro de Git**. Fondo 3D y demás barras de una referencia seleccionada del usuario; no se ratifican ni se prueban con estas capturas.
+Referencia esquemática versionada: References/Seleccion_Multiseleccion_Layout_DRAFT.svg.
+**Estado:** esquinas de latón/miel + pastilla oscura de contador superior APROBADAS; microanimación de clic simple, Mayús+clic y deselección APROBADA COMO BASE V1 tras prueba HTML. Inspector de conjunto, cierre responsive y pulido posterior de la animación pendientes; NO programar Unity hasta cerrar la UI general.
+
+### 6.2 Halo de Huella — CONCEPTO VISUAL ELEGIDO (2026-10-09)
+**Decisión vigente y vinculante:** el usuario mostró expresamente como preferido el **«Concepto 2 · Halo de Huella»** (imagen elegida en la conversación el 09/10/2026) y confirmó «así es como quiero que sea». Esta aprobación sustituye los anteriores marcos descentrados, cápsulas genéricas y las alternativas de «Huella de Precisión» y «Marco Adaptativo de Grupo». La imagen de inspiración contiene Galería Viva y el inspector ya aprobados, pero **no constituye aprobación del guardado automático ilustrativo ni de los datos ficticios**.
+
+**Composición aceptada:**
+- **Objeto individual**: pequeñas esquinas miel/latón, centradas y ajustadas al rectángulo proyectado del **volumen visible completo** de ese asset; además, halo delgado cálido sobre su **huella real en suelo**. Sillas: recoger respaldo, asiento y patas; mesas redondas: contorno/huella elíptica proyectada, no una caja descentrada; mesas rectangulares: huella cuadrangular ajustada a orientación, no una cápsula.
+- **Multiselección**: mantener las esquinas y halos individuales sin reiniciarlos para cada nuevo clic. Añadir un **perímetro de grupo sutil calculado** con las huellas proyectadas de sus miembros y la pastilla superior oscura existente con contador. El grupo no fusiona muebles ni cambia sus relaciones o autoridad de selección.
+- **Animación**: conservar entrada ~240 ms y salida ~120 ms aprobadas, sin levitar ni reescalar objetos por seleccionar. La huella/halo debe ser menos brillante que las esquinas y no persistir como halo gigante o círculo decorativo.
+- **Sin obstrucciones**: no colocar etiquetas blancas encima del mueble ni gizmos de movimiento en selección pasiva. Un clic de selección no mueve ni altera ninguna instancia.
+- **Precisión**: no calcular offsets fijos manuales a partir de una captura. El futuro renderer debe transformar bounds/silueta útil y huella espacial desde datos del asset (Renderer bounds, pivote/collider e información SAVIC/Construction Authoring cuando proceda) a proyección de cámara en cada fotograma necesario. Corregir mallas descentradas y pivotes incorrectos mediante metadatos legítimos; no esconderlos detrás de offsets dibujados a ojo.
+- **Rotación y cámara**: actualizar al rotar, girar cámara, cambiar zoom o mover. Minimizar visitas a los meshes y evitar recálculos exhaustivos continuos: caché/invalidación por cambio de objeto, pose, encuadre o definición; integrar sin crear otro núcleo que compita con BB Universal Preview/B8.
+- **Jerarquía**: proyección del volumen visible para esquinas; huella sobre superficie de apoyo para halo; envolvente del conjunto calculada de huellas compatibles. El perímetro del grupo se oculta en selección individual o si no se puede calcular de forma válida; nunca inventar medidas.
+- **Responsive**: 1920x1080 y 1280x720, proyección ajustada al viewport real; no atar marcas a un diseño HTML con ancho fijo.
+
+**Prueba interactiva de geometría (NO Unity):** archivo de esta conversación `EditorV2_HaloDeHuella_SeleccionPrecisa_INTERACTIVO.html`. Renderiza cinco muebles geométricos en SVG y usa las mismas medidas locales para dibujar sus marcas; ofrece sillas, mesa circular, mesa rectangular y mesa + dos sillas. Incluye Mayús+clic, pestañas Principal/Conjunto, contador, Esc, deselección, Undo/Redo de la demo y entrada animada. Los modelos de la demo son esquemáticos, NO los GLB definitivos.
+**Verificación web:** Chromium/Playwright a 1920x1080 y 1280x720, PASS en selección individual, multiselección, vuelta automática de Conjunto a Principal al quedar un miembro, contador sin pérdida de selección, Escape, Undo/Redo, no errores JS/no scroll horizontal. La medición de cajas SVG confirma que las marcas envuelven el dibujo completo de silla, mesa redonda y rectangular. **No se han probado aún los Renderers, bounds ni oclusión en Unity**.
+Capturas: `EditorV2_HaloHuella_Grupo_1920.png`, `EditorV2_HaloHuella_Grupo_1280.png`, `EditorV2_HaloHuella_Redonda_1920.png`, `EditorV2_HaloHuella_Redonda_1280.png`. La referencia geométrica versionada se denomina `References/HaloDeHuella_Proyeccion_V1.svg`.
+**Estado:** concepto estético APROBADO; fórmula de proyección 3D/render, arte y rendimiento pendientes de un prototipo Unity + aceptación visual en build. El inspector doble contexto de 6.3 sigue siendo una propuesta que requiere visto bueno separado.
+
+### 6.3 Inspector de doble contexto — PROPUESTA VISUAL V1 (2026-10-09; NO APROBADA AÚN)
+**Motivo:** la imagen exacta elegida por el usuario para multiselección contiene 3 muebles marcados y mantiene abierto el inspector individual de la mesa. No reemplazarlo unilateralmente por una ficha exclusiva de grupo.
+
+**Propuesta mostrada en HTML:** `EditorV2_Inspector_DobleContexto_INTERACTIVO.html` (archivo autónomo de esta conversación). La foto de fondo pertenece a la maqueta elegida; los controles HTML superpuestos, no Unity, constituyen la parte interactiva. No se han modificado código, materiales ni escenas Unity.
+- **Vista «Principal» por defecto:** sigue mostrando ficha, imagen, medidas y acabados del artículo principal cuando varios objetos están seleccionados. En la demo, mesa bistró clásica. Al elegir una silla como principal, cambian los datos y la imagen de referencia de ese mueble; no se modifica la selección del resto.
+- **Vista «Conjunto» a demanda:** al pulsar la pestaña o el contador flotante, mostrar 2/3/... miembros, principal distinguido en miel, lista con miniaturas/categoría y solo **acciones realmente comunes** obtenidas de `BistroBuilderEditorV2SelectionCoordinator.AggregateCapabilities`. El botón no soportado permanece deshabilitado o desaparece; no inventar cambio de materiales masivo sobre familias incompatibles. Preservar la estrategia actual de `B10` para Sustituir selección, con presupuesto real y confirmación.
+- **Pastilla flotante aprobada:** continúa encima del viewport con contador dinámico; clic abre desplegable corto para seleccionar el principal o entrar al panel Conjunto. No crear una banda adicional permanente.
+- **Interacción:** clic selecciona individualmente, Mayús+clic añade/retira de la misma autoridad, Esc deselecciona o cierra un inspector abierto según contexto; el rechazo de mezcla mobiliario/arquitectura mantiene intacto el grupo y se comunica con aviso ámbar no destructivo. Las esquinas miel y microanimación V1 aprobada se mantienen; la demostración utiliza la foto fija elegida, por lo que **no valida de nuevo el efecto real en 3D**.
+- **1280×720:** inspector inicialmente plegado con indicador compacto de selección y pestaña de apertura; al abrir, usa un cajón dentro de la altura disponible, con scroll independiente. Cerrar no pierde la selección. El catálogo Galería Viva sigue visible y el mundo central no queda tapado permanentemente.
+- **1920×1080:** inspector visible por defecto junto al catálogo, con contexto Principal/Conjunto y lista si cabe.
+- **Copy y datos:** nombres y dimensiones de la preview son ilustrativos; en runtime proceden de definiciones SAVIC y componentes existentes. Materiales, sustitución, movilidad, costes, capacidades, relaciones funcionales y validación nunca se deducen de la maqueta.
+- **Regla visual:** conservar marfil/latón, títulos Recoleta, secundarios Inter, miel para principal y rojo solo en Eliminar/Descartar. No introducir cajas CAD, números grandes encima de cada mueble, ni un segundo panel permanente encima del inspector.
+
+**Pruebas de preview HTML (no Unity):** Playwright/Chromium en 1920×1080 y 1280×720; pestañas, selección de 1/2/3 objetos, cambio de principal, Mayús+clic, grupo, rechazo de arquitectura, Esc, apertura responsive del inspector: PASS, 0 errores de JS, sin scroll horizontal de documento. Las capturas de la conversación son `EditorV2_Inspector_Grupo_1920.png`, `EditorV2_Inspector_Grupo_1280.png`, `EditorV2_Inspector_Principal_1920.png`, `EditorV2_Inspector_Principal_1280.png`, `EditorV2_Inspector_Plegado_1280.png`. La foto de la maqueta incluye un gizmo de transformación estático que NO se aprueba como estado pasivo de selección.
+**Alcance de aprobación:** exclusivamente una PROPUESTA de diseño del inspector de conjunto y el plegado responsive; el usuario todavía no la ha validado. Referencia esquemática: `References/InspectorDual_Responsive_DRAFT.svg`.
+**Pendiente:** aprobación de esta combinación antes de convertirla en UI Unity; después verificar tipografía/iconos definitivos y responsive en build, y decidir el método provisional de «Proyector Inteligente» para superficies tras ensayos de geometría real.
+
+## 7. Aplicar / Descartar reforma — DIRECCIÓN V1 APROBADA, AFINABLE (2026-10-08)
+**Decisión del usuario:** «me gusta, sigamos» tras presentar el HTML interactivo de Aplicar / Descartar con capturas y pruebas de los flujos. Se aprueba **el comportamiento y la dirección visual V1 como base afinable**: revisión antes de aplicar, confirmación de descarte y salida protegida. Esta aprobación NO fija importes simulados, guardado automático, dimensiones exactas ni declara integración en Unity.
+**Fundamento confirmado:** docs/20_GAME_SYSTEMS/EDITOR_V2_MASTER_PLAN.md, B5, y BistroBuilderEditorV2RenovationSession.cs. Los métodos TryApplyChanges y TryDiscardChanges existen. El guard de salida impide abandonar edición mientras queden cambios por resolver. Finance y validación estructural son autoridad del coste/viabilidad; la UI no inventa cifras ni resultados.
+
+### Composición propuesta
+- **Barra superior del modo edición:** mostrar «Cambios pendientes» y «Coste estimado» cuando exista un snapshot válido de la reforma; controles principales «Aplicar reforma», «Descartar» y «Salir». La barra antigua queda fuera. Los nombres, tamaño y disposición final siguen sujetos a aprobación de la fase de barra superior.
+- **Aplicar** tiene tratamiento miel/latón como acción afirmativa. **Descartar reforma** usa rojo para advertir que revierte TODA la sesión. **Salir** es independiente, con protección de cambios pendientes.
+- **Sin cambios:** botones Aplicar y Descartar deshabilitados o no mostrados según jerarquía responsive; Salir disponible.
+- El jugador no recibe un modal de reforma después de cada mueble: revisión global solo al pedir Aplicar/Descartar/Salir.
+
+### Flujo «Aplicar»
+1. Clic en Aplicar abre un panel de revisión marfil/latón sobre la escena atenuada (la referencia del juego sigue visible).
+2. Mostrar número de operaciones, desglose de mobiliario/arquitectura/superficies cuando se pueda derivar de la sesión, coste neto o devolución y caja prevista SOLO si Finance publica valores fiables.
+3. Mostrar validación/diagnósticos por nombre comprensible, nunca afirmar «sin incidencias» por ausencia de datos. Validación y coste deben proceder de los contratos reales, no de un cálculo de la UI.
+4. «Seguir editando» cierra el panel sin tocar el draft; «Aplicar los cambios» confirma el conjunto solo si el runtime lo autoriza. No eliminar el historial ni declarar éxito hasta que TryApplyChanges devuelva resultado válido.
+5. En validación fallida, suprimir/deshabilitar confirmación y ofrecer «Ver incidencia» conservando el draft. Error técnico se explica sin fingir aplicación.
+6. Tras éxito, la sesión se rebasa al restaurante recién confirmado; se actualiza el contador a 0, sin confundir Apply con guardado persistente de la partida ni con salida automática.
+
+### Flujo «Descartar»
+1. Clic abre confirmación explícita «¿Descartar toda la reforma?»; texto aclara que revierte mobiliario, arquitectura, costes de reforma y relaciones a la baseline.
+2. Acción de riesgo «Sí, descartar reforma» en rojo; alternativa «Cancelar / seguir editando» clara y con foco seguro por defecto.
+3. Solo cuando TryDiscardChanges informa éxito, mostrar baseline restaurada, contador 0 y estado sin pendientes.
+4. Esc o cerrar el modal NO descarta nada. Esc al mover un objeto cancela solo el gesto actual: estas dos operaciones no se equiparan.
+
+### Flujo «Salir»
+- Sin cambios: salir de forma normal según navegación de modo.
+- Con cambios: presentar opciones «Seguir editando», «Revisar para aplicar» y «Descartar…». No salir ni descartar silenciosamente. B5 sigue siendo autoridad sobre CanExitEditMode.
+- Si hay operación provisional activa al iniciar una acción global, B5 debe cancelarla/coordinarla antes de decidir el resultado; no confundir el gesto aún no confirmado con cambios netos de reforma.
+
+### Lenguaje visual y responsive
+- Misma familia de marcos marfil/latón, botones con relieve suave y títulos Recoleta/textos Inter. Se reserva el rojo para Descartar; validación geométrica o económica usa señales informativas ámbar según gravedad y accesibilidad.
+- 1920×1080: panel centrado de revisión con tres cifras y lista legibles, sin ocupar toda la pantalla.
+- 1280×720: anchura máxima acotada al viewport, contenido desplazable si hace falta, acciones visibles sin cortar texto; ESC y botones de cerrar accesibles por teclado.
+- Conservar el contexto Galería Viva y la selección vigente detrás, sin cambiar la apariencia de inspector ni catálogo aprobada.
+
+### Preview y estado de prueba
+- HTML autónomo de demostración: EditorV2_Aplicar_Descartar_INTERACTIVO.html, entregado en esta conversación, sin dependencias externas. Capturas 1920/1280 de estado inicial, revisión y confirmación para revisar visualmente.
+- Incluye escenarios simulados válidos/con incidencias/sin cambios, revisión, confirmación de descarte, guard de salida, cancelar con Escape, activación/desactivación de botones y notificación de resultado. Estos estados son un prototipo de interfaz, **no transacciones reales Unity**; números y restaurante son ilustrativos.
+- Pruebas automatizadas Chromium: flujo Apply, Discard, Exit, bloqueo por incidencias, limpieza de estado, Escape, sin errores JavaScript ni desbordamiento horizontal, PASS a 1920×1080 y 1280×720. No son pruebas funcionales de B5 en Unity.
+- Referencia de jerarquía almacenada en References/ApplyDiscard_ReviewV1_DRAFT.svg. HTML y PNG residen en la conversación, NO en Git.
+- **Estado:** aprobado como dirección V1 de Aplicar/Descartar/Salir con pendientes. Ajustes finos de dimensiones, color, composición responsiva y textos reales aún posibles en el cierre general. No implementar C# hasta cierre del diseño visual.
+
+## 8. Feedback visual, snapping, errores y estados — DIRECCIÓN V1 ACEPTADA PARA CONTINUAR (2026-10-09)
+
+### 8.1 Regla visual canónica y autoridades
+- Base vinculante: EditInteractionDesign.md, decisión 005 Universal Preview; EDITOR_V2_MASTER_PLAN.md B6 (PASS) y B7 (PASS). La UI representa información de Placement Validation, BBSIS, Navigation, Construction y Finance sin sustituir sus decisiones.
+- Estados separados y visibles: **seleccionado**, **en transporte/colocación provisional**, **snapping sugerido**, **validado**, **conflicto**, **confirmado** y **cancelado**. El preview nunca realiza commit solo por existir.
+- Mantener las **esquinas cortas miel/latón y microanimación V1** ya aprobadas al seleccionar. NO volver a cuadros CAD, círculos gigantes u hologramas. Seleccionar no eleva el asset; elevar/asentar suavemente solo al mover/soltar.
+- Posición provisional con huella discreta y ghost tenue de la anterior ubicación cuando sea informativo; la geometría 3D mantiene sus materiales. No pintar modelos enteros de verde o rojo.
+- Snapping se expresa mediante guía cian corta y pulso breve junto al destino; puede sugerir mesa, pared, superficie, anfitrión de opening o relación de grupo según perfil real. **Sugerencia NO equivale a validación**: confirmar depende de Placement/BBSIS/Construction y la validez final.
+- Problemas: localizar el conflicto espacial o ruta comprometida con trama/huella ámbar y explicación concreta en el inspector, sin modal rutinario ni rojo genérico. Reservar rojo UI para acciones destructivas.
+- Un problema no provoca cambios ocultos, compras, commit ni cambios de posición automáticos. El jugador puede corregir, cancelar el gesto con Esc o continuar.
+- En muros y habitaciones, volumen provisional translúcido limitado a geometría relevante; puertas/ventanas solo sobre segmento anfitrión válido. No levantar muros definitivos ni simular trabajo.
+
+### 8.2 Diseño de pantalla propuesto
+- **Centro:** espacio principal del restaurante; la huella y puntos de snap aparecen cerca del objeto; pequeña pastilla contextual informativa por encima o junto a la operación, evitando tapar la zona de trabajo.
+- **Inspector derecho contextual:** título «Vista previa», estado compacto, explicación de una frase, resumen de Snapping / Huella / Validación y, solo si hay conflicto, bloque de causa con el objeto o ruta afectada. «Confirmar gesto» únicamente cuando el validador permita; «Cancelar» nunca descarta la reforma entera.
+- **Catálogo izquierdo y barras:** se mantienen Galería Viva y tres grupos MODO/EDITAR/AYUDAS. Botón Snapping con miel cuando está activado; sin duplicar sistemas de snapping ni categorías de construcción en catálogo mobiliario.
+- **Casos mostrados:** colocación válida; sugerencia de snapping; superposición con otro mueble; ruta de circulación comprometida; construcción de pared provisional. Si una situación carece de diagnóstico real, usar «Comprobando…» / «No se pudo verificar» sin inferir seguridad.
+- **Responsive:** a 1920×1080 inspector abierto, sin tapar viewport. A 1280×720 inspector plegado inicialmente y expandible como rail; las ayudas locales continúan visibles sin invadir ambas barras.
+
+### 8.3 Preview HTML real — creada y probada, NO integrada
+- Archivo autónomo de esta conversación: `EditorV2_Feedback_Snapping_INTERACTIVO.html`. No se copia a Unity ni se modifica el comportamiento runtime.
+- Interacciones de la demo: elegir cinco estados; clic/arrastre de una mesa de prueba; botón de snapping; Comprobar (validador **simulado**) antes de confirmar un snap o pared; Confirmar gesto; Cancelar/Esc; recorrido secuencial animado; inspector desplegable a 1280×720.
+- Capturas 1920×1080 y 1280×720: `EditorV2_Feedback_Valido_1920.png`, `EditorV2_Feedback_Snapping_1920.png`, `EditorV2_Feedback_Conflicto_1920.png`, `EditorV2_Feedback_Construccion_1920.png`, y correspondientes vistas 1280. Escena 3D de referencia **estática**, sobreimpresiones HTML dinámicas, valores y lógica de validación ilustrativos.
+- Verificación Chromium: selección de 5 casos, snap toggle, separación entre sugerencia/comprobación, bloqueo de confirmar ante colisión/ruta, confirmar/cancelar, drag, Escape, recorrido automático, inspector compacto, errores JS 0 y sin overflow horizontal, PASS en 1920×1080 y 1280×720. Son pruebas de UI web, **NO** del código C#/Unity ni de rendimiento del editor.
+- Diagrama vectorial de estados, referencia versionada: `References/FeedbackSnapping_StatesV1_DRAFT.svg`. HTML y PNG solamente como adjuntos del chat.
+
+**Estado:** el usuario indicó «avancemos, superficies y revisión de coherencia todo junto» tras ver la preview HTML; se consolida la dirección visual/UX V1 para seguir al diseño de Superficies y la revisión final. Intensidades, diagnósticos y tiempos podrán pulirse; no implica validación de implementación Unity ni cierre visual global.
+
+## 9. Superficies — PROPUESTA DE DISEÑO V1 (2026-10-09, PENDIENTE DE APROBACIÓN)
+**Aprobaciones de referencia:** estilo Galería Viva/inspector, barra inferior MODO/EDITAR/AYUDAS, marco marfil/latón, Recoleta/Inter, selección miel, no alterar assets al seleccionar y transacciones Apply/Discard. El botón «Superficies» pertenece al grupo MODO, no a la categoría de muebles.
+
+### 9.1 Auditoría funcional previa
+- Existe la autoridad de dominio de acabados estructurales: BistroBuilderApplySurfaceFinishCommand y registros SurfaceFinishPatch con Undo/Redo, junto con el contrato B5 de reforma transaccional.
+- Render de superficies observado en BistroBuilderSurfaceFinishVisuals.cs: soporta explícitamente parche con surfaceRole=floor y finishDefinitionId=finish.floor.default, usando el material floorMaterial del kit. **Esto NO demuestra soporte de cualquier textura elegida por jugador**, acabados de pared, techos, zócalos o exterior.
+- La taxonomía antigua RestaurantEditCatalogSections.Tabs(Surfaces) enumera Todas/Suelos/Paredes/Techos/Zócalos/Exterior. La presencia de una pestaña NO demuestra que su aplicación sea funcional. Distinguir el soporte verificado de la UI futura.
+- SAVIC/definiciones publicadas proveen materiales y metadatos; Construction Authoring decide geometría/destinos; BBSIS/validación decide viabilidad; Finance calcula el coste; Preview universal muestra candidatos; Apply/Discard publica/revierte la reforma.
+- No prometer pintura libre con pincel de pixeles, UV dinámicas, redimensionado CAD, techos jugables ni múltiples plantas: requieren definición técnica aparte.
+
+### 9.2 Composición visual propuesta
+- **Izquierda:** «Taller de superficies», mismo tratamiento que el Taller de construcción y Galería Viva. Cabecera, búsqueda, pestañas Todos/Favoritos/Recientes, familias Suelos/Paredes/Zócalos/Exterior; Techos solo si hay contrato real y decisión específica. Muestras de materiales grandes (miniaturas), etiquetas y filtros por ubicación/compatibilidad cuando existan metadatos.
+- **Centro:** elegir acabado y destino sobre una superficie autorizada; overlay muy tenue con patrón del acabado y perímetro miel, sin ocultar el pavimento original ni mantener cuadrícula permanente. En el demo existe una región esquemática clicable; no corresponde a geometría real de Unity. Snapping cian breve cuando la herramienta lo requiera, sin confundir sugerencia con validez.
+- **Derecha:** «Inspector de superficies», imagen grande de la muestra, material, destino, área calculada por geometría, compatibilidad y coste SOLO si Finance publica valores fiables. Estado visible «sin destino», «vista provisional», «comprobando», «compatible», «no compatible»; acciones «Cancelar gesto» y «Confirmar gesto» separadas de «Aplicar reforma» global.
+- **Flujo:** elegir material -> elegir superficie -> previsualizar sin mutación -> verificar con autoridad real -> confirmar gesto en Draft -> Aplicar/Descartar global según B5. Escape cancela un gesto, no toda la reforma. Undo/Redo global conserva orden entre muebles, paredes y superficies.
+- **Colores:** miel indica elección/selección; ámbar informa una limitación; cian solo guía contextual; rojo para Eliminar/Descartar. No teñir objetos enteros de verde/rojo.
+
+### 9.3 Responsive y calidad
+- **1920×1080:** catálogo a la izquierda con dos columnas de muestras, escena central predominante e inspector derecho visible. Mantener ambas barras y límites de clic legibles.
+- **1280×720:** catálogo compacto de dos muestras por fila si hay ancho y scroll propio; inspector como rail plegable inicialmente y desplegado al iniciar una preview o solicitar propiedades; escenario nunca tapado por un modal rutinario.
+- La escena de la preview conserva partes de una maqueta previa (marcas de selección de mueble) integradas en la fotografía fuente; no son parte aprobada de la herramienta Superficies y se eliminarán del arte de runtime.
+- No se integran materiales, shader ni familia Surface nueva en Unity en este bloque de diseño.
+
+### 9.4 HTML de prueba
+- Entregado en esta conversación: EditorV2_Superficies_Coherencia_INTERACTIVO.html, autónomo con fotografía fuente y cinco muestras de textura generadas para la demo. Clic sobre muestras, elección de tipo, previsualización, comprobación simulada, confirmación simulada al Draft, cancelación/Escape, Undo/Redo, revisión general y modales ilustrativos.
+- Pruebas de navegador Chromium/Playwright: en **1920×1080 y 1280×720 PASS**, sin errores JavaScript, sin desbordamiento horizontal; selección de acabado, preview que no permite confirmar antes de comprobar, confirmación de suelo, Undo/Redo, rechazo de familia sin soporte verificado, revisión de coherencia, modales y Escape.
+- Capturas de la conversación: EditorV2_Superficies_1920.png, EditorV2_Superficies_Preview_1920.png, EditorV2_Superficies_1280.png, EditorV2_Superficies_Preview_1280.png. **No son capturas ni pruebas de Unity**.
+- Referencia versionada en Git: References/Superficies_CoherenciaV1_DRAFT.svg. Los PNG/HTML viven en el chat, no en la rama hasta contar con un mecanismo de copia aprobado.
+**Estado:** dirección artística/UX propuesta, por aprobar; la fotografía, materiales y cifras de la demo no son activos canónicos.
+
+### 9.5 Decisión provisional — «Proyector Inteligente» (2026-10-09)
+**Elección expresada por el usuario:** «creo que voy a elegir Proyector Inteligente pero si luego una vez programado y probandolo dentro de una build no me gusta, tendríamos que cambiarlo».
+- **ESTADO: SELECCIONADO COMO CONCEPTO PREFERIDO PARA PROTOTIPAR, APROBACIÓN DEFINITIVA CONDICIONADA A BUILD JUGABLE.** No se considera cerrado ni se modifica aún Unity por esta decisión.
+- Se toma como referencia de intención el HTML `EditorV2_Superficies_Concepto03_ProyectorInteligente.html` mostrado en el chat. El HTML se basa en CSS sobre una fotografía: **NO demuestra** mapeado correcto en la geometría real, oclusión de muebles ni materiales PBR. No presentar efectos de la demo como resultados de Unity.
+- Requisito visual prioritario: la superficie editada debe mostrar un **reemplazo real del acabado** sobre la geometría/mesh que corresponda, respetando UV/proyección del plano, dirección, escala de piezas, iluminación, uniones, límites y oclusiones. Evitar capas flotantes, z-fighting, mosaicos desalineados, bordes postizos y transparencia que mezcle el acabado anterior.
+- «Inteligente» significa **asistencia contextual justificada** para elegir orientación/escala y encaje (cuando haya datos disponibles), más guías efímeras y opción de ajuste manual; no prometer IA externa, estimaciones inventadas de confianza ni autorizar geometría incompatible. No mostrar porcentaje de «confianza» de la maqueta como dato funcional.
+- Dividir interfaz/visualización de catálogo, selección de acabado, inspector y Preview Universal respecto del método concreto de proyección/aplicación del material. Respetar SAVIC, Construction Authoring, BBSIS/validación, Finanzas, B5 y Save/Load; no introducir una segunda autoridad de estado. Conservar claves de acabado y parámetros reproducibles para permitir cambios de presentación sin migraciones improvisadas ni romper partidas.
+- **Revisión obligatoria tras build:** probar variedad de pavimentos (madera, baldosas, patrones direccionales) en geometrías rectangulares, irregulares, límites y encuentros; objetos encima del suelo; cámara inclinada y zoom; luces variadas; 1920×1080 y 1280×720; uso real de mouse/teclado; frame time/FPS en PC objetivo; Undo/Redo, Cancelar, Aplicar/Descartar, Save/Load. Comprobar especialmente que no parece un parche pegado.
+- **Salida de revisión:** si el resultado no convence, iterar el render/UX o sustituir la estrategia de preview (por ejemplo reemplazo directo o comparador), **sin obligar al usuario a quedarse con Proyector Inteligente**. La propuesta alternativa debe validarse visualmente y probarse; nunca mezclar ni publicar soluciones que no superen pruebas técnicas y visuales. No fusionar en `integration/master-current-20260918` por esta sola selección provisional.
+
+## 10. Revisión de coherencia conjunta — DIAGNÓSTICO, NO CIERRE AUTOMÁTICO (2026-10-09)
+**Resultado del diseño actual:** estructura de cinco zonas, barra superior diferenciada y badge Opción 1, barra inferior en tres grupos, Galería Viva, inspector adaptativo, Taller de construcción, selección con esquinas doradas/microanimación, reforma Apply/Discard y lenguaje Universal Preview son compatibles como CONCEPTO. No se ha realizado una build Unity por este chat.
+
+| Área | Evaluación | Decisión / trabajo restante |
+|---|---|---|
+| Identidad visual global | CONSOLIDADA | Mantener marfil/latón, miel activo, tipografía Recoleta e Inter y el logo aportado; no reinterpretar el logotipo ni incluir textos autosave no demostrados |
+| Barra inferior | APROBADA EN DIRECCIÓN | Tres grupos MODO/EDITAR/AYUDAS; habilitación real por capacidades; confirmar iconos BB, variantes de hover y proporciones finales |
+| Catálogo e inspector | APROBADOS EN DIRECCIÓN | Galería Viva; datos de SAVIC; selección de objeto cambia inspector; sin controles imaginarios de escalado o rotación |
+| Taller de construcción | ORGANIZACIÓN APROBADA | Construir reemplaza catálogo de muebles; confirmar acabados/iconos y estados por herramienta |
+| Selección y grupos | HALO DE HUELLA APROBADO VISUALMENTE | Esquinas doradas por volumen proyectado + halo de huella de suelo + perímetro común de grupo; contador y microanimación; falta validar proyección en GLB y decidir inspector de grupo |
+| Aplicar/Descartar | BASE V1 APROBADA | Revisión, confirmación destructiva, bloqueo de salida; ajustes de copy/medidas/resultado runtime |
+| Feedback y snapping | BASE V1 ACEPTADA PARA SEGUIR | Preview universal contextual; snapping sugiere, validación manda; no enseñar ghost como elemento ya creado |
+| Superficies | CONCEPTO PREFERIDO PROVISIONAL | «Proyector Inteligente» sujeto a aceptación en build jugable; material realmente integrado en geometría y revisión de todas las familias. Cambio de técnica permitido sin rehacer dominios |
+| Responsive 1280×720 | DEMO WEB PASS | Inspector plegable, cabeceras legibles y herramientas a la vista; quedan comprobaciones en Unity, escalas TMP, resolución y cámara |
+| Rendimiento / accesibilidad | PENDIENTE EN UNITY | Probar interacción PC, scroll, foco y ratón; contrastes, miniaturas masivas y rendimiento real sobre hardware objetivo |
+
+### 10.1 Reglas para la futura implementación
+1. Una sola herramienta/familia activa: Colocar = Galería Viva; Construir = Taller estructural; Superficies = Taller de acabados; Seleccionar = inspector de selección. No colocar categorías de muebles dentro de arquitectura.
+2. La selección pasiva no mueve un objeto; solo el gesto de transporte produce elevación. Las marcas de selección y su animación no escriben el estado de dominio.
+3. Una vista previa NUNCA aplica reforma. Previsualizar, Confirmar gesto dentro del Draft y Aplicar global son acciones separadas y reversibles.
+4. Habilitación de acciones, coste y diagnósticos proceden de SelectionCapabilities, Construction/Placement/BBSIS/Finance. La pantalla no declara soportada una categoría por existir como tab.
+5. UX sin móvil: resolver 1920×1080 y 1280×720 con scroll local en catálogos e inspector plegable; conservar barras visibles.
+6. Los iconos oficiales de BB son requisito de arte final. No sustituir su identidad por glifos Unicode usados solo como placeholders en esta demo.
+7. Estado de aprobación registrado por COMPONENTE; ninguna pantalla completa generada concede automáticamente aprobación a toda la UI.
+
+### 10.2 Preview y resultado de verificación
+- El HTML mencionado incluye botón **«Revisión UX»** con 10 apartados (seis sin contradicción de concepto, cuatro abiertos), demostración de cambio de modos, visor de material, inspector y barra inferior.
+- Las capturas EditorV2_Coherencia_1920.png y EditorV2_Coherencia_1280.png documentan la jerarquía de referencia. La demo PASS navegador en ambos tamaños no equivale a validación final ni prueba de Unity.
+- No se han cerrado nuevas decisiones visuales de Superficies, inspector múltiple, iconografía o responsive final sin la validación del usuario.
+- Para cerrar el diseño se requiere revisar esta preview y los bloqueos de la tabla, y registrar el visto bueno explícito.
+
+### 10.3 Auditoría de iconografía, fuentes y responsive — REVISIÓN V1 (2026-10-09; APROBACIÓN DE ACABADO PENDIENTE)
+**Premisa permanente del usuario:** cualquier componente elegido puede y debe modificarse si tras implementarlo en Unity y evaluarlo dentro de una build no resulta de su gusto. Ninguna aprobación de diseño supone prohibición de iterar. Conservar contratos técnicos y modificaciones válidas; los cambios visuales se prueban y se aprueban después en build. No fusionar versiones fallidas ni rediseñar el gameplay por una variación puramente estética.
+
+**Recursos reales encontrados en `feature/editor-v2`:**
+- `Assets/Resources/BistroBuilder/UI/Typography/Recoleta.otf` y `Recoleta-SDF.asset`; `Inter-Regular.ttf` / `Inter-Regular-SDF.asset` e `Inter-SemiBold.ttf` / `Inter-SemiBold-SDF.asset`. En Unity se deben usar los TMP SDF y estilos reales, con fallback por razones de idioma únicamente si es necesario. El HTML autónomo NO distribuye ni incrusta estos archivos de fuentes: declara las familias y muestra un fallback local, por lo que la fidelidad exacta de las letras **solo se validará en build**.
+- `Assets/Resources/BistroBuilder/UI/TopBar/BistroBuilder_NormalTopBar_v3.png` y `References/BB_Logo_Aprobado_Referencia.png` son referencias del logotipo y estilo aprobado. El preview autónomo utiliza la imagen del logotipo oficial aportada por el usuario; no lo redibuja.
+- `Assets/BistroBuilder/UI/Iconography/Icons` contiene **82 SVG**. Se ha comprobado que `table-2.svg` y `armchair.svg` contienen trazos vectoriales Lucide (licencia ISC). No equiparar automáticamente biblioteca actual y la **iconografía BB ilustrada/premium** de los mockups aprobados: son un punto de partida técnico, no una aprobación visual universal. La preview utiliza el trazado verificado de esas dos piezas en su catálogo; otros iconos y acabados deberán cotejarse o ilustrarse expresamente.
+- No introducir iconos de emoji, caracteres Unicode ni glifos aleatorios como sustitución en producción; conservar consistencia de grosor/perspectiva/sombra/latón en estados normal, hover, seleccionado, deshabilitado y foco teclado. Iconos destructivos con rojo solo cuando sean destructivos.
+
+**Propuesta de consolidación responsive:**
+- **1920×1080**: cabecera propia de edición, Galería Viva izquierda, viewport predominante, inspector contextual a la derecha, barra inferior de tres grupos completa. Priorizar foto del mueble y listado de selección sin duplicar controles.
+- **1280×720**: misma jerarquía pero inspector plegado por defecto, accesible desde pestaña «Inspector»; el contador flotante abre el contexto «Conjunto» únicamente con selección múltiple. Plegar inspector no vacía ni modifica selección. Búsqueda visible; panel izquierdo con scroll independiente; barra inferior MODO/EDITAR/AYUDAS completamente accesible. No desbordar documento al ocultar inspector lateral (el panel debe quedar recortado dentro del shell del editor, no fuera de la anchura del navegador).
+- Sobre toda resolución: viewport usa su área real para proyectar Halo de Huella; no escalar las coordenadas como porcentaje de la pantalla. La selección se basa en datos/transformaciones del objeto real y no debe usar offsets manuales que solo encajen con una captura.
+- Teclado: foco visible. Hover mínimo, preferir transiciones cortas 90–240 ms con respeto a prefers-reduced-motion, sin microanimación innecesaria en elementos ya seleccionados. Scroll sobre panel no mueve ni hace zoom de cámara. Botones sin implementación real quedan claramente deshabilitados en la preview.
+
+**Prototipo de revisión** (fuera de Unity):
+- `EditorV2_CierreVisual_Iconos_Tipografia_Responsive.html` — archivo HTML autónomo entregado en conversación. Integra logotipo oficial facilitado, dos SVG con trazados comprobados de la biblioteca BB, marca propia Editor V2, Galería Viva esquemática, escena SVG de Halo de Huella y selección/inspector. No contiene fuentes originales, ni editor real, ni datos SAVIC/Finanzas.
+- Previews: `EditorV2_CierreVisual_1920.png`, `EditorV2_CierreVisual_1280_Plegado.png`, `EditorV2_CierreVisual_1280_Inspector.png`; solo documentan apariencia de la DEMO web.
+- Tests en Chromium/Playwright a 1920×1080 y 1280×720: selección individual, grupo, pestañas de inspector, Inspector cerrado/abierto al tamaño compacto, Escape, logo cargado, cero errores JS y cero scroll horizontal/vertical de documento. **PASS web**, no se han probado fuentes TMP, rendimiento del catálogo ni assets GLB en Unity.
+- Referencia vectorial breve versionada en Git: `References/EditorV2_CierreVisual_Responsive_V1.svg`; los PNG y HTML siguen siendo adjuntos de la conversación.
+**Estado:** distribución y comportamiento de adaptación PROPUESTOS para revisión; acabados tipográficos y iconográficos definitivamente pendientes de prueba en Unity y visto bueno del usuario. No ejecutar integración visual antes de confirmar la composición.
+
+## 11. Registro de aprobación
+- 2026-10-08: cinco zonas de distribución general aceptadas **provisionalmente** como punto de partida. No implica aprobación de la imagen conceptual al detalle, tamaño exacto, microinteracciones o componentes particulares.
+- 2026-10-08: **aprobado** que la barra de Editor V2 sustituya completamente la navegación superior normal de diez secciones y se diferencie de modo inequívoco; la apariencia y los controles definitivos siguen pendientes de preview y revisión.
+- 2026-10-08: **confirmada Opción 1** del distintivo «MODO EDICIÓN», lápiz y regla cruzados, manteniendo el logotipo oficial sin reinterpretarlo.
+- 2026-10-08: **dirección artística y distribución de la barra inferior aceptadas expresamente** («me gusta muchisimo esa barra inferior»). No incluye aprobación de todas las zonas que aparecen en esa escena de ejemplo.
+- 2026-10-08: **Galería Viva elegida expresamente** como concepto artístico y estructural del catálogo y el inspector derecho, exclusivamente. Sustituye la anterior propuesta genérica; las imágenes de los otros menús y el restaurante no se consideran aprobadas.
+- 2026-10-08: **estados e inspector V3 complementarios aceptados como dirección de diseño** al continuar hacia construcción; responsive y microinteracciones finales sujetos a pruebas visuales. Mantener controles regidos por capacidades reales y avisos económicos no destructivos sin rojo.
+- 2026-10-08: **organización del Taller de construcción aprobada** tras las previews de pared/habitación (usuario: «si, avancemos»). Galería Viva se sustituye por Taller al pulsar Construir; inspector en contexto estructural. Acabados específicos y microinteracciones pendientes.
+- 2026-10-08: **estilo de multiselección aprobado expresamente** («me quedo con esta forma de seleccion»): esquinas cortas doradas en cada elemento y pastilla superior oscura con contador; quedan descartadas como diseño base las otras variantes de círculos/contornos completos/números.
+- 2026-10-08: **microanimación de selección aprobada como base V1 tras preview HTML interactiva**: usuario «me convence, no descarto futuros arreglos, pero hoy me vale. avancemos». Abarca clic simple, multiselección aditiva y deselección; conserva la posibilidad de mejoras posteriores, sin tocar Unity.
+- 2026-10-08: **Aplicar / Descartar V1 aprobado como base afinable** («me gusta, sigamos»), tras HTML interactivo y previews 1920×1080 / 1280×720. Se fija la separación de aplicar, descartar y salir con cambios; no se aprueba un guardado automático ni cifras simuladas.
+- 2026-10-09: **feedback / snapping / errores y estados V1 adoptado como base de diseño para continuar** («avancemos, superficies y revisión de coherencia todo junto»). HTML presentado con validez, snap sugerido, obstáculo, circulación y pared provisional. Confirmar requiere validación: snapping no la sustituye.
+- 2026-10-09: **Superficies + coherencia global V1** presentadas en una única preview HTML interactiva y dos tamaños, con 10 verificaciones de coherencia. Superficies y cierre responsive PENDIENTES del visto bueno; solo el diseño gráfico existente aprobado permanece vinculante. El soporte runtime verificado de superficies no incluye automáticamente todas las familias del catálogo heredado.
+- 2026-10-09: **«Proyector Inteligente» elegido provisionalmente** para la preview de superficies; aceptación final SOLO tras programar y probar en build real. Si no convence, cambiarlo manteniendo contratos de materiales, transacciones y datos, y sin publicar versiones fallidas.
+- 2026-10-09: **Inspector de doble contexto Principal/Conjunto presentado en HTML**, preservando Galería Viva, foto/propiedades del principal y grupo accesible desde pestaña o contador. Propuesta responsive 1920/1280 con rail en compacto. Demo web probada, pendiente visto bueno; no modifica Unity.
+- 2026-10-09: **«Halo de Huella» (Concepto 2) elegido expresamente** con imagen aportada por el usuario («así es como quiero que sea»), supersede las alternativas y los anteriores overlays descentrados. Prueba SVG+HTML 1920/1280 PASS geométrico; pruebas 3D Unity pendientes. Se conserva el criterio de geometría real/huella, sin offsets por pantalla.
+- 2026-10-09: **revisión de cierre visual de iconos/fuentes/responsive V1 presentada**, con logo oficial, auditoría de 82 SVG (algunos son Lucide), fuentes Recoleta/Inter presentes y demo interactiva 1920/1280. Inspector compacto plegado por defecto y posibilidad de abrir Conjunto. PASS en pruebas HTML; acabado de arte y comportamiento Unity PENDIENTES del visto bueno y de una build jugable.
+- Regla transversal ratificada por el usuario: **todo diseño puede revisarse tras build hasta quedar a su gusto**, sin alterar datos ni mecánicas válidas innecesariamente y sin integrar versiones no aprobadas.
+- No implementar C#/Unity ni sustituir UI heredada antes del cierre visual explícito.
+
+## 12. Primera implementación Unity de chrome V2 — IMPLEMENTADO EN feature/editor-v2 (2026-10-09)
+**Alcance:** primera implementación REAL de la barra superior, barra inferior y confirmaciones de reforma; no equivale a entregar ya las pieles finales de Galería Viva, Taller, inspector o Halo de Huella. El usuario conserva el derecho de cambiar cualquier aspecto tras verlo en build.
+
+**Fuentes y límites**
+- Assets/Scripts/Presentation/UI/BistroBuilderUiShell.EditModeChromeV2.cs: barra superior propia de edición (logo original, identidad EDITOR V2, estado, Undo/Redo, reloj, caja, Aplicar, Descartar, Salir); barra inferior aprobada con grupos MODO (Seleccionar/Colocar/Construir/Superficies), EDITAR (Mover/Girar/Duplicar/Eliminar), AYUDAS (Snapping/Cuadrícula/Vistas).
+- Assets/Scripts/Presentation/UI/BistroBuilderUiShell.EditModeRenovationDialogV2.cs: panel de confirmación nativo para aplicar, descartar y salir con pendientes. Datos desde BistroBuilderEditorV2RenovationSession.TryGetSnapshot; la confirmación pasa a B5 (TryApplyChanges/TryDiscardChanges). Escape o cancelar conserva los cambios. Desde una revisión no se descarta directamente: requiere confirmación destructiva separada.
+- Cambios de integración en BistroBuilderUiShell.EditModeChrome.cs, BistroBuilderUiShell.cs y BistroBuilderEditChromeControl.cs: interfaz UGUI/TextMeshPro (no JS/CSS ejecutándose dentro de Unity), marfil/latón/miel/rojo destructivo y actualización de disponibilidad.
+- Logo reutilizado sin reinterpretar en Assets/Resources/BistroBuilder/UI/EditorV2/BB_Logo_Aprobado_Referencia.png. Tipografías definitivas obtenidas de los recursos TMP Recoleta e Inter que ya posee el proyecto.
+- Sin duplicar autoridades B5/B8/Construction/Placement. Deshabilitar botones no respaldados (Snapping y Vistas) en lugar de simular funcionamiento. Operaciones individuales no se presentan como operaciones de grupo si el controlador actual es solo de una pieza. Galería Viva e inspector definitivo, Halo de Huella sobre GLB y Proyector Inteligente quedan para los siguientes cortes.
+- Prohibido mezclar en la rama maestra o declarar build aprobada por haber superado solo pruebas de infraestructura.
+
+**QA**
+- Dotnet con referencias de Unity y salida aislada: PASS compilación de Assembly-CSharp; cero errores CS; advertencias previas de otros sistemas.
+- Play Mode real con la escena Prototype_Restaurant.unity y el QA en Assets/Editor/BistroBuilder/EditMode/BistroBuilderEditorV2ChromeRuntimeSelfTest.cs.
+- Primera iteración: FAIL por controles no respaldados temporalmente interactivos. Corregido en inicialización (no esperar al primer refresh).
+- Segunda iteración: PASS de construcción de barras, logo, controles, modal inicialmente cerrado, estado inactivo de controles no conectados y anchuras 1280/1920. Medición: 1083 unidades barra superior y 1033 barra inferior. Informe EditorV2_UI_RuntimeSmoke_Report.txt, log Logs/EditorV2_UI_RuntimeSmoke_Retest3.log.
+- Prueba expandida adicional en Play Mode real: PASS, cambiando realmente el catálogo con Colocar / Superficies y verificando que Descartar sin cambios no abre confirmación destructiva. Sin excepciones en el recorrido; ver el mismo informe y Logs/EditorV2_UI_RuntimeSmoke_Expanded.log.
+- Siguen pendientes: validación de aspecto real de 1920x1080 y 1280x720 en build gráfica, calidad de iconografía, rendimiento PC, proyección sobre bounds reales, interacción total con B8 y superficies PBR.
+
+**Criterio de aceptación:** todo diseño es provisional hasta la build; cambiar lo que el usuario no apruebe sin introducir duplicidades ni perder comportamiento válido.
+
+## 13. Galería Viva e inspector de selección V2 — INCREMENTO RUNTIME (2026-10-09)
+
+**Estado:** implementado en feature/editor-v2, provisional hasta prueba de build aprobada por el usuario. No implica que todos los recursos visuales de las referencias estén reproducidos todavía.
+
+- Se reutilizan RestaurantPlaceableCatalogApprovedSkin y RestaurantPlaceableCatalogPreviewSkin, con colores crema, marfil, latón y miel. No se sustituye la autoridad real de catálogo: B9 sigue controlando búsqueda, filtros, economía, orden, categorías y virtualización. Encabezados: **Catálogo Galería Viva** para objetos y **Taller · categoría** para familias arquitectónicas. Altura descontada desde las barras propias de Editor V2.
+- RestaurantPlaceableInspectorPanel conserva la imagen del asset, descripción, dimensiones, variantes y sustitución B10; se adapta a la gama cálida. Cuando se selecciona un objeto del mundo, oculta y limpia la ficha de catálogo anterior.
+- BistroBuilderEditorV2SelectionInspector: presentación de lectura del SelectionCoordinator B8 y RestaurantPlaceableRegistry, instalada una sola vez desde el panel canónico. Ficha Principal/Conjunto, lista de miembros, miniatura/descripcion/precio de la definición autorada, capacidades comunes del grupo e interacción de fila para cambiar principal mediante ReplaceSelectionSet. Nunca modifica muebles, finanzas o acabados directamente, ni deduce propiedades ausentes.
+- Responsive de primera fase: panel derecho en escritorio ancho; inspector plegado por defecto debajo de 1450 unidades, rail de 42 unidades para desplegar, scroll vertical interno. No se da por visualmente aprobado sin build.
+- Pendientes explícitos: sección **Destacado** de Galería Viva y relacionados, iconografía definitiva por familia, tipografías/ornamentos de calidad final, Halo de Huella sobre GLB, Proyector Inteligente, capturas y FPS de build gráfica 1920×1080 y 1280×720.
+
+**Pruebas:** Assets/Editor/BistroBuilder/EditMode/BistroBuilderEditorV2GalleryRuntimeSelfTest.cs. Play Mode sobre Assets/Scenes/Prototype_Restaurant.unity, registro EditorV2_GalleryInspector_Runtime_Report.txt.
+- Primera ejecución: PASS en cambio Galería Viva/Taller, estilo crema, único panel y skin, dos muebles reales, multiselección B8, pestañas, cambio de principal, plegado y deselección.
+- Batería final Play Mode: PASS con clic explícito sobre la fila secundaria, cambio real de principal B8, encabezado oficial Recoleta-SDF y cierre de la ficha antigua al seleccionar mobiliario del mundo. Unity compiló sin errores C#. Resultado de la última ejecución en EditorV2_GalleryInspector_Runtime_Report.txt; log Logs/EditorV2_GalleryInspector_RuntimeFinal.log.
+- Assembly-CSharp: PASS, cero errores CS; advertencias anteriores del proyecto. No se confunde esta prueba headless con aceptación gráfica en una build.
+
+## 14. Incremento visual Destacado / Relacionados y build de revisión (09/10/2026)
+- Nuevo componente idempotente `BistroBuilderEditorV2GalleryShowcase` adherido al catálogo real; utiliza `AvailableItems`, imágenes `InspectorPreview`, precios `PurchasePrice` y categoría elegida. Encabezado Destacado y hasta tres relacionados, sin inventar nombres ni precios. Un clic abre la ficha de catálogo ya existente, sin colocar ni cobrar objetos. Si hay selección de mundo, botones de ficha deshabilitados para preservar el inspector B8.
+- Responsive: versión compacta por altura disponible, sin sección relacionada que tape la cuadrícula; en escritorio grande se ve encabezado y relacionados. Cambios solo visuales; panel B9 sigue con scroll y filtros canónicos. Ocultar el escaparate al editar filtros/colocar o en otra familia.
+- Build independiente de revisión `BistroBuilderEditorV2ReviewBuild`: una sola escena `Assets/Scenes/Prototype_Restaurant.unity`, Windows x64, carpeta `Builds/Windows/EditorV2_Review_20261009/`, ventanas 1280×720 y 1920×1080 con lanzadores. No sobrescribir la build principal ni mezclar a la maestra.
+- Iconografía: ver `EDITOR_V2_ICON_AUDIT_20261009.md`. 82 SVG en biblioteca, no equivalen a 82 originales exclusivos ni a inventario definitivo validado.
+- Validación en progreso: ejecutar Play Mode con catálogo y selección B8, comprobar destacado de datos reales, clic en ficha y preservación de scrollbar; solo emitir PASS y completar build si Unity devuelve resultados satisfactorios.
+
+### Resultado comprobado de la build de revisión
+- Play Mode / Galería Viva QA: **PASS**, reporte `EditorV2_GalleryInspector_Runtime_Report.txt`. Incluye Destacado desde definición real, coste y apertura de ficha, B8 y catálogo. No demuestra fidelidad gráfica por píxel.
+- Unity 6000.3.19f1, Windows Standalone x64: **Build Succeeded** con 0 errores y 12 advertencias; tamaño informado **248324942 bytes**. Reporte `EditorV2_Review_Build_Report.txt`, log `Logs/EditorV2_Review_Build.log`.
+- Carpeta independiente: `Builds/Windows/EditorV2_Review_20261009/`. Contiene `BistroBuilder_EditorV2_Review.exe`, scripts `ARRANCAR_1280x720.cmd`, `ARRANCAR_1920x1080.cmd` y `LEEME_EDITOR_V2.txt`. No sobrescribe builds previas ni modifica la maestra.
+- Smoke test del Windows Player: ejecutable vivo a los 15 segundos en batch/nographics, versión del motor inicializada y sin NullReferenceException detectada en el tramo capturado. Se cerró únicamente el proceso de test. No implica validación de render GPU o interacción con ratón en una ventana real.
+- **Pendientes obligatorios de revisión por el usuario:** rendimiento, acabado visual, distribución a 1920×1080 y 1280×720, contraste y estilo de los iconos, y ajustes que quiera después de verlo. La primera build no convierte en definitivas las maquetas ni sustituye Halo de Huella/Proyector Inteligente pendientes.
+
+- Paquete local comprimido para pruebas: `C:\\Users\\mruperez\\Downloads\\BistroBuilder_EditorV2_Review_20261009.zip` (99,3 MB), 304 entradas. Verificados: EXE, LEEME y 273 entradas bajo la carpeta de datos del Player. Extraer la carpeta completa antes de ejecutar, no arrancar EXE dentro del ZIP.
+
+## 15. Hotfix crítico de visibilidad real — V2 frente a Canvas heredado (2026-10-09)
+
+**Hallazgo confirmado en escena y comprobado en Play Mode:** `Assets/Scenes/Prototype_Restaurant.unity` conserva `Canvas_BistroBuilder_EditMode` con `sortingOrder=80`, mientras el shell nuevo se monta en `MainHUD/Canvas` con `sortingOrder=0`. Las primeras pruebas de UI solo buscaban GameObjects y botones, por lo que permitían un PASS falso si la UI nueva estaba tapada por un Canvas antiguo. La primera build `EditorV2_Review_20261009` queda **SUPERADA Y NO ACEPTADA** para evaluación visual: el usuario confirmó que seguía viendo el editor antiguo.
+
+**Corrección de producción:** crear Canvas hijo con `overrideSorting=true` en ambas barras V2, `sortingOrder=210` (superior) y 211 (inferior), con `GraphicRaycaster` propio para conservar clics. Diálogo Apply/Discard en Canvas 220. Ocultar el selector de modo heredado mientras edición está activa (el botón nativo V2 permite salir). NO se desactivan el Canvas antiguo completo, sus servicios de colocación, catálogo, datos ni los controladores B0–B12; únicamente se corrige la capa de presentación.
+
+**Regresión añadida a `BistroBuilderEditorV2ChromeRuntimeSelfTest`:** exige barras V2 `activeInHierarchy`, orden real superior al canvas antiguo, receptores de clic, escala y rectángulos de tamaño no nulo, selector heredado oculto, modal por encima y navegación con el catálogo real. Resultado `EditorV2_UI_RuntimeSmoke_Report.txt`: **PASS**, órdenes 210/211 mayores que 80, anchuras superiores/inferiores de 1083/1033, acciones y botones verificados. Estos checks son de montaje y orden de render en Unity, no sustituyen la validación visual del jugador.
+
+**Nueva build diferenciada:** `Builds/Windows/EditorV2_VisibleFix_20261009/BistroBuilder_EditorV2_VISIBLE.exe`. Nueva carpeta y ZIP distinto para que el usuario no pueda abrir por error la versión anterior. Arranque a 1280x720 y 1920x1080. Resultado de compilación Windows y smoke del Player deben anotarse al finalizar; nunca declararlos superados por adelantado.
+
+**Contrato:** sigue pendiente el diseño gráfico completo de iconos y Halo de Huella sobre mallas reales. No se dará por final hasta prueba visible por el usuario a su gusto. No alterar maestra ni trabajar sobre archivos B12 ajenos.
+
+### Validación y entrega del hotfix visible (segunda build)
+- `EditorV2_UI_RuntimeSmoke_Report.txt` y `Logs/EditorV2_UI_Visibility_Gate02.log`: **PASS** Play Mode. Canvas V2 210/211 delante de Canvas viejo 80, `activeInHierarchy`, raycasters, escala y rectángulos renderizables válidos, selector viejo oculto, catálogo y modal operativos. Sin errores C# en la batería.
+- `EditorV2_VisibleFix_Build_Report.txt`: **Build Succeeded**, Windows 64 bits, Unity 6000.3.19f1, cero errores, 12 advertencias, 248325073 bytes declarados.
+- `PLAYER_STARTUP_VISIBLE.log`: arranque de prueba sin GPU: proceso activo tras 16 s, cero excepciones críticas en segmento observado. No equivale a render gráfico de juego.
+- Descargas: `C:\Users\mruperez\Downloads\BistroBuilder_EditorV2_VISIBLEFIX_20261009.zip` (99,3 MiB, 304 entradas leídas sin fallos). Incluye `BistroBuilder_EditorV2_VISIBLE.exe`, su carpeta de datos (273 entradas), `ARRANCAR_1280x720.cmd`, `ARRANCAR_1920x1080.cmd`.
+- **La build previa** `BistroBuilder_EditorV2_Review_20261009.zip` **NO debe emplearse para evaluar Editor V2**, porque no resolvía la prioridad de render. Extraer el ZIP nuevo y ejecutar uno de sus dos lanzadores, sin mezclar archivos de ambas carpetas.
+- Pendiente: aceptación visual en ejecución con GPU y ajustes que el usuario considere necesarios. No confundir el fix de visibilidad con tener terminados todos los iconos, Halo de Huella o todo el inspector definitivo.
 
 ---
 
@@ -6636,6 +8921,45 @@ Las selecciones visuales aprobadas se registran en `ActivityApprovedIcons.md`.
 Ese documento es la autoridad para saber qué variante exacta de cada familia está cerrada.
 
 Estado a 2026-09-23: **28 de 28 familias aprobadas**.
+
+---
+
+## SOURCE: Tools/BistroBuilder/ConstructionCinematics/README.md
+
+Category: SUPPORTING
+
+# Reproducir la revisión cinematográfica nativa
+
+Herramientas de revisión para Windows y Unity 6000.3.19f1. No modifican la autoridad de construcción ni crean recursos generados por IA. Ejecutar desde la raíz del worktree de Editor V2.
+
+1. Compilar con `Tools/BistroBuilder/RunUnityBatchSafe.ps1 -ExecuteMethod BistroBuilderConstructionEffectsBuild.Run -LogName ConstructionEffectsQuality20261019/build.log -TimeoutSeconds 1500`.
+2. Ejecutar `pwsh -NoProfile -File Tools/BistroBuilder/ConstructionCinematics/Run-NativeRegressions.ps1`. Conserva el padre hasta que cada ejecutable termine, exige resultado reciente y código de salida cero, y se detiene ante un fallo. Incluye recorrido funcional, regresión del taller, inspección a 1440p y controles de rendimiento a pantalla completa de A/T. En un equipo que limite la ventana a 1080p, usar -SkipResolution para ejecutar las otras pruebas; no equivale a validar 1440p.
+3. Ejecutar `pwsh -NoProfile -File Tools/BistroBuilder/ConstructionCinematics/Run-NativeCases.ps1 -Windowed`. Produce doce secuencias desde gestos canónicos reales y compara Baseline, Optimized y Ultra con las mismas poses. Sin `-Windowed` usa pantalla completa. Cada letra tiene una carpeta única y puntero `LATEST_<letra>.txt`; nunca mezclar ejecuciones interrumpidas.
+4. Ejecutar `python Tools/BistroBuilder/ConstructionCinematics/Collect-NativeEvidence.py <ruta-absoluta-del-repo>` y `python Tools/BistroBuilder/ConstructionCinematics/Analyze-NativeTimings.py Builds/Windows/EditorV2_ConstructionEffectsQuality_20261019/ReviewDelivery`. La recogida requiere Pillow y exige revisión 6 en E y admite las otras demostraciones de revisión 5 sólo tras comparar sus fuentes por hash; registra el ensamblado de origen y exige doce secuencias completas, resoluciones reales y resultados PASS. El análisis exige 12 × 3 × 120 muestras.
+5. Con los ejecutables y Unity cerrados, codificar cada carpeta `frames` de las seis ejecuciones válidas con `powershell.exe -NoProfile -File Tools/BistroBuilder/ConstructionCinematics/Encode-NativeFrames.ps1 -FramesRoot <carpeta-frames> -Output <ReviewDelivery/videos>`. Se usa Windows PowerShell 5 y WinRT MediaComposition. No codificar mientras se toman medidas de GPU.
+6. Crear el vídeo conjunto con `powershell.exe -NoProfile -File Tools/BistroBuilder/ConstructionCinematics/Compose-NativeMontage.ps1 -Videos <ReviewDelivery/videos>`. Crear la página con `python Tools/BistroBuilder/ConstructionCinematics/Generate-ReviewGallery.py <ReviewDelivery>`.
+
+Las secuencias por fotogramas se reproducen a 30 FPS y a media velocidad. No son una prueba de 30/60 FPS en tiempo real. Los CSV se recogen aparte, sin capturas ni codificación dentro del muestreo. CPU del presentador y GC propio tienen alcance limitado al método de renderizado; el GC global puede ser `NA`. Las capturas de 4K usan el renderizado nativo de Unity con factor 2; no son una medición de juego a 4K.
+
+La regresión del taller controla su propio estado del panel. No se lanza simultáneamente el arranque opcional `-bb-workshop-a-preview`, que lo reconstruye en el fotograma 150 y destruiría la referencia temporal de su comparación. Las miniaturas A siguen siendo las publicadas por producción; se verifica su comparación de píxeles.
+
+Hasta que el creador revise las animaciones reales, los doce casos permanecen **PENDIENTE DE REVISIÓN VISUAL**. No integrar en la rama principal por el resultado de estos scripts.
+
+---
+
+## SOURCE: Tools/EditorV2CatalogStyle/README.md
+
+Category: SUPPORTING
+
+
+
+---
+
+## SOURCE: Tools/EditorV2ReferencePreview/README.md
+
+Category: SUPPORTING
+
+
 
 ---
 

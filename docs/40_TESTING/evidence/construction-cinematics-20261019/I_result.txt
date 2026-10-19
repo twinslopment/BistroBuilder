@@ -1,0 +1,178 @@
+PASS
+CHECKS=176
+Canonical edit mode enabled
+Reusable engine and editable configuration initialized
+Clear canonical comparison footprint found
+E permits the full physical hinge in clear space
+E hinge stays before nearby geometry for axis 0
+E hinge stays before nearby geometry for axis 37
+E hinge stays before nearby geometry for axis 90
+E does not force a panel through a touching obstacle
+Configuration is idempotent; no duplicate pools or material roots
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Optimized/0/0
+Presenter retains target visibility while animating: Optimized/0/0
+Exact target state, material and transform at handoff: Optimized/0/0
+Interrupted sequence cleans up: Optimized/0/0
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Optimized/0/1
+Presenter retains target visibility while animating: Optimized/0/1
+Exact target state, material and transform at handoff: Optimized/0/1
+Interrupted sequence cleans up: Optimized/0/1
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Optimized/0/2
+Presenter retains target visibility while animating: Optimized/0/2
+Exact target state, material and transform at handoff: Optimized/0/2
+Interrupted sequence cleans up: Optimized/0/2
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Optimized/1/0
+Presenter retains target visibility while animating: Optimized/1/0
+Exact target state, material and transform at handoff: Optimized/1/0
+Interrupted sequence cleans up: Optimized/1/0
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Optimized/1/1
+Presenter retains target visibility while animating: Optimized/1/1
+Exact target state, material and transform at handoff: Optimized/1/1
+Interrupted sequence cleans up: Optimized/1/1
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Optimized/1/2
+Presenter retains target visibility while animating: Optimized/1/2
+Exact target state, material and transform at handoff: Optimized/1/2
+Interrupted sequence cleans up: Optimized/1/2
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Optimized/2/0
+Presenter retains target visibility while animating: Optimized/2/0
+Exact target state, material and transform at handoff: Optimized/2/0
+Interrupted sequence cleans up: Optimized/2/0
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Optimized/2/1
+Presenter retains target visibility while animating: Optimized/2/1
+Exact target state, material and transform at handoff: Optimized/2/1
+Interrupted sequence cleans up: Optimized/2/1
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Optimized/2/2
+Presenter retains target visibility while animating: Optimized/2/2
+Exact target state, material and transform at handoff: Optimized/2/2
+Interrupted sequence cleans up: Optimized/2/2
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Optimized/3/0
+Presenter retains target visibility while animating: Optimized/3/0
+Exact target state, material and transform at handoff: Optimized/3/0
+Interrupted sequence cleans up: Optimized/3/0
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Optimized/3/1
+Presenter retains target visibility while animating: Optimized/3/1
+Exact target state, material and transform at handoff: Optimized/3/1
+Interrupted sequence cleans up: Optimized/3/1
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Optimized/3/2
+Presenter retains target visibility while animating: Optimized/3/2
+Exact target state, material and transform at handoff: Optimized/3/2
+Interrupted sequence cleans up: Optimized/3/2
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Optimized/4/0
+Presenter retains target visibility while animating: Optimized/4/0
+Exact target state, material and transform at handoff: Optimized/4/0
+Interrupted sequence cleans up: Optimized/4/0
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Optimized/4/1
+Presenter retains target visibility while animating: Optimized/4/1
+Exact target state, material and transform at handoff: Optimized/4/1
+Interrupted sequence cleans up: Optimized/4/1
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Optimized/4/2
+Presenter retains target visibility while animating: Optimized/4/2
+Exact target state, material and transform at handoff: Optimized/4/2
+Interrupted sequence cleans up: Optimized/4/2
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Optimized/5/0
+Presenter retains target visibility while animating: Optimized/5/0
+Exact target state, material and transform at handoff: Optimized/5/0
+Interrupted sequence cleans up: Optimized/5/0
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Optimized/5/1
+Presenter retains target visibility while animating: Optimized/5/1
+Exact target state, material and transform at handoff: Optimized/5/1
+Interrupted sequence cleans up: Optimized/5/1
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Optimized/5/2
+Presenter retains target visibility while animating: Optimized/5/2
+Exact target state, material and transform at handoff: Optimized/5/2
+Interrupted sequence cleans up: Optimized/5/2
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Ultra/0/0
+Presenter retains target visibility while animating: Ultra/0/0
+Exact target state, material and transform at handoff: Ultra/0/0
+Interrupted sequence cleans up: Ultra/0/0
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Ultra/0/1
+Presenter retains target visibility while animating: Ultra/0/1
+Exact target state, material and transform at handoff: Ultra/0/1
+Interrupted sequence cleans up: Ultra/0/1
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Ultra/0/2
+Presenter retains target visibility while animating: Ultra/0/2
+Exact target state, material and transform at handoff: Ultra/0/2
+Interrupted sequence cleans up: Ultra/0/2
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Ultra/1/0
+Presenter retains target visibility while animating: Ultra/1/0
+Exact target state, material and transform at handoff: Ultra/1/0
+Interrupted sequence cleans up: Ultra/1/0
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Ultra/1/1
+Presenter retains target visibility while animating: Ultra/1/1
+Exact target state, material and transform at handoff: Ultra/1/1
+Interrupted sequence cleans up: Ultra/1/1
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Ultra/1/2
+Presenter retains target visibility while animating: Ultra/1/2
+Exact target state, material and transform at handoff: Ultra/1/2
+Interrupted sequence cleans up: Ultra/1/2
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Ultra/2/0
+Presenter retains target visibility while animating: Ultra/2/0
+Exact target state, material and transform at handoff: Ultra/2/0
+Interrupted sequence cleans up: Ultra/2/0
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Ultra/2/1
+Presenter retains target visibility while animating: Ultra/2/1
+Exact target state, material and transform at handoff: Ultra/2/1
+Interrupted sequence cleans up: Ultra/2/1
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Ultra/2/2
+Presenter retains target visibility while animating: Ultra/2/2
+Exact target state, material and transform at handoff: Ultra/2/2
+Interrupted sequence cleans up: Ultra/2/2
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Ultra/3/0
+Presenter retains target visibility while animating: Ultra/3/0
+Exact target state, material and transform at handoff: Ultra/3/0
+Interrupted sequence cleans up: Ultra/3/0
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Ultra/3/1
+Presenter retains target visibility while animating: Ultra/3/1
+Exact target state, material and transform at handoff: Ultra/3/1
+Interrupted sequence cleans up: Ultra/3/1
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Ultra/3/2
+Presenter retains target visibility while animating: Ultra/3/2
+Exact target state, material and transform at handoff: Ultra/3/2
+Interrupted sequence cleans up: Ultra/3/2
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Ultra/4/0
+Presenter retains target visibility while animating: Ultra/4/0
+Exact target state, material and transform at handoff: Ultra/4/0
+Interrupted sequence cleans up: Ultra/4/0
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Ultra/4/1
+Presenter retains target visibility while animating: Ultra/4/1
+Exact target state, material and transform at handoff: Ultra/4/1
+Interrupted sequence cleans up: Ultra/4/1
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Ultra/4/2
+Presenter retains target visibility while animating: Ultra/4/2
+Exact target state, material and transform at handoff: Ultra/4/2
+Interrupted sequence cleans up: Ultra/4/2
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Ultra/5/0
+Presenter retains target visibility while animating: Ultra/5/0
+Exact target state, material and transform at handoff: Ultra/5/0
+Interrupted sequence cleans up: Ultra/5/0
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Ultra/5/1
+Presenter retains target visibility while animating: Ultra/5/1
+Exact target state, material and transform at handoff: Ultra/5/1
+Interrupted sequence cleans up: Ultra/5/1
+Temporary surface inherits canonical texture, tiling, metallic and roughness: Ultra/5/2
+Presenter retains target visibility while animating: Ultra/5/2
+Exact target state, material and transform at handoff: Ultra/5/2
+Interrupted sequence cleans up: Ultra/5/2
+Thirty-six profile/size/orientation replays do not grow renderer pools
+Visual resources introduce no colliders or navigation authority
+Invalid dimensions rejected before writing mesh buffers
+Eighty immediate interruptions preserve original enabled and disabled targets
+Live canonical preview: I_muro
+Real construction commits before presentation: I_muro
+Canonical geometry has exact wall count: I_muro
+Canonical final renderer restored, all helpers removed: I_muro
+Canonical projection renderers available for matching baseline: I_muro
+Profiles and measurement clean up: I_muro
+Presentation creates no extra Finance transaction: I_muro
+Undo exact canonical construction: I_muro
+Undo leaves the original document unchanged: I_muro
+Live canonical preview: I_habitacion
+Real construction commits before presentation: I_habitacion
+Canonical geometry has exact wall count: I_habitacion
+Canonical final renderer restored, all helpers removed: I_habitacion
+Canonical projection renderers available for matching baseline: I_habitacion
+Profiles and measurement clean up: I_habitacion
+Presentation creates no extra Finance transaction: I_habitacion
+Undo exact canonical construction: I_habitacion
+Undo leaves the original document unchanged: I_habitacion
+No shader errors, exceptions or assertions
