@@ -1,0 +1,17 @@
+{
+  "utc": "2026-10-15T08:15:19.230070+00:00",
+  "checks": 528,
+  "display": "1920x1080 FullScreenWindow",
+  "gpu": "CAPTURE_COMPLETE",
+  "sources_sha256": {
+    "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderCatalogPreviewStage.cs": "fea14c4e6060f683f37b220494aad611f5bfeba02d96f32e057135b34e43ffc1",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderGalleryViva.cs": "1cefe8246aa27e9d3078cafdb03973c6640f6352f5179a0b54d92148219ceef2",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderEditorV2ItemDetailsView.cs": "40d36ee35548344286df0d405a816c1f3ddcdeb82f9340ad33da9fff4f5d40a6",
+    "Assets/Scripts/Presentation/UI/BistroBuilderEditChromeIcon.cs": "0293daa9e50a280ef8bed9ca5625a7365a78db0490d2300cae5e6bfd9e00d558",
+    "Assets/Scripts/Presentation/UI/BistroBuilderUiShell.EditModeChromeV2.cs": "1a7e035b886d64851f01abd3d3305bd07e450cdf9cb4b9f4ccafeda417359f94",
+    "Assets/Scripts/Presentation/UI/BistroBuilderGalleryVivaCapture.cs": "ee42215d479fa8d8cbd5222f2e29cdcb44f18b6b482b9ff42ef726677427b87c",
+    "Assets/Editor/BistroBuilder/EditMode/BistroBuilderGalleryVivaQa.cs": "567833ddebca6f9068b5bb98820b831d3199fcc298453dc737601af0aee3c821"
+  },
+  "player_assembly_sha256": "e049118ef3b08f46c7648a646bc9928b278bc9f651150525fa72823e91276090",
+  "previous_player_assembly_sha256": "a0543199e5d44cfc86d951fd3d737d354f7ac524ec9d5310ddb0613f65a6af13"
+}

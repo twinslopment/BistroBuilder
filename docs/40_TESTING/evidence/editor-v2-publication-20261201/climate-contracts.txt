@@ -1,0 +1,13 @@
+BB CLIMATE V1 — AUTOTEST
+Correctos: 10  Fallos: 0
+
+[OK] Settings estándar válidos.
+[OK] Generación determinista.
+[OK] Lluvia y nieve son excluyentes.
+[OK] Interior siempre confortable.
+[OK] Exterior descubierto recibe precipitación.
+[OK] Cobertura neutraliza precipitación directa.
+[OK] Pérgola y parasol comparten regla de cobertura.
+[OK] Previsión usa el horizonte configurado.
+[OK] Previsión determinista.
+[OK] climate.runtime válido.

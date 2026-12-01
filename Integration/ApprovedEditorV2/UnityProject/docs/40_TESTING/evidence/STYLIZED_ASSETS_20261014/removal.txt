@@ -1,0 +1,1 @@
+PASS: permanently deleted prototypes=3; scene instances removed=12; dependent assets cleaned=5

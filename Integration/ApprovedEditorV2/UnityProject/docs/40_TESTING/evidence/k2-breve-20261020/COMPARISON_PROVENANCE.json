@@ -1,0 +1,830 @@
+{
+  "old_assembly": "80BF3909BC38B6F040CECDFF6B28FCAD1CB6CEF0A609A71AE5D53311ECCE9EF1",
+  "new_assembly": "B407AF17A8A0592DAB3D3DE25C20335159E47D2511ED2755C7C70DBDC18EC2A7",
+  "frame_sources": [
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0000.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0012.jpg",
+      "sha256": "6e372fe6ea245485fe782a4dc70496a45688164cdbd971a432e68aee991837fe"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0001.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0013.jpg",
+      "sha256": "b09c7c3ba6fcc1766187586a71b6ec6699b4ccb52626644bbc08897815cfe6e2"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0002.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0014.jpg",
+      "sha256": "5c84bab6cf2178282bb827f0d1a1e432fde313eadb178af6b65e04b1009a868f"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0003.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0015.jpg",
+      "sha256": "5ba9ecff68944e20ca5e722fc3b054a9b3b88ba5fe6ceb65be3b7b75d3555cbb"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0004.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0016.jpg",
+      "sha256": "5594ee0394fcdf981e4350d41607cfbec7b88ddd20bc25c8a29f6ce0bcec2dfc"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0005.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0017.jpg",
+      "sha256": "cd77137ed4546b7743477eea9e072d45bc0ae3e894ea396eb9592127941ab647"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0006.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0018.jpg",
+      "sha256": "217e3848d84cba7032b5e03068592a2c71884db37c7f3519671d62bbc7c846f8"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0007.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0019.jpg",
+      "sha256": "bb43ce5dbcb24b065f8dc1d253f155cf4ffb610de0e0834621c26ee3896731a0"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0008.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0020.jpg",
+      "sha256": "16e1c7014df879fd9d764da419228541ab2758ea8857a65bc504965e398b4571"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0009.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0021.jpg",
+      "sha256": "939667019c8691620b8c1fff2953eaf0410b44965897dee7299048197e4d252b"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0010.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0022.jpg",
+      "sha256": "59fb6d1a5c2a00b0b5cbc60175490f70c7142a13a3ba307b6885a5e2bc183dc9"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0011.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0023.jpg",
+      "sha256": "738e9de83390531bc4820b9051fb97103cc188b931ecc060d4b1988bd79b207a"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0012.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0024.jpg",
+      "sha256": "59e844e18aadb7427c0ea47c879a7cdf94f2f3d02a26b361e177dcb03240602d"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0013.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0025.jpg",
+      "sha256": "7dcf177b601ece84355d33256b04fd9a8838800293d38f03d23678dd09a4736e"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0014.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0026.jpg",
+      "sha256": "54ffdc5a3609764259f902bce5978f82a91704c16efe3da979a1416238befd47"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0015.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0027.jpg",
+      "sha256": "636a4da4a761c4460c732ba8f30956daa36a8d3d03a4899f9aba47053e06120e"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0016.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0028.jpg",
+      "sha256": "42fe1388b583d1b3bbfbeb2530cf24547fe21858eeda701f80d5f246b0a5fe3f"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0017.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0029.jpg",
+      "sha256": "3150e6dc3035081a9106a573c81b34c19c0c3030d35d609fb86c0cfe1f3922a1"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0018.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0030.jpg",
+      "sha256": "bbd26ffa7f2c57f0c29d96708dc126f6ee08c7ae88b83ea4e15d261564cb3eff"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0019.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0031.jpg",
+      "sha256": "8c6e50d633a20ca0e172047596bebd8d86072731c8ab51fea77763c0a43ebca3"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0020.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0032.jpg",
+      "sha256": "2324ae719cb17e029d1c2805891dfe19d8efd0613f86140c9396f8dbebe1d2d5"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0021.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0033.jpg",
+      "sha256": "f7115e38cb4ed14a197e094e3e012d9f77184ad789e9d2961259cc547fd76dde"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0022.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0034.jpg",
+      "sha256": "76967add17f4459e4b598bd8007be50813a4987a11195421dee19bbc973681a0"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0023.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0035.jpg",
+      "sha256": "ddecd7efadd40ef7eb89f313e777de36e5f8688227f57f34650a33cf4cf33b18"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0024.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0036.jpg",
+      "sha256": "463b75e5d0b5dfc4effae1f5143d108f581dc0c971970a6304afe459abde736f"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0025.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0037.jpg",
+      "sha256": "6ceb9e7578b2166126a57fff2a5a2d181dd38db107a4294b7a041b2ec91052c1"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0026.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0038.jpg",
+      "sha256": "9f4fe0ed8ed1652cc3abf2624287b4943ccfe1cb24fb7cb4055f5bafffcc7534"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0027.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0039.jpg",
+      "sha256": "cda4bf470ce028b85346e1099128b4b28e954f9e4a863cc9e0457311757c5af6"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0028.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0040.jpg",
+      "sha256": "302384ee91be3ae3e0366b48d321693f26da6055a3173f6391c4f0ec5f0697f9"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0029.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0041.jpg",
+      "sha256": "ec5a126d6e7682aa105b5223c831abc03c274e542a8c92068c303424e52d270a"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0030.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0042.jpg",
+      "sha256": "183f93a1c7a9fd0a6930f8082a00165253da71a12e2f7b461454d4f4de895272"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0031.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0043.jpg",
+      "sha256": "b2f40ebb898511463397ca64bdf1e2f9916eed9d9b6ad340db347092959d8405"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0032.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0044.jpg",
+      "sha256": "422074af783629ebc3e523917c0f8aac573bab4325f349834b723f6af41b5374"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0033.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0045.jpg",
+      "sha256": "10309f871ad9b42446895159f30872b53b161cca0143758eeea301f72629bc01"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0034.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0046.jpg",
+      "sha256": "cb2b5e8fa444ca2d533d16771f039698c6b89109607d8bd0efc3cc879ee9b6e0"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0035.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0047.jpg",
+      "sha256": "3a233d1184db6acd770da00e5be7a469c5c157f14de014cb410712813c73bf24"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0036.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0048.jpg",
+      "sha256": "0d4cae1e8d7e26a5fe179ff8e3f10b5757bb398b58dc160d10bc1bda2b102b45"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0037.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0049.jpg",
+      "sha256": "25fefbe9ca1a8da3cabe2015d4b9962c12a8bd39450dffff41640760c589b960"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0038.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0050.jpg",
+      "sha256": "1f3394fc8fec0f3568ec420bc53375ca20684245b523c552fd193aa88491db63"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0039.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0051.jpg",
+      "sha256": "c0369c2df6fd1dea9c3c84a2f09fda1afb42356d41eb65af58cdbd942ee33e08"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0040.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0052.jpg",
+      "sha256": "f99dfe232c92747c0344220a7effb0cc2f9bba4718181297fa370c8b8d630e83"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_anterior\\0041.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_muro\\0053.jpg",
+      "sha256": "4c33e9dd931b710a710bfd94c72db5438531b795aeea21d3c38005c32d9f116d"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_actual\\0000.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_muro\\0003.jpg",
+      "sha256": "5ee082d8811d122c3c6ee68d8bd4df29055a005af2dfdd2e6189cbec8a5c4abe"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_actual\\0001.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_muro\\0004.jpg",
+      "sha256": "5a7529b5f0a7ef99e1e1d1a7f49836e6efe513f5c2d93bc00dca8e3cbd1cfb82"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_actual\\0002.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_muro\\0005.jpg",
+      "sha256": "397c80acdbba3e675c645689232a42fab857e5cc82745d49230f4724c1dbcc95"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_actual\\0003.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_muro\\0006.jpg",
+      "sha256": "26aadb7695b883cc4eeeed7adb6e2edc093ba8041ae9cc4cb2d7adebeccfa8f4"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_actual\\0004.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_muro\\0007.jpg",
+      "sha256": "226ed86d594179e297d07a656d3a701529740262ea7913c421aba8386f504c10"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_actual\\0005.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_muro\\0008.jpg",
+      "sha256": "5a5ea338b02a97a5ccb969756a0bae7824107f48a723f440258968e8d88e212c"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_actual\\0006.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_muro\\0009.jpg",
+      "sha256": "a850f6b334b283125b23ce193950568049d196fb2760ed3b4f43c999f6a8dc58"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_actual\\0007.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_muro\\0010.jpg",
+      "sha256": "c4be00c13b6801af293dfd1e03697c419e09ead5c163890b31fa52a0b8e56e99"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_actual\\0008.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_muro\\0011.jpg",
+      "sha256": "e25fcbd977833cd5603c18312812d240d3c61824871b7d48bc9ef165d58569e6"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_actual\\0009.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_muro\\0012.jpg",
+      "sha256": "04f7b6c24f4f4a05f2666a852858ea02a1f9c31ddad185bfd79b26acbccf5918"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_actual\\0010.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_muro\\0013.jpg",
+      "sha256": "b06a223f731689d329411754f8d3b85f8e322836cf1c861a4224b61b3770754f"
+    },
+    {
+      "file": "ComparisonFrames\\K_muro_actual\\0011.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_muro\\0014.jpg",
+      "sha256": "a4eaf6b1a5b3b8a291de6f5ceed59523c167252e61509b6c79b0ea2fc8f21e67"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0000.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0012.jpg",
+      "sha256": "cea02a8d8b9a9ad28d4b40bedb83357ea3322d1761ea0f8109bfe5292f640506"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0001.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0013.jpg",
+      "sha256": "a7aa9b45bcfcbd774a70267d1e875deb61db26cbb9999a9b324add65396fdec5"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0002.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0014.jpg",
+      "sha256": "bc7c41b12b7bafc87210f8f9caae12c89fbb5f13dcebd42be10948c688ede832"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0003.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0015.jpg",
+      "sha256": "2ba3cfdf21f1d1c67b709d9e31448de05461f5a2657fe40349a192c9395607ce"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0004.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0016.jpg",
+      "sha256": "f1b928ec6e1854ce48f10553207f659f4a47ec678b42cd9b744f9bc421bbd9a6"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0005.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0017.jpg",
+      "sha256": "77fdb2c52bed24233796be50c1bbae276c229766a49bd57b0ee89f973da481fe"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0006.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0018.jpg",
+      "sha256": "22c24492c05b5645696217abd9f282b11184926446a8d5320c5cb033d0ddfc8a"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0007.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0019.jpg",
+      "sha256": "ed20662c93dbbdbd4160d1dbac99de5976b51363cde15d2126954ceeac68d020"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0008.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0020.jpg",
+      "sha256": "4eb198e4f5fc7723f8b87879dc328f3a344f082379fa1081d23e7df3141009d6"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0009.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0021.jpg",
+      "sha256": "e1ba57ccf7df8e818eeee7ff471735cc0aa761d991cc96aee52c527e08576208"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0010.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0022.jpg",
+      "sha256": "48ed66dda86db2debc30657b45cd762d641932d416ad9fbf4d28166eff91064e"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0011.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0023.jpg",
+      "sha256": "a289cd36e3b3569a614c13ada4837509377f2c95fdfca4eb358579beb2763b47"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0012.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0024.jpg",
+      "sha256": "5e78a3b3ef7ed54dbce5b37bc113474126b1023ac8fac1d630c5a598d6684572"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0013.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0025.jpg",
+      "sha256": "b2cae40dca9bbff0af7e208da56279a8f0a0fff5e67c99d5a4e060d8c4cd45a7"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0014.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0026.jpg",
+      "sha256": "35990cb1f695a353b1a8059627a5b07ca1c41a2f484e1ef6286004c3e6cabcda"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0015.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0027.jpg",
+      "sha256": "ec4858581dd0f50c6c8391c0304a373f62707332c269bd2137dfabd78299e6e3"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0016.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0028.jpg",
+      "sha256": "24e7afca3fb6957b2ccba53b9b5733ad740fa930ca896ffb3fa693b06f14bfd8"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0017.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0029.jpg",
+      "sha256": "e9f6330e564ef2dca7171f789ef6466650906e20cbe4da6f9071573572fac5f3"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0018.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0030.jpg",
+      "sha256": "121934233ec94f31b3292690d25107b854d69a63c8795bf4f13ae0d704cd9d72"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0019.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0031.jpg",
+      "sha256": "79f13fcd15d715b168b1a7de8c379ff9dae0ce434c103a739d930e084b6998c5"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0020.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0032.jpg",
+      "sha256": "28bdecd44799befe9d8fe9c930a16c425a171788fba9ec23e038920e9922876c"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0021.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0033.jpg",
+      "sha256": "66932945dd8d54f3b4eb830f9b10020dd6040f4de358f0b4e26c6b605e12155f"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0022.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0034.jpg",
+      "sha256": "86ece126c2da4b45bf5c9bbe8b903dcfd565b523ea4ebd6cd598807a6bf82441"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0023.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0035.jpg",
+      "sha256": "7ff31b691df8d6277db9156af0649d9fc829bb0ade80812984c0a4533ea423d2"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0024.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0036.jpg",
+      "sha256": "05dda1539f98643d732c9542696076d0c021c9ac197be7bfd267295484b89271"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0025.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0037.jpg",
+      "sha256": "e214d5c04378967920d4ba012ff3dc66aa7816e6580969a7d5b2ac483f377ae6"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0026.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0038.jpg",
+      "sha256": "674171742572677ecb2325908fd7a848121e7a05db2c51859fbc1ef09fafcf0a"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0027.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0039.jpg",
+      "sha256": "b005ae364bd70f89574a83d6bee17fecc39db26127c21dce17002d77fa83adaa"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0028.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0040.jpg",
+      "sha256": "1f3033bb5da19dbee710ce615c8f676528d95d2031722622a2b53e8c67910ed7"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0029.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0041.jpg",
+      "sha256": "26dd7d85ed0a72ca935f1507ad0d54806298622fa6516c94b8c86d558207d5c8"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0030.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0042.jpg",
+      "sha256": "76b6385c8e5dc44392f792d7100ee820d39000fae8ada4f1ff2e686926b485a5"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0031.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0043.jpg",
+      "sha256": "571fb1191d8fa25fb933595769913b993327046314d1255f8f2b57de84c1253a"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0032.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0044.jpg",
+      "sha256": "202b89897a1fe18a0b0681c0cacc7e032ada1ca34f8630663c3c56f98496990f"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0033.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0045.jpg",
+      "sha256": "846a3f09ff420406bcbc154639cd6e24b13189a62496192fc68fa0720992aae2"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0034.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0046.jpg",
+      "sha256": "6551250a0d440c4651852d8e900c6c13bcf8707ca3b7121489da45753eb1816f"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0035.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0047.jpg",
+      "sha256": "53d523032718699095e1878c68627cd135bbba54a796b5043553e98e016bef82"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0036.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0048.jpg",
+      "sha256": "906d721977af3db89b64f9e2cccfa1fc0e4f70f347aa56ce19a930f4bd2bbf66"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0037.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0049.jpg",
+      "sha256": "7c5b536011083541782c8fb9c6d587613f59505735c33b75f9e295a6b90b4161"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0038.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0050.jpg",
+      "sha256": "012f1e11e522e5361ba192c3a9333f0f94e07c45f698df5be88af4f2044426d7"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0039.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0051.jpg",
+      "sha256": "9a5a4c0d7a57619c240e7d8480720fd7833bea81df940c3ce9798f5756d4e676"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0040.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0052.jpg",
+      "sha256": "a808fb8259cf99ec8bd97ade1c261e920ad31dddc26019da5ca8fa4d70316101"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0041.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0053.jpg",
+      "sha256": "f405531cfb30729183d4d033e86b1c39ae84b60faa6a6b7d38cc8d07956745d4"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0042.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0054.jpg",
+      "sha256": "39f6ca7619df15b1fbafbd182c0beba43ca2ee059b6069aa862ee9a974b956aa"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0043.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0055.jpg",
+      "sha256": "66d973bec248b61f5893125cbdfd95cbca9c5b02dec815d65acb37460f2c361c"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_anterior\\0044.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Laminar_20261020\\CinematicReview\\20261020-072848_K\\frames\\K_habitacion\\0056.jpg",
+      "sha256": "9f8f01c0ff26ab9d20fa80c4b0affcf77a2ee38833e5cdd4d66ae172366abdf0"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0000.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0003.jpg",
+      "sha256": "d53e2a7d2394b87da0adeaec8d00d4a6242310690bdf1435a6b6cd9655b270f7"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0001.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0004.jpg",
+      "sha256": "8dd6cc3eb73e0e854a9f285d2904179c8f65f0fc5a8a574f434099b7c76c30b5"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0002.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0005.jpg",
+      "sha256": "ca49562793d6dd68e14177c472b448ead7e3bdc6f4d2d3ee4dbcdbfe7edc386d"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0003.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0006.jpg",
+      "sha256": "ff11cf9b27aaf5b84c2ccfb52fca93b9f965c75f43c34d6de73520db5505f0f1"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0004.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0007.jpg",
+      "sha256": "13a9c6dbfcf786eafa04df4b2e4963aab131b64cb2e97e563d80bd57c60171dc"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0005.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0008.jpg",
+      "sha256": "785ce325814a66cdfb6fb8307765692f3abc3626621a10afe929b78f1e2c8aac"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0006.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0009.jpg",
+      "sha256": "1e4dea6b7398261c5e2a825cbe1d13c263c38e10b55c983a7f3093607436b75b"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0007.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0010.jpg",
+      "sha256": "769b43393e20d4364db1c5da63d6df87a529075bc4b1fd6cbd9ecd0332112cdb"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0008.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0011.jpg",
+      "sha256": "bfefe92d184172c101410d356d6bef404b5cabf2383807f2766a5312ea505ff5"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0009.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0012.jpg",
+      "sha256": "3442176786680f7f62b36b7e218b91b1ee9feefe4f73cd82501b1a07495c065a"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0010.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0013.jpg",
+      "sha256": "02530235adff80264c32417352af4fcc8c4ca0f9831bd7543ce6e2dfd9937f0e"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0011.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0014.jpg",
+      "sha256": "b942bb447389292c603914189e4dc36516f7891c682543e674bce2aa8b45d246"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0012.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0015.jpg",
+      "sha256": "a2e3a60c0739fb010dfee4b7da620b60c4ef36ad7cfd605539e7119551fb1576"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0013.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0016.jpg",
+      "sha256": "7cb636fe1606131d81007834051f8a57ed5be4ef333f697b07678259313bf1bf"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0014.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0017.jpg",
+      "sha256": "b40fc221a0d8f08199fe6a8f4bfba6148cd58704c455b8a3da83d073ac46c728"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0015.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0018.jpg",
+      "sha256": "f81b57b1a15df31d4239d0ea5857ac0b1977b2fe4759b02474ce9a2a7a050e0b"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0016.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0019.jpg",
+      "sha256": "5c0e46cd7ef3160650919d65f89a862477f22b132836f8a9f524de6776146f62"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0017.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0020.jpg",
+      "sha256": "0f884bd818c40b7a0fc041593ebd42a64d227b5e8f9df8727c7b2236b7d05a21"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0018.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0021.jpg",
+      "sha256": "011be41912d3c01e8d7e5453d381c8663ca24a31821833eea345cc16c3689b9d"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0019.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0022.jpg",
+      "sha256": "1f4575cf1763ccc705b8d778216633eabc6127e4659f21c74d65532d1b7ba9b2"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0020.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0023.jpg",
+      "sha256": "9a99d76b56c95625b339001a04c6602a7aafd959424f7b0066dd57b636805027"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0021.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0024.jpg",
+      "sha256": "fda1c8f55b993c035d557cb0e004d865267c4675821430f9363af8d2e763772d"
+    },
+    {
+      "file": "ComparisonFrames\\K_habitacion_actual\\0022.jpg",
+      "source": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K\\frames\\K_habitacion\\0025.jpg",
+      "sha256": "3fd4235f982a91530708574b4cdaaf2bede06b8a888ee2536f2bf34023767b87"
+    }
+  ],
+  "geometry": {
+    "K_muro": {
+      "anterior": [
+        {
+          "wallId": {
+            "value": "791a48b91059491d8256ed06dea09cc0"
+          },
+          "buildPlaneId": "default",
+          "axisStart": {
+            "x": 8.5,
+            "y": 4.0
+          },
+          "axisEnd": {
+            "x": 4.000002861022949,
+            "y": 4.0
+          },
+          "baseElevation": 0.0,
+          "height": 2.5,
+          "thickness": 0.11999999731779099,
+          "wallDefinitionId": "wall.default",
+          "sideAFinishId": "",
+          "sideBFinishId": ""
+        }
+      ],
+      "actual": [
+        {
+          "wallId": {
+            "value": "11ced49c88b7484ba61e93dc2be9e6cc"
+          },
+          "buildPlaneId": "default",
+          "axisStart": {
+            "x": 8.5,
+            "y": 4.0
+          },
+          "axisEnd": {
+            "x": 4.000002861022949,
+            "y": 4.0
+          },
+          "baseElevation": 0.0,
+          "height": 2.5,
+          "thickness": 0.11999999731779099,
+          "wallDefinitionId": "wall.default",
+          "sideAFinishId": "",
+          "sideBFinishId": ""
+        }
+      ]
+    },
+    "K_habitacion": {
+      "anterior": [
+        {
+          "wallId": {
+            "value": "19efeed109e34c548787dfb74d6b4992"
+          },
+          "buildPlaneId": "default",
+          "axisStart": {
+            "x": 4.0,
+            "y": 4.0
+          },
+          "axisEnd": {
+            "x": 8.25,
+            "y": 4.0
+          },
+          "baseElevation": 0.0,
+          "height": 2.5,
+          "thickness": 0.11999999731779099,
+          "wallDefinitionId": "wall.default",
+          "sideAFinishId": "",
+          "sideBFinishId": ""
+        },
+        {
+          "wallId": {
+            "value": "1b70896dfa914732a707d93bf6a3e52e"
+          },
+          "buildPlaneId": "default",
+          "axisStart": {
+            "x": 8.25,
+            "y": 4.0
+          },
+          "axisEnd": {
+            "x": 8.25,
+            "y": 7.5
+          },
+          "baseElevation": 0.0,
+          "height": 2.5,
+          "thickness": 0.11999999731779099,
+          "wallDefinitionId": "wall.default",
+          "sideAFinishId": "",
+          "sideBFinishId": ""
+        },
+        {
+          "wallId": {
+            "value": "591b04fa13b94426bb60db42951f4ed0"
+          },
+          "buildPlaneId": "default",
+          "axisStart": {
+            "x": 8.25,
+            "y": 7.5
+          },
+          "axisEnd": {
+            "x": 4.0,
+            "y": 7.5
+          },
+          "baseElevation": 0.0,
+          "height": 2.5,
+          "thickness": 0.11999999731779099,
+          "wallDefinitionId": "wall.default",
+          "sideAFinishId": "",
+          "sideBFinishId": ""
+        },
+        {
+          "wallId": {
+            "value": "72c2d07b8c4f4a7293fde42e182fc924"
+          },
+          "buildPlaneId": "default",
+          "axisStart": {
+            "x": 4.0,
+            "y": 7.5
+          },
+          "axisEnd": {
+            "x": 4.0,
+            "y": 4.0
+          },
+          "baseElevation": 0.0,
+          "height": 2.5,
+          "thickness": 0.11999999731779099,
+          "wallDefinitionId": "wall.default",
+          "sideAFinishId": "",
+          "sideBFinishId": ""
+        }
+      ],
+      "actual": [
+        {
+          "wallId": {
+            "value": "a0e0c702f24d4346a9af4bf9fdc88dc3"
+          },
+          "buildPlaneId": "default",
+          "axisStart": {
+            "x": 4.0,
+            "y": 4.0
+          },
+          "axisEnd": {
+            "x": 8.25,
+            "y": 4.0
+          },
+          "baseElevation": 0.0,
+          "height": 2.5,
+          "thickness": 0.11999999731779099,
+          "wallDefinitionId": "wall.default",
+          "sideAFinishId": "",
+          "sideBFinishId": ""
+        },
+        {
+          "wallId": {
+            "value": "edc68e0947b94a259b3de5fc517b9b23"
+          },
+          "buildPlaneId": "default",
+          "axisStart": {
+            "x": 8.25,
+            "y": 4.0
+          },
+          "axisEnd": {
+            "x": 8.25,
+            "y": 7.5
+          },
+          "baseElevation": 0.0,
+          "height": 2.5,
+          "thickness": 0.11999999731779099,
+          "wallDefinitionId": "wall.default",
+          "sideAFinishId": "",
+          "sideBFinishId": ""
+        },
+        {
+          "wallId": {
+            "value": "7ceea0f58ff548fe8556b61237e17404"
+          },
+          "buildPlaneId": "default",
+          "axisStart": {
+            "x": 8.25,
+            "y": 7.5
+          },
+          "axisEnd": {
+            "x": 4.0,
+            "y": 7.5
+          },
+          "baseElevation": 0.0,
+          "height": 2.5,
+          "thickness": 0.11999999731779099,
+          "wallDefinitionId": "wall.default",
+          "sideAFinishId": "",
+          "sideBFinishId": ""
+        },
+        {
+          "wallId": {
+            "value": "e4937b724b274b718141e0ba980776d1"
+          },
+          "buildPlaneId": "default",
+          "axisStart": {
+            "x": 4.0,
+            "y": 7.5
+          },
+          "axisEnd": {
+            "x": 4.0,
+            "y": 4.0
+          },
+          "baseElevation": 0.0,
+          "height": 2.5,
+          "thickness": 0.11999999731779099,
+          "wallDefinitionId": "wall.default",
+          "sideAFinishId": "",
+          "sideBFinishId": ""
+        }
+      ]
+    }
+  }
+}

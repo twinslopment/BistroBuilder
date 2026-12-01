@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-3242288596187823512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9295bc6fca0140039becbd7d9c4530f8, type: 3}
+  m_Name: "Receta de Tabla de embutidos ib\xE9ricos"
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderRecipeDefinition
+  recipeId: recipe_tabla_embutidos_ibericos
+  dish: {fileID: 11400000}
+  yieldPortions: 1
+  wasteBasisPoints: 0
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: a8b90ff8906dea04da4c09ce5307c65d, type: 2}
+    amount: 43.75
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: d64d72b514db646439a0f218997328e3, type: 2}
+    amount: 43.75
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: dbbba4c8dbf47d447bdffda6fec63b7d, type: 2}
+    amount: 43.75
+    unit: 0
+  notes: "Selecci\xF3n de jam\xF3n, chorizo y salchich\xF3n ib\xE9ricos cortados
+    en cocina."
+  sourceUrl: 
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af4b9d22e7c54d8674c13d02b2f31f0e, type: 3}
+  m_Name: tabla_embutidos_ibericos
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderDishDefinition
+  definitionVersion: 1
+  dishId: tabla_embutidos_ibericos
+  displayName: "Tabla de embutidos ib\xE9ricos"
+  description: "Selecci\xF3n de jam\xF3n, chorizo y salchich\xF3n ib\xE9ricos cortados
+    en cocina."
+  category: 0
+  categoryId: category_starter
+  additionalCategoryIds: []
+  course: 2
+  defaultAvailability: 6
+  allowedServiceModes: 3
+  requiredStation: 1
+  basePreparationSeconds: 240
+  complexity: 1
+  recipeId: recipe_tabla_embutidos_ibericos
+  basePriceCents: 1650
+  shareable: 0
+  minimumConsumers: 1
+  maximumConsumers: 1

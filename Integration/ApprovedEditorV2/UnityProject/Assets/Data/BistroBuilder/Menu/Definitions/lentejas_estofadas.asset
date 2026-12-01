@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af4b9d22e7c54d8674c13d02b2f31f0e, type: 3}
+  m_Name: lentejas_estofadas
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderDishDefinition
+  definitionVersion: 1
+  dishId: lentejas_estofadas
+  displayName: Lentejas estofadas
+  description: Lentejas guisadas con zanahoria, cebolla, patata y chorizo.
+  category: 1
+  categoryId: category_main_course
+  additionalCategoryIds: []
+  course: 3
+  defaultAvailability: 6
+  allowedServiceModes: 1
+  requiredStation: 2
+  basePreparationSeconds: 720
+  complexity: 4
+  recipeId: recipe_lentejas_estofadas
+  basePriceCents: 1150
+  shareable: 0
+  minimumConsumers: 1
+  maximumConsumers: 1
+--- !u!114 &4602306234031175475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9295bc6fca0140039becbd7d9c4530f8, type: 3}
+  m_Name: Receta de Lentejas estofadas
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderRecipeDefinition
+  recipeId: recipe_lentejas_estofadas
+  dish: {fileID: 11400000}
+  yieldPortions: 1
+  wasteBasisPoints: 0
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: 27fced5bf5a6eac44812251f5e8a0bf4, type: 2}
+    amount: 100
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: 11babfefe74183f44b9c1e28538d78cd, type: 2}
+    amount: 50
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: fb055fe37487bec45a83615d0f9e8cbb, type: 2}
+    amount: 50
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: 762af75bf0c200248bd8848a134e7785, type: 2}
+    amount: 50
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: f2305659dcb5923498420ac52db6e627, type: 2}
+    amount: 43.75
+    unit: 0
+  notes: Lentejas guisadas con zanahoria, cebolla, patata y chorizo.
+  sourceUrl: https://www.hogarmania.com/cocina/recetas/legumbres/lentejas-estofadas.html

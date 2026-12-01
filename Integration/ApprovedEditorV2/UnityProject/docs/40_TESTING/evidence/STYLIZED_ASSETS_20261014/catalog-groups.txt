@@ -1,0 +1,13 @@
+SAVIC PUBLISHED GENERIC CATEGORY AUDIT
+bb_barcounter_a790cc592bd44915a934db197178564d|type=BarCounter|domain=ServiceEquipment|subcategory=bar|changed=False
+bb_decoration_a449367f6d1541bab6e59493c357d586|type=Decoration|domain=Decoration|subcategory=|changed=False
+bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e|type=BarStool|domain=Seating|subcategory=|changed=False
+bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7|type=KitchenEquipment|domain=KitchenEquipment|subcategory=|changed=False
+bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab|type=FloorLamp|domain=Lighting|subcategory=|changed=False
+bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad|type=StorageFurniture|domain=Furniture|subcategory=storage|changed=False
+bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9|type=KitchenEquipment|domain=KitchenEquipment|subcategory=|changed=False
+bb_barstool_bab4d97bded34d2f9e716a4cee34f24b|type=BarStool|domain=Seating|subcategory=|changed=False
+bb_barstool_631e22da6e70449ca5655ab45e72a5ee|type=BarStool|domain=Seating|subcategory=|changed=False
+bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db|type=KitchenEquipment|domain=KitchenEquipment|subcategory=|changed=False
+REPAIRS=0
+PASS

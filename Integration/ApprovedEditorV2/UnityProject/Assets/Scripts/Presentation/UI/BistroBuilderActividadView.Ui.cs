@@ -1,0 +1,201 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public sealed partial class BistroBuilderActividadView
+{
+    private static readonly CultureInfo Spanish = CultureInfo.GetCultureInfo("es-ES");
+    private static readonly Color Cream = new Color32(248, 239, 224, 255);
+    private static readonly Color Paper = new Color32(239, 225, 203, 255);
+    private static readonly Color Ink = new Color32(40, 34, 28, 255);
+    private static readonly Color Ivory = new Color32(250, 239, 216, 255);
+    private static readonly Color Brass = new Color32(222, 183, 117, 255);
+    private static readonly Color Edge = new Color32(125, 108, 83, 255);
+    private static readonly Color Stone = new Color32(99, 93, 85, 255);
+    private static readonly Color Coal = new Color32(54, 49, 42, 255);
+    private static readonly Color GoldTop = new Color32(255, 233, 185, 255);
+    private static readonly Color GoldBottom = new Color32(229, 178, 96, 255);
+    private static readonly Color Green = new Color32(85, 119, 41, 255);
+    private static readonly Color GoldInk = new Color32(139, 87, 37, 255);
+
+    private enum ButtonStyle { Dark, Gold, Selected, Rail, Paper, SelectedPaper, Danger }
+
+    private RectTransform Button(RectTransform parent, string name, string text, float x, float y,
+        float w, float h, Action click, ButtonStyle style = ButtonStyle.Dark, bool enabled = true, float textSize = 18)
+    {
+        Color top = Stone, bottom = Coal, rim = Edge, ink = Ivory;
+        float radius = 9;
+        switch (style)
+        {
+            case ButtonStyle.Gold: top = GoldTop; bottom = GoldBottom; rim = GoldTop; ink = Ink; break;
+            case ButtonStyle.Selected: top = new Color32(124, 92, 48, 255); bottom = new Color32(88, 62, 32, 255); rim = Brass; break;
+            case ButtonStyle.Rail: top = bottom = new Color(0,0,0,0); rim = Color.clear; break;
+            case ButtonStyle.SelectedPaper: top = new Color32(244,220,181,255); bottom=Paper; ink=Ink; rim=Brass; radius=6; break;
+            case ButtonStyle.Paper: top = Cream; bottom = Paper; ink = Ink; rim = new Color32(192, 163, 120, 255); radius = 6; break;
+            case ButtonStyle.Danger: top = new Color32(251, 228, 216, 255); bottom = new Color32(231, 199, 181, 255); ink = new Color32(110, 49, 34, 255); radius = 6; break;
+        }
+        var rect = Box(parent, name, x, y, w, h, radius, top, bottom, rim);
+        if(style==ButtonStyle.SelectedPaper)Box(rect,"Selección",0,2,3,h-4,0,Brass,GoldInk);
+        var graphic = rect.GetComponent<BistroBuilderPersonalSurface>();
+        graphic.raycastTarget = true;
+        var button = rect.gameObject.AddComponent<Button>();
+        button.targetGraphic = graphic;
+        rect.gameObject.AddComponent<BistroBuilderOptionsFocusOutline>();
+        button.interactable = enabled;
+        var colors = button.colors;
+        colors.highlightedColor = new Color(1, .95f, .83f);
+        colors.selectedColor = new Color(1, .93f, .77f);
+        colors.pressedColor = new Color(.83f, .75f, .63f);
+        colors.disabledColor = new Color(.65f, .64f, .60f, .65f);
+        colors.fadeDuration = BistroBuilderOptionsScreen.ReducedMotion?0:.08f;
+        button.colors = colors;
+        button.onClick.AddListener(() => click());
+        if (text.Length != 0) Label(rect, "Texto", text, 5, 0, w - 10, h, textSize, ink,
+            TextAlignmentOptions.Center, style == ButtonStyle.Gold);
+        return rect;
+    }
+
+    private RectTransform Box(RectTransform parent, string name, float x, float y, float w, float h,
+        float radius, Color top, Color bottom, Color? border = null)
+    {
+        var rect = Place(parent, name, x, y, w, h);
+        var graphic = rect.gameObject.AddComponent<BistroBuilderPersonalSurface>();
+        graphic.raycastTarget = false;
+        graphic.SetColors(top, bottom, radius * unit, border, Mathf.Max(.8f, unit));
+        return rect;
+    }
+
+    private TMP_Text Label(RectTransform parent, string name, string text, float x, float y,
+        float w, float h, float fontSize, Color color, TextAlignmentOptions alignment = TextAlignmentOptions.MidlineLeft,
+        bool bold = false, TMP_FontAsset overrideFont = null)
+    {
+        var label = Place(parent, name, x, y, w, Mathf.Max(h,fontSize*1.35f)).gameObject.AddComponent<TextMeshProUGUI>();
+        label.font = overrideFont != null ? overrideFont : font != null ? font : BistroBuilderTypography.Body;
+        label.fontSize = fontSize * unit;
+        label.color = color;
+        label.alignment = alignment;
+        label.richText = false;
+        label.raycastTarget = false;
+        label.textWrappingMode = TextWrappingModes.NoWrap;
+        label.overflowMode = TextOverflowModes.Ellipsis;
+        label.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
+        label.text = text;
+        return label;
+    }
+
+    private RectTransform Place(RectTransform parent, string name, float x, float y, float w, float h)
+    {
+        var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+        rect.SetParent(parent, false);
+        rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.up;
+        rect.anchoredPosition = new Vector2(x * sx, -y * sy);
+        rect.sizeDelta = new Vector2(w * sx, h * sy);
+        return rect;
+    }
+
+    private RawImage Art(RectTransform parent, string name, Texture texture, Rect uv, float x, float y, float w, float h)
+    {
+        var art = Place(parent, name, x, y, w, h).gameObject.AddComponent<RawImage>();
+        art.texture = texture;
+        art.uvRect = uv;
+        art.raycastTarget = false;
+        return art;
+    }
+
+    private static void Stretch(RectTransform rect)
+    {
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+    }
+
+    private static void Clear(Transform parent)
+    {
+        for (int i = parent.childCount - 1; i >= 0; i--)
+        {
+            var child = parent.GetChild(i).gameObject;
+            child.SetActive(false);
+            Destroy(child);
+        }
+    }
+
+
+    private void Icon(RectTransform parent, string glyph, float x, float y, float width, Color color)
+    {
+        var icon = Place(parent, glyph, x, y, width, width).gameObject.AddComponent<BistroBuilderPersonalIcon>();
+        icon.Glyph = glyph;
+        icon.color = color;
+        icon.raycastTarget = false;
+    }
+
+    private float modalCreationUnit;
+
+    private RectTransform Dialog(string title, float width, float height)
+    {
+        DismissModal();
+        bodyGroup.interactable = bodyGroup.blocksRaycasts = false;
+        var shade = new Color(0, 0, 0, .6f);
+        modal = Box(surface, "Diálogo Actividad", 0, 0, 1280, 564, 0, shade, shade);
+        modal.GetComponent<BistroBuilderPersonalSurface>().raycastTarget = true;
+        var card = Box(modal, title, (1280-width)/2, (564-height)/2, width, height, 14, Stone, Coal, Edge);
+        float dialogScale=Mathf.Min(1,1/(unit*canvas.scaleFactor));
+        card.localScale=Vector3.one*dialogScale;
+        card.anchoredPosition=new Vector2((size.x-card.sizeDelta.x*dialogScale)/2,
+            -(size.y-card.sizeDelta.y*dialogScale)/2);
+        Box(card, "Marfil", 2, 43, width-4, height-45, 12, Cream, Paper, Ivory);
+        Label(card, "Cabecera", title, 18, 0, width-70, 43, 23, Ivory);
+        Button(card, "Cerrar diálogo", "×", width-43, 8, 30, 28, DismissModal, textSize:22);
+        modalCreationUnit=unit; CenterModal();
+        return card;
+    }
+
+    private void CenterModal()
+    {
+        if(modal==null||modal.childCount==0)return;
+        modal.sizeDelta=size;
+        var card=(RectTransform)modal.GetChild(0);
+        float fit=Mathf.Min(1, .96f*size.x/card.sizeDelta.x, .96f*size.y/card.sizeDelta.y, 1/Mathf.Max(.01f,modalCreationUnit*canvas.scaleFactor));
+        card.localScale=Vector3.one*fit;
+        card.anchoredPosition=new Vector2((size.x-card.sizeDelta.x*fit)/2,-(size.y-card.sizeDelta.y*fit)/2);
+    }
+
+    public void DismissModal()
+    {
+        if (modal != null) { sceneInputReleaseFrame=Time.frameCount+1;modal.gameObject.SetActive(false); Destroy(modal.gameObject); modal = null; }
+        if (bodyGroup != null) bodyGroup.interactable = bodyGroup.blocksRaycasts = true;
+    }
+
+    private RectTransform Scroll(RectTransform parent, string name, float x, float y, float width, float height, float contentHeight)
+    {
+        var viewport = Place(parent,name,x,y,width,height);
+        var hit = viewport.gameObject.AddComponent<Image>(); hit.color=Color.clear;
+        viewport.gameObject.AddComponent<RectMask2D>();
+        var scroll=viewport.gameObject.AddComponent<ScrollRect>();
+        viewport.gameObject.AddComponent<BistroBuilderCustomScrollLayout>();
+        scroll.viewport=viewport; scroll.horizontal=false; scroll.movementType=ScrollRect.MovementType.Clamped;
+        scroll.scrollSensitivity=32*unit;
+        var content=Place(viewport,"Contenido",0,0,width,Mathf.Max(height,contentHeight));
+        scroll.content=content;
+        var track=Place(viewport,"Desplazamiento",width-6,2,5,height-4);
+        var trackImage=track.gameObject.AddComponent<Image>();trackImage.color=new Color(.6f,.49f,.32f,.10f);
+        var handle=Place(track,"Control",0,0,5,30);Stretch(handle);var handleImage=handle.gameObject.AddComponent<Image>();
+        handleImage.color=new Color(.63f,.52f,.35f,.48f);
+        var bar=track.gameObject.AddComponent<Scrollbar>();bar.handleRect=handle;bar.targetGraphic=handleImage;
+        bar.direction=Scrollbar.Direction.BottomToTop;bar.transition=Selectable.Transition.None;
+        scroll.verticalScrollbar=bar;scroll.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.AutoHide;
+        BistroBuilderPagedViewport.Install(scroll);
+        return content;
+    }
+
+    private void Pill(RectTransform parent,string text,float x,float y,float width,bool positive)
+    {
+        var rect=Box(parent,"Estado "+text,x,y,width,24,12,
+            positive?new Color32(120,155,60,255):Cream,
+            positive?Green:new Color32(234,213,174,255),positive?Green:Brass);
+        Label(rect,"Etiqueta",positive?"✓ "+text:text,3,0,width-6,24,14,positive?Ivory:GoldInk,TextAlignmentOptions.Center);
+    }
+
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "path": "ProjectSettings/ProjectSettings.asset",
+    "source_sha256": "8b994c6e1c9ece56e09cc48d19249338011715d863b575994c6f744e1ee21305",
+    "baked_player_sha256": "3062f11321c50c6fe4c76eb7897d000e0d7855abfc5d1a10ee829a26dab70227",
+    "source_restored": true
+  },
+  {
+    "path": "Assets/Resources/BistroBuilder/Neighborhood/Barrio de los Tilos.prefab",
+    "source_sha256": "4d2f72d5914320deaa162595fed08c3634a8d5a94df8a4a28c744ae1e96bef37",
+    "baked_player_sha256": "f7e79ec863223486fe9d1f613ca75d6c10e1c6d56258bb104b5e16d0f8b3d65e",
+    "source_restored": true
+  }
+]

@@ -1,0 +1,67 @@
+PASS
+GROUNDED CATALOG PIPELINE
+All 28 published furnishings use the common presentation.
+One grounded photo shared by card/hero/inspector: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+1024px uncompressed mipmapped photo with provenance: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+One grounded photo shared by card/hero/inspector: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a
+1024px uncompressed mipmapped photo with provenance: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a
+One grounded photo shared by card/hero/inspector: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad
+1024px uncompressed mipmapped photo with provenance: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad
+One grounded photo shared by card/hero/inspector: bb_table_b90c47bde3e949918ec76a13dc17c61c
+1024px uncompressed mipmapped photo with provenance: bb_table_b90c47bde3e949918ec76a13dc17c61c
+One grounded photo shared by card/hero/inspector: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b
+1024px uncompressed mipmapped photo with provenance: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b
+One grounded photo shared by card/hero/inspector: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e
+1024px uncompressed mipmapped photo with provenance: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e
+One grounded photo shared by card/hero/inspector: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4
+1024px uncompressed mipmapped photo with provenance: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4
+One grounded photo shared by card/hero/inspector: bb_chair_beddc1e77da84ec69e941731af8bb7a4
+1024px uncompressed mipmapped photo with provenance: bb_chair_beddc1e77da84ec69e941731af8bb7a4
+One grounded photo shared by card/hero/inspector: bb_chair_658f416fd62b42909fccec951f0d9dfa
+1024px uncompressed mipmapped photo with provenance: bb_chair_658f416fd62b42909fccec951f0d9dfa
+One grounded photo shared by card/hero/inspector: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d
+1024px uncompressed mipmapped photo with provenance: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d
+One grounded photo shared by card/hero/inspector: chair_bistro_01_painted_white
+1024px uncompressed mipmapped photo with provenance: chair_bistro_01_painted_white
+One grounded photo shared by card/hero/inspector: chair_bistro_01_painted_black
+1024px uncompressed mipmapped photo with provenance: chair_bistro_01_painted_black
+One grounded photo shared by card/hero/inspector: chair_bistro_01_walnut_dark
+1024px uncompressed mipmapped photo with provenance: chair_bistro_01_walnut_dark
+One grounded photo shared by card/hero/inspector: chair_bistro_01_oak_warm
+1024px uncompressed mipmapped photo with provenance: chair_bistro_01_oak_warm
+One grounded photo shared by card/hero/inspector: chair_bistro_01_sage_green
+1024px uncompressed mipmapped photo with provenance: chair_bistro_01_sage_green
+One grounded photo shared by card/hero/inspector: chair_bistro_01
+1024px uncompressed mipmapped photo with provenance: chair_bistro_01
+One grounded photo shared by card/hero/inspector: pf_bb_chair_master_001_yellow
+1024px uncompressed mipmapped photo with provenance: pf_bb_chair_master_001_yellow
+One grounded photo shared by card/hero/inspector: pf_bb_chair_master_001_white
+1024px uncompressed mipmapped photo with provenance: pf_bb_chair_master_001_white
+One grounded photo shared by card/hero/inspector: pf_bb_chair_master_001_olive
+1024px uncompressed mipmapped photo with provenance: pf_bb_chair_master_001_olive
+One grounded photo shared by card/hero/inspector: pf_bb_chair_master_001_red
+1024px uncompressed mipmapped photo with provenance: pf_bb_chair_master_001_red
+One grounded photo shared by card/hero/inspector: bb_chair_master_002
+1024px uncompressed mipmapped photo with provenance: bb_chair_master_002
+One grounded photo shared by card/hero/inspector: bb_barstool_631e22da6e70449ca5655ab45e72a5ee
+1024px uncompressed mipmapped photo with provenance: bb_barstool_631e22da6e70449ca5655ab45e72a5ee
+One grounded photo shared by card/hero/inspector: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab
+1024px uncompressed mipmapped photo with provenance: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab
+One grounded photo shared by card/hero/inspector: bb_decoration_a449367f6d1541bab6e59493c357d586
+1024px uncompressed mipmapped photo with provenance: bb_decoration_a449367f6d1541bab6e59493c357d586
+One grounded photo shared by card/hero/inspector: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7
+1024px uncompressed mipmapped photo with provenance: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7
+One grounded photo shared by card/hero/inspector: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9
+1024px uncompressed mipmapped photo with provenance: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9
+One grounded photo shared by card/hero/inspector: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db
+1024px uncompressed mipmapped photo with provenance: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db
+One grounded photo shared by card/hero/inspector: bb_barcounter_a790cc592bd44915a934db197178564d
+1024px uncompressed mipmapped photo with provenance: bb_barcounter_a790cc592bd44915a934db197178564d
+Default canonical generation preserves manual art.
+SAVIC delegates native photo generation to the canonical thumbnail service: Photographic plate=Dining|ForegroundPixels=139748|ActualShadowPixels=74023|MeanLuminanceSeparation=0.253|Calidad Error 0,28 (ocupación 13,3%, luminosidad 0,14).
+SAVIC publication keeps both transaction-owned paths.
+SAVIC publishes high-resolution photos to both views.
+Unchanged SAVIC reception reuses the same photo bytes.
+Cached SAVIC reception preserves the two publication roles.
+Rendering leaves source model/material dependencies intact.
+CHECKS=64

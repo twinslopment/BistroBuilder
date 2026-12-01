@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a_stylized_FurnitureFinishProfile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a_stylized
+  displayName: Realistic Contemporar
+  sourceAsset: {fileID: 8926329994218262781, guid: 0fed599b95498724f9a08f66540ca3df, type: 3}
+  defaultVariantId: styled_v1
+  zones:
+  - id: styled_zone_0
+    displayName: "Madera c\xE1lida"
+    family: 1
+    compatibleFamilies: 01000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Visual/SourceModel
+      materialIndex: 0
+  variants:
+  - id: styled_v1
+    displayName: Acabado estilizado
+    thumbnail: {fileID: 2800000, guid: d59d29dd4a2eef843b5b9fde108b62e8, type: 3}
+    bindings:
+    - zoneId: styled_zone_0
+      finish: {fileID: 11400000, guid: acf6df4a9570a554ba09e99f80fbe868, type: 2}

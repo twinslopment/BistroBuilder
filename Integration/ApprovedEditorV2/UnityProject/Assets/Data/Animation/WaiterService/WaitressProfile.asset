@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23f9bb901b768c141ac0c92208e3161e, type: 3}
+  m_Name: WaitressProfile
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderWaiterServiceProfile
+  characterPrefab: {fileID: 2098980946055483192, guid: 8c422d5e25864ec4d940612bc87e4f4a, type: 3}
+  controller: {fileID: 9100000, guid: b18fac05ca8899d4bafbecd4b233e86d, type: 2}
+  trayPrefab: {fileID: 8906591729094624185, guid: 68e5763c3c7c562439de4a34f607bee9, type: 3}
+  tabletPrefab: {fileID: 7666336787630841269, guid: 36b53d2bdd37a1948a786ad1d538bf00, type: 3}
+  terminalPrefab: {fileID: 541850280845577155, guid: ee3522546ea7a78449c76b5f5cb7186b, type: 3}
+  platePrefab: {fileID: 4959390305030133068, guid: dce1d66a4603a0a47b45414d0fccffd9, type: 3}
+  drinkPrefab: {fileID: 6747923029665418596, guid: 0f3ce09fcf054c443a06f8372d6c33fe, type: 3}
+  walkSpeed: 1.3641877
+  acceleration: 1.7
+  trayLocalPosition: {x: -0.04542501, y: -0.030422997, z: 0.025710173}
+  trayLocalEuler: {x: 46.52872, y: 323.052, z: 56.506393}
+  tabletLocalPosition: {x: -0.025949765, y: 0.07999758, z: 0.094482936}
+  tabletLocalEuler: {x: 319.43304, y: 336.26065, z: 80.9671}
+  gestures:
+  - gesture: 0
+    motionId: waiter.bbas.tomarnota.meshywaitress
+    contactTime: 0.49438202
+  - gesture: 1
+    motionId: waiter.bbas.paseabandeja.meshywaitress
+    contactTime: 0.28440368
+  - gesture: 2
+    motionId: waiter.bbas.servirdesdebandeja.meshywaitress
+    contactTime: 0.68
+  - gesture: 3
+    motionId: waiter.bbas.dejarcuenta.meshywaitress
+    contactTime: 0.48314607
+  - gesture: 4
+    motionId: waiter.bbas.cobrar.meshywaitress
+    contactTime: 0.49579832
+  - gesture: 5
+    motionId: waiter.bbas.recogerplato.meshywaitress
+    contactTime: 0.32
+  - gesture: 6
+    motionId: waiter.service.unload
+    contactTime: 0.64
+  - gesture: 7
+    motionId: waiter.service.taketray
+    contactTime: 0.64
+  - gesture: 8
+    motionId: waiter.service.stowtray
+    contactTime: 0.64
+  fingerRest: []

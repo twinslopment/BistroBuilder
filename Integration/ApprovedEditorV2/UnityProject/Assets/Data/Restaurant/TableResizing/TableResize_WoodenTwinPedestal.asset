@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bbce822fe2fff54b97985673d965b25, type: 3}
+  m_Name: TableResize_WoodenTwinPedestal
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantTableResizeDefinition
+  referenceBounds:
+    m_Center: {x: 0, y: 0.375, z: 0}
+    m_Extent: {x: 0.5527607, y: 0.375, z: 0.33794123}
+  referenceScale: {x: 1, y: 1, z: 1}
+  supportLayout: 1
+  minimumCentimeters: {x: 80, y: 68, z: 67.58}
+  maximumCentimeters: {x: 220, y: 90, z: 130}
+  horizontalStretchHalfSpan: 0.21
+  footPreservationHeight: 0.17
+  topPreservationHeight: 0.1
+  tabletopUndersideHeight: 0.715
+  mountingBlendHeight: 0.025
+  comfortableSpacePerCustomer: 0.6
+  cornerReservation: 0.2
+  maximumCustomers: 10

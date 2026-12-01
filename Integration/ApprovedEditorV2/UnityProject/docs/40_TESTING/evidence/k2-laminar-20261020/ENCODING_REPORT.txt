@@ -1,0 +1,4 @@
+K_habitacion_normal.mp4|1920x1080|2.4106458 seconds|72 native Unity frames
+K_habitacion_lento.mp4|1920x1080|4.8333333 seconds|72 native Unity frames
+K_muro_normal.mp4|1920x1080|2.3039791 seconds|69 native Unity frames
+K_muro_lento.mp4|1920x1080|4.6333333 seconds|69 native Unity frames

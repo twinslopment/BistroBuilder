@@ -1,0 +1,19 @@
+{
+  "sources": {
+    "Assets/Scripts/Simulation/Tables/RestaurantTableResizeDefinition.cs": "26E34A2302C0C08357B575CE963EC2319232E7469979B7FFD5062DF4D078C7D1",
+    "Assets/Scripts/Application/Restaurant/EditMode/EditorV2/BistroBuilderResizeLinkedSeats.cs": "BDC518A672DAB0BA129BB727CCAD674549D8E4E6B8A9BAB44E0C35100D4B3469",
+    "Assets/Scripts/Simulation/Tables/RestaurantTable.cs": "50311AA2FEF1B1DDCF82CCB6B98D2B88289749B3FEF6D3A394784012FD75CE51",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderTableParametricGeometry.cs": "729CF3979597B5080BBE14D49A8E529B8DD05114B012B9DBCFC51C27B8C860AF",
+    "Assets/Scripts/Application/Persistence/Restaurant/RestaurantStructureSaveSectionProvider.cs": "E767B06CD558423C11353F3CEEE95F6EEF375FA415CBC1914AB61D039D92D200",
+    "Assets/Data/Restaurant/TableResizing/table-resize-profiles.json": "A99E805E7964C27D901CBB5782D1C62BB1D28E0A49F7158F9FE99D0071361B27",
+    "Assets/Scripts/Application/Restaurant/EditMode/EditorV2/BistroBuilderResizeHistoryCommand.cs": "609367858DA60609E3D53ECD3B8CCDC2FB0605483CC0C70C708CFAB4D3E66694",
+    "Assets/Scripts/Simulation/Restaurant/Seating/RestaurantTableSeatingConfiguration.cs": "320C85528C62BAF2FDA01F6091A512526E67184BD01EF7E18FAF61A5CD335F37",
+    "Assets/Scripts/Application/Restaurant/EditMode/EditorV2/BistroBuilderEditorV2ResizeService.cs": "59D65362CD78EA2ED6DF8CB6AE37B1DE9BE18A7E7E0A8E20528B5C3FD4D95843"
+  },
+  "galleryChecks": 604,
+  "nativeChecks": 594,
+  "executableSHA256": "70ED4BAFFC5BF8CBA6116A39811A9C0D2AADFBBACF3836EA822592EC6484A1CA",
+  "playModeChecks": 465,
+  "verifiedUTC": "2026-10-16T08:52:24.6443888Z",
+  "managedAssemblySHA256": "C4F6387ADF318E9D11C541E93BF3656589D11D3B8C8C951B4059E12B73816022"
+}

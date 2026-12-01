@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f57d025fdf828e042bdd5497a58c8c98, type: 3}
+  m_Name: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a_stylized_FurnitureFinishSet
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishPublishedSet
+  furnitureId: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a_stylized
+  sourceAsset: {fileID: 8926329994218262781, guid: 0fed599b95498724f9a08f66540ca3df, type: 3}
+  defaultVariantId: styled_v1
+  variants:
+  - id: styled_v1
+    displayName: Acabado estilizado
+    thumbnail: {fileID: 2800000, guid: d59d29dd4a2eef843b5b9fde108b62e8, type: 3}
+    bindings:
+    - rendererPath: Visual/SourceModel
+      materialIndex: 0
+      material: {fileID: 2100000, guid: 2af3811ac9d12ee4ba5d5a9d30065c53, type: 2}

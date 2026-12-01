@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9295bc6fca0140039becbd7d9c4530f8, type: 3}
+  m_Name: recipe_aceitunas_alinadas
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderRecipeDefinition
+  recipeId: recipe_aceitunas_alinadas
+  dish: {fileID: 11400000, guid: e3548ae3db1829e459e5a5b4791c6f65, type: 2}
+  yieldPortions: 1
+  wasteBasisPoints: 0
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: 8ad99ecd016db834292cfda878917778, type: 2}
+    amount: 80
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: b95de29709a682b4dbfeb884a6cf77ab, type: 2}
+    amount: 10
+    unit: 2
+  - ingredient: {fileID: 11400000, guid: c37e2c1554fa6c441afacdf742384112, type: 2}
+    amount: 2.5
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: 2395e95a8306cd34da524c89dbc3f755, type: 2}
+    amount: 1
+    unit: 0
+  notes: "Aceitunas verdes con un ali\xF1o de ajo y aceite de oliva preparado en
+    casa."
+  sourceUrl: 

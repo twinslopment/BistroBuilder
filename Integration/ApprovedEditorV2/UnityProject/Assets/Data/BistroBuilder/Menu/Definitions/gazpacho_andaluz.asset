@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af4b9d22e7c54d8674c13d02b2f31f0e, type: 3}
+  m_Name: gazpacho_andaluz
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderDishDefinition
+  definitionVersion: 1
+  dishId: gazpacho_andaluz
+  displayName: Gazpacho andaluz
+  description: "Sopa fr\xEDa de tomate, pepino y pimiento verde, ali\xF1ada con aceite
+    de oliva y vinagre."
+  category: 0
+  categoryId: category_starter
+  additionalCategoryIds: []
+  course: 2
+  defaultAvailability: 6
+  allowedServiceModes: 3
+  requiredStation: 1
+  basePreparationSeconds: 360
+  complexity: 2
+  recipeId: recipe_gazpacho_andaluz
+  basePriceCents: 650
+  shareable: 0
+  minimumConsumers: 1
+  maximumConsumers: 1
+--- !u!114 &834473455253830892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9295bc6fca0140039becbd7d9c4530f8, type: 3}
+  m_Name: Receta de Gazpacho andaluz
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderRecipeDefinition
+  recipeId: recipe_gazpacho_andaluz
+  dish: {fileID: 11400000}
+  yieldPortions: 1
+  wasteBasisPoints: 0
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: 9229a29cbe244e84ca28d114a7ffd7a3, type: 2}
+    amount: 250
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: d2daa6a3a8d163049be55b941fdcc3cf, type: 2}
+    amount: 50
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: e9d80e5cc90c31947bf3067b5891872d, type: 2}
+    amount: 37.5
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: e8370182c3f2149429f49b149781bb68, type: 2}
+    amount: 25
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: b95de29709a682b4dbfeb884a6cf77ab, type: 2}
+    amount: 10
+    unit: 2
+  - ingredient: {fileID: 11400000, guid: 4967b2a482b72024ca84922a2ab3fb9b, type: 2}
+    amount: 1.75
+    unit: 2
+  notes: "Sopa fr\xEDa de tomate, pepino y pimiento verde, ali\xF1ada con aceite
+    de oliva y vinagre."
+  sourceUrl: https://www.spain.info/es/receta/gazpacho/

@@ -1,0 +1,14 @@
+{
+  "utc": "2026-10-15T09:51:33.466554+00:00",
+  "checks": 546,
+  "display": "1920x1080 FullScreenWindow",
+  "gpu": "CAPTURE_COMPLETE",
+  "sources_sha256": {
+    "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderCatalogEditorialStyle.cs": "9f41e39a4f9537946c31ad4cd8bcd0c7de705974ea24a43c49d659c07ce767ad",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderCatalogPreviewStage.cs": "98084af44f2c22b1a6166ae99cda86b7b1e7dceebb62b7f66460cae5bcd996aa",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderGalleryViva.cs": "8afc447976c7d9657e6cc22156f4fa425e07b99692ad4055afe4630d6c0df874",
+    "Assets/Editor/BistroBuilder/EditMode/BistroBuilderGalleryVivaQa.cs": "d0c379e807084b4d3becc9f4a5b562fbead482387f35c304e4f88baba6b0ecde"
+  },
+  "player_assembly_sha256": "bfc5cb64121ef0a374db9b80569b2389eb778b041cf808a58e5c9a13766b6ecc",
+  "previous_player_assembly_sha256": "e049118ef3b08f46c7648a646bc9928b278bc9f651150525fa72823e91276090"
+}

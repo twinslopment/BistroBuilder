@@ -1,0 +1,3768 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f437c88cd34d5c29c870db2e02ba78b7, type: 3}
+  m_Name: BistroBuilderSupplierCatalogSettings
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderSupplierCatalogSettings
+  schemaVersion: 2
+  suppliers:
+  - supplierId: supplier_almacenes_puerta_ancha
+    displayName: Almacenes Puerta Ancha
+    description: Mayorista de despensa y bebidas para pedidos agrupados.
+    active: 1
+    minimumOrderCents: 9500
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_atlantico_despensa_marina
+    displayName: "Atl\xE1ntico Despensa Marina"
+    description: Formatos profesionales con menor coste unitario y pedidos agrupados.
+    active: 1
+    minimumOrderCents: 11000
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_carnes_del_prado
+    displayName: Carnes del Prado
+    description: Carnes y elaborados en bandejas para la compra semanal.
+    active: 1
+    minimumOrderCents: 4000
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_carnes_selectas
+    displayName: Carnes Selectas
+    description: Proveedor profesional especializado en carnes y preparado para futuras
+      gamas de calidad y origen.
+    active: 1
+    minimumOrderCents: 7000
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_carnes_sierra_brava
+    displayName: Carnes Sierra Brava
+    description: Lotes grandes de carne con reparto regional planificado.
+    active: 1
+    minimumOrderCents: 9500
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_carnicos_valdeencina
+    displayName: "C\xE1rnicos Valdeencina"
+    description: Cajas profesionales con tarifas estables y pedidos agrupados.
+    active: 1
+    minimumOrderCents: 10500
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_central_de_compras_arboleda
+    displayName: Central de Compras Arboleda
+    description: "Cat\xE1logo amplio con formatos grandes y porte reducido para pedidos
+      consolidados."
+    active: 1
+    minimumOrderCents: 18500
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_cooperativa_vega_alta
+    displayName: Cooperativa Vega Alta
+    description: Formatos grandes de huerta con coste unitario reducido.
+    active: 1
+    minimumOrderCents: 7500
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_cortes_de_la_dehesa
+    displayName: Cortes de la Dehesa
+    description: "Especialista en formatos peque\xF1os de gama alta."
+    active: 1
+    minimumOrderCents: 7000
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_costa_fresca
+    displayName: Costa Fresca
+    description: "Especialista en pescado y marisco con disponibilidad y tarifas
+      algo m\xE1s din\xE1micas."
+    active: 1
+    minimumOrderCents: 6500
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_despensa_del_carnicero
+    displayName: Despensa del Carnicero
+    description: "Reposici\xF3n r\xE1pida de carnes para servicios con poco margen."
+    active: 1
+    minimumOrderCents: 3500
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_distribuciones_gran_ruta
+    displayName: Distribuciones Gran Ruta
+    description: "Distribuci\xF3n nacional de surtido amplio en formatos grandes."
+    active: 1
+    minimumOrderCents: 14000
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_distribuciones_norte
+    displayName: Distribuciones Norte
+    description: "Mayorista de cat\xE1logo amplio, formatos grandes y coste unitario
+      competitivo."
+    active: 1
+    minimumOrderCents: 12000
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_hosteleria_express
+    displayName: "Hosteler\xEDa Express"
+    description: "Proveedor de respuesta r\xE1pida para necesidades urgentes y reposiciones
+      de \xFAltima hora."
+    active: 1
+    minimumOrderCents: 2000
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_huerta_clara
+    displayName: Huerta Clara
+    description: "Especialista regional en frutas y verduras frescas para hosteler\xEDa."
+    active: 1
+    minimumOrderCents: 4000
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_huerta_del_rio
+    displayName: "Huerta del R\xEDo"
+    description: "Hortalizas en envases peque\xF1os para reposici\xF3n habitual."
+    active: 1
+    minimumOrderCents: 2800
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_huertos_de_valdavia
+    displayName: Huertos de Valdavia
+    description: Hortalizas con formato flexible y reparto programado.
+    active: 1
+    minimumOrderCents: 4800
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_la_cesta_del_surco
+    displayName: La Cesta del Surco
+    description: "Surtido de huerta en partidas peque\xF1as de gama alta."
+    active: 1
+    minimumOrderCents: 5500
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_lonja_bahia_azul
+    displayName: "Lonja Bah\xEDa Azul"
+    description: "Pescado en cajas peque\xF1as para una compra frecuente."
+    active: 1
+    minimumOrderCents: 4500
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_lonja_faro_blanco
+    displayName: Lonja Faro Blanco
+    description: Pescado para servicio premium con reparto frecuente.
+    active: 1
+    minimumOrderCents: 7500
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_mar_de_poniente
+    displayName: Mar de Poniente
+    description: Cajas grandes de pescado para pedidos planificados.
+    active: 1
+    minimumOrderCents: 8500
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_mayorista_plaza_de_abastos
+    displayName: Mayorista Plaza de Abastos
+    description: Surtido mixto de frescos y despensa con pedidos de volumen.
+    active: 1
+    minimumOrderCents: 14500
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_mercado_central
+    displayName: Mercado Central
+    description: Proveedor generalista equilibrado para el abastecimiento habitual
+      del restaurante.
+    active: 1
+    minimumOrderCents: 3000
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_obrador_del_roble
+    displayName: Obrador del Roble
+    description: "Elaborados c\xE1rnicos en cajas para cocinas con volumen."
+    active: 1
+    minimumOrderCents: 8500
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_pescados_cabo_del_alba
+    displayName: Pescados Cabo del Alba
+    description: "Pescado en formatos peque\xF1os y grandes para cocinas con demanda
+      variable."
+    active: 1
+    minimumOrderCents: 8500
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_pescados_marea_clara
+    displayName: Pescados Marea Clara
+    description: "Reposici\xF3n r\xE1pida de pescado con formatos manejables."
+    active: 1
+    minimumOrderCents: 4000
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_red_comercial_meseta
+    displayName: Red Comercial Meseta
+    description: Surtido nacional de gran volumen y reparto planificado.
+    active: 1
+    minimumOrderCents: 17500
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_suministros_caldero
+    displayName: Suministros Caldero
+    description: "Cajas de b\xE1sicos para compras semanales de hosteler\xEDa."
+    active: 1
+    minimumOrderCents: 11000
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_verde_de_la_vega
+    displayName: Verde de la Vega
+    description: "Productor de hortalizas con ruta de entrega r\xE1pida."
+    active: 1
+    minimumOrderCents: 3500
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  - supplierId: supplier_vivero_campo_claro
+    displayName: Vivero Campo Claro
+    description: Hortalizas en cajas grandes para compras agrupadas.
+    active: 1
+    minimumOrderCents: 5000
+    standardLeadTimeDays: 1
+    currencyCode: EUR
+    priceFactorBasisPoints: 11400
+    legacyMinimumOrderValue: 80
+    legacyPriceFactor: 1.14
+  products:
+  - productId: offer_supplier_almacenes_puerta_ancha_package_ingredient_aceite_oliva_jug_5l
+    supplierId: supplier_almacenes_puerta_ancha
+    ingredientId: ingredient_aceite_oliva
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3185
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_almacenes_puerta_ancha_package_ingredient_aceitunas_alinadas_box_3kg
+    supplierId: supplier_almacenes_puerta_ancha
+    ingredientId: ingredient_aceitunas_alinadas
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1365
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_almacenes_puerta_ancha_package_ingredient_agua_cocina_jug_10l
+    supplierId: supplier_almacenes_puerta_ancha
+    ingredientId: ingredient_agua_cocina
+    displayName: Garrafa 10 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 260
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_almacenes_puerta_ancha_package_ingredient_azucar_sack_5kg
+    supplierId: supplier_almacenes_puerta_ancha
+    ingredientId: ingredient_azucar
+    displayName: Saco 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 545
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_almacenes_puerta_ancha_package_ingredient_botella_agua_mineral_box_24u
+    supplierId: supplier_almacenes_puerta_ancha
+    ingredientId: ingredient_botella_agua_mineral
+    displayName: Caja 24 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1310
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_almacenes_puerta_ancha_package_ingredient_fabes_sack_5kg
+    supplierId: supplier_almacenes_puerta_ancha
+    ingredientId: ingredient_fabes
+    displayName: Saco 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2730
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_almacenes_puerta_ancha_package_ingredient_galleta_box_3kg
+    supplierId: supplier_almacenes_puerta_ancha
+    ingredientId: ingredient_galleta
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1910
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_almacenes_puerta_ancha_package_ingredient_huevo_box_30u
+    supplierId: supplier_almacenes_puerta_ancha
+    ingredientId: ingredient_huevo
+    displayName: Caja 30 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 685
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_almacenes_puerta_ancha_package_ingredient_mantequilla_case_5kg
+    supplierId: supplier_almacenes_puerta_ancha
+    ingredientId: ingredient_mantequilla
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 4095
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_almacenes_puerta_ancha_package_ingredient_nata_jug_5l
+    supplierId: supplier_almacenes_puerta_ancha
+    ingredientId: ingredient_nata
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2730
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_almacenes_puerta_ancha_package_ingredient_queso_crema_case_5kg
+    supplierId: supplier_almacenes_puerta_ancha
+    ingredientId: ingredient_queso_crema
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2730
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_almacenes_puerta_ancha_package_ingredient_refresco_lata_box_24u
+    supplierId: supplier_almacenes_puerta_ancha
+    ingredientId: ingredient_refresco_lata
+    displayName: Caja 24 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 985
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_almacenes_puerta_ancha_package_ingredient_sal_case_2kg
+    supplierId: supplier_almacenes_puerta_ancha
+    ingredientId: ingredient_sal
+    displayName: Caja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1455
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_almacenes_puerta_ancha_package_ingredient_vino_casa_jug_5l
+    supplierId: supplier_almacenes_puerta_ancha
+    ingredientId: ingredient_vino_casa
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 545
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_atlantico_despensa_marina_package_ingredient_merluza_box_3kg
+    supplierId: supplier_atlantico_despensa_marina
+    ingredientId: ingredient_merluza
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3000
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_atlantico_despensa_marina_package_ingredient_merluza_box_6kg
+    supplierId: supplier_atlantico_despensa_marina
+    ingredientId: ingredient_merluza
+    displayName: Caja 6 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 5705
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_carnes_del_prado_package_ingredient_chorizo_tray_2kg
+    supplierId: supplier_carnes_del_prado
+    ingredientId: ingredient_chorizo
+    displayName: Bandeja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1855
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_carnes_del_prado_package_ingredient_morcilla_tray_2kg
+    supplierId: supplier_carnes_del_prado
+    ingredientId: ingredient_morcilla
+    displayName: Bandeja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1960
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_carnes_del_prado_package_ingredient_panceta_tray_2kg
+    supplierId: supplier_carnes_del_prado
+    ingredientId: ingredient_panceta
+    displayName: Bandeja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1960
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_carnes_selectas_package_ingredient_aceitunas_alinadas_tray_1kg
+    supplierId: supplier_carnes_selectas
+    ingredientId: ingredient_aceitunas_alinadas
+    displayName: Bandeja 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 560
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_carnes_selectas_package_ingredient_chorizo_tray_2kg
+    supplierId: supplier_carnes_selectas
+    ingredientId: ingredient_chorizo
+    displayName: Bandeja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2005
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_carnes_selectas_package_ingredient_morcilla_tray_2kg
+    supplierId: supplier_carnes_selectas
+    ingredientId: ingredient_morcilla
+    displayName: Bandeja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2115
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_carnes_selectas_package_ingredient_panceta_tray_2kg
+    supplierId: supplier_carnes_selectas
+    ingredientId: ingredient_panceta
+    displayName: Bandeja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2115
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_carnes_sierra_brava_package_ingredient_chorizo_box_5kg
+    supplierId: supplier_carnes_sierra_brava
+    ingredientId: ingredient_chorizo
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 4005
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_carnes_sierra_brava_package_ingredient_morcilla_box_5kg
+    supplierId: supplier_carnes_sierra_brava
+    ingredientId: ingredient_morcilla
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 4230
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_carnes_sierra_brava_package_ingredient_panceta_box_5kg
+    supplierId: supplier_carnes_sierra_brava
+    ingredientId: ingredient_panceta
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 4230
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_carnicos_valdeencina_package_ingredient_chorizo_box_5kg
+    supplierId: supplier_carnicos_valdeencina
+    ingredientId: ingredient_chorizo
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 4095
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_carnicos_valdeencina_package_ingredient_morcilla_box_5kg
+    supplierId: supplier_carnicos_valdeencina
+    ingredientId: ingredient_morcilla
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 4325
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_carnicos_valdeencina_package_ingredient_panceta_box_5kg
+    supplierId: supplier_carnicos_valdeencina
+    ingredientId: ingredient_panceta
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 4325
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_aceite_oliva_jug_5l
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_aceite_oliva
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3010
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_aceitunas_alinadas_box_3kg
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_aceitunas_alinadas
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1290
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_agua_cocina_jug_10l
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_agua_cocina
+    displayName: Garrafa 10 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 245
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_ajo_box_3kg
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_ajo
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1160
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_azucar_sack_5kg
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_azucar
+    displayName: Saco 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 515
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_botella_agua_mineral_box_24u
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_botella_agua_mineral
+    displayName: Caja 24 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1240
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_cebolla_sack_10kg
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_cebolla
+    displayName: Saco 10 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1145
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_chorizo_box_5kg
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_chorizo
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3870
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_fabes_sack_5kg
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_fabes
+    displayName: Saco 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2580
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_galleta_box_3kg
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_galleta
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1805
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_huevo_box_30u
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_huevo
+    displayName: Caja 30 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 645
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_limon_box_5kg
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_limon
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1205
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_mantequilla_case_5kg
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_mantequilla
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3870
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_merluza_box_6kg
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_merluza
+    displayName: Caja 6 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 5635
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_morcilla_box_5kg
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_morcilla
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 4085
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_nata_jug_5l
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_nata
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2580
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_panceta_box_5kg
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_panceta
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 4085
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_patata_box_5kg
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_patata
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1075
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_queso_crema_case_5kg
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_queso_crema
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2580
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_refresco_lata_box_24u
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_refresco_lata
+    displayName: Caja 24 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 930
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_sal_case_2kg
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_sal
+    displayName: Caja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1375
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_central_de_compras_arboleda_package_ingredient_vino_casa_jug_5l
+    supplierId: supplier_central_de_compras_arboleda
+    ingredientId: ingredient_vino_casa
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 515
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_cooperativa_vega_alta_package_ingredient_ajo_box_3kg
+    supplierId: supplier_cooperativa_vega_alta
+    ingredientId: ingredient_ajo
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1160
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_cooperativa_vega_alta_package_ingredient_cebolla_sack_10kg
+    supplierId: supplier_cooperativa_vega_alta
+    ingredientId: ingredient_cebolla
+    displayName: Saco 10 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1145
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_cooperativa_vega_alta_package_ingredient_limon_box_5kg
+    supplierId: supplier_cooperativa_vega_alta
+    ingredientId: ingredient_limon
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1205
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_cooperativa_vega_alta_package_ingredient_patata_box_5kg
+    supplierId: supplier_cooperativa_vega_alta
+    ingredientId: ingredient_patata
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1075
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_cortes_de_la_dehesa_package_ingredient_chorizo_tray_2kg
+    supplierId: supplier_cortes_de_la_dehesa
+    ingredientId: ingredient_chorizo
+    displayName: Bandeja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2135
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_cortes_de_la_dehesa_package_ingredient_morcilla_tray_2kg
+    supplierId: supplier_cortes_de_la_dehesa
+    ingredientId: ingredient_morcilla
+    displayName: Bandeja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2255
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_cortes_de_la_dehesa_package_ingredient_panceta_tray_2kg
+    supplierId: supplier_cortes_de_la_dehesa
+    ingredientId: ingredient_panceta
+    displayName: Bandeja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2255
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_costa_fresca_package_ingredient_merluza_box_3kg
+    supplierId: supplier_costa_fresca
+    ingredientId: ingredient_merluza
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3625
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_despensa_del_carnicero_package_ingredient_chorizo_tray_2kg
+    supplierId: supplier_despensa_del_carnicero
+    ingredientId: ingredient_chorizo
+    displayName: Bandeja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2005
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_despensa_del_carnicero_package_ingredient_morcilla_tray_2kg
+    supplierId: supplier_despensa_del_carnicero
+    ingredientId: ingredient_morcilla
+    displayName: Bandeja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2115
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_despensa_del_carnicero_package_ingredient_panceta_tray_2kg
+    supplierId: supplier_despensa_del_carnicero
+    ingredientId: ingredient_panceta
+    displayName: Bandeja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2115
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_aceite_oliva_jug_5l
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_aceite_oliva
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3080
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_aceitunas_alinadas_box_3kg
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_aceitunas_alinadas
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1320
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_agua_cocina_jug_10l
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_agua_cocina
+    displayName: Garrafa 10 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 250
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_ajo_box_3kg
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_ajo
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1190
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_azucar_sack_5kg
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_azucar
+    displayName: Saco 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 530
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_botella_agua_mineral_box_24u
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_botella_agua_mineral
+    displayName: Caja 24 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1265
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_cebolla_sack_10kg
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_cebolla
+    displayName: Saco 10 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1170
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_chorizo_box_5kg
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_chorizo
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3960
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_fabes_sack_5kg
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_fabes
+    displayName: Saco 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2640
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_galleta_box_3kg
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_galleta
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1850
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_huevo_box_30u
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_huevo
+    displayName: Caja 30 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 660
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_limon_box_5kg
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_limon
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1230
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_mantequilla_case_5kg
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_mantequilla
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3960
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_merluza_box_6kg
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_merluza
+    displayName: Caja 6 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 5770
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_morcilla_box_5kg
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_morcilla
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 4180
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_nata_jug_5l
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_nata
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2640
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_panceta_box_5kg
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_panceta
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 4180
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_patata_box_5kg
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_patata
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1100
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_queso_crema_case_5kg
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_queso_crema
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2640
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_refresco_lata_box_24u
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_refresco_lata
+    displayName: Caja 24 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 950
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_sal_case_2kg
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_sal
+    displayName: Caja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1410
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_gran_ruta_package_ingredient_vino_casa_jug_5l
+    supplierId: supplier_distribuciones_gran_ruta
+    ingredientId: ingredient_vino_casa
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 530
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_aceite_oliva_jug_5l
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_aceite_oliva
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3080
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_agua_cocina_jug_10l
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_agua_cocina
+    displayName: Garrafa 10 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 255
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_azucar_sack_5kg
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_azucar
+    displayName: Saco 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 530
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_botella_agua_mineral_box_24u
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_botella_agua_mineral
+    displayName: Caja 24 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1270
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_fabes_sack_5kg
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_fabes
+    displayName: Saco 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2640
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_galleta_box_3kg
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_galleta
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1850
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_huevo_box_30u
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_huevo
+    displayName: Caja 30 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 660
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_mantequilla_case_5kg
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_mantequilla
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3960
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_nata_jug_5l
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_nata
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2640
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_queso_crema_case_5kg
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_queso_crema
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2640
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_refresco_lata_box_24u
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_refresco_lata
+    displayName: Caja 24 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 955
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_sal_case_2kg
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_sal
+    displayName: Caja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1410
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_vino_casa_jug_5l
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_vino_casa
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 530
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_aceite_oliva_bottle_1l
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_aceite_oliva
+    displayName: Botella 1 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 925
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_aceitunas_alinadas_tray_1kg
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_aceitunas_alinadas
+    displayName: Bandeja 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 660
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_agua_cocina_jug_5l
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_agua_cocina
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 195
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_ajo_mesh_1kg
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_ajo
+    displayName: Malla 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 595
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_azucar_pack_1kg
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_azucar
+    displayName: Paquete 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 160
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_botella_agua_mineral_pack_6u
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_botella_agua_mineral
+    displayName: Pack 6 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 475
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_cebolla_mesh_5kg
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_cebolla
+    displayName: Malla 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 900
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_chorizo_tray_2kg
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_chorizo
+    displayName: Bandeja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2375
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_fabes_pack_1kg
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_fabes
+    displayName: Paquete 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 795
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_galleta_box_1kg
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_galleta
+    displayName: Caja 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 925
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_huevo_box_12u
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_huevo
+    displayName: Caja 12 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 400
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_limon_mesh_2kg
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_limon
+    displayName: Malla 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 740
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_mantequilla_block_1kg
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_mantequilla
+    displayName: Bloque 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1190
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_merluza_box_3kg
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_merluza
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 4420
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_morcilla_tray_2kg
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_morcilla
+    displayName: Bandeja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2505
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_nata_bottle_1l
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_nata
+    displayName: Botella 1 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 795
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_panceta_tray_2kg
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_panceta
+    displayName: Bandeja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2505
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_patata_box_3kg
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_patata
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 960
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_queso_crema_pack_1kg
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_queso_crema
+    displayName: Paquete 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 795
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_refresco_lata_pack_6u
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_refresco_lata
+    displayName: Pack 6 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 360
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_sal_jar_500g
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_sal
+    displayName: Bote 500 g
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 530
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_vino_casa_bottle_1l
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_vino_casa
+    displayName: Botella 1 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 160
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_huerta_clara_package_ingredient_ajo_mesh_1kg
+    supplierId: supplier_huerta_clara
+    ingredientId: ingredient_ajo
+    displayName: Malla 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 440
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_huerta_clara_package_ingredient_cebolla_mesh_5kg
+    supplierId: supplier_huerta_clara
+    ingredientId: ingredient_cebolla
+    displayName: Malla 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 660
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_huerta_clara_package_ingredient_limon_mesh_2kg
+    supplierId: supplier_huerta_clara
+    ingredientId: ingredient_limon
+    displayName: Malla 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 545
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_huerta_clara_package_ingredient_patata_box_3kg
+    supplierId: supplier_huerta_clara
+    ingredientId: ingredient_patata
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 705
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_huerta_del_rio_package_ingredient_ajo_mesh_1kg
+    supplierId: supplier_huerta_del_rio
+    ingredientId: ingredient_ajo
+    displayName: Malla 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 455
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_huerta_del_rio_package_ingredient_cebolla_mesh_5kg
+    supplierId: supplier_huerta_del_rio
+    ingredientId: ingredient_cebolla
+    displayName: Malla 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 685
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_huerta_del_rio_package_ingredient_limon_mesh_2kg
+    supplierId: supplier_huerta_del_rio
+    ingredientId: ingredient_limon
+    displayName: Malla 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 570
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_huerta_del_rio_package_ingredient_patata_box_3kg
+    supplierId: supplier_huerta_del_rio
+    ingredientId: ingredient_patata
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 735
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_huertos_de_valdavia_package_ingredient_ajo_mesh_1kg
+    supplierId: supplier_huertos_de_valdavia
+    ingredientId: ingredient_ajo
+    displayName: Malla 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 450
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_huertos_de_valdavia_package_ingredient_cebolla_mesh_5kg
+    supplierId: supplier_huertos_de_valdavia
+    ingredientId: ingredient_cebolla
+    displayName: Malla 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 680
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_huertos_de_valdavia_package_ingredient_limon_mesh_2kg
+    supplierId: supplier_huertos_de_valdavia
+    ingredientId: ingredient_limon
+    displayName: Malla 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 565
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_huertos_de_valdavia_package_ingredient_patata_box_3kg
+    supplierId: supplier_huertos_de_valdavia
+    ingredientId: ingredient_patata
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 730
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_la_cesta_del_surco_package_ingredient_ajo_mesh_1kg
+    supplierId: supplier_la_cesta_del_surco
+    ingredientId: ingredient_ajo
+    displayName: Malla 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 515
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_la_cesta_del_surco_package_ingredient_cebolla_mesh_5kg
+    supplierId: supplier_la_cesta_del_surco
+    ingredientId: ingredient_cebolla
+    displayName: Malla 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 775
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_la_cesta_del_surco_package_ingredient_limon_mesh_2kg
+    supplierId: supplier_la_cesta_del_surco
+    ingredientId: ingredient_limon
+    displayName: Malla 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 645
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_la_cesta_del_surco_package_ingredient_patata_box_3kg
+    supplierId: supplier_la_cesta_del_surco
+    ingredientId: ingredient_patata
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 835
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_lonja_bahia_azul_package_ingredient_merluza_box_3kg
+    supplierId: supplier_lonja_bahia_azul
+    ingredientId: ingredient_merluza
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3450
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_lonja_faro_blanco_package_ingredient_merluza_box_3kg
+    supplierId: supplier_lonja_faro_blanco
+    ingredientId: ingredient_merluza
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3935
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mar_de_poniente_package_ingredient_merluza_box_6kg
+    supplierId: supplier_mar_de_poniente
+    ingredientId: ingredient_merluza
+    displayName: Caja 6 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 6095
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_aceite_oliva_jug_5l
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_aceite_oliva
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3045
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_aceitunas_alinadas_box_3kg
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_aceitunas_alinadas
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1305
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_agua_cocina_jug_10l
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_agua_cocina
+    displayName: Garrafa 10 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 250
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_ajo_box_3kg
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_ajo
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1175
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_azucar_sack_5kg
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_azucar
+    displayName: Saco 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 520
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_botella_agua_mineral_box_24u
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_botella_agua_mineral
+    displayName: Caja 24 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1255
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_cebolla_sack_10kg
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_cebolla
+    displayName: Saco 10 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1155
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_chorizo_box_5kg
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_chorizo
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3915
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_fabes_sack_5kg
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_fabes
+    displayName: Saco 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2610
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_galleta_box_3kg
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_galleta
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1825
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_huevo_box_30u
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_huevo
+    displayName: Caja 30 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 655
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_limon_box_5kg
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_limon
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1220
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_mantequilla_case_5kg
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_mantequilla
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3915
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_merluza_box_6kg
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_merluza
+    displayName: Caja 6 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 5705
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_morcilla_box_5kg
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_morcilla
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 4135
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_nata_jug_5l
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_nata
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2610
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_panceta_box_5kg
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_panceta
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 4135
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_patata_box_5kg
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_patata
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1090
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_queso_crema_case_5kg
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_queso_crema
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2610
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_refresco_lata_box_24u
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_refresco_lata
+    displayName: Caja 24 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 940
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_sal_case_2kg
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_sal
+    displayName: Caja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1390
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mayorista_plaza_de_abastos_package_ingredient_vino_casa_jug_5l
+    supplierId: supplier_mayorista_plaza_de_abastos
+    ingredientId: ingredient_vino_casa
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 520
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_aceite_oliva_bottle_1l
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_aceite_oliva
+    displayName: Botella 1 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 725
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_aceitunas_alinadas_tray_1kg
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_aceitunas_alinadas
+    displayName: Bandeja 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 515
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_agua_cocina_jug_5l
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_agua_cocina
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 150
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_ajo_mesh_1kg
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_ajo
+    displayName: Malla 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 465
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_azucar_pack_1kg
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_azucar
+    displayName: Paquete 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 125
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_botella_agua_mineral_pack_6u
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_botella_agua_mineral
+    displayName: Pack 6 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 375
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_cebolla_mesh_5kg
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_cebolla
+    displayName: Malla 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 700
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_chorizo_tray_2kg
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_chorizo
+    displayName: Bandeja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1855
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_fabes_pack_1kg
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_fabes
+    displayName: Paquete 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 620
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_galleta_box_1kg
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_galleta
+    displayName: Caja 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 725
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_huevo_box_12u
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_huevo
+    displayName: Caja 12 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 310
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_limon_mesh_2kg
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_limon
+    displayName: Malla 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 580
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_mantequilla_block_1kg
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_mantequilla
+    displayName: Bloque 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 930
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_merluza_box_3kg
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_merluza
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3450
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_morcilla_tray_2kg
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_morcilla
+    displayName: Bandeja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1960
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_nata_bottle_1l
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_nata
+    displayName: Botella 1 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 620
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_panceta_tray_2kg
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_panceta
+    displayName: Bandeja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1960
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_patata_box_3kg
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_patata
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 750
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_queso_crema_pack_1kg
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_queso_crema
+    displayName: Paquete 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 620
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_refresco_lata_pack_6u
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_refresco_lata
+    displayName: Pack 6 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 280
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_sal_jar_500g
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_sal
+    displayName: Bote 500 g
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 415
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_vino_casa_bottle_1l
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_vino_casa
+    displayName: Botella 1 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 125
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_obrador_del_roble_package_ingredient_chorizo_box_5kg
+    supplierId: supplier_obrador_del_roble
+    ingredientId: ingredient_chorizo
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 4185
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_obrador_del_roble_package_ingredient_morcilla_box_5kg
+    supplierId: supplier_obrador_del_roble
+    ingredientId: ingredient_morcilla
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 4420
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_obrador_del_roble_package_ingredient_panceta_box_5kg
+    supplierId: supplier_obrador_del_roble
+    ingredientId: ingredient_panceta
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 4420
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_pescados_cabo_del_alba_package_ingredient_merluza_box_3kg
+    supplierId: supplier_pescados_cabo_del_alba
+    ingredientId: ingredient_merluza
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3520
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_pescados_cabo_del_alba_package_ingredient_merluza_box_6kg
+    supplierId: supplier_pescados_cabo_del_alba
+    ingredientId: ingredient_merluza
+    displayName: Caja 6 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 6685
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_pescados_marea_clara_package_ingredient_merluza_box_3kg
+    supplierId: supplier_pescados_marea_clara
+    ingredientId: ingredient_merluza
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3795
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_red_comercial_meseta_package_ingredient_aceite_oliva_jug_5l
+    supplierId: supplier_red_comercial_meseta
+    ingredientId: ingredient_aceite_oliva
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2975
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_red_comercial_meseta_package_ingredient_aceitunas_alinadas_box_3kg
+    supplierId: supplier_red_comercial_meseta
+    ingredientId: ingredient_aceitunas_alinadas
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1275
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_red_comercial_meseta_package_ingredient_agua_cocina_jug_10l
+    supplierId: supplier_red_comercial_meseta
+    ingredientId: ingredient_agua_cocina
+    displayName: Garrafa 10 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 240
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_red_comercial_meseta_package_ingredient_azucar_sack_5kg
+    supplierId: supplier_red_comercial_meseta
+    ingredientId: ingredient_azucar
+    displayName: Saco 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 510
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_red_comercial_meseta_package_ingredient_botella_agua_mineral_box_24u
+    supplierId: supplier_red_comercial_meseta
+    ingredientId: ingredient_botella_agua_mineral
+    displayName: Caja 24 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1225
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_red_comercial_meseta_package_ingredient_fabes_sack_5kg
+    supplierId: supplier_red_comercial_meseta
+    ingredientId: ingredient_fabes
+    displayName: Saco 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2550
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_red_comercial_meseta_package_ingredient_galleta_box_3kg
+    supplierId: supplier_red_comercial_meseta
+    ingredientId: ingredient_galleta
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1785
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_red_comercial_meseta_package_ingredient_huevo_box_30u
+    supplierId: supplier_red_comercial_meseta
+    ingredientId: ingredient_huevo
+    displayName: Caja 30 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 640
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_red_comercial_meseta_package_ingredient_mantequilla_case_5kg
+    supplierId: supplier_red_comercial_meseta
+    ingredientId: ingredient_mantequilla
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3825
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_red_comercial_meseta_package_ingredient_nata_jug_5l
+    supplierId: supplier_red_comercial_meseta
+    ingredientId: ingredient_nata
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2550
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_red_comercial_meseta_package_ingredient_queso_crema_case_5kg
+    supplierId: supplier_red_comercial_meseta
+    ingredientId: ingredient_queso_crema
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2550
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_red_comercial_meseta_package_ingredient_refresco_lata_box_24u
+    supplierId: supplier_red_comercial_meseta
+    ingredientId: ingredient_refresco_lata
+    displayName: Caja 24 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 920
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_red_comercial_meseta_package_ingredient_sal_case_2kg
+    supplierId: supplier_red_comercial_meseta
+    ingredientId: ingredient_sal
+    displayName: Caja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1360
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_red_comercial_meseta_package_ingredient_vino_casa_jug_5l
+    supplierId: supplier_red_comercial_meseta
+    ingredientId: ingredient_vino_casa
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 510
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_suministros_caldero_package_ingredient_aceite_oliva_jug_5l
+    supplierId: supplier_suministros_caldero
+    ingredientId: ingredient_aceite_oliva
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3220
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_suministros_caldero_package_ingredient_aceitunas_alinadas_box_3kg
+    supplierId: supplier_suministros_caldero
+    ingredientId: ingredient_aceitunas_alinadas
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1380
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_suministros_caldero_package_ingredient_agua_cocina_jug_10l
+    supplierId: supplier_suministros_caldero
+    ingredientId: ingredient_agua_cocina
+    displayName: Garrafa 10 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 260
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_suministros_caldero_package_ingredient_azucar_sack_5kg
+    supplierId: supplier_suministros_caldero
+    ingredientId: ingredient_azucar
+    displayName: Saco 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 550
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_suministros_caldero_package_ingredient_botella_agua_mineral_box_24u
+    supplierId: supplier_suministros_caldero
+    ingredientId: ingredient_botella_agua_mineral
+    displayName: Caja 24 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1325
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_suministros_caldero_package_ingredient_fabes_sack_5kg
+    supplierId: supplier_suministros_caldero
+    ingredientId: ingredient_fabes
+    displayName: Saco 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2760
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_suministros_caldero_package_ingredient_galleta_box_3kg
+    supplierId: supplier_suministros_caldero
+    ingredientId: ingredient_galleta
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1930
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_suministros_caldero_package_ingredient_huevo_box_30u
+    supplierId: supplier_suministros_caldero
+    ingredientId: ingredient_huevo
+    displayName: Caja 30 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 690
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_suministros_caldero_package_ingredient_mantequilla_case_5kg
+    supplierId: supplier_suministros_caldero
+    ingredientId: ingredient_mantequilla
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 4140
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_suministros_caldero_package_ingredient_nata_jug_5l
+    supplierId: supplier_suministros_caldero
+    ingredientId: ingredient_nata
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2760
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_suministros_caldero_package_ingredient_queso_crema_case_5kg
+    supplierId: supplier_suministros_caldero
+    ingredientId: ingredient_queso_crema
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2760
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_suministros_caldero_package_ingredient_refresco_lata_box_24u
+    supplierId: supplier_suministros_caldero
+    ingredientId: ingredient_refresco_lata
+    displayName: Caja 24 uds.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 995
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_suministros_caldero_package_ingredient_sal_case_2kg
+    supplierId: supplier_suministros_caldero
+    ingredientId: ingredient_sal
+    displayName: Caja 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1470
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_suministros_caldero_package_ingredient_vino_casa_jug_5l
+    supplierId: supplier_suministros_caldero
+    ingredientId: ingredient_vino_casa
+    displayName: Garrafa 5 L
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 550
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_verde_de_la_vega_package_ingredient_ajo_mesh_1kg
+    supplierId: supplier_verde_de_la_vega
+    ingredientId: ingredient_ajo
+    displayName: Malla 1 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 490
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_verde_de_la_vega_package_ingredient_cebolla_mesh_5kg
+    supplierId: supplier_verde_de_la_vega
+    ingredientId: ingredient_cebolla
+    displayName: Malla 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 735
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_verde_de_la_vega_package_ingredient_limon_mesh_2kg
+    supplierId: supplier_verde_de_la_vega
+    ingredientId: ingredient_limon
+    displayName: Malla 2 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 610
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_verde_de_la_vega_package_ingredient_patata_box_3kg
+    supplierId: supplier_verde_de_la_vega
+    ingredientId: ingredient_patata
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 790
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_vivero_campo_claro_package_ingredient_ajo_box_3kg
+    supplierId: supplier_vivero_campo_claro
+    ingredientId: ingredient_ajo
+    displayName: Caja 3 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1240
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_vivero_campo_claro_package_ingredient_cebolla_sack_10kg
+    supplierId: supplier_vivero_campo_claro
+    ingredientId: ingredient_cebolla
+    displayName: Saco 10 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1225
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_vivero_campo_claro_package_ingredient_limon_box_5kg
+    supplierId: supplier_vivero_campo_claro
+    ingredientId: ingredient_limon
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1290
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_vivero_campo_claro_package_ingredient_patata_box_5kg
+    supplierId: supplier_vivero_campo_claro
+    ingredientId: ingredient_patata
+    displayName: Caja 5 kg
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1150
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_carnes_selectas_package_ingredient_conejo_pack_8ud
+    supplierId: supplier_carnes_selectas
+    ingredientId: ingredient_conejo
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1235
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_carnes_selectas_package_ingredient_jamon_serrano_pack_8ud
+    supplierId: supplier_carnes_selectas
+    ingredientId: ingredient_jamon_serrano
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2660
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_carnes_selectas_package_ingredient_pollo_pack_8ud
+    supplierId: supplier_carnes_selectas
+    ingredientId: ingredient_pollo
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 715
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_costa_fresca_package_ingredient_bacalao_pack_8ud
+    supplierId: supplier_costa_fresca
+    ingredientId: ingredient_bacalao
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2510
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_arroz_bomba_pack_24ud
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_arroz_bomba
+    displayName: Paquete de 24 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 710
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_azafran_pack_24ud
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_azafran
+    displayName: Paquete de 24 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1485
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_garrofon_pack_24ud
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_garrofon
+    displayName: Paquete de 24 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 970
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_pan_pack_24ud
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_pan
+    displayName: Paquete de 24 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 390
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_arroz_bomba_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_arroz_bomba
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 275
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_azafran_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_azafran
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 575
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_bacalao_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_bacalao
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2905
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_conejo_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_conejo
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1430
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_garrofon_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_garrofon
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 375
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_jamon_serrano_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_jamon_serrano
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3080
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_judia_verde_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_judia_verde
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 245
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_pan_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_pan
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 150
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_pollo_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_pollo
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 825
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_tomate_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_tomate
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 140
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_huerta_clara_package_ingredient_judia_verde_pack_8ud
+    supplierId: supplier_huerta_clara
+    ingredientId: ingredient_judia_verde
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 210
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_huerta_clara_package_ingredient_tomate_pack_8ud
+    supplierId: supplier_huerta_clara
+    ingredientId: ingredient_tomate
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 120
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_arroz_bomba_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_arroz_bomba
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 250
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_azafran_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_azafran
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 520
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_bacalao_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_bacalao
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2640
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_conejo_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_conejo
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1300
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_garrofon_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_garrofon
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 340
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_jamon_serrano_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_jamon_serrano
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2800
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_judia_verde_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_judia_verde
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 220
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_pan_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_pan
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 140
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_pollo_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_pollo
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 750
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_tomate_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_tomate
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 125
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_costa_fresca_package_ingredient_gamba_pack_8ud
+    supplierId: supplier_costa_fresca
+    ingredientId: ingredient_gamba
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2625
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_gamba_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_gamba
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3040
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_gamba_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_gamba
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2760
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_costa_fresca_package_ingredient_langostino_pack_8ud
+    supplierId: supplier_costa_fresca
+    ingredientId: ingredient_langostino
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2740
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_costa_fresca_package_ingredient_rape_pack_8ud
+    supplierId: supplier_costa_fresca
+    ingredientId: ingredient_rape
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2625
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_costa_fresca_package_ingredient_sepia_pack_8ud
+    supplierId: supplier_costa_fresca
+    ingredientId: ingredient_sepia
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1885
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_costa_fresca_package_ingredient_tinta_calamar_pack_8ud
+    supplierId: supplier_costa_fresca
+    ingredientId: ingredient_tinta_calamar
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 725
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_arroz_redondo_pack_24ud
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_arroz_redondo
+    displayName: Paquete de 24 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 345
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_canela_pack_24ud
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_canela
+    displayName: Paquete de 24 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 345
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_fideo_fideua_pack_24ud
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_fideo_fideua
+    displayName: Paquete de 24 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 400
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_harina_trigo_pack_24ud
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_harina_trigo
+    displayName: Paquete de 24 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 210
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_leche_entera_pack_24ud
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_leche_entera
+    displayName: Paquete de 24 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 155
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_distribuciones_norte_package_ingredient_pan_rallado_pack_24ud
+    supplierId: supplier_distribuciones_norte
+    ingredientId: ingredient_pan_rallado
+    displayName: Paquete de 24 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 345
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_arroz_redondo_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_arroz_redondo
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 135
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_canela_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_canela
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 135
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_fideo_fideua_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_fideo_fideua
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 155
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_harina_trigo_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_harina_trigo
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 80
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_langostino_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_langostino
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3170
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_leche_entera_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_leche_entera
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 60
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_pan_rallado_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_pan_rallado
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 135
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_rape_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_rape
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 3040
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_sepia_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_sepia
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2180
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_hosteleria_express_package_ingredient_tinta_calamar_pack_8ud
+    supplierId: supplier_hosteleria_express
+    ingredientId: ingredient_tinta_calamar
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 840
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_arroz_redondo_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_arroz_redondo
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 120
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_canela_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_canela
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 120
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_fideo_fideua_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_fideo_fideua
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 140
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_harina_trigo_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_harina_trigo
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 75
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_langostino_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_langostino
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2880
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_leche_entera_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_leche_entera
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 2
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 55
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_pan_rallado_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_pan_rallado
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 120
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_rape_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_rape
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 2760
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_sepia_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_sepia
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 0
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 1980
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR
+  - productId: offer_supplier_mercado_central_package_ingredient_tinta_calamar_pack_8ud
+    supplierId: supplier_mercado_central
+    ingredientId: ingredient_tinta_calamar
+    displayName: Paquete de 8 ud.
+    packageLabel: Envase 1 kg
+    baseUnit: 4
+    packageCanonicalMilliUnits: 1000000
+    packPriceCents: 760
+    minimumPacks: 1
+    leadTimeDays: 1
+    available: 1
+    currencyCode: EUR

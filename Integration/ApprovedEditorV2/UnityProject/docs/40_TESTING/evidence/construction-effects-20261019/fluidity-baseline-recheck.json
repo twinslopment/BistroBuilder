@@ -1,0 +1,66 @@
+{
+    "utc": "2026-10-19T09:09:38.6602168Z",
+    "device": "13th Gen Intel(R) Core(TM) i7-1355U",
+    "gpu": "Intel(R) Iris(R) Xe Graphics",
+    "resolution": "1920x1080",
+    "meshesWithNativeLod": 15,
+    "meshLodThreshold": 1.0,
+    "phases": [
+        {
+            "name": "surfaces_idle",
+            "frames": 180,
+            "over33ms": 3,
+            "over50ms": 0,
+            "collections": 2,
+            "medianMs": 17.1177,
+            "p95Ms": 30.2219,
+            "p99Ms": 39.3187,
+            "maxMs": 46.285700000000009
+        },
+        {
+            "name": "surfaces_camera_zoom",
+            "frames": 240,
+            "over33ms": 33,
+            "over50ms": 6,
+            "collections": 4,
+            "medianMs": 23.200400000000003,
+            "p95Ms": 44.8438,
+            "p99Ms": 56.089000000000009,
+            "maxMs": 76.6239
+        },
+        {
+            "name": "surface_changes_cold",
+            "frames": 160,
+            "over33ms": 25,
+            "over50ms": 13,
+            "collections": 3,
+            "medianMs": 17.627200000000003,
+            "p95Ms": 56.7212,
+            "p99Ms": 91.583,
+            "maxMs": 93.8922
+        },
+        {
+            "name": "furniture_selection",
+            "frames": 240,
+            "over33ms": 22,
+            "over50ms": 7,
+            "collections": 10,
+            "medianMs": 18.954700000000004,
+            "p95Ms": 42.5078,
+            "p99Ms": 66.8355,
+            "maxMs": 191.7132
+        },
+        {
+            "name": "product_photo_zoom",
+            "frames": 180,
+            "over33ms": 2,
+            "over50ms": 0,
+            "collections": 1,
+            "medianMs": 16.7326,
+            "p95Ms": 25.3819,
+            "p99Ms": 33.4727,
+            "maxMs": 34.402
+        }
+    ],
+    "errors": []
+}

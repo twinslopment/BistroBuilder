@@ -1,0 +1,63 @@
+{
+  "nativeChecks": 105,
+  "galleryChecks": 604,
+  "runtimeConsoleErrors": 0,
+  "buildReport": "BUILD=Succeeded\nERRORS=0\nWARNINGS=13\nUNITY=6000.3.19f1\nUTC=2026-10-16T06:54:52.9180265Z",
+  "executableSHA256": "70ED4BAFFC5BF8CBA6116A39811A9C0D2AADFBBACF3836EA822592EC6484A1CA",
+  "sources": [
+    {
+      "path": "Assets/Scripts/Domain/Finance/BistroBuilderResizeFinancePolicy.cs",
+      "sha256": "39491AD27C625C574F36B2774E7FADD8EBF33515E741661A4A1946CAA3DF346C"
+    },
+    {
+      "path": "Assets/Scripts/Application/Finance/BistroBuilderPlaceableFinanceBridge.Resize.cs",
+      "sha256": "4127F01523A60525A39CD18BCD83568DE46ABB5AC89882BAB04EE3B5E4E4DCB8"
+    },
+    {
+      "path": "Assets/Scripts/Application/Restaurant/EditMode/EditorV2/BistroBuilderEditorV2ResizeService.cs",
+      "sha256": "23D3B2B974E8D5A940972511605EA179DC36438159FD7CBCD9D8AF4A125C5F4D"
+    },
+    {
+      "path": "Assets/Scripts/Application/Restaurant/EditMode/EditorV2/BistroBuilderResizeHistoryCommand.cs",
+      "sha256": "6CF5E4E620052B4B6B6402C8B5E1F49B2D17CC34CC1812A778CFD51FCFC78106"
+    },
+    {
+      "path": "Assets/Scripts/Application/Restaurant/EditMode/EditorV2/BistroBuilderResizeGeometry.cs",
+      "sha256": "B33F1918263FBBF03CBED85E520DB7C0D03764429FA8005D33879993E45F6E6A"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderEditorV2ResizeGizmo.cs",
+      "sha256": "277EF2B841A81D4A556BC4863FA53AED2B8D339610633E4C34F472F37F46923C"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderResizeGraphic.cs",
+      "sha256": "CEA6C5D44A5D516164036262168299C5F25AD81A47EDBA84CFED31034ADEBF69"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderEditorV2ItemDetailsView.Resize.cs",
+      "sha256": "C3DFE985B90B239C5FA3BE523E87EFD5688BB4605A27B5069EAB061A55C5F848"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/RestaurantEditInteractionController.InspectorTransforms.cs",
+      "sha256": "F8AB835C50F7FC23EFA661F637CAC304BDA7FF428764BE70873B7326F03B0580"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/RestaurantEditInteractionController.cs",
+      "sha256": "AE22551DB17593C94CF3177888DA41E7ECF6D553F7AE71176B40AA5F97164391"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderEditorV2ItemDetailsView.cs",
+      "sha256": "A0457DF6933CA6C00D2DE74EB4E4F672A29C674E9D62CD565A3708437679C383"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderEditorV2SelectionInspector.cs",
+      "sha256": "DE907AD66E67B871FA187E19A9602744789B069EA2A0EFF3225FBE592785E7CA"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/UI/BistroBuilderUiSceneSelectionVisual.cs",
+      "sha256": "6599A9CE278C483BC1444F4F45940E0831545EF03A544AB9EF82E52DA2F588E8"
+    }
+  ],
+  "managedAssemblySHA256": "96CD61E5057C63932B1EEF294094743947EBFB8B628DBA5B204B961FA083B162",
+  "managedAssemblyWriteUtc": "2026-10-16T06:54:45.6279533Z"
+}

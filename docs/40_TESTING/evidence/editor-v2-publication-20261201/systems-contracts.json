@@ -1,0 +1,252 @@
+{
+    "success": true,
+    "passed": 865,
+    "failed": 0,
+    "entries": [
+        {
+            "name": "BistroBuilderInventoryCalendarRestoreSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 9,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderFinanceHardeningSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 360,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderStaff4ASelfTest",
+            "error": "",
+            "success": true,
+            "passed": 55,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderStaff4BSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 34,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderStaff4CSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 30,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderStaffBlock4ReadinessSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 25,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderStaffBlock5ReadinessSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 7,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderReservations6AFoundationSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 13,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderReservations6BAvailabilitySelfTest",
+            "error": "",
+            "success": true,
+            "passed": 13,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderReservations6DSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 8,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderAdvancedCustomers10ASelfTest",
+            "error": "",
+            "success": true,
+            "passed": 13,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderAdvancedCustomers10BSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 11,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderAdvancedCustomers10CSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 11,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderAdvancedCustomers10DSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 8,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderAdvancedCustomers10ESelfTest",
+            "error": "",
+            "success": true,
+            "passed": 6,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderAdvancedCustomers10FSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 8,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderAdvancedCustomers10GSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 10,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderAdvancedOrders11SelfTest",
+            "error": "",
+            "success": true,
+            "passed": 21,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderAdvancedKitchen12SelfTest",
+            "error": "",
+            "success": true,
+            "passed": 19,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderAdvancedWaiters13SelfTest",
+            "error": "",
+            "success": true,
+            "passed": 20,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderAdvancedFrontOfHouse14SelfTest",
+            "error": "",
+            "success": true,
+            "passed": 17,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderEndOfDay15SelfTest",
+            "error": "",
+            "success": true,
+            "passed": 17,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderNewGame16SelfTest",
+            "error": "",
+            "success": true,
+            "passed": 17,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderDynamicDemandSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 15,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderProgression9ASelfTest",
+            "error": "",
+            "success": true,
+            "passed": 15,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderProgression9BSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 10,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderProgression9CSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 11,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderProgression9DSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 10,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderProgression9ESelfTest",
+            "error": "",
+            "success": true,
+            "passed": 6,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderMarketing7BSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 14,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderMarketing7CSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 11,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderMarketingTargetDemandSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 7,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderMarketingOperationalPressureSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 10,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderMarketingAverageTicketSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 10,
+            "failed": 0
+        },
+        {
+            "name": "BistroBuilderMarketingGuestRelationsSelfTest",
+            "error": "",
+            "success": true,
+            "passed": 14,
+            "failed": 0
+        }
+    ]
+}

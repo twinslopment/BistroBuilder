@@ -1,0 +1,344 @@
+{
+  "ingredients": [
+    {
+      "ingredientId": "ingredient_aceite_oliva",
+      "baseAmount": 10
+    },
+    {
+      "ingredientId": "ingredient_aceitunas_alinadas",
+      "baseAmount": 40
+    },
+    {
+      "ingredientId": "ingredient_agua_cocina",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_ajo",
+      "baseAmount": 5
+    },
+    {
+      "ingredientId": "ingredient_arroz_bomba",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_arroz_redondo",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_azafran",
+      "baseAmount": 1
+    },
+    {
+      "ingredientId": "ingredient_azucar",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_bacalao",
+      "baseAmount": 150
+    },
+    {
+      "ingredientId": "ingredient_botella_agua_mineral",
+      "baseAmount": 1
+    },
+    {
+      "ingredientId": "ingredient_canela",
+      "baseAmount": 5
+    },
+    {
+      "ingredientId": "ingredient_cebolla",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_chorizo",
+      "baseAmount": 125
+    },
+    {
+      "ingredientId": "ingredient_conejo",
+      "baseAmount": 125
+    },
+    {
+      "ingredientId": "ingredient_fabes",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_fideo_fideua",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_galleta",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_gamba",
+      "baseAmount": 150
+    },
+    {
+      "ingredientId": "ingredient_garrofon",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_harina_trigo",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_huevo",
+      "baseAmount": 1
+    },
+    {
+      "ingredientId": "ingredient_jamon_serrano",
+      "baseAmount": 125
+    },
+    {
+      "ingredientId": "ingredient_judia_verde",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_langostino",
+      "baseAmount": 150
+    },
+    {
+      "ingredientId": "ingredient_leche_entera",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_limon",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_mantequilla",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_merluza",
+      "baseAmount": 150
+    },
+    {
+      "ingredientId": "ingredient_morcilla",
+      "baseAmount": 125
+    },
+    {
+      "ingredientId": "ingredient_nata",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_pan",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_pan_rallado",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_panceta",
+      "baseAmount": 125
+    },
+    {
+      "ingredientId": "ingredient_patata",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_pollo",
+      "baseAmount": 125
+    },
+    {
+      "ingredientId": "ingredient_queso_crema",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_rape",
+      "baseAmount": 150
+    },
+    {
+      "ingredientId": "ingredient_refresco_lata",
+      "baseAmount": 1
+    },
+    {
+      "ingredientId": "ingredient_sal",
+      "baseAmount": 2
+    },
+    {
+      "ingredientId": "ingredient_sepia",
+      "baseAmount": 150
+    },
+    {
+      "ingredientId": "ingredient_tinta_calamar",
+      "baseAmount": 1
+    },
+    {
+      "ingredientId": "ingredient_tomate",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_vino_casa",
+      "baseAmount": 150
+    },
+    {
+      "ingredientId": "ingredient_almeja",
+      "baseAmount": 150
+    },
+    {
+      "ingredientId": "ingredient_anchoas",
+      "baseAmount": 150
+    },
+    {
+      "ingredientId": "ingredient_atun",
+      "baseAmount": 150
+    },
+    {
+      "ingredientId": "ingredient_berza",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_bonito",
+      "baseAmount": 150
+    },
+    {
+      "ingredientId": "ingredient_boquerones",
+      "baseAmount": 150
+    },
+    {
+      "ingredientId": "ingredient_calamar",
+      "baseAmount": 150
+    },
+    {
+      "ingredientId": "ingredient_carne_picada_mixta",
+      "baseAmount": 125
+    },
+    {
+      "ingredientId": "ingredient_cazon",
+      "baseAmount": 150
+    },
+    {
+      "ingredientId": "ingredient_champinon",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_chistorra",
+      "baseAmount": 125
+    },
+    {
+      "ingredientId": "ingredient_chorizo_iberico",
+      "baseAmount": 125
+    },
+    {
+      "ingredientId": "ingredient_esparrago",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_fideo_sopa",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_fresa",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_garbanzos",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_guisante",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_jamon_iberico",
+      "baseAmount": 125
+    },
+    {
+      "ingredientId": "ingredient_lentejas",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_maicena",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_mejillon",
+      "baseAmount": 150
+    },
+    {
+      "ingredientId": "ingredient_pan_barra_dia",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_pepino",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_perejil",
+      "baseAmount": 3
+    },
+    {
+      "ingredientId": "ingredient_pimenton_dulce",
+      "baseAmount": 5
+    },
+    {
+      "ingredientId": "ingredient_pimenton_picante",
+      "baseAmount": 5
+    },
+    {
+      "ingredientId": "ingredient_pimiento_padron",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_pimiento_rojo",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_pimiento_verde",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_pulpo",
+      "baseAmount": 150
+    },
+    {
+      "ingredientId": "ingredient_queso_azul",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_queso_manchego",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_repollo",
+      "baseAmount": 50
+    },
+    {
+      "ingredientId": "ingredient_sal_gruesa",
+      "baseAmount": 5
+    },
+    {
+      "ingredientId": "ingredient_salchichon_iberico",
+      "baseAmount": 125
+    },
+    {
+      "ingredientId": "ingredient_secreto_cerdo",
+      "baseAmount": 125
+    },
+    {
+      "ingredientId": "ingredient_ternera_guisar",
+      "baseAmount": 125
+    },
+    {
+      "ingredientId": "ingredient_vinagre_vino",
+      "baseAmount": 5
+    },
+    {
+      "ingredientId": "ingredient_vinagre_vino_blanco",
+      "baseAmount": 5
+    },
+    {
+      "ingredientId": "ingredient_vino_blanco_cocina",
+      "baseAmount": 5
+    },
+    {
+      "ingredientId": "ingredient_zamburina",
+      "baseAmount": 150
+    },
+    {
+      "ingredientId": "ingredient_zanahoria",
+      "baseAmount": 50
+    }
+  ]
+}

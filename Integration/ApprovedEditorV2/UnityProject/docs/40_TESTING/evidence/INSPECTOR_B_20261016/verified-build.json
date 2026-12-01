@@ -1,0 +1,72 @@
+{
+  "utc": "2026-10-16T19:48:37.1624663Z",
+  "build": "EditorV2_InspectorB_20261016",
+  "nativeChecks": 987,
+  "catalogAssets": 28,
+  "galleryChecks": 607,
+  "resolution": "1920x1080",
+  "sources": [
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderEditorV2ItemDetailsView.cs",
+      "sha256": "78E11D6272C8C01B13D6A6F95F60C1060E36084FE6D5C4805D0028278B9D7FD5"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderEditorV2ItemDetailsView.Transforms.cs",
+      "sha256": "5C0F049D4DB654057DA913712083267589EA1D55D8B11EE92921AA749C388522"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderEditorV2ItemDetailsView.Resize.cs",
+      "sha256": "57C46CC3A57137FB6C49237A78A55F66F18128A4DA0E927EE8B00BA26CED1AF1"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderEditorialInspectorGraphic.cs",
+      "sha256": "85F2E7281B20257A5D2D004DF8644C65E6FFE565F2EDF2AC345A2D4B2576E94C"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/UI/BistroBuilderUiScrollNavigation.cs",
+      "sha256": "E005F9AC7D0A1A236D006837ECDE3AA3AB07BE3D4930091AEB399E2AECFD581F"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/UI/BistroBuilderCustomScrollLayout.cs",
+      "sha256": "7ADAC076097A07A1407EAB823DA37CE8262DE37B2E62C3A7A76E9AFAE5C9626B"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderEditorialInspectorAcceptance.cs",
+      "sha256": "AA866812D8946F43C260CA0FB82D330C29C4CD057B1FCFE3F54FACDC5CE361B3"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderResizeEQaDriver.cs",
+      "sha256": "15247EBC6C2A98E576ACBBB7561E167BFDA51CE066078B38E020E7D0F16E147A"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/EditMode/BistroBuilderGalleryVivaQa.cs",
+      "sha256": "089D946AFF1F8AB51E01A9DDD351D71400823DAC8987A76F3FD7074BAD43CE7B"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/EditMode/BistroBuilderGalleryVivaQaDriver.Transforms.cs",
+      "sha256": "C0C79B9C0C3ED87B5A02FFBEA71552409C4CBFC6B28C67E2629E567E1407E914"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/Build/BistroBuilderResizeEBuild.cs",
+      "sha256": "72D2D15039C15D06A7A802AE4E347DDD947D8CA89E6D7231A65A7E1EC436069F"
+    },
+    {
+      "path": "Assets/Scripts/Application/Restaurant/EditMode/EditorV2/BistroBuilderEditorV2ResizeService.cs",
+      "sha256": "3A2561E2E316FD1F316DAF99DFE9BF9055F736C3F596CB5D690A7B3EE5E8D9D9"
+    },
+    {
+      "path": "Assets/Scripts/Application/Finance/BistroBuilderPlaceableFinanceBridge.cs",
+      "sha256": "708B0D9D23BCDDFE8F0F97E575B3D7C845B1DC2C5B3CC1CAF379AAA83AD358A2"
+    }
+  ],
+  "binaries": [
+    {
+      "path": "BistroBuilder_EditorV2_InspectorB.exe",
+      "sha256": "70ED4BAFFC5BF8CBA6116A39811A9C0D2AADFBBACF3836EA822592EC6484A1CA"
+    },
+    {
+      "path": "BistroBuilder_EditorV2_InspectorB_Data/Managed/Assembly-CSharp.dll",
+      "sha256": "36099505218167C2BC65EC15E34EA4058B6F564EADFBA0697DFAF0AFD1E65EB0"
+    }
+  ]
+}

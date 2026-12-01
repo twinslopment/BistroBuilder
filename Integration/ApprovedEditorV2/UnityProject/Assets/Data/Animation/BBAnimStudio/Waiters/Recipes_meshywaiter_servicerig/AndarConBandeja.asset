@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d637ae19ec8a4e48913ae4f226b45d1, type: 3}
+  m_Name: AndarConBandeja
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderMotionRecipe
+  motionId: waiter.bbas.andarconbandeja.meshywaiter_servicerig
+  bodyMode: 0
+  loop: 1
+  nominalSpeedMetersPerSecond: 0.01
+  mirrorable: 0
+  interruptPolicy: 1
+  fallbackMotionId: 
+  syncPoints:
+  - markerId: contact
+    normalizedTime: 0
+    kind: 1
+  variants:
+  - variantId: primary
+    clip: {fileID: -5179090950834497806, guid: 2b041240d0e70504ca2afead4ac3bb8d, type: 3}
+    nativePoseClip: {fileID: 0}
+    reverseNativePose: 0
+    animatorStateName: 
+    animatorLayer: 0
+    avatarMask: {fileID: 0}
+    mirrored: 0
+    weight: 1
+    minimumQualityTier: 2
+    estimatedCpuCost: 0.35
+  certified: 1
+  certificationId: bbas.waiter.meshywaiter_servicerig.20261130
+  compilerVersion: bb.anim.studio.0.1.0
+  schemaVersion: 1.0
+  certifiedMinScale: 0.95
+  certifiedMaxScale: 1.05
+  sourceProvider: Bistro Builder
+  sourceReference: BB Anim Studio (Tools/BBAnimStudio), gesto Camarero_AndarConBandeja
+  licenseNote: Gestos propios horneados en Blender sobre el personaje del proyecto;
+    base Quaternius UAL1 (CC0).
+  sourceVersion: 2026-11-30

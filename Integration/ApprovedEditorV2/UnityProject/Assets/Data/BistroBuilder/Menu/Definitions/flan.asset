@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af4b9d22e7c54d8674c13d02b2f31f0e, type: 3}
+  m_Name: flan
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderDishDefinition
+  definitionVersion: 1
+  dishId: flan
+  displayName: Flan
+  description: Flan de huevo y leche con caramelo preparado en cocina.
+  category: 2
+  categoryId: category_dessert
+  additionalCategoryIds: []
+  course: 4
+  defaultAvailability: 6
+  allowedServiceModes: 1
+  requiredStation: 6
+  basePreparationSeconds: 720
+  complexity: 3
+  recipeId: recipe_flan
+  basePriceCents: 500
+  shareable: 0
+  minimumConsumers: 1
+  maximumConsumers: 1
+--- !u!114 &8644000517621824729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9295bc6fca0140039becbd7d9c4530f8, type: 3}
+  m_Name: Receta de Flan
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderRecipeDefinition
+  recipeId: recipe_flan
+  dish: {fileID: 11400000}
+  yieldPortions: 1
+  wasteBasisPoints: 0
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: 82d091f43ad4fde4590f9f1c38e9523e, type: 2}
+    amount: 1
+    unit: 4
+  - ingredient: {fileID: 11400000, guid: 1bf9a02c0310c4e4da70467ce98d81da, type: 2}
+    amount: 100
+    unit: 2
+  - ingredient: {fileID: 11400000, guid: d46d9b96f82b66c4690e8d82bf824636, type: 2}
+    amount: 25
+    unit: 0
+  notes: Flan de huevo y leche con caramelo preparado en cocina.
+  sourceUrl: https://www.oetker.es/recetas/r/flan-de-huevo

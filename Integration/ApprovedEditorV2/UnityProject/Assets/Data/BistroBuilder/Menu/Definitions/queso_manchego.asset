@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af4b9d22e7c54d8674c13d02b2f31f0e, type: 3}
+  m_Name: queso_manchego
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderDishDefinition
+  definitionVersion: 1
+  dishId: queso_manchego
+  displayName: Queso manchego
+  description: "Cu\xF1as de queso manchego servidas en una raci\xF3n individual."
+  category: 0
+  categoryId: category_starter
+  additionalCategoryIds: []
+  course: 2
+  defaultAvailability: 6
+  allowedServiceModes: 3
+  requiredStation: 1
+  basePreparationSeconds: 120
+  complexity: 1
+  recipeId: recipe_queso_manchego
+  basePriceCents: 850
+  shareable: 0
+  minimumConsumers: 1
+  maximumConsumers: 1
+--- !u!114 &4140441894715167658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9295bc6fca0140039becbd7d9c4530f8, type: 3}
+  m_Name: Receta de Queso manchego
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderRecipeDefinition
+  recipeId: recipe_queso_manchego
+  dish: {fileID: 11400000}
+  yieldPortions: 1
+  wasteBasisPoints: 0
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: 80d4a1b3487854b4e9abd7d854d6151c, type: 2}
+    amount: 75
+    unit: 0
+  notes: "Cu\xF1as de queso manchego servidas en una raci\xF3n individual."
+  sourceUrl: 

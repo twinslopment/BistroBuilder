@@ -1,0 +1,7 @@
+{
+  "profiles": [
+    {"itemId":"bb_table_0c5c5d0e53554e3582f99ad3dde5a18a","name":"ContemporaryTwinTrestle","supportLayout":1,"minimum":{"x":130,"y":68,"z":100},"maximum":{"x":300,"y":95,"z":160},"stretchHalfSpan":0.37,"footHeight":0.10,"topHeight":0.065,"underside":0.759,"pitch":0.60,"corner":0.30,"capacityLimit":12},
+    {"itemId":"bb_table_40b9adf572e4445b8d85ade6c8cbbd84","name":"OrnateCentralPedestal","supportLayout":0,"minimum":{"x":59.18,"y":68,"z":59.18},"maximum":{"x":120,"y":85,"z":120},"stretchHalfSpan":0.13,"footHeight":0.16,"topHeight":0.06,"underside":0.715,"pitch":0.55,"corner":0.20,"capacityLimit":4},
+    {"itemId":"bb_table_b90c47bde3e949918ec76a13dc17c61c","name":"WoodenTwinPedestal","supportLayout":1,"minimum":{"x":80,"y":68,"z":67.58},"maximum":{"x":220,"y":90,"z":130},"stretchHalfSpan":0.21,"footHeight":0.17,"topHeight":0.10,"underside":0.715,"pitch":0.60,"corner":0.20,"capacityLimit":10}
+  ]
+}

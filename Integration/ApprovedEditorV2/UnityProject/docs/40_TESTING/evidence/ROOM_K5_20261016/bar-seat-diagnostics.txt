@@ -1,0 +1,4 @@
+Taburete de barra · 3|REGISTERED=True|CONFIG=True:|RESOLVE=True:|PLACEMENT=Valid:|CONFLICT=
+Taburete de barra · 1|REGISTERED=True|CONFIG=True:|RESOLVE=True:|PLACEMENT=Valid:|CONFLICT=
+Taburete de barra · 4|REGISTERED=True|CONFIG=True:|RESOLVE=True:|PLACEMENT=Valid:|CONFLICT=
+Taburete de barra · 2|REGISTERED=True|CONFIG=True:|RESOLVE=True:|PLACEMENT=Valid:|CONFLICT=

@@ -1,0 +1,107 @@
+PASS
+Edit mode is entered through its canonical service
+Furniture selection tool is active through the coordinator
+One native resize service and a bound Finance authority exist
+Bootstrap is idempotent; no duplicate control layers
+Expansion price derives from published price and added relative volume
+Shrinking never creates a refund
+Authored zero tariff is supported
+NaN and overflowing quotes are rejected
+A real published table is created provisionally through the existing lifecycle
+Table is committed in a BBSIS-validated empty area with room to expand
+The actual world table is singly selected
+Camera framing uses the existing inspection authority
+Graphite/gold controls appear on the configurable selected asset
+Begin dimension axis 0
+Live preview follows axis 0 sample 0
+Live preview follows axis 0 sample 1
+Live preview follows axis 0 sample 2
+Live preview follows axis 0 sample 3
+Live preview follows axis 0 sample 4
+Live preview follows axis 0 sample 5
+Live preview follows axis 0 sample 6
+Live preview follows axis 0 sample 7
+Live preview follows axis 0 sample 8
+Live preview follows axis 0 sample 9
+Live preview follows axis 0 sample 10
+Live preview follows axis 0 sample 11
+Opposite face/floor remains anchored for axis 0
+Continuous previews create no history and charge no money for axis 0
+Preview survives frames: message=Suelta para aplicar · Esc cancela selections=1 primary=be0d555bccd748a3905e0a3622c485a5 target=be0d555bccd748a3905e0a3622c485a5 transaction=True
+Right inspector follows the real live geometry for axis 0 field=202,1 real=202,1015
+Cancel restores exact scale and position for axis 0
+Begin dimension axis 1
+Live preview follows axis 1 sample 0
+Live preview follows axis 1 sample 1
+Live preview follows axis 1 sample 2
+Live preview follows axis 1 sample 3
+Live preview follows axis 1 sample 4
+Live preview follows axis 1 sample 5
+Live preview follows axis 1 sample 6
+Live preview follows axis 1 sample 7
+Live preview follows axis 1 sample 8
+Live preview follows axis 1 sample 9
+Live preview follows axis 1 sample 10
+Live preview follows axis 1 sample 11
+Opposite face/floor remains anchored for axis 1
+Continuous previews create no history and charge no money for axis 1
+Preview survives frames: message=Suelta para aplicar · Esc cancela selections=1 primary=be0d555bccd748a3905e0a3622c485a5 target=be0d555bccd748a3905e0a3622c485a5 transaction=True
+Right inspector follows the real live geometry for axis 1 field=86,3 real=86,29599
+Cancel restores exact scale and position for axis 1
+Begin dimension axis 2
+Live preview follows axis 2 sample 0
+Live preview follows axis 2 sample 1
+Live preview follows axis 2 sample 2
+Live preview follows axis 2 sample 3
+Live preview follows axis 2 sample 4
+Live preview follows axis 2 sample 5
+Live preview follows axis 2 sample 6
+Live preview follows axis 2 sample 7
+Live preview follows axis 2 sample 8
+Live preview follows axis 2 sample 9
+Live preview follows axis 2 sample 10
+Live preview follows axis 2 sample 11
+Opposite face/floor remains anchored for axis 2
+Continuous previews create no history and charge no money for axis 2
+Preview survives frames: message=Suelta para aplicar · Esc cancela selections=1 primary=be0d555bccd748a3905e0a3622c485a5 target=be0d555bccd748a3905e0a3622c485a5 transaction=True
+Right inspector follows the real live geometry for axis 2 field=125,6 real=125,644
+Cancel restores exact scale and position for axis 2
+Invalid dimensions cannot enter the transform
+Finance refuses an unaffordable expansion
+Spatial rejection gesture starts
+Invalid spatial commit rolls back without charge or history
+GPU capture contains visible rendered content: 01_seleccion
+Native GPU capture 01_seleccion at 1920×1080
+Native mouse press hit-tests and captures the visible width ring: screen=1920x1080 safe=(x:-938.00, y:-435.00, width:1507.55, height:875.00) width=(1366.73, 704.13)/True depth=(1070.70, 598.05)/True hover=0 target=be0d555bccd748a3905e0a3622c485a5 currentMouse=True held=True service=Suelta para aplicar · Esc cancela
+Resizing captures camera navigation without moving the camera directly
+GPU capture contains visible rendered content: 02_arrastre_diagnostico
+Native GPU capture 02_arrastre_diagnostico at 1920×1080
+Mouse drag grows the real asset and updates a positive authoritative quote: before=(189.95, 81.11, 118.09) now=(201.00, 81.11, 118.09) cost=1048 active=True mouse=(1371.40, 683.76) current=True service=Suelta para aplicar · Esc cancela screen=1920x1080 safe=(x:-938.00, y:-435.00, width:1507.55, height:875.00) width=(1402.72, 704.13)/True depth=(1091.13, 598.05)/True hover=0 target=be0d555bccd748a3905e0a3622c485a5
+Dragged enlarged table remains valid through BBSIS
+Graphite price label preserves a clear clickable ring beside the inspector
+Vector controls remain within a bounded UGUI geometry budget
+Mouse hold remains an uncharged preview
+GPU capture contains visible rendered content: 02_arrastre_ancho
+Native GPU capture 02_arrastre_ancho at 1920×1080
+Mouse release commits exactly ONE global history entry
+Mouse release charges precisely the displayed expansion cost
+GPU capture contains visible rendered content: 03_aplicado
+Native GPU capture 03_aplicado at 1920×1080
+Global Undo restores exact geometry and exact paid cents 0
+Global Redo reapplies exact geometry and exact cost 0
+Global Undo restores exact geometry and exact paid cents 1
+Global Redo reapplies exact geometry and exact cost 1
+Depth ring receives real pointer input
+Escape cancels the live gesture without exiting edit mode, history or charge
+Height control begins after pointer cancellation
+Height preview updates geometry through the same authority
+GPU capture contains visible rendered content: 04_arrastre_altura
+Native GPU capture 04_arrastre_altura at 1920×1080
+Losing application focus restores the original gesture snapshot
+Canonical persistence captures the resized world
+Actual JSON file validates through the canonical structure provider
+Canonical reload restores exact resized scale, anchor position and identity
+Reload creates no extra resize charges or duplicated finance entries
+Reload duplicates no asset identities
+Runtime console contains no unexpected Error, Exception or Assert
+CHECKS=105

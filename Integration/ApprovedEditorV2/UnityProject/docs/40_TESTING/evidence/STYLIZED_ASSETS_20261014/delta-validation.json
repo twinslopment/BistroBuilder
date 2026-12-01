@@ -1,0 +1,242 @@
+{
+  "sceneSurvivingChanged": [
+    {
+      "fileID": "23553838",
+      "type": 1001
+    },
+    {
+      "fileID": "28902342",
+      "type": 4
+    },
+    {
+      "fileID": "28902351",
+      "type": 114
+    },
+    {
+      "fileID": "104753212",
+      "type": 4
+    },
+    {
+      "fileID": "104753221",
+      "type": 114
+    },
+    {
+      "fileID": "106449469",
+      "type": 4
+    },
+    {
+      "fileID": "106449478",
+      "type": 114
+    },
+    {
+      "fileID": "132593677",
+      "type": 4
+    },
+    {
+      "fileID": "132593686",
+      "type": 114
+    },
+    {
+      "fileID": "160821481",
+      "type": 114
+    },
+    {
+      "fileID": "172508125",
+      "type": 4
+    },
+    {
+      "fileID": "172508134",
+      "type": 114
+    },
+    {
+      "fileID": "221782932",
+      "type": 4
+    },
+    {
+      "fileID": "221782941",
+      "type": 114
+    },
+    {
+      "fileID": "263644933",
+      "type": 114
+    },
+    {
+      "fileID": "263644952",
+      "type": 114
+    },
+    {
+      "fileID": "379509888",
+      "type": 4
+    },
+    {
+      "fileID": "379509897",
+      "type": 114
+    },
+    {
+      "fileID": "401506929",
+      "type": 4
+    },
+    {
+      "fileID": "401506938",
+      "type": 114
+    },
+    {
+      "fileID": "418063536",
+      "type": 4
+    },
+    {
+      "fileID": "418063545",
+      "type": 114
+    },
+    {
+      "fileID": "470567750",
+      "type": 1001
+    },
+    {
+      "fileID": "570226927",
+      "type": 4
+    },
+    {
+      "fileID": "570226936",
+      "type": 114
+    },
+    {
+      "fileID": "725442907",
+      "type": 4
+    },
+    {
+      "fileID": "725442916",
+      "type": 114
+    },
+    {
+      "fileID": "761132138",
+      "type": 4
+    },
+    {
+      "fileID": "761132147",
+      "type": 114
+    },
+    {
+      "fileID": "792449562",
+      "type": 4
+    },
+    {
+      "fileID": "792449571",
+      "type": 114
+    },
+    {
+      "fileID": "798658294",
+      "type": 4
+    },
+    {
+      "fileID": "798658303",
+      "type": 114
+    },
+    {
+      "fileID": "982483492",
+      "type": 4
+    },
+    {
+      "fileID": "982483501",
+      "type": 114
+    },
+    {
+      "fileID": "1062182034",
+      "type": 4
+    },
+    {
+      "fileID": "1128614907",
+      "type": 1001
+    },
+    {
+      "fileID": "1243184517",
+      "type": 4
+    },
+    {
+      "fileID": "1243184526",
+      "type": 114
+    },
+    {
+      "fileID": "1256890356",
+      "type": 4
+    },
+    {
+      "fileID": "1256890365",
+      "type": 114
+    },
+    {
+      "fileID": "1258857068",
+      "type": 4
+    },
+    {
+      "fileID": "1258857077",
+      "type": 114
+    },
+    {
+      "fileID": "1408517569",
+      "type": 1001
+    },
+    {
+      "fileID": "1552325245",
+      "type": 4
+    },
+    {
+      "fileID": "1552325254",
+      "type": 114
+    },
+    {
+      "fileID": "1639393638",
+      "type": 4
+    },
+    {
+      "fileID": "1639393647",
+      "type": 114
+    },
+    {
+      "fileID": "1754592084",
+      "type": 1001
+    },
+    {
+      "fileID": "1839718219",
+      "type": 1001
+    },
+    {
+      "fileID": "2114942780",
+      "type": 1001
+    },
+    {
+      "fileID": "2135902783",
+      "type": 1001
+    },
+    {
+      "fileID": "9223372036854775807",
+      "type": 1660057539
+    }
+  ],
+  "removedSceneComponentBlocks": 197,
+  "newRealTableInstances": 10,
+  "sceneOtherProperties": "surviving components byte-identical except removed references and canonical chair positioning/association for the real-table demo",
+  "existingManualSceneBindings": 0,
+  "r9PhotosPreserved": [
+    "Assets/Generated/BistroBuilder/CatalogIcons/bb_chair_master_002.png",
+    "Assets/Generated/BistroBuilder/CatalogIcons/bb_chair_master_002.png.meta",
+    "Assets/Generated/BistroBuilder/CatalogIcons/chair_bistro_01.png",
+    "Assets/Generated/BistroBuilder/CatalogIcons/pf_bb_chair_master_001_olive.png",
+    "Assets/Generated/BistroBuilder/CatalogIcons/pf_bb_chair_master_001_olive.png.meta",
+    "Assets/Generated/BistroBuilder/CatalogIcons/pf_bb_chair_master_001_red.png",
+    "Assets/Generated/BistroBuilder/CatalogIcons/pf_bb_chair_master_001_red.png.meta",
+    "Assets/Generated/BistroBuilder/CatalogIcons/pf_bb_chair_master_001_white.png",
+    "Assets/Generated/BistroBuilder/CatalogIcons/pf_bb_chair_master_001_white.png.meta",
+    "Assets/Generated/BistroBuilder/CatalogIcons/pf_bb_chair_master_001_yellow.png",
+    "Assets/Generated/BistroBuilder/CatalogIcons/pf_bb_chair_master_001_yellow.png.meta"
+  ],
+  "allSourceGLBsPreserved": true,
+  "remainingCatalogIdsUnchanged": true,
+  "styledItems": 14,
+  "removedItemIds": [
+    "table_basic",
+    "table_basic_4",
+    "factory_test_plant"
+  ],
+  "gpuStartup": "CAPTURE_COMPLETE"
+}

@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1722d4f9d85246f3809b84e208001c8f, type: 3}
+  m_Name: FurnitureFinishRegistry
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishRegistry
+  entries:
+  - furnitureId: table_basic_stylized
+    publishedSet: {fileID: 0}
+  - furnitureId: factory_test_plant_stylized
+    publishedSet: {fileID: 0}
+  - furnitureId: table_basic_4_stylized
+    publishedSet: {fileID: 0}
+  - furnitureId: bb_barcounter_a790cc592bd44915a934db197178564d_stylized
+    publishedSet: {fileID: 11400000, guid: 586ae66477fd6be4697dc288bba887eb, type: 2}
+  - furnitureId: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e_stylized
+    publishedSet: {fileID: 11400000, guid: e95daa86ec80c3444b35368980aef674, type: 2}
+  - furnitureId: bb_barstool_631e22da6e70449ca5655ab45e72a5ee_stylized
+    publishedSet: {fileID: 11400000, guid: 50271e1cde271f64ba8dc329bb878e16, type: 2}
+  - furnitureId: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b_stylized
+    publishedSet: {fileID: 11400000, guid: 8d5e2da87af5b4249b24e69f7393c806, type: 2}
+  - furnitureId: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4_stylized
+    publishedSet: {fileID: 11400000, guid: 30556f9f8c18ba84898a1ab07cc474b0, type: 2}
+  - furnitureId: bb_chair_658f416fd62b42909fccec951f0d9dfa_stylized
+    publishedSet: {fileID: 11400000, guid: 7e6e07c5f23a51740bf15372b9270799, type: 2}
+  - furnitureId: bb_chair_beddc1e77da84ec69e941731af8bb7a4_stylized
+    publishedSet: {fileID: 11400000, guid: 8ddcf8d434bbb5a498a9fa3424f6fd1e, type: 2}
+  - furnitureId: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_stylized
+    publishedSet: {fileID: 11400000, guid: 655466cdf10135d44a3aedf6dbd11a65, type: 2}
+  - furnitureId: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab_stylized
+    publishedSet: {fileID: 11400000, guid: aa9ff104d7996e74f8926cbee51272b5, type: 2}
+  - furnitureId: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7_stylized
+    publishedSet: {fileID: 11400000, guid: 721d0dd124adb2b4d8518072d3a2112f, type: 2}
+  - furnitureId: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_stylized
+    publishedSet: {fileID: 11400000, guid: c5f2395ab951da04c94bca480a7ebc2e, type: 2}
+  - furnitureId: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a_stylized
+    publishedSet: {fileID: 11400000, guid: f4657a156e5347a459cf931e5ad49a50, type: 2}
+  - furnitureId: bb_table_40b9adf572e4445b8d85ade6c8cbbd84_stylized
+    publishedSet: {fileID: 11400000, guid: dbf950f64637044418fe5fad0b42e1ba, type: 2}
+  - furnitureId: bb_table_b90c47bde3e949918ec76a13dc17c61c_stylized
+    publishedSet: {fileID: 11400000, guid: b82f039aca498e24caef423be313639c, type: 2}
+  - furnitureId: chair_bistro_01_inspector
+    publishedSet: {fileID: 11400000, guid: ddaab18282b48f54b8b713b220a842b7, type: 2}
+  - furnitureId: pf_bb_chair_master_001_yellow_inspector
+    publishedSet: {fileID: 11400000, guid: 3c3ffa8f064b9f744bd7696c17acd44a, type: 2}
+  - furnitureId: pf_bb_chair_master_001_white_inspector
+    publishedSet: {fileID: 11400000, guid: f2f3e0b5329e5234abf0ac432e8c68c6, type: 2}
+  - furnitureId: pf_bb_chair_master_001_olive_inspector
+    publishedSet: {fileID: 11400000, guid: 4946ee8cf4ae29848bbae35bd6f56f66, type: 2}
+  - furnitureId: pf_bb_chair_master_001_red_inspector
+    publishedSet: {fileID: 11400000, guid: 4d578d04c06c6d14fbeea190a4c901f6, type: 2}
+  - furnitureId: bb_chair_master_002_inspector
+    publishedSet: {fileID: 11400000, guid: 5fc4f72613a091349a511f848ff0bac9, type: 2}
+  - furnitureId: bb_roomkit_arctic_curve_four_seats_inspector
+    publishedSet: {fileID: 11400000, guid: 2f83aaf020b22944b9df8563992ea9d9, type: 2}
+  - furnitureId: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e_inspector
+    publishedSet: {fileID: 11400000, guid: 195a43c31c1fa724185f5d57d885ee84, type: 2}
+  - furnitureId: bb_barstool_631e22da6e70449ca5655ab45e72a5ee_inspector
+    publishedSet: {fileID: 11400000, guid: fe4e6d51b7745934e91da121fd3bb1c2, type: 2}
+  - furnitureId: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b_inspector
+    publishedSet: {fileID: 11400000, guid: 2587d0b080a35f446a3ccd43129a3800, type: 2}
+  - furnitureId: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4_inspector
+    publishedSet: {fileID: 11400000, guid: acdc75169b6decc4d99599ba4bb84923, type: 2}
+  - furnitureId: bb_chair_658f416fd62b42909fccec951f0d9dfa_inspector
+    publishedSet: {fileID: 11400000, guid: 0752d7669759ea244bc7b9d478c755c8, type: 2}
+  - furnitureId: bb_chair_beddc1e77da84ec69e941731af8bb7a4_inspector
+    publishedSet: {fileID: 11400000, guid: 88267d6566c9c124da31f0160b94db68, type: 2}
+  - furnitureId: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_inspector
+    publishedSet: {fileID: 11400000, guid: 23a1bc8b43f818247ad2271651f0b68a, type: 2}
+  - furnitureId: bb_decoration_a449367f6d1541bab6e59493c357d586_inspector
+    publishedSet: {fileID: 11400000, guid: c8c1f67b62579524bb6b62c1d8011202, type: 2}
+  - furnitureId: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab_inspector
+    publishedSet: {fileID: 11400000, guid: ac1500766d06cdf48a73c892ce5d7470, type: 2}
+  - furnitureId: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db_inspector
+    publishedSet: {fileID: 11400000, guid: 2292c6b5744cd7e4b859063d55640617, type: 2}
+  - furnitureId: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7_inspector
+    publishedSet: {fileID: 11400000, guid: f8a67f73802137f45b482d501c9a9415, type: 2}
+  - furnitureId: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9_inspector
+    publishedSet: {fileID: 11400000, guid: 4f6f780b8feb2c642bc742fca896eb94, type: 2}
+  - furnitureId: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_inspector
+    publishedSet: {fileID: 11400000, guid: 047a2f4223e3e7b4b8c06685c0517706, type: 2}
+  - furnitureId: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a_inspector
+    publishedSet: {fileID: 11400000, guid: 9922cecc166d61a4cae3db3a4f956ac5, type: 2}
+  - furnitureId: bb_table_40b9adf572e4445b8d85ade6c8cbbd84_inspector
+    publishedSet: {fileID: 11400000, guid: 6d67e7adc8994574586562a5d1c0d63a, type: 2}
+  - furnitureId: bb_table_b90c47bde3e949918ec76a13dc17c61c_inspector
+    publishedSet: {fileID: 11400000, guid: 2404180a86151ec40ac4252a990f2c51, type: 2}
+  - furnitureId: chair_bistro_01_oak_warm_inspector
+    publishedSet: {fileID: 11400000, guid: 3c5c9a0d44ed19e4fbfbdbd11decdb7f, type: 2}
+  - furnitureId: chair_bistro_01_painted_black_inspector
+    publishedSet: {fileID: 11400000, guid: 46f7fff0c0862d04cb29e0d40b939407, type: 2}
+  - furnitureId: chair_bistro_01_painted_white_inspector
+    publishedSet: {fileID: 11400000, guid: c5d69ae83eb873a4788af5a85b9da2f5, type: 2}
+  - furnitureId: chair_bistro_01_sage_green_inspector
+    publishedSet: {fileID: 11400000, guid: 9abb0e193394a6a4a8868f9fd65f7842, type: 2}
+  - furnitureId: chair_bistro_01_walnut_dark_inspector
+    publishedSet: {fileID: 11400000, guid: 6120af4ea4f35a84998e08a605f439ea, type: 2}

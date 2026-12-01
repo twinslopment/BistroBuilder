@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af4b9d22e7c54d8674c13d02b2f31f0e, type: 3}
+  m_Name: croquetas_queso_azul
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderDishDefinition
+  definitionVersion: 1
+  dishId: croquetas_queso_azul
+  displayName: Croquetas de queso azul
+  description: Croquetas de bechamel con queso azul y una corteza de pan rallado.
+  category: 0
+  categoryId: category_starter
+  additionalCategoryIds: []
+  course: 2
+  defaultAvailability: 6
+  allowedServiceModes: 3
+  requiredStation: 4
+  basePreparationSeconds: 780
+  complexity: 5
+  recipeId: recipe_croquetas_queso_azul
+  basePriceCents: 850
+  shareable: 0
+  minimumConsumers: 1
+  maximumConsumers: 1
+--- !u!114 &6534571709958178830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9295bc6fca0140039becbd7d9c4530f8, type: 3}
+  m_Name: Receta de Croquetas de queso azul
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderRecipeDefinition
+  recipeId: recipe_croquetas_queso_azul
+  dish: {fileID: 11400000}
+  yieldPortions: 1
+  wasteBasisPoints: 0
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: b9c413a4c1e829e4b82c614eca5b32ba, type: 2}
+    amount: 50
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: 1bf9a02c0310c4e4da70467ce98d81da, type: 2}
+    amount: 150
+    unit: 2
+  - ingredient: {fileID: 11400000, guid: e4640ddf43d6a1c46b91ed33d8735c48, type: 2}
+    amount: 25
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: 0b155921ad6ccf840aed181a71e16f34, type: 2}
+    amount: 20
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: 82d091f43ad4fde4590f9f1c38e9523e, type: 2}
+    amount: 0.5
+    unit: 4
+  - ingredient: {fileID: 11400000, guid: 8a7bfbd9479d2a04ca24fb4b9b1ac4f4, type: 2}
+    amount: 30
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: b95de29709a682b4dbfeb884a6cf77ab, type: 2}
+    amount: 10
+    unit: 2
+  notes: Croquetas de bechamel con queso azul y una corteza de pan rallado.
+  sourceUrl: https://www.nestlecocina.es/receta/croquetas-de-queso-azul

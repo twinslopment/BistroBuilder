@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d4a3a1805581f94cac1177b12cc86da, type: 3}
+  m_Name: FurnitureRenderLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderFurnitureRenderLibrary
+  entries:
+  - source: {fileID: -208029814298811928, guid: 1bfcd5b547120784b9a75e022a432b9d, type: 3}
+    visualResource: BistroBuilder/Rendering/Meshes/1bfcd5b547120784b9a75e022a432b9d_-208029814298811928
+  - source: {fileID: -208029814298811928, guid: 19b1580d49c5e8f48984cb83c7f4ebe7, type: 3}
+    visualResource: BistroBuilder/Rendering/Meshes/19b1580d49c5e8f48984cb83c7f4ebe7_-208029814298811928
+  - source: {fileID: -208029814298811928, guid: b90a5bf125048ff4d8d7eadbe4a1569c, type: 3}
+    visualResource: BistroBuilder/Rendering/Meshes/b90a5bf125048ff4d8d7eadbe4a1569c_-208029814298811928
+  - source: {fileID: -208029814298811928, guid: 7d3bdf7fb9844114cbb6f1fa89380ee1, type: 3}
+    visualResource: BistroBuilder/Rendering/Meshes/7d3bdf7fb9844114cbb6f1fa89380ee1_-208029814298811928
+  - source: {fileID: 1050908021570271116, guid: 9fc62e3337eaa0e41a923316e3b43dae, type: 3}
+    visualResource: BistroBuilder/Rendering/Meshes/9fc62e3337eaa0e41a923316e3b43dae_1050908021570271116
+  - source: {fileID: -208029814298811928, guid: f797820655966004bb45272974bb5d82, type: 3}
+    visualResource: BistroBuilder/Rendering/Meshes/f797820655966004bb45272974bb5d82_-208029814298811928
+  - source: {fileID: -208029814298811928, guid: f4363c67566c82145a35887a94bd0bc1, type: 3}
+    visualResource: BistroBuilder/Rendering/Meshes/f4363c67566c82145a35887a94bd0bc1_-208029814298811928
+  - source: {fileID: -208029814298811928, guid: 6c2dfda639fb83f45bde29b275cc5791, type: 3}
+    visualResource: BistroBuilder/Rendering/Meshes/6c2dfda639fb83f45bde29b275cc5791_-208029814298811928
+  - source: {fileID: -208029814298811928, guid: 7d117b6b89aa4d64bb48ebab3b02461c, type: 3}
+    visualResource: BistroBuilder/Rendering/Meshes/7d117b6b89aa4d64bb48ebab3b02461c_-208029814298811928
+  - source: {fileID: -208029814298811928, guid: 0770afe658264de4bbbcbd645271ebde, type: 3}
+    visualResource: BistroBuilder/Rendering/Meshes/0770afe658264de4bbbcbd645271ebde_-208029814298811928
+  - source: {fileID: -5354683551654887629, guid: 06caadac0059dc849972258cb6575c8d, type: 3}
+    visualResource: BistroBuilder/Rendering/Meshes/06caadac0059dc849972258cb6575c8d_-5354683551654887629
+  - source: {fileID: 1050908021570271116, guid: 88e1e4dc0cf3c09449909ad03f7d22e1, type: 3}
+    visualResource: BistroBuilder/Rendering/Meshes/88e1e4dc0cf3c09449909ad03f7d22e1_1050908021570271116
+  - source: {fileID: -208029814298811928, guid: c23f359df40da574b8703c5a9bb489d6, type: 3}
+    visualResource: BistroBuilder/Rendering/Meshes/c23f359df40da574b8703c5a9bb489d6_-208029814298811928
+  - source: {fileID: 1050908021570271116, guid: 60f0fd54a98357d44a8b569e64f7ef6f, type: 3}
+    visualResource: BistroBuilder/Rendering/Meshes/60f0fd54a98357d44a8b569e64f7ef6f_1050908021570271116
+  - source: {fileID: 1050908021570271116, guid: ce6cd26cf6a1b334eacfd2b7571fc9c6, type: 3}
+    visualResource: BistroBuilder/Rendering/Meshes/ce6cd26cf6a1b334eacfd2b7571fc9c6_1050908021570271116
+  - source: {fileID: 1050908021570271116, guid: 9150b642b50c5cd4d9d4cab1d99e6341, type: 3}
+    visualResource: BistroBuilder/Rendering/Meshes/9150b642b50c5cd4d9d4cab1d99e6341_1050908021570271116
+  - source: {fileID: 1050908021570271116, guid: 9a744633154fa064dbd61449103e0866, type: 3}
+    visualResource: BistroBuilder/Rendering/Meshes/9a744633154fa064dbd61449103e0866_1050908021570271116

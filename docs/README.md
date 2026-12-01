@@ -1,35 +1,11 @@
-# Bistro Builder — documentación canónica
+# Documentación de la integración aprobada
 
-Consolidación iniciada el **12/09/2026** a partir de documentación del repositorio, DOCX históricos y decisiones de chats desde abril de 2026. Los originales no se eliminan.
+- [Memoria de trabajo, rama y carpeta vigentes](00_PRODUCT/EDITOR_V2_WORKSPACE.md).
+- [Verificación de esta publicación](40_TESTING/EDITOR_V2_PUBLICATION_20261201.md).
+- [Documentación canónica del proyecto Unity](../Integration/ApprovedEditorV2/UnityProject/docs/README.md).
+- [Recuperación histórica del inicio aprobado](UI_APPROVED_STARTUP_RECOVERY.md).
 
-## Leer en este orden
-1. [`00_PRODUCT/PRD.md`](00_PRODUCT/PRD.md) — producto y alcance.
-2. [`00_PRODUCT/ROADMAP.md`](00_PRODUCT/ROADMAP.md) — estado vivo.
-3. [`10_ARCHITECTURE/SYSTEM_MAP.md`](10_ARCHITECTURE/SYSTEM_MAP.md) — mapa de sistemas.
-4. [`10_ARCHITECTURE/AUTHORITY_MATRIX.md`](10_ARCHITECTURE/AUTHORITY_MATRIX.md) — fronteras de autoridad.
-5. [`90_DECISIONS/DECISION_REGISTER.md`](90_DECISIONS/DECISION_REGISTER.md) — decisiones vinculantes/superadas.
-6. [`30_UI_UX/UI_UX_DEFINITIVE.md`](30_UI_UX/UI_UX_DEFINITIVE.md) y [`30_UI_UX/CAMERA_369.md`](30_UI_UX/CAMERA_369.md).
-7. [`20_GAME_SYSTEMS/CONSTRUCTION_AUTHORING.md`](20_GAME_SYSTEMS/CONSTRUCTION_AUTHORING.md) para Modo Edición player-ready.
-8. [`40_TESTING/ACCEPTANCE_AND_VALIDATION.md`](40_TESTING/ACCEPTANCE_AND_VALIDATION.md) — definición de PASS.
-
-## Fuente de verdad
-Una decisión posterior y explícita prevalece sobre una propuesta antigua. Los documentos legacy permanecen como trazabilidad, no como autoridad cuando contradicen el Decision Register o un documento canónico más reciente.
-
-## Chats sin artefacto
-Las decisiones que solo vivían en conversaciones están registradas en [`99_HISTORY/CHAT_SOURCE_REGISTER.md`](99_HISTORY/CHAT_SOURCE_REGISTER.md). No se transcriben chats completos: se conserva la decisión, su estado y su impacto técnico.
-
-## Ideas no canónicas
-[`90_DECISIONS/OPEN_QUESTIONS_AND_LEGACY_IDEAS.md`](90_DECISIONS/OPEN_QUESTIONS_AND_LEGACY_IDEAS.md) separa brainstorming histórico de requisitos vigentes.
-
-## Historia y auditoría
-Ver [`99_HISTORY/LEGACY_SOURCE_REGISTER.md`](99_HISTORY/LEGACY_SOURCE_REGISTER.md) y [`40_TESTING/DOCUMENTATION_MIGRATION_AUDIT_20260912.md`](40_TESTING/DOCUMENTATION_MIGRATION_AUDIT_20260912.md).
-## Ingesta global para agentes
-`PROJECT_KNOWLEDGE_BUNDLE.md` concatena todos los `.md` fuente versionados del proyecto en orden de precedencia y es el punto único de ingestión para Astra/Codex/agentes compatibles.
-
-`ALL_MARKDOWN_INDEX.md` mantiene el inventario y trazabilidad hacia cada archivo original, incluidos Markdown situados en la raíz o dentro de `Assets/`.
-
-Regenerar ambos con:
-
-`Tools/BistroBuilder/RefreshMarkdownKnowledge.ps1`
-
-Los archivos originales siguen siendo la fuente editable; el bundle es un artefacto derivado para contexto.
+Para modificar el juego, sigue las instrucciones y autoridades del proyecto Unity.
+La documentación histórica no sustituye una decisión posterior del usuario.
+Actualiza la memoria de trabajo al cambiar la ubicación o el estado de publicación.
+El índice de esta rama se regenera con `Tools/EditorV2/RefreshMarkdownKnowledge.ps1 -RepoRoot .`.

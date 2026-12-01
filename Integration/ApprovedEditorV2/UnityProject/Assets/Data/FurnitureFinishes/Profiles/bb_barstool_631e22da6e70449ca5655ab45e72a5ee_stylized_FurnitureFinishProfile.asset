@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: bb_barstool_631e22da6e70449ca5655ab45e72a5ee_stylized_FurnitureFinishProfile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: bb_barstool_631e22da6e70449ca5655ab45e72a5ee_stylized
+  displayName: Silver Ring Bar Stool
+  sourceAsset: {fileID: 4089732481634631586, guid: a96058bfd01b6194daf484e4fd98e162, type: 3}
+  defaultVariantId: styled_v1
+  zones:
+  - id: styled_zone_0
+    displayName: Metal satinado
+    family: 4
+    compatibleFamilies: 04000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Visual/SourceModel
+      materialIndex: 0
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: 00cad3bc8c6f1d94b9a180d34fbf5662, type: 3}
+    bindings:
+    - zoneId: styled_zone_0
+      finish: {fileID: 11400000, guid: 68dd704e45e568241bfa9e2617f7f802, type: 2}
+  - id: styled_v1
+    displayName: Acabado estilizado
+    thumbnail: {fileID: 2800000, guid: be92134426004554da892d94c7f49d8d, type: 3}
+    bindings:
+    - zoneId: styled_zone_0
+      finish: {fileID: 11400000, guid: efca9b81858f795448d406408f2503ba, type: 2}

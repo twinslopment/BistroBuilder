@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4555719bd5466794abf2bd3e2d77bdaf, type: 3}
+  m_Name: FurnitureFinishLibrary
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishLibrary
+  finishes:
+  - {fileID: 11400000, guid: acf6df4a9570a554ba09e99f80fbe868, type: 2}
+  - {fileID: 11400000, guid: 3eb5ed84ca0530d47a3cbfc1c70dcfe5, type: 2}
+  - {fileID: 11400000, guid: cd1172f45207af143a712ee07145e26f, type: 2}
+  - {fileID: 11400000, guid: a9b808d34c537d942abc1462b78e4504, type: 2}
+  - {fileID: 11400000, guid: 39ce4a425ae5a2c4e8fdf5f3b3072c1c, type: 2}
+  - {fileID: 11400000, guid: 39039399afe903b4e947aeceea985060, type: 2}
+  - {fileID: 11400000, guid: efca9b81858f795448d406408f2503ba, type: 2}
+  - {fileID: 11400000, guid: 805c3ffc2e142954fad5a646f4b808b0, type: 2}
+  - {fileID: 11400000, guid: c7bd2d1e3df975f4c8d92295cbf98f50, type: 2}
+  - {fileID: 11400000, guid: 68dd704e45e568241bfa9e2617f7f802, type: 2}
+  - {fileID: 11400000, guid: 248d622ce29cc1845bce01b71edfbb31, type: 2}
+  - {fileID: 11400000, guid: cc84f335b65a0ba4489889607d62b7fc, type: 2}
+  - {fileID: 11400000, guid: 554b19298d75eb24988d1fa96025c094, type: 2}

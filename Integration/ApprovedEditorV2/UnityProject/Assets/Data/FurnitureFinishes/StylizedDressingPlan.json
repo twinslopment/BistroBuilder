@@ -1,0 +1,215 @@
+{
+  "items": [
+    {
+      "id": "bb_barcounter_a790cc592bd44915a934db197178564d",
+      "name": "Arctic Curve Bar",
+      "definition": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barcounter_a790cc592bd44915a934db197178564d/PlaceableItem_bb_barcounter_a790cc592bd44915a934db197178564d.asset",
+      "prefab": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barcounter_a790cc592bd44915a934db197178564d/Placeable_bb_barcounter_a790cc592bd44915a934db197178564d.prefab",
+      "slots": [
+        {
+          "renderer": "Visual/SourceModel",
+          "slot": 0,
+          "finish": "paint_cream",
+          "previousPath": "Assets/Generated/BistroBuilder/SAVIC/SourceMirror/0c/0c599308c9d9d1ce262fb0454ec9ec7d78a2a026311d1f0cd7a8fff4ad8ce455/Meshy_AI_Arctic_Curve_Bar_0922105448_generate.glb",
+          "previousName": ""
+        }
+      ]
+    },
+    {
+      "id": "bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e",
+      "name": "Blue Quilted Bar Stool",
+      "definition": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/PlaceableItem_bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e.asset",
+      "prefab": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/Placeable_bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e.prefab",
+      "slots": [
+        {
+          "renderer": "Visual/SourceModel",
+          "slot": 0,
+          "finish": "paint_blue",
+          "previousPath": "Assets/Generated/BistroBuilder/SAVIC/SourceMirror/c6/c6c3e8bfced6e81e623f5e0d6756b99777ba1038b63b90f4ba5b9ddbe5fa9f62/Meshy_AI_Blue_Quilted_Bar_Stoo_0918123057_generate.glb",
+          "previousName": "material"
+        }
+      ]
+    },
+    {
+      "id": "bb_barstool_631e22da6e70449ca5655ab45e72a5ee",
+      "name": "Silver Ring Bar Stool",
+      "definition": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barstool_631e22da6e70449ca5655ab45e72a5ee/PlaceableItem_bb_barstool_631e22da6e70449ca5655ab45e72a5ee.asset",
+      "prefab": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barstool_631e22da6e70449ca5655ab45e72a5ee/Placeable_bb_barstool_631e22da6e70449ca5655ab45e72a5ee.prefab",
+      "slots": [
+        {
+          "renderer": "Visual/SourceModel",
+          "slot": 0,
+          "finish": "metal_silver",
+          "previousPath": "Assets/Generated/BistroBuilder/SAVIC/SourceMirror/1f/1f91223215ac2156cbe9a067a2431cf83bece788ed0e2e9bfecd8afb668f770f/Meshy_AI_Silver_Ring_Bar_Stool_1001081707_generate.glb",
+          "previousName": ""
+        }
+      ]
+    },
+    {
+      "id": "bb_barstool_bab4d97bded34d2f9e716a4cee34f24b",
+      "name": "Black Cushioned Bar Stool",
+      "definition": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/PlaceableItem_bb_barstool_bab4d97bded34d2f9e716a4cee34f24b.asset",
+      "prefab": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/Placeable_bb_barstool_bab4d97bded34d2f9e716a4cee34f24b.prefab",
+      "slots": [
+        {
+          "renderer": "Visual/SourceModel",
+          "slot": 0,
+          "finish": "paint_charcoal",
+          "previousPath": "Assets/Generated/BistroBuilder/SAVIC/SourceMirror/84/84d31cb8a9d521c43290367896e76e1e661d8202242eafc02bf3ff22df5a77fd/Meshy_AI_Black_Cushioned_Bar_S_1001081701_generate.glb",
+          "previousName": ""
+        }
+      ]
+    },
+    {
+      "id": "bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4",
+      "name": "Contemporary Restaura",
+      "definition": "Assets/Generated/BistroBuilder/SAVIC/Published/Chairs/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/PlaceableItem_bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4.asset",
+      "prefab": "Assets/Generated/BistroBuilder/SAVIC/Published/Chairs/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/Chair_bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4.prefab",
+      "slots": [
+        {
+          "renderer": "OperationalMotionRoot/Visual/SourceModel",
+          "slot": 0,
+          "finish": "paint_cream",
+          "previousPath": "Assets/Generated/BistroBuilder/SAVIC/Published/Chairs/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/Material_NeutralFallback.mat",
+          "previousName": "Material_NeutralFallback"
+        }
+      ]
+    },
+    {
+      "id": "bb_chair_658f416fd62b42909fccec951f0d9dfa",
+      "name": "Light Wooden Spindle",
+      "definition": "Assets/Generated/BistroBuilder/SAVIC/Published/Chairs/bb_chair_658f416fd62b42909fccec951f0d9dfa/PlaceableItem_bb_chair_658f416fd62b42909fccec951f0d9dfa.asset",
+      "prefab": "Assets/Generated/BistroBuilder/SAVIC/Published/Chairs/bb_chair_658f416fd62b42909fccec951f0d9dfa/Chair_bb_chair_658f416fd62b42909fccec951f0d9dfa.prefab",
+      "slots": [
+        {
+          "renderer": "OperationalMotionRoot/Visual/SourceModel",
+          "slot": 0,
+          "finish": "wood_warm",
+          "previousPath": "Assets/Generated/BistroBuilder/SAVIC/SourceMirror/1c/1ca5f307e76977ac593b87fe2560d7a17de0ccd822ca31683f43b1d01b3ce3e7/Meshy_AI_Light_Wooden_Spindle__0918104825_generate.glb",
+          "previousName": "material"
+        }
+      ]
+    },
+    {
+      "id": "bb_chair_beddc1e77da84ec69e941731af8bb7a4",
+      "name": "Contemporary Restaura",
+      "definition": "Assets/Generated/BistroBuilder/SAVIC/Published/Chairs/bb_chair_beddc1e77da84ec69e941731af8bb7a4/PlaceableItem_bb_chair_beddc1e77da84ec69e941731af8bb7a4.asset",
+      "prefab": "Assets/Generated/BistroBuilder/SAVIC/Published/Chairs/bb_chair_beddc1e77da84ec69e941731af8bb7a4/Chair_bb_chair_beddc1e77da84ec69e941731af8bb7a4.prefab",
+      "slots": [
+        {
+          "renderer": "OperationalMotionRoot/Visual/SourceModel",
+          "slot": 0,
+          "finish": "paint_olive",
+          "previousPath": "Assets/Generated/BistroBuilder/SAVIC/Published/Chairs/bb_chair_beddc1e77da84ec69e941731af8bb7a4/Material_NeutralFallback.mat",
+          "previousName": "Material_NeutralFallback"
+        }
+      ]
+    },
+    {
+      "id": "bb_chair_e6bcf31ac7a446f185751377a3b7ea9d",
+      "name": "Modern Black Dining C",
+      "definition": "Assets/Generated/BistroBuilder/SAVIC/Published/Chairs/bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/PlaceableItem_bb_chair_e6bcf31ac7a446f185751377a3b7ea9d.asset",
+      "prefab": "Assets/Generated/BistroBuilder/SAVIC/Published/Chairs/bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/Chair_bb_chair_e6bcf31ac7a446f185751377a3b7ea9d.prefab",
+      "slots": [
+        {
+          "renderer": "OperationalMotionRoot/Visual/SourceModel",
+          "slot": 0,
+          "finish": "paint_charcoal",
+          "previousPath": "Assets/Generated/BistroBuilder/SAVIC/SourceMirror/7f/7fbde9cc1a08a4802a66adc1caa97f2295a0ab864064a34f9c259cb777442a96/Meshy_AI_Modern_Black_Dining_C_0918083504_generate.glb",
+          "previousName": "material"
+        }
+      ]
+    },
+    {
+      "id": "bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab",
+      "name": "Realistic contemporary floor lamp with a clearly readable modular structure",
+      "definition": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/PlaceableItem_bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab.asset",
+      "prefab": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/Placeable_bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab.prefab",
+      "slots": [
+        {
+          "renderer": "Visual/SourceModel",
+          "slot": 0,
+          "finish": "paint_cream",
+          "previousPath": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/Material_NeutralFallback.mat",
+          "previousName": "Material_NeutralFallback"
+        }
+      ]
+    },
+    {
+      "id": "bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7",
+      "name": "Commercial Kitchen Exhaust Hood",
+      "definition": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/PlaceableItem_bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7.asset",
+      "prefab": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/Placeable_bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7.prefab",
+      "slots": [
+        {
+          "renderer": "Visual/SourceModel",
+          "slot": 0,
+          "finish": "metal_silver",
+          "previousPath": "Assets/Generated/BistroBuilder/SAVIC/SourceMirror/1f/1fb44487930489b7c936c54b13682d05e13dbca049ab1f683ad4704fd3ef9177/Meshy_AI_Commercial_Kitchen_Ex_0922112026_generate.glb",
+          "previousName": ""
+        }
+      ]
+    },
+    {
+      "id": "bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad",
+      "name": "Realistic freestanding contemporary storage cabinet",
+      "definition": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/PlaceableItem_bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad.asset",
+      "prefab": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/Placeable_bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad.prefab",
+      "slots": [
+        {
+          "renderer": "Visual/SourceModel",
+          "slot": 0,
+          "finish": "wood_dark",
+          "previousPath": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/Material_NeutralFallback.mat",
+          "previousName": "Material_NeutralFallback"
+        }
+      ]
+    },
+    {
+      "id": "bb_table_0c5c5d0e53554e3582f99ad3dde5a18a",
+      "name": "Realistic Contemporar",
+      "definition": "Assets/Generated/BistroBuilder/SAVIC/Published/Tables/bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/PlaceableItem_bb_table_0c5c5d0e53554e3582f99ad3dde5a18a.asset",
+      "prefab": "Assets/Generated/BistroBuilder/SAVIC/Published/Tables/bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/Table_bb_table_0c5c5d0e53554e3582f99ad3dde5a18a.prefab",
+      "slots": [
+        {
+          "renderer": "Visual/SourceModel",
+          "slot": 0,
+          "finish": "wood_warm",
+          "previousPath": "",
+          "previousName": ""
+        }
+      ]
+    },
+    {
+      "id": "bb_table_40b9adf572e4445b8d85ade6c8cbbd84",
+      "name": "Ornate Wooden Pedesta",
+      "definition": "Assets/Generated/BistroBuilder/SAVIC/Published/Tables/bb_table_40b9adf572e4445b8d85ade6c8cbbd84/PlaceableItem_bb_table_40b9adf572e4445b8d85ade6c8cbbd84.asset",
+      "prefab": "Assets/Generated/BistroBuilder/SAVIC/Published/Tables/bb_table_40b9adf572e4445b8d85ade6c8cbbd84/Table_bb_table_40b9adf572e4445b8d85ade6c8cbbd84.prefab",
+      "slots": [
+        {
+          "renderer": "Visual/SourceModel",
+          "slot": 0,
+          "finish": "wood_dark",
+          "previousPath": "Assets/Generated/BistroBuilder/SAVIC/SourceMirror/42/4254a32a5a68794fe19f8b51f692bce7d0f15575832407fd2e7fb57c9cd08e73/Meshy_AI_Ornate_Wooden_Pedesta_0918082945_generate.glb",
+          "previousName": "material"
+        }
+      ]
+    },
+    {
+      "id": "bb_table_b90c47bde3e949918ec76a13dc17c61c",
+      "name": "Wooden Bistro Table",
+      "definition": "Assets/Generated/BistroBuilder/SAVIC/Published/Tables/bb_table_b90c47bde3e949918ec76a13dc17c61c/PlaceableItem_bb_table_b90c47bde3e949918ec76a13dc17c61c.asset",
+      "prefab": "Assets/Generated/BistroBuilder/SAVIC/Published/Tables/bb_table_b90c47bde3e949918ec76a13dc17c61c/Table_bb_table_b90c47bde3e949918ec76a13dc17c61c.prefab",
+      "slots": [
+        {
+          "renderer": "Visual/SourceModel",
+          "slot": 0,
+          "finish": "wood_warm",
+          "previousPath": "Assets/Generated/BistroBuilder/SAVIC/SourceMirror/b2/b2deaec282113f080df5af9e5a8373109d91c0abc9336b3d4a1241771ce3346b/Meshy_AI_Wooden_Bistro_Table_0918082625_generate.glb",
+          "previousName": "material"
+        }
+      ]
+    }
+  ],
+  "style": "Stylized Bistro â€” warm wood, cream, olive, muted blue, charcoal and satin metal"
+}

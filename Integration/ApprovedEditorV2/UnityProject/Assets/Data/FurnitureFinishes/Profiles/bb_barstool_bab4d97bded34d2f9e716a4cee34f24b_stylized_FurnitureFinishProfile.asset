@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b_stylized_FurnitureFinishProfile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b_stylized
+  displayName: Black Cushioned Bar Stool
+  sourceAsset: {fileID: 4171896468994190283, guid: 1c6834cb827ca5f4ebba1f81f614e1d9, type: 3}
+  defaultVariantId: styled_v1
+  zones:
+  - id: styled_zone_0
+    displayName: Pintura grafito
+    family: 7
+    compatibleFamilies: 07000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Visual/SourceModel
+      materialIndex: 0
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: 2e78e92b83c0a914f8d9e44eeb2c3f88, type: 3}
+    bindings:
+    - zoneId: styled_zone_0
+      finish: {fileID: 11400000, guid: c7bd2d1e3df975f4c8d92295cbf98f50, type: 2}
+  - id: styled_v1
+    displayName: Acabado estilizado
+    thumbnail: {fileID: 2800000, guid: 8e20f8041b1bfc149b4421e9d41d6dbf, type: 3}
+    bindings:
+    - zoneId: styled_zone_0
+      finish: {fileID: 11400000, guid: 39039399afe903b4e947aeceea985060, type: 2}

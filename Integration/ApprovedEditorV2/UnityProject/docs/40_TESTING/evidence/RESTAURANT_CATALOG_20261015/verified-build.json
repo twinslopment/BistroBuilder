@@ -1,0 +1,30 @@
+{
+  "utc": "2026-10-15T10:15:23.662654+00:00",
+  "checks": 604,
+  "display": "1920x1080 FullScreenWindow",
+  "gpu": "CAPTURE_COMPLETE",
+  "categories": {
+    "Todos": 28,
+    "Mesas": 3,
+    "Asientos": 18,
+    "Barra": 1,
+    "Cocina": 3,
+    "Almacenamiento": 1,
+    "Iluminacion": 1,
+    "Decoracion": 1,
+    "Exterior": 0
+  },
+  "sources_sha256": {
+    "Assets/Resources/BistroBuilder/UI/GalleryViva/RestaurantEditorialBackdropR1.png": "0be9df3c04abc89a4d904ce36a3d0ad98f50580f59bee955104d4bdca61f7fb8",
+    "Assets/Resources/BistroBuilder/UI/GalleryViva/RestaurantEditorialBackdropR1.png.meta": "b2129ee6254a8e5cf79c71a40e63217a070e299d69377b035b9de3e4fe1f71cf",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderCatalogRestaurantBackdrop.cs": "7f345b1b4f8554ad952b70f80ce889660b38a52a7ebbb806ca4fcb0fe91df9e4",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderCatalogEditorialStyle.cs": "9a78ff6349e2f8ce352d8fa93d7fa6e81a101885987eae6509942f898570c1e3",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderGalleryViva.cs": "676dc87521f75db2dd9cfd4b114011b683d43d429db91bdce0869cbe37d31ebc",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderCatalogPreviewStage.cs": "e18104b9af7b5f2fa01b8a2412a298dd2be574fc0973c10a9a9b785b0100d1b8",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/RestaurantPlaceableCatalogPanel.cs": "7756d0a59249c97d7ddf7fd0a68e3332e9d8cc5d0fd7e0fc9e0a59b36c29820e",
+    "Assets/Scripts/Application/Restaurant/EditMode/Catalog/BistroBuilderEditorV2CatalogIndex.cs": "7a0aa458e8b0a5e51d5873dc486afc0de3493c921796dc98464e6d5ec59bf76c",
+    "Assets/Scripts/Presentation/UI/BistroBuilderGalleryVivaCapture.Panels.cs": "3a99716356ea4958af5c190a12dc77eaf5dbb4822d8b6a017ce2ba31a98211ec",
+    "Assets/Editor/BistroBuilder/EditMode/BistroBuilderGalleryVivaQa.cs": "c01cd9535dbe1342f093718318ff30e25cd792a257dd7c62a904729e59376a4a"
+  },
+  "player_assembly_sha256": "0bd2e4bcb08944f5e2b157480c4f067dd0adb3bb95d205587438c02ea7f4ebe7"
+}

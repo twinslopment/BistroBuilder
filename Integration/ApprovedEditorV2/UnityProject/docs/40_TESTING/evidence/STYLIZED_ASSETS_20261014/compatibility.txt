@@ -1,0 +1,2 @@
+PASS: global finish follows new parts/all slots; gameplay helper unchanged.
+Table diagnostics: default off, owned material cleanup, live property-block override and newer appearance preserved — PASS

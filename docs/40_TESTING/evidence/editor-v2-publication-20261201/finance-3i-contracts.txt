@@ -1,0 +1,52 @@
+Bistro Builder — Autotest 3I
+[OK] Tres ofertas base
+[OK] Ofertas válidas
+[OK] Interés puente 250,00 €
+[OK] Interés growth 1.200,00 €
+[OK] Interés expansion 3.600,00 €
+[OK] Snapshot vacío válido
+[OK] Creación préstamo puente
+[OK] LoanId secuencial
+[OK] Cinco cuotas
+[OK] Interés total congelado
+[OK] Total pagable congelado
+[OK] Calendario de cuotas determinista
+[OK] Cuotas suman principal exacto
+[OK] Cuotas suman interés exacto
+[OK] Snapshot con préstamo válido
+[OK] Aceptación idempotente
+[OK] OperationId no reutilizable entre ofertas
+[OK] Desembolso es crédito de principal
+[OK] Desembolso categorizado como financiación
+[OK] Cuota separa principal e interés
+[OK] Principal es salida de caja no gasto
+[OK] Interés es gasto financiero
+[OK] Deuda pendiente total
+[OK] Vencimiento dentro de 7 días
+[OK] Sin deuda vencida inicialmente
+[OK] Liquidez Healthy sin vencimientos
+[OK] Liquidez Healthy con cobertura 2x
+[OK] Liquidez Watch
+[OK] Liquidez Tight
+[OK] Liquidez Critical por baja cobertura
+[OK] Liquidez Critical por deuda vencida
+[OK] Liquidez Insolvent con caja negativa
+[OK] Riesgo Low
+[OK] Riesgo Moderate por liquidez
+[OK] Riesgo Moderate por pérdida
+[OK] Riesgo High por liquidez crítica
+[OK] Riesgo High por tres pérdidas
+[OK] Riesgo Severe por cinco pérdidas
+[OK] Riesgo Severe por default
+[OK] Cuota vencida pasa a Delinquent
+[OK] Impago supera gracia y pasa a Defaulted
+[OK] Todas las cuotas pagadas cierran préstamo
+[OK] PaidOff conserva día de cierre
+[OK] DeepClone no comparte préstamos
+[OK] Rechaza secuencia rota
+[OK] Rechaza calendario no creciente
+[OK] Interés cero soportado
+[OK] Formato LoanId estable
+[OK] OperationId desembolso estable
+[OK] OperationId principal estable
+[OK] OperationId interés estable

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03676899ed839945b85f2e453586ea7, type: 3}
+  m_Name: RoomKit_ArcticCurveFourSeats
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
+  itemId: bb_roomkit_arctic_curve_four_seats
+  displayName: Arctic Curve Bar
+  category: 5
+  placementScope: 0
+  description: Barra curva con cuatro plazas para taburetes independientes.
+  catalogIcon: {fileID: 21300000, guid: 790acdd08f61ecd4db0f61c6fb1eb3a9, type: 3}
+  inspectorPreview: {fileID: 21300000, guid: 790acdd08f61ecd4db0f61c6fb1eb3a9, type: 3}
+  dimensionsCentimeters: {x: 434.03906, y: 122.99328, z: 278.85294}
+  finishProfile: {fileID: 11400000, guid: 32108d9182183e143a9ed48b24a58b53, type: 2}
+  inspectorRules: 3
+  snapProfile: {fileID: 0}
+  prefab: {fileID: 7309037041997703193, guid: 69a7eeb05869f4a4dbb800b5e384a14d, type: 3}
+  editableDefinition: {fileID: 11400000, guid: 3d5d1aeb0fce3a74c9689e5709d3fb89, type: 2}
+  purchasePrice: 575
+  disposalMode: 0
+  resaleBasisPoints: 5000
+  removalCost: 0
+  demolitionBasisPoints: 1500
+  catalogSubcategory: bar

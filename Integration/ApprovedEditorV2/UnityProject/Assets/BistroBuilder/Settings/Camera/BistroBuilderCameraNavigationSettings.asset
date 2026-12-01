@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 091cefa116783c5d6fa4282cec1cb80d, type: 3}
+  m_Name: BistroBuilderCameraNavigationSettings
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilder.CameraSystem.BistroBuilderCameraNavigationSettings
+  keyboardPanEnabled: 1
+  keyboardElevationEnabled: 1
+  edgePanEnabled: 1
+  middleMouseDragEnabled: 1
+  rightMouseRotationEnabled: 1
+  mousePitchEnabled: 1
+  orbitAroundPointer: 1
+  keyboardOrbitAroundPointer: 1
+  zoomAroundPointer: 1
+  blockPointerInputOverUi: 1
+  blockKeyboardWhileTyping: 1
+  requireApplicationFocus: 1
+  maximumPointerDeltaPerFrame: 180
+  panSpeedNear: 6.5
+  panSpeedFar: 26
+  fastPanMultiplier: 1.75
+  panAccelerationTime: 0.16
+  panDecelerationTime: 0.24
+  positionDampingTime: 0.13
+  dragPositionDampingTime: 0.055
+  middleMouseDragSensitivity: 1
+  middleMouseDragDeadZonePixels: 0.35
+  keyboardElevationSpeed: 1.8
+  elevationAccelerationTime: 0.18
+  elevationDecelerationTime: 0.28
+  minimumElevatorHeight: 1.8
+  maximumElevatorHeight: 14
+  elevatorUpwardTravel: 3.5
+  elevatorDownwardTravel: 6
+  elevatorSoftLimitRange: 1.1
+  edgeMarginNormalized: 0.025
+  edgeMarginMinimumPixels: 14
+  edgeMarginMaximumPixels: 54
+  edgePanStrength: 1
+  keyboardYawSpeed: 82
+  mouseYawDegreesPerPixel: 0.12
+  mousePitchDegreesPerPixel: 0.1
+  yawAccelerationTime: 0.12
+  yawDecelerationTime: 0.17
+  rotationDampingTime: 0.18
+  minimumPitch: 22
+  maximumPitch: 72
+  fallbackPitch: 48
+  minimumCameraHeight: 1.5
+  maximumCameraHeight: 62
+  minimumDistance: 3.5
+  maximumDistance: 72
+  fallbackDistance: 12
+  zoomSpeedNear: 6.5
+  zoomSpeedFar: 26
+  zoomAccelerationTime: 0.16
+  zoomDecelerationTime: 0.24
+  zoomDampingTime: 0.13
+  zoomIntentDurationPerNotch: 0.075
+  maximumZoomIntentDuration: 0.22
+  maximumScrollNotchesPerFrame: 1
+  minimumOperationalDistance: 4
+  maximumOperationalDistance: 68
+  logarithmicZoomStep: 0.032
+  zoomInputSmoothingTime: 0.16
+  maximumQueuedScrollNotches: 3
+  maximumSimulationDeltaTime: 0.05
+  maximumPanSpeedSafetyMultiplier: 2.25
+  useUnscaledTime: 1
+  interactionProfileVersion: 11

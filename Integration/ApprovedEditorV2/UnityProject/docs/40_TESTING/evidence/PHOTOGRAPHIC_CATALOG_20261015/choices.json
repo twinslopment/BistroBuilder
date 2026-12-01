@@ -1,0 +1,10 @@
+{
+  "choices": [
+    {"itemId":"bb_barcounter_a790cc592bd44915a934db197178564d","context":"Bar"},
+    {"itemId":"bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7","context":"KitchenWallAngle"}
+  ],
+  "provenance": {
+    "bar": "B explicitly selected by the human",
+    "hood": "B provisional preview; human preference question remains open"
+  }
+}

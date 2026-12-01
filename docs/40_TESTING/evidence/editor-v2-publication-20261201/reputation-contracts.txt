@@ -1,0 +1,18 @@
+=== BISTRO BUILDER — REPUTACIÓN BLOQUE 8 AUTOTEST ===
+[OK] La fundación 8A permanece verde.
+[OK] Una visita rápida y con precio favorable produce alta satisfacción.
+[OK] Esperas largas y sobreprecio deterioran valor y satisfacción.
+[OK] La relación calidad/precio usa el cobro real frente al precio de referencia.
+[OK] Una experiencia real genera reputación, descubrimiento y reseña.
+[OK] La misma visita no duplica reputación ni reseñas.
+[OK] Una mala experiencia deja una reseña peor y conserva su canal de descubrimiento.
+[OK] La satisfacción alta crea retorno orgánico sin inventar clientes.
+[OK] El boca a boca reacciona en ambos sentidos a experiencias buenas y malas.
+[OK] reputation.runtime valida y clona visitas activas.
+[OK] reputation.runtime rechaza GroupId duplicados.
+[OK] El contrato de captación conserva habitual, cohorte, tamaño y descubrimiento.
+[OK] Los canales de descubrimiento mantienen identidad estable.
+[OK] Los cinco canales de descubrimiento se contabilizan por separado.
+[OK] Reseñas y experiencias se clonan en profundidad.
+[OK] Persistencia separa estado histórico y visitas en curso.
+Resultado: 16 OK / 0 fallos.

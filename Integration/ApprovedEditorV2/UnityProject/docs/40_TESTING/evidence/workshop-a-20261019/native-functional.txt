@@ -1,0 +1,372 @@
+PASS
+Enter edit mode through the canonical service
+D owns a single architecture panel without the old overlapping inspector
+The D workshop owns its ivory/brass contrast and is isolated from generic theme normalization
+Original A artwork shader is active: Tool_room
+Approved miniature and title keep their exact source aspect: Tool_room
+No legacy icon, extra frame or duplicate title is rendered: Tool_room
+The new visible control still receives pointer input: Tool_room
+Original A artwork shader is active: Tool_wall-interior
+Approved miniature and title keep their exact source aspect: Tool_wall-interior
+No legacy icon, extra frame or duplicate title is rendered: Tool_wall-interior
+The new visible control still receives pointer input: Tool_wall-interior
+Original A artwork shader is active: Tool_wall-module
+Approved miniature and title keep their exact source aspect: Tool_wall-module
+No legacy icon, extra frame or duplicate title is rendered: Tool_wall-module
+The new visible control still receives pointer input: Tool_wall-module
+Original A artwork shader is active: Tool_door
+Approved miniature and title keep their exact source aspect: Tool_door
+No legacy icon, extra frame or duplicate title is rendered: Tool_door
+The new visible control still receives pointer input: Tool_door
+Original A artwork shader is active: Tool_window
+Approved miniature and title keep their exact source aspect: Tool_window
+No legacy icon, extra frame or duplicate title is rendered: Tool_window
+The new visible control still receives pointer input: Tool_window
+Original A artwork shader is active: Tool_divider
+Approved miniature and title keep their exact source aspect: Tool_divider
+No legacy icon, extra frame or duplicate title is rendered: Tool_divider
+The new visible control still receives pointer input: Tool_divider
+The reference comparison explicitly activates the approved gold Wall state
+Native toolbar uses the unmodified approved A source
+Approved A raster comparison passes at actual native UI size: mean=0,00938624338624339 changed=0
+An enabled native control is available: Tool_room
+The real UI raycast reaches: Tool_room first=ApprovedArtwork
+Architectural tool tile activates production mode: room
+The gold selection follows the actual tool exclusively: room
+Native capture contains visible rendered content: A_selected_room
+An enabled native control is available: Tool_wall-interior
+The real UI raycast reaches: Tool_wall-interior first=ApprovedArtwork
+Architectural tool tile activates production mode: wall-interior
+The gold selection follows the actual tool exclusively: wall-interior
+Native capture contains visible rendered content: A_selected_wall-interior
+An enabled native control is available: Tool_wall-module
+The real UI raycast reaches: Tool_wall-module first=ApprovedArtwork
+Architectural tool tile activates production mode: wall-module
+The gold selection follows the actual tool exclusively: wall-module
+Native capture contains visible rendered content: A_selected_wall-module
+An enabled native control is available: Tool_door
+The real UI raycast reaches: Tool_door first=ApprovedArtwork
+Architectural tool tile activates production mode: door
+The gold selection follows the actual tool exclusively: door
+Native capture contains visible rendered content: A_selected_door
+An enabled native control is available: Tool_window
+The real UI raycast reaches: Tool_window first=ApprovedArtwork
+Architectural tool tile activates production mode: window
+The gold selection follows the actual tool exclusively: window
+Native capture contains visible rendered content: A_selected_window
+An enabled native control is available: Tool_divider
+The real UI raycast reaches: Tool_divider first=ApprovedArtwork
+Architectural tool tile activates production mode: divider
+The gold selection follows the actual tool exclusively: divider
+Native capture contains visible rendered content: A_selected_divider
+An enabled native control is available: Tool_wall-module
+The real UI raycast reaches: Tool_wall-module first=ApprovedArtwork
+Visible measure fields configure real construction height, thickness and module length
+Invalid dimensions preserve the last valid tool configuration
+An enabled native control is available: Toggle
+The real UI raycast reaches: Toggle first=VectorRelief
+An enabled native control is available: GridEnabled
+The real UI raycast reaches: GridEnabled first=VectorRelief
+Grid switch changes the actual snapping service
+An enabled native control is available: GridEnabled
+The real UI raycast reaches: GridEnabled first=VectorRelief
+An enabled native control is available: Step_1
+The real UI raycast reaches: Step_1 first=VectorRelief
+Step chips update the native snap interval
+An enabled native control is available: RotateModule
+The real UI raycast reaches: RotateModule first=VectorRelief
+Rotate control changes the real module orientation
+An enabled native control is available: Toggle
+The real UI raycast reaches: Toggle first=VectorRelief
+Native capture contains visible rendered content: construir_D
+A clear floor area is visible outside the workshop panel for a real mouse room gesture
+A native mouse drag creates a closed room as one global undo operation; rooms=1->2 history=0->1 status=Habitación creada por arrastre. gesture=False
+Room drafting does not charge Finance before Apply
+Global Undo removes the room gesture
+Global Redo restores the room gesture
+Two clear wall centres are available for real doorway and window placement
+A native scene click inserts a real door into a clear wall centre; Puerta colocada. host=7ca8d1b4e6ed4ec9a5bffa6c2a982965 position=(779.68, 341.66)
+A native scene click inserts a real window into a clear wall centre; Ventana colocada. host=e493d6d09de645fba0c1d75210d7649f position=(886.01, 450.51)
+A native click on the doorway selects its real opening for D's contextual controls
+An enabled native control is available: OpeningFlip
+The real UI raycast reaches: OpeningFlip first=VectorRelief
+Invertir apertura changes the real doorway orientation
+An enabled native control is available: Remove
+The real UI raycast reaches: Remove first=VectorRelief
+The contextual delete action removes the doorway and global Undo restores it
+Undo restores the exact doorway record and opening geometry
+Select a real wall for direct numeric configuration
+Unchanged numeric wall fields do not add empty history operations
+An enabled native control is available: Increase
+The real UI raycast reaches: Increase first=Increase
+Native numeric spinner changes the selected real wall as one undo operation
+Global Undo restores the wall before the numeric spinner
+Surfaces uses the same native D workshop
+Twenty actual materials are published across the five surface roles
+An enabled native control is available: Role_floor
+The real UI raycast reaches: Role_floor first=VectorRelief
+A canonical premises destination works without a player-authored room: floor 
+Select a genuine compatible surface destination: floor
+Four actual finish options are visible: floor
+An enabled native control is available: Finish_finish.floor.default
+The real UI raycast reaches: Finish_finish.floor.default first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.floor.default 
+Selecting a material previews without money or history mutation: finish.floor.default
+Scene preview uses the selected real material: finish.floor.default
+Surface preview creates no collision or spatial authority: finish.floor.default
+Prepare finish through the canonical command: finish.floor.default 
+The architecture draft contains the actual selected finish ID: finish.floor.default
+Prepared finishes do not charge before commit: finish.floor.default
+Prepared finishes have a real non-authoritative draft projection: finish.floor.default
+An enabled native control is available: Finish_finish.floor.oak
+The real UI raycast reaches: Finish_finish.floor.oak first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.floor.oak 
+Selecting a material previews without money or history mutation: finish.floor.oak
+Scene preview uses the selected real material: finish.floor.oak
+Surface preview creates no collision or spatial authority: finish.floor.oak
+Prepare finish through the canonical command: finish.floor.oak 
+The architecture draft contains the actual selected finish ID: finish.floor.oak
+Prepared finishes do not charge before commit: finish.floor.oak
+Prepared finishes have a real non-authoritative draft projection: finish.floor.oak
+An enabled native control is available: Finish_finish.floor.walnut
+The real UI raycast reaches: Finish_finish.floor.walnut first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.floor.walnut 
+Selecting a material previews without money or history mutation: finish.floor.walnut
+Scene preview uses the selected real material: finish.floor.walnut
+Surface preview creates no collision or spatial authority: finish.floor.walnut
+Prepare finish through the canonical command: finish.floor.walnut 
+The architecture draft contains the actual selected finish ID: finish.floor.walnut
+Prepared finishes do not charge before commit: finish.floor.walnut
+Prepared finishes have a real non-authoritative draft projection: finish.floor.walnut
+An enabled native control is available: Finish_finish.floor.mosaic
+The real UI raycast reaches: Finish_finish.floor.mosaic first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.floor.mosaic 
+Selecting a material previews without money or history mutation: finish.floor.mosaic
+Scene preview uses the selected real material: finish.floor.mosaic
+Surface preview creates no collision or spatial authority: finish.floor.mosaic
+Prepare finish through the canonical command: finish.floor.mosaic 
+The architecture draft contains the actual selected finish ID: finish.floor.mosaic
+Prepared finishes do not charge before commit: finish.floor.mosaic
+Prepared finishes have a real non-authoritative draft projection: finish.floor.mosaic
+Global Undo restores the previous finish: floor
+Undo clears the candidate overlay so it cannot mask the restored material: floor
+Global Redo restores the final finish: floor
+Native capture contains visible rendered content: superficies_floor
+An enabled native control is available: Role_wall
+The real UI raycast reaches: Role_wall first=VectorRelief
+A canonical premises destination works without a player-authored room: wall 
+Select a genuine compatible surface destination: wall
+Four actual finish options are visible: wall
+An enabled native control is available: Finish_finish.wall.default
+The real UI raycast reaches: Finish_finish.wall.default first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.wall.default 
+Selecting a material previews without money or history mutation: finish.wall.default
+Scene preview uses the selected real material: finish.wall.default
+Surface preview creates no collision or spatial authority: finish.wall.default
+Prepare finish through the canonical command: finish.wall.default 
+The architecture draft contains the actual selected finish ID: finish.wall.default
+Prepared finishes do not charge before commit: finish.wall.default
+Prepared finishes have a real non-authoritative draft projection: finish.wall.default
+An enabled native control is available: Finish_finish.wall.olive
+The real UI raycast reaches: Finish_finish.wall.olive first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.wall.olive 
+Selecting a material previews without money or history mutation: finish.wall.olive
+Scene preview uses the selected real material: finish.wall.olive
+Surface preview creates no collision or spatial authority: finish.wall.olive
+Prepare finish through the canonical command: finish.wall.olive 
+The architecture draft contains the actual selected finish ID: finish.wall.olive
+Prepared finishes do not charge before commit: finish.wall.olive
+Prepared finishes have a real non-authoritative draft projection: finish.wall.olive
+An enabled native control is available: Finish_finish.wall.walnut
+The real UI raycast reaches: Finish_finish.wall.walnut first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.wall.walnut 
+Selecting a material previews without money or history mutation: finish.wall.walnut
+Scene preview uses the selected real material: finish.wall.walnut
+Surface preview creates no collision or spatial authority: finish.wall.walnut
+Prepare finish through the canonical command: finish.wall.walnut 
+The architecture draft contains the actual selected finish ID: finish.wall.walnut
+Prepared finishes do not charge before commit: finish.wall.walnut
+Prepared finishes have a real non-authoritative draft projection: finish.wall.walnut
+An enabled native control is available: Finish_finish.wall.tile
+The real UI raycast reaches: Finish_finish.wall.tile first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.wall.tile 
+Selecting a material previews without money or history mutation: finish.wall.tile
+Scene preview uses the selected real material: finish.wall.tile
+Surface preview creates no collision or spatial authority: finish.wall.tile
+Prepare finish through the canonical command: finish.wall.tile 
+The architecture draft contains the actual selected finish ID: finish.wall.tile
+Prepared finishes do not charge before commit: finish.wall.tile
+Prepared finishes have a real non-authoritative draft projection: finish.wall.tile
+Global Undo restores the previous finish: wall
+Undo clears the candidate overlay so it cannot mask the restored material: wall
+Global Redo restores the final finish: wall
+Native capture contains visible rendered content: superficies_wall
+An enabled native control is available: Role_ceiling
+The real UI raycast reaches: Role_ceiling first=VectorRelief
+A canonical premises destination works without a player-authored room: ceiling 
+Select a genuine compatible surface destination: ceiling
+Four actual finish options are visible: ceiling
+An enabled native control is available: Finish_finish.ceiling.ivory
+The real UI raycast reaches: Finish_finish.ceiling.ivory first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.ceiling.ivory 
+Selecting a material previews without money or history mutation: finish.ceiling.ivory
+Scene preview uses the selected real material: finish.ceiling.ivory
+Surface preview creates no collision or spatial authority: finish.ceiling.ivory
+Prepare finish through the canonical command: finish.ceiling.ivory 
+The architecture draft contains the actual selected finish ID: finish.ceiling.ivory
+Prepared finishes do not charge before commit: finish.ceiling.ivory
+Prepared finishes have a real non-authoritative draft projection: finish.ceiling.ivory
+An enabled native control is available: Finish_finish.ceiling.white
+The real UI raycast reaches: Finish_finish.ceiling.white first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.ceiling.white 
+Selecting a material previews without money or history mutation: finish.ceiling.white
+Scene preview uses the selected real material: finish.ceiling.white
+Surface preview creates no collision or spatial authority: finish.ceiling.white
+Prepare finish through the canonical command: finish.ceiling.white 
+The architecture draft contains the actual selected finish ID: finish.ceiling.white
+Prepared finishes do not charge before commit: finish.ceiling.white
+Prepared finishes have a real non-authoritative draft projection: finish.ceiling.white
+An enabled native control is available: Finish_finish.ceiling.cream
+The real UI raycast reaches: Finish_finish.ceiling.cream first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.ceiling.cream 
+Selecting a material previews without money or history mutation: finish.ceiling.cream
+Scene preview uses the selected real material: finish.ceiling.cream
+Surface preview creates no collision or spatial authority: finish.ceiling.cream
+Prepare finish through the canonical command: finish.ceiling.cream 
+The architecture draft contains the actual selected finish ID: finish.ceiling.cream
+Prepared finishes do not charge before commit: finish.ceiling.cream
+Prepared finishes have a real non-authoritative draft projection: finish.ceiling.cream
+An enabled native control is available: Finish_finish.ceiling.olive
+The real UI raycast reaches: Finish_finish.ceiling.olive first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.ceiling.olive 
+Selecting a material previews without money or history mutation: finish.ceiling.olive
+Scene preview uses the selected real material: finish.ceiling.olive
+Surface preview creates no collision or spatial authority: finish.ceiling.olive
+Prepare finish through the canonical command: finish.ceiling.olive 
+The architecture draft contains the actual selected finish ID: finish.ceiling.olive
+Prepared finishes do not charge before commit: finish.ceiling.olive
+Prepared finishes have a real non-authoritative draft projection: finish.ceiling.olive
+Global Undo restores the previous finish: ceiling
+Undo clears the candidate overlay so it cannot mask the restored material: ceiling
+Global Redo restores the final finish: ceiling
+Native capture contains visible rendered content: superficies_ceiling
+An enabled native control is available: Role_skirting
+The real UI raycast reaches: Role_skirting first=VectorRelief
+A canonical premises destination works without a player-authored room: skirting 
+Select a genuine compatible surface destination: skirting
+Four actual finish options are visible: skirting
+An enabled native control is available: Finish_finish.skirting.oak
+The real UI raycast reaches: Finish_finish.skirting.oak first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.skirting.oak 
+Selecting a material previews without money or history mutation: finish.skirting.oak
+Scene preview uses the selected real material: finish.skirting.oak
+Surface preview creates no collision or spatial authority: finish.skirting.oak
+Prepare finish through the canonical command: finish.skirting.oak 
+The architecture draft contains the actual selected finish ID: finish.skirting.oak
+Prepared finishes do not charge before commit: finish.skirting.oak
+Prepared finishes have a real non-authoritative draft projection: finish.skirting.oak
+An enabled native control is available: Finish_finish.skirting.walnut
+The real UI raycast reaches: Finish_finish.skirting.walnut first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.skirting.walnut 
+Selecting a material previews without money or history mutation: finish.skirting.walnut
+Scene preview uses the selected real material: finish.skirting.walnut
+Surface preview creates no collision or spatial authority: finish.skirting.walnut
+Prepare finish through the canonical command: finish.skirting.walnut 
+The architecture draft contains the actual selected finish ID: finish.skirting.walnut
+Prepared finishes do not charge before commit: finish.skirting.walnut
+Prepared finishes have a real non-authoritative draft projection: finish.skirting.walnut
+An enabled native control is available: Finish_finish.skirting.ivory
+The real UI raycast reaches: Finish_finish.skirting.ivory first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.skirting.ivory 
+Selecting a material previews without money or history mutation: finish.skirting.ivory
+Scene preview uses the selected real material: finish.skirting.ivory
+Surface preview creates no collision or spatial authority: finish.skirting.ivory
+Prepare finish through the canonical command: finish.skirting.ivory 
+The architecture draft contains the actual selected finish ID: finish.skirting.ivory
+Prepared finishes do not charge before commit: finish.skirting.ivory
+Prepared finishes have a real non-authoritative draft projection: finish.skirting.ivory
+An enabled native control is available: Finish_finish.skirting.graphite
+The real UI raycast reaches: Finish_finish.skirting.graphite first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.skirting.graphite 
+Selecting a material previews without money or history mutation: finish.skirting.graphite
+Scene preview uses the selected real material: finish.skirting.graphite
+Surface preview creates no collision or spatial authority: finish.skirting.graphite
+Prepare finish through the canonical command: finish.skirting.graphite 
+The architecture draft contains the actual selected finish ID: finish.skirting.graphite
+Prepared finishes do not charge before commit: finish.skirting.graphite
+Prepared finishes have a real non-authoritative draft projection: finish.skirting.graphite
+Global Undo restores the previous finish: skirting
+Undo clears the candidate overlay so it cannot mask the restored material: skirting
+Global Redo restores the final finish: skirting
+Native capture contains visible rendered content: superficies_skirting
+An enabled native control is available: Role_exterior
+The real UI raycast reaches: Role_exterior first=VectorRelief
+A canonical premises destination works without a player-authored room: exterior 
+Select a genuine compatible surface destination: exterior
+Four actual finish options are visible: exterior
+An enabled native control is available: Finish_finish.exterior.stone
+The real UI raycast reaches: Finish_finish.exterior.stone first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.exterior.stone 
+Selecting a material previews without money or history mutation: finish.exterior.stone
+Scene preview uses the selected real material: finish.exterior.stone
+Surface preview creates no collision or spatial authority: finish.exterior.stone
+Prepare finish through the canonical command: finish.exterior.stone 
+The architecture draft contains the actual selected finish ID: finish.exterior.stone
+Prepared finishes do not charge before commit: finish.exterior.stone
+Prepared finishes have a real non-authoritative draft projection: finish.exterior.stone
+An enabled native control is available: Finish_finish.exterior.brick
+The real UI raycast reaches: Finish_finish.exterior.brick first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.exterior.brick 
+Selecting a material previews without money or history mutation: finish.exterior.brick
+Scene preview uses the selected real material: finish.exterior.brick
+Surface preview creates no collision or spatial authority: finish.exterior.brick
+Prepare finish through the canonical command: finish.exterior.brick 
+The architecture draft contains the actual selected finish ID: finish.exterior.brick
+Prepared finishes do not charge before commit: finish.exterior.brick
+Prepared finishes have a real non-authoritative draft projection: finish.exterior.brick
+An enabled native control is available: Finish_finish.exterior.plaster
+The real UI raycast reaches: Finish_finish.exterior.plaster first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.exterior.plaster 
+Selecting a material previews without money or history mutation: finish.exterior.plaster
+Scene preview uses the selected real material: finish.exterior.plaster
+Surface preview creates no collision or spatial authority: finish.exterior.plaster
+Prepare finish through the canonical command: finish.exterior.plaster 
+The architecture draft contains the actual selected finish ID: finish.exterior.plaster
+Prepared finishes do not charge before commit: finish.exterior.plaster
+Prepared finishes have a real non-authoritative draft projection: finish.exterior.plaster
+An enabled native control is available: Finish_finish.exterior.slate
+The real UI raycast reaches: Finish_finish.exterior.slate first=VectorRelief
+Compatible finish has a real geometric measure and Finance quote: finish.exterior.slate 
+Selecting a material previews without money or history mutation: finish.exterior.slate
+Scene preview uses the selected real material: finish.exterior.slate
+Surface preview creates no collision or spatial authority: finish.exterior.slate
+Prepare finish through the canonical command: finish.exterior.slate 
+The architecture draft contains the actual selected finish ID: finish.exterior.slate
+Prepared finishes do not charge before commit: finish.exterior.slate
+Prepared finishes have a real non-authoritative draft projection: finish.exterior.slate
+Global Undo restores the previous finish: exterior
+Undo clears the candidate overlay so it cannot mask the restored material: exterior
+Global Redo restores the final finish: exterior
+Native capture contains visible rendered content: superficies_exterior
+The fixed footer obtains its exact complete renovation cost from Finance
+Apply publishes the renovation through its transaction coordinator: 
+Apply charges exactly the amount quoted in the footer
+Committed architecture materializes the actual selected floor material
+Canonical architecture Save captures the applied surface state
+Actual JSON round-trip retains all five surface families
+The real save provider rejects unknown finish IDs before scene reconstruction
+Architecture Load restores the exact canonical document and finish identities
+Restored walls retain their actual finish materials after Load
+A fresh material selection after Load previews normally
+An enabled native control is available: Discard
+The real UI raycast reaches: Discard first=VectorRelief
+Discard cancels a candidate preview without charging or immediately reapplying its appearance
+D panel remains within screen bounds: 1280x720
+Scroll viewport stays above the fixed footer: 1280x720
+Native capture contains visible rendered content: construir_1280x720
+D panel remains within screen bounds: 1920x1080
+Scroll viewport stays above the fixed footer: 1920x1080
+Native capture contains visible rendered content: construir_1920x1080
+Changing back to Construction clears all temporary surface previews
+Runtime Console has no unexpected Error, Exception or Assert
+CHECKS=370

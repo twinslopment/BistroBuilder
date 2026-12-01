@@ -1,0 +1,266 @@
+[
+  {
+    "path": "Assets/Editor/BistroBuilder/Build/BistroBuilderWorkshopPolishBuild.cs",
+    "sha256": "8BDF1761B9DE8A1F1401655A3D8E786C930E60067DEB6D12BDD079666639376A"
+  },
+  {
+    "path": "Assets/Editor/BistroBuilder/EditMode/BistroBuilderWorkshopPhotographyAuthoring.cs",
+    "sha256": "BEA5E69DF704C16E6D083E60B04EEB2554703E97D97E5E2B8D301F442BAE6481"
+  },
+  {
+    "path": "Assets/Resources/BistroBuilder/UI/WorkshopControl.shader",
+    "sha256": "2A91DD9643D7947B614D5B93239BEB0F94AEF0BDD62ED4FF898AD5651C72BAAE"
+  },
+  {
+    "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderWorkshopControlGraphic.cs",
+    "sha256": "2D1DE5A3E2722110C1E38A0107B10301770AD32DF87F33B41D9013F2205E01DE"
+  },
+  {
+    "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderWorkshopIcon.cs",
+    "sha256": "042D39D4BDB762714784C23CE25CE427546EA31225409DC460D42D36F2136ECD"
+  },
+  {
+    "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderWorkshopStage.cs",
+    "sha256": "6D2FB7BD6A7C94927AD1F47E2DE0A83BB3627A359DAB0CA57B4419A8FD8764D9"
+  },
+  {
+    "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderWorkshopUI.cs",
+    "sha256": "B09B8AE800DEB3DA895F1AECDC56FAB49C51D8DA43A4E59AEDC97BA0A35A7B19"
+  },
+  {
+    "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/RestaurantArchitectureCatalogPanel.cs",
+    "sha256": "ECCD6B19F7D1621569EDF46D9EEF00C5CC909262483629F12FC0DBCC5E4BEF82"
+  },
+  {
+    "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/RestaurantArchitectureCatalogPanel.Workshop.cs",
+    "sha256": "FA917BC4640EBE31A6D8B5161812F339228FDDE262C7F51E0755353CBD7FDC00"
+  },
+  {
+    "path": "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderWorkshopDQA.cs",
+    "sha256": "E432922EA4AC423B12B2D4CBB9371F7E04F9F82EA862BA9899D25D7B284773C9"
+  },
+  {
+    "path": "Assets/Resources/BistroBuilder/Finance/BB_EditMode_PlaytestTariffs.asset",
+    "sha256": "F7094DCF1C7DCD606BCA4469E830E7D130AF8D456DC55538AB14ED837F3D1580"
+  },
+  {
+    "path": "Assets/Scenes/Prototype_Restaurant.unity",
+    "sha256": "6A30BAE258C21D638D09C972051584B52514A359E55B700DADD7D3D22B556CF4"
+  },
+  {
+    "path": "Assets/Resources/BistroBuilder/Construction/WorkshopD/SurfaceLibrary.asset",
+    "sha256": "494176549A0B03C16648B5A7E12675FA8DED781D0BF3DBC4728CF53D773BE7D0"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.ceiling.cream.png",
+    "sha256": "9AB30005D19B1D48CDA61408A46EF7D13CCDCA571F87F26CFDA938C4E3980412"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.ceiling.cream.png.meta",
+    "sha256": "4344036B4B9BCF55F15DDD3EE652D82180E5DDA6933733BE5F8F8779B0EE2219"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.ceiling.ivory.png",
+    "sha256": "5975AD1D7C9C06878345C13AA0CD979D7FAD258DDD7046840ACAE5668E497DB7"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.ceiling.ivory.png.meta",
+    "sha256": "D2D659F33BAE87F29B9111258DCE017C050745492EE603AFC0E8913BA822400E"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.ceiling.olive.png",
+    "sha256": "058B5D7DD1B8053E66D8F8B81D2426A111757D7A4A1ED065947D71F9B95B231C"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.ceiling.olive.png.meta",
+    "sha256": "37DFC1272F3D00E071AB9F1EC0F5A712462D441078247CD56493DB20C721176A"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.ceiling.white.png",
+    "sha256": "34285F338433BA96B195E45D499BAE74EFAFCF025B203B372FCBD45BDD6679DF"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.ceiling.white.png.meta",
+    "sha256": "E2C99D4C386B7F92A3B8DA5374C5931B20AE25D560141F7E3169ACA29766D449"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.exterior.brick.png",
+    "sha256": "8B4559EE3C6EA6E213491EC02ABBB24B3DBBB251CEC546534399A39D097287CC"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.exterior.brick.png.meta",
+    "sha256": "A5C75C68FCE262B88F40B6BC0F860CEC7A0D6B4F0A6A6251FBC3376E96E15D4C"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.exterior.plaster.png",
+    "sha256": "854AD32AF50E58C535CF37A05B2F402297443795ACB7A7A69A4D4799CFCC71EF"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.exterior.plaster.png.meta",
+    "sha256": "30FBEA9812B4CF27FB17FEBDBA06723C00E785A7258515080871C1295DD2F83A"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.exterior.slate.png",
+    "sha256": "2F6716F16AEF50009E48F46BE5DA2734B96F4A3477344061C55CEAEE82277E4E"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.exterior.slate.png.meta",
+    "sha256": "50FE9B87F5358FC99EE47813A104BD7CF64C9731FB523DAD4BA867F9C24BBAEB"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.exterior.stone.png",
+    "sha256": "826A8355FAB12E2DCA2433EF491CE4BA82E0451985FC7106414E656CCCB80D4C"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.exterior.stone.png.meta",
+    "sha256": "B1E1D37188B28451DCAFACAB1A0F7E58BC204B54522417EB34FE5C8B31C188E6"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.floor.default.png",
+    "sha256": "FD929FE5B5B26F1D5B54C7A8E451087AC5D98F353813A6F1FF4A9E66B47F4BD4"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.floor.default.png.meta",
+    "sha256": "3D06242E0A1C324B555479A59FAB2BD81B80F51C51A5759D17E436245391E45A"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.floor.mosaic.png",
+    "sha256": "16C7F79D540BA4E158312F8EA623CE535EE6DAF752798983ECDA55C448228BD5"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.floor.mosaic.png.meta",
+    "sha256": "A42088205AE48793F890C3D3C75DC27A73E19E35D90CCC343CEDAD13A605FCA7"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.floor.oak.png",
+    "sha256": "2E174E47A98F8E7882D4F2DD1BDBF39CCE9B01497CB74F6B95B5E0BB05D2DA63"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.floor.oak.png.meta",
+    "sha256": "F35913EE9B0C7308AF1D7F178F037E89B995C1A4F98C7F9F0226F6BEB171808E"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.floor.walnut.png",
+    "sha256": "1D490114EB2361951C0726852C337C41A433EE6DE557E8C0BC959CE40C92F587"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.floor.walnut.png.meta",
+    "sha256": "5B38041F53EB1B84DAD0BFBCFB9496F4179E65C259B254E03DFAF65A5DC59060"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.skirting.graphite.png",
+    "sha256": "59B1ABC0A41491383C6332F61115478E7B94DFF3DED5DAC5C80B6C3F82514363"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.skirting.graphite.png.meta",
+    "sha256": "0578818B9BA11E1631A496104F6323E52ABEFD3D913028F9FC420907C4C0378D"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.skirting.ivory.png",
+    "sha256": "013DE9F6788606D7CD5016C4D44B90B84AA5514AFD4A96EFFA1FAE85CBF9D0D2"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.skirting.ivory.png.meta",
+    "sha256": "A516702FD7AAD82843CF6B60D898A14EA05F9509A1BBAE3034293582983AE311"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.skirting.oak.png",
+    "sha256": "F84DD324303152BED736FEF80FEA537339BF9D608E067E849E7F765E0BA0DEBE"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.skirting.oak.png.meta",
+    "sha256": "3373E48761418B60BCD94D172C14BBAA0A1DC1B97BC458D32853AAA9FEA92995"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.skirting.walnut.png",
+    "sha256": "3DDCA05DC6BFC5C6B19E007F2425BD67A7D71FC4A1A64A4D6BF379FA29A8B908"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.skirting.walnut.png.meta",
+    "sha256": "A97CD72B73A4A9BB2D6D7CBF72E63D4E8B609AC8F262CAFEA7F3FAFBA604D241"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.wall.default.png",
+    "sha256": "FD929FE5B5B26F1D5B54C7A8E451087AC5D98F353813A6F1FF4A9E66B47F4BD4"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.wall.default.png.meta",
+    "sha256": "24BD02ABB8E6DD0A1A1D6B990CD4BED0550A8C85F0E08311CA78F29D5360040D"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.wall.olive.png",
+    "sha256": "5828A1AC5FADAD11353426C2F66B267F8D88EF6742605AFB43B73F72B489A576"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.wall.olive.png.meta",
+    "sha256": "1ABB1702205EF70EFB1CF9D962C46FB73A8CC91D60B1AEE691E51D4D3737B8AB"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.wall.tile.png",
+    "sha256": "E9025CB03A206D343470BEB8FDD1F758B00C5FDBDDE454D3E8EA0CAD364710B7"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.wall.tile.png.meta",
+    "sha256": "3CA75C8461D0D1787D6962D5290B399D4B1ADFE5FF8AE3A6659DDFA39B34B83C"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.wall.walnut.png",
+    "sha256": "9533E73E51EF6666A03D1ABCC1491317C3610C27340C1DDC3931D3E23AE59EEE"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\finish_finish.wall.walnut.png.meta",
+    "sha256": "340E471236E28325C530C8B32B6E9EC0E908D2C60570C124F3B8162FB6791870"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\tool_divider.png",
+    "sha256": "C0829D1AE33456B4A130F140C562BB22BD1980558CDC3D92834E18DAB431381C"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\tool_divider.png.meta",
+    "sha256": "3015552F34D6DAFF507D4BADAE8BAC3E61D84856FF057D565805C4DA3D41D7CB"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\tool_door.png",
+    "sha256": "C0BF224599E08E2E73CCA4BAAAC9C1F4C298FBC386970A524C4E2A71C7C6FADF"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\tool_door.png.meta",
+    "sha256": "95A019F57DF5635183144DD23679F0021353AEAC6DAF6B06C2605F7B63896A70"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\tool_room.png",
+    "sha256": "AC221D0C8653A30D6E24FD775478DF65102BA7F4B507A7E1844C4ED4A903771D"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\tool_room.png.meta",
+    "sha256": "05E45997C177C0E55296569647CA9034A7FCAC93A654C1AD8304E2E5E1117018"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\tool_wall-interior.png",
+    "sha256": "B4A3722644D3300C387B394A89F50C8F962F4E6949E4A9B10BF954166BF766AF"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\tool_wall-interior.png.meta",
+    "sha256": "09A0E4C55AD0A7981BFAF6D435221146C962FDE84F95E2F8338D3227495BFEB7"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\tool_wall-module.png",
+    "sha256": "407B4AE1DF2B43C2459CD0ADA9B8E714A0AF1342FC90F59F9CCD9CD4A1F1BE29"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\tool_wall-module.png.meta",
+    "sha256": "66F76C31D34CFA4CA19144968920550FD2F0A3C160DC81F996A0B8B02890A938"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\tool_window.png",
+    "sha256": "B4A3722644D3300C387B394A89F50C8F962F4E6949E4A9B10BF954166BF766AF"
+  },
+  {
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopD\\Photography\\tool_window.png.meta",
+    "sha256": "EBFF9F1D506D08D0F8B8F937CFD771C03046CB79331A8F7C1AA31A9A715867E0"
+  },
+  {
+    "path": "Builds/Windows/EditorV2_WorkshopPolish_20261019/BistroBuilder_EditorV2.exe",
+    "sha256": "70ED4BAFFC5BF8CBA6116A39811A9C0D2AADFBBACF3836EA822592EC6484A1CA"
+  }
+]

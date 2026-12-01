@@ -1,0 +1,1 @@
+[SAVIC] BAR SEAT BINDING SELF-TEST - PASS: native one-to-one association, provisional isolation, unchanged capacity, distinct floor/seat frames, native occupancy, busy guards, exact related body, foreign body/lease rejection, invalid facing/height/approach/data and cleanup. No stool published.

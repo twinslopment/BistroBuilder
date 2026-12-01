@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af4b9d22e7c54d8674c13d02b2f31f0e, type: 3}
+  m_Name: pulpo_a_la_gallega
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderDishDefinition
+  definitionVersion: 1
+  dishId: pulpo_a_la_gallega
+  displayName: Pulpo a la gallega
+  description: "Pulpo sobre patatas, con aceite de oliva, piment\xF3n y sal gruesa."
+  category: 0
+  categoryId: category_starter
+  additionalCategoryIds: []
+  course: 2
+  defaultAvailability: 6
+  allowedServiceModes: 3
+  requiredStation: 2
+  basePreparationSeconds: 720
+  complexity: 5
+  recipeId: recipe_pulpo_a_la_gallega
+  basePriceCents: 1750
+  shareable: 0
+  minimumConsumers: 1
+  maximumConsumers: 1
+--- !u!114 &224032028791441038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9295bc6fca0140039becbd7d9c4530f8, type: 3}
+  m_Name: Receta de Pulpo a la gallega
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderRecipeDefinition
+  recipeId: recipe_pulpo_a_la_gallega
+  dish: {fileID: 11400000}
+  yieldPortions: 1
+  wasteBasisPoints: 0
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: c49e9a60cab071f48a52317e408da3f2, type: 2}
+    amount: 150
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: 762af75bf0c200248bd8848a134e7785, type: 2}
+    amount: 100
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: b95de29709a682b4dbfeb884a6cf77ab, type: 2}
+    amount: 10
+    unit: 2
+  - ingredient: {fileID: 11400000, guid: 73d56f638d84e2645826683b7b1a0fc7, type: 2}
+    amount: 2.5
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: f1a0f0a457804614e8dabe280652c160, type: 2}
+    amount: 1.25
+    unit: 0
+  notes: "Pulpo sobre patatas, con aceite de oliva, piment\xF3n y sal gruesa."
+  sourceUrl: https://blog.turismo.gal/por-que-nos-gusta-tanto-el-pulpo/

@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: Profile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: chair_bistro_01_inspector
+  displayName: "Silla bistr\xF3 de madera"
+  sourceAsset: {fileID: 8181042188913427802, guid: c82385332a707944282ebaa7762a3a2d, type: 3}
+  defaultVariantId: original
+  zones:
+  - id: surface_0
+    displayName: Acabado general
+    family: 10
+    compatibleFamilies: 0a000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: OperationalMotionRoot/Visual/VIS_chair_bistro_01/MSH_chair_bistro_01_body
+      materialIndex: 0
+    allowedFinishIds:
+    - chair_bistro_01_surface_0_original
+    - chair_bistro_01_surface_0_warm
+    - chair_bistro_01_surface_0_graphite
+    - chair_bistro_01_surface_0_olive
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: 32ea9e422e90424499a1243860cf7e01, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 17602f485e72ed34983b7f15407b7729, type: 2}
+  - id: warm
+    displayName: "C\xE1lido"
+    thumbnail: {fileID: 2800000, guid: 96fc08bcfc928e445af7fb134403978a, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: fc0bdbcbb499f924bb284864b3ce55e0, type: 2}
+  - id: graphite
+    displayName: Grafito
+    thumbnail: {fileID: 2800000, guid: 21299ffe5b0682f4191d10da75c5bf3c, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 8cddd9426f782a64292e0785cf47b6dc, type: 2}
+  - id: olive
+    displayName: Oliva
+    thumbnail: {fileID: 2800000, guid: c8cb5764d10218746968d3dbf44a0687, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 3b3696fe4a5a4684e8e7f22e2ea51a4c, type: 2}
+  availableFinishes:
+  - {fileID: 11400000, guid: 17602f485e72ed34983b7f15407b7729, type: 2}
+  - {fileID: 11400000, guid: fc0bdbcbb499f924bb284864b3ce55e0, type: 2}
+  - {fileID: 11400000, guid: 8cddd9426f782a64292e0785cf47b6dc, type: 2}
+  - {fileID: 11400000, guid: 3b3696fe4a5a4684e8e7f22e2ea51a4c, type: 2}
+  photographyContext: Dining

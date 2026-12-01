@@ -1,0 +1,1249 @@
+{
+    "sceneName": "Prototype_Restaurant",
+    "placeables": [
+        {
+            "instanceId": "0b22087061184f54b40500d8642b98cc",
+            "itemId": "bb_table_0c5c5d0e53554e3582f99ad3dde5a18a",
+            "functionalTableId": 1006,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -7.5,
+                "y": 0.0,
+                "z": 1.100000023841858
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "1a72d3c61d45459cb2aaa1397b3aa4a9",
+            "itemId": "bb_table_0c5c5d0e53554e3582f99ad3dde5a18a",
+            "functionalTableId": 1002,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 6.5,
+                "y": 0.0,
+                "z": 1.100000023841858
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "2afd1f06e33d402a8978f3794f67ec37",
+            "itemId": "bb_table_40b9adf572e4445b8d85ade6c8cbbd84",
+            "functionalTableId": 1003,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -8.649999618530274,
+                "y": 0.0,
+                "z": -3.6500000953674318
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "2b69ec02d4f449a280f3797e391a2a31",
+            "itemId": "bb_table_0c5c5d0e53554e3582f99ad3dde5a18a",
+            "functionalTableId": 1005,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -5.5,
+                "y": 0.0,
+                "z": -2.0
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "4e18f3dcd50f4b3da5d93bc23632073b",
+            "itemId": "bb_table_40b9adf572e4445b8d85ade6c8cbbd84",
+            "functionalTableId": 1007,
+            "finishConfiguration": {
+                "variantId": "graphite",
+                "overrides": [
+                    {
+                        "zoneId": "surface_0",
+                        "finishId": "bistro_stylized_wood_dark"
+                    }
+                ]
+            },
+            "worldPosition": {
+                "x": 8.850000381469727,
+                "y": 0.0,
+                "z": 0.8499999046325684
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "685302eaf42a4d9796b216b8e9b26856",
+            "itemId": "bb_table_b90c47bde3e949918ec76a13dc17c61c",
+            "functionalTableId": 1008,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 6.350000381469727,
+                "y": 0.0,
+                "z": -3.6500000953674318
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "6bdc47d2db3e442982a70609097e7efb",
+            "itemId": "bb_table_b90c47bde3e949918ec76a13dc17c61c",
+            "functionalTableId": 1004,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": -2.0
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "8de39245df1846b5910c9a7ea2791ec3",
+            "itemId": "bb_table_b90c47bde3e949918ec76a13dc17c61c",
+            "functionalTableId": 1010,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 8.850000381469727,
+                "y": 0.0,
+                "z": -3.6500000953674318
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t05_s00",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -5.924862384796143,
+                "y": 0.0,
+                "z": -1.0745676755905152
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t05_s01",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -5.075137615203857,
+                "y": 0.0,
+                "z": -1.0745676755905152
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t05_s02",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -5.924862384796143,
+                "y": 0.0,
+                "z": -2.9254324436187746
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t05_s03",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -5.075137615203857,
+                "y": 0.0,
+                "z": -2.9254324436187746
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t06_s00",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -2.6748626232147219,
+                "y": 0.0,
+                "z": -1.0745676755905152
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t06_s01",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -1.8251373767852784,
+                "y": 0.0,
+                "z": -1.0745676755905152
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t06_s02",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -2.6748626232147219,
+                "y": 0.0,
+                "z": -2.9254324436187746
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t06_s03",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -1.8251373767852784,
+                "y": 0.0,
+                "z": -2.9254324436187746
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t07_s00",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": -1.3270587921142579
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t07_s01",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": -2.6729414463043215
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t08_s00",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 3.75,
+                "y": 0.0,
+                "z": -1.3690627813339234
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t08_s01",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 3.75,
+                "y": 0.0,
+                "z": -2.630937337875366
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t09_s00",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -7.924862384796143,
+                "y": 0.0,
+                "z": 2.0254323482513429
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t09_s01",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -7.075137615203857,
+                "y": 0.0,
+                "z": 2.0254323482513429
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t09_s02",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -7.924862384796143,
+                "y": 0.0,
+                "z": 0.17456769943237306
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t09_s03",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -7.075137615203857,
+                "y": 0.0,
+                "z": 0.17456769943237306
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t10_s00",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 6.075137615203857,
+                "y": 0.0,
+                "z": 2.0254323482513429
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t10_s01",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 6.924862384796143,
+                "y": 0.0,
+                "z": 2.0254323482513429
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t10_s02",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 6.075137615203857,
+                "y": 0.0,
+                "z": 0.17456769943237306
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "b6_chair_t10_s03",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 6.924862384796143,
+                "y": 0.0,
+                "z": 0.17456769943237306
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "d417e41918f14378a0b973a6a00a659f",
+            "itemId": "bb_table_0c5c5d0e53554e3582f99ad3dde5a18a",
+            "functionalTableId": 1009,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -2.25,
+                "y": 0.0,
+                "z": -2.0
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "f1ded79aa88946d8802a25748ee3ecda",
+            "itemId": "bb_table_40b9adf572e4445b8d85ade6c8cbbd84",
+            "functionalTableId": 1001,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 3.75,
+                "y": 0.0,
+                "z": -2.0
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "placeable_368a_chair_t01_s00",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 8.850000381469727,
+                "y": 0.0,
+                "z": -2.9770586490631105
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "placeable_368a_chair_t01_s01",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 8.850000381469727,
+                "y": 0.0,
+                "z": -4.322941303253174
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "placeable_368a_chair_t02_s00",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -8.649999618530274,
+                "y": 0.0,
+                "z": -3.0190627574920656
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "placeable_368a_chair_t02_s01",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -8.649999618530274,
+                "y": 0.0,
+                "z": -4.280937671661377
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "placeable_368a_chair_t03_s00",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 6.350000381469727,
+                "y": 0.0,
+                "z": -2.9770586490631105
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "placeable_368a_chair_t03_s01",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 6.350000381469727,
+                "y": 0.0,
+                "z": -4.322941303253174
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "placeable_368a_chair_t04_s00",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 8.850000381469727,
+                "y": 0.0,
+                "z": 1.480937123298645
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "placeable_368a_chair_t04_s01",
+            "itemId": "chair_bistro_01",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 8.850000381469727,
+                "y": 0.0,
+                "z": 0.2190626561641693
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "roomkit-arctic-bar-main",
+            "itemId": "bb_roomkit_arctic_curve_four_seats",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 2.3499999046325685
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "roomkit-bar-stool-1",
+            "itemId": "bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -1.837537407875061,
+                "y": 0.0,
+                "z": 1.0505633354187012
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.317300409078598,
+                "z": 0.0,
+                "w": 0.9483250975608826
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "roomkit-bar-stool-2",
+            "itemId": "bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": -0.5001292824745178,
+                "y": 0.0,
+                "z": 0.3950343132019043
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "roomkit-bar-stool-3",
+            "itemId": "bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 0.6975681185722351,
+                "y": 0.0,
+                "z": 0.6118445992469788
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": -0.17918771505355836,
+                "z": 0.0,
+                "w": 0.9838149547576904
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "instanceId": "roomkit-bar-stool-4",
+            "itemId": "bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e",
+            "functionalTableId": 0,
+            "finishConfiguration": {
+                "variantId": "original",
+                "overrides": []
+            },
+            "worldPosition": {
+                "x": 2.01271915435791,
+                "y": 0.0,
+                "z": 1.6330372095108033
+            },
+            "worldRotation": {
+                "x": 0.0,
+                "y": -0.5456449389457703,
+                "z": 0.0,
+                "w": 0.8380165100097656
+            },
+            "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        }
+    ],
+    "seatLinks": [
+        {
+            "seatInstanceId": "b6_chair_t05_s00",
+            "tableInstanceId": "2b69ec02d4f449a280f3797e391a2a31",
+            "slotIndex": 0
+        },
+        {
+            "seatInstanceId": "b6_chair_t05_s01",
+            "tableInstanceId": "2b69ec02d4f449a280f3797e391a2a31",
+            "slotIndex": 1
+        },
+        {
+            "seatInstanceId": "b6_chair_t05_s02",
+            "tableInstanceId": "2b69ec02d4f449a280f3797e391a2a31",
+            "slotIndex": 2
+        },
+        {
+            "seatInstanceId": "b6_chair_t05_s03",
+            "tableInstanceId": "2b69ec02d4f449a280f3797e391a2a31",
+            "slotIndex": 3
+        },
+        {
+            "seatInstanceId": "b6_chair_t06_s00",
+            "tableInstanceId": "d417e41918f14378a0b973a6a00a659f",
+            "slotIndex": 0
+        },
+        {
+            "seatInstanceId": "b6_chair_t06_s01",
+            "tableInstanceId": "d417e41918f14378a0b973a6a00a659f",
+            "slotIndex": 1
+        },
+        {
+            "seatInstanceId": "b6_chair_t06_s02",
+            "tableInstanceId": "d417e41918f14378a0b973a6a00a659f",
+            "slotIndex": 2
+        },
+        {
+            "seatInstanceId": "b6_chair_t06_s03",
+            "tableInstanceId": "d417e41918f14378a0b973a6a00a659f",
+            "slotIndex": 3
+        },
+        {
+            "seatInstanceId": "b6_chair_t07_s00",
+            "tableInstanceId": "6bdc47d2db3e442982a70609097e7efb",
+            "slotIndex": 0
+        },
+        {
+            "seatInstanceId": "b6_chair_t07_s01",
+            "tableInstanceId": "6bdc47d2db3e442982a70609097e7efb",
+            "slotIndex": 1
+        },
+        {
+            "seatInstanceId": "b6_chair_t08_s00",
+            "tableInstanceId": "f1ded79aa88946d8802a25748ee3ecda",
+            "slotIndex": 0
+        },
+        {
+            "seatInstanceId": "b6_chair_t08_s01",
+            "tableInstanceId": "f1ded79aa88946d8802a25748ee3ecda",
+            "slotIndex": 1
+        },
+        {
+            "seatInstanceId": "b6_chair_t09_s00",
+            "tableInstanceId": "0b22087061184f54b40500d8642b98cc",
+            "slotIndex": 0
+        },
+        {
+            "seatInstanceId": "b6_chair_t09_s01",
+            "tableInstanceId": "0b22087061184f54b40500d8642b98cc",
+            "slotIndex": 1
+        },
+        {
+            "seatInstanceId": "b6_chair_t09_s02",
+            "tableInstanceId": "0b22087061184f54b40500d8642b98cc",
+            "slotIndex": 2
+        },
+        {
+            "seatInstanceId": "b6_chair_t09_s03",
+            "tableInstanceId": "0b22087061184f54b40500d8642b98cc",
+            "slotIndex": 3
+        },
+        {
+            "seatInstanceId": "b6_chair_t10_s00",
+            "tableInstanceId": "1a72d3c61d45459cb2aaa1397b3aa4a9",
+            "slotIndex": 0
+        },
+        {
+            "seatInstanceId": "b6_chair_t10_s01",
+            "tableInstanceId": "1a72d3c61d45459cb2aaa1397b3aa4a9",
+            "slotIndex": 1
+        },
+        {
+            "seatInstanceId": "b6_chair_t10_s02",
+            "tableInstanceId": "1a72d3c61d45459cb2aaa1397b3aa4a9",
+            "slotIndex": 2
+        },
+        {
+            "seatInstanceId": "b6_chair_t10_s03",
+            "tableInstanceId": "1a72d3c61d45459cb2aaa1397b3aa4a9",
+            "slotIndex": 3
+        },
+        {
+            "seatInstanceId": "placeable_368a_chair_t01_s00",
+            "tableInstanceId": "8de39245df1846b5910c9a7ea2791ec3",
+            "slotIndex": 0
+        },
+        {
+            "seatInstanceId": "placeable_368a_chair_t01_s01",
+            "tableInstanceId": "8de39245df1846b5910c9a7ea2791ec3",
+            "slotIndex": 1
+        },
+        {
+            "seatInstanceId": "placeable_368a_chair_t02_s00",
+            "tableInstanceId": "2afd1f06e33d402a8978f3794f67ec37",
+            "slotIndex": 0
+        },
+        {
+            "seatInstanceId": "placeable_368a_chair_t02_s01",
+            "tableInstanceId": "2afd1f06e33d402a8978f3794f67ec37",
+            "slotIndex": 1
+        },
+        {
+            "seatInstanceId": "placeable_368a_chair_t03_s00",
+            "tableInstanceId": "685302eaf42a4d9796b216b8e9b26856",
+            "slotIndex": 0
+        },
+        {
+            "seatInstanceId": "placeable_368a_chair_t03_s01",
+            "tableInstanceId": "685302eaf42a4d9796b216b8e9b26856",
+            "slotIndex": 1
+        },
+        {
+            "seatInstanceId": "placeable_368a_chair_t04_s00",
+            "tableInstanceId": "4e18f3dcd50f4b3da5d93bc23632073b",
+            "slotIndex": 0
+        },
+        {
+            "seatInstanceId": "placeable_368a_chair_t04_s01",
+            "tableInstanceId": "4e18f3dcd50f4b3da5d93bc23632073b",
+            "slotIndex": 1
+        }
+    ],
+    "barSeatLinks": [
+        {
+            "seatInstanceId": "roomkit-bar-stool-1",
+            "barInstanceId": "roomkit-arctic-bar-main",
+            "spotIndex": 0
+        },
+        {
+            "seatInstanceId": "roomkit-bar-stool-2",
+            "barInstanceId": "roomkit-arctic-bar-main",
+            "spotIndex": 1
+        },
+        {
+            "seatInstanceId": "roomkit-bar-stool-3",
+            "barInstanceId": "roomkit-arctic-bar-main",
+            "spotIndex": 2
+        },
+        {
+            "seatInstanceId": "roomkit-bar-stool-4",
+            "barInstanceId": "roomkit-arctic-bar-main",
+            "spotIndex": 3
+        }
+    ]
+}

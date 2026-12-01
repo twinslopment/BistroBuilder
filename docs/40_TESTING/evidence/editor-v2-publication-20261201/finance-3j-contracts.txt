@@ -1,0 +1,45 @@
+=== BISTRO BUILDER — AUTOTEST 3J FINANZAS Y CAJA ===
+[OK] 7 días recorta correctamente al inicio de partida
+[OK] Ventana 7 días inclusiva
+[OK] Ventana 30 días inclusiva
+[OK] Ventana 90 días inclusiva
+[OK] Todo el histórico comienza en día 1
+[OK] Periodo protege DayIndex inferior a 1
+[OK] Dinero EUR usa céntimos y formato es-ES
+[OK] Importe negativo visible sin alterar signo contable
+[OK] Importe firmado positivo
+[OK] Importe firmado negativo
+[OK] Cero no muestra signo artificial
+[OK] Basis points se presentan como porcentaje correcto
+[OK] Liquidez Unknown nunca aparece como Sana
+[OK] Liquidez Critical humanizada
+[OK] Riesgo Severe humanizado
+[OK] Tendencias no exponen enum técnico
+[OK] Lunch se presenta en español
+[OK] Calidad de coste visible y comprensible
+[OK] Defaulted se presenta como Impagado
+[OK] Hora financiera formateada
+[OK] Hora visible se limita a un día
+[OK] Dashboard clone aísla resultado diario
+[OK] Dashboard clone aísla histórico
+[OK] Dashboard clone aísla liquidez
+[OK] Dashboard clone aísla movimientos
+[OK] Dashboard clone aísla ofertas
+[OK] Dashboard clone aísla cuotas de deuda
+[OK] Read-model expone completitud de liquidez
+[OK] Gráfico conserva número de días fuente
+[OK] Gráfico limita buckets para históricos largos
+[OK] Gráfico enlaza ingresos
+[OK] Gráfico soporta resultado firmado
+[OK] Gráfico soporta caja firmada
+[OK] Gráfico se limpia sin estado residual
+[OK] Token de confirmación tiene identidad suficiente
+[OK] Confirmaciones nuevas reciben identidad distinta
+[OK] 3J publica exactamente cinco secciones jugables
+[OK] 3J publica cuatro ventanas históricas
+[OK] 3J publica tres métricas de gráfico
+[OK] Dashboard 3J no implementa persistencia Save
+[OK] Vista 3J no implementa persistencia Save
+[OK] Contrato de revisión runtime estable
+
+Resultado: 42 OK / 0 fallos

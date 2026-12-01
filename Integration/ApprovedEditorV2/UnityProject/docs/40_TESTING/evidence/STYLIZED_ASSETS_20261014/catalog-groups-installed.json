@@ -1,0 +1,111 @@
+{
+  "files": [
+    {
+      "path": "Assets/Editor/BistroBuilder/SAVIC/Families/Generic/SavicGenericPlaceablePublisher.cs",
+      "before": "271240573c452d4b054917e124e6bea74523edeb3c7cec3a3aff00371c28d51a",
+      "after": "9df2537b257ecb59132e44d02b51a7a39e9cc18b28c9923bca51f9310b27b13c"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/SAVIC/Families/Tables/SavicTablePublisher.cs",
+      "before": "7132754c538eea069937da98c2e35fb91850b429927cb3bceb741e30d9e74e26",
+      "after": "6daccdc658b89fdb4f8a15776ebc18b0a594c8e9deae8b2cdee757fc5c1172bf"
+    },
+    {
+      "path": "Assets/Scripts/Application/Restaurant/EditMode/Catalog/BistroBuilderEditorV2CatalogIndex.cs",
+      "before": "5ccada804db75d22c7e693028097641224e44aeedece88d3f151708b0b9ecc57",
+      "after": "261014afcdf72fe92b9b005760a1da5b38f17359ea66763bea7285e9445e7f26"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderGalleryViva.cs",
+      "before": "13675e69a855c080bb25485a6305f23dff854e2f4057121e8f9b900dc33f1acd",
+      "after": "9701fb4ccd94a1ee01d165dcf18df87327a5851d1385e56857d6b1886b992f7e"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/EditMode/BistroBuilderGalleryVivaQa.cs",
+      "before": "a1a7c3fd6266c8639dd45c5508cecd76d07cb5dcf6410488684196c176e5cec3",
+      "after": "ed9b9ad4e5930102f28d8082bc0da10478f655aadc45bb32ed08968ff9fd2437"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/PlaceableItem_bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e.asset",
+      "before": "09d9279653affe9c2a63432c2636aa4213c0fe4eb39c121e05548cfa6b1d2e86",
+      "after": "be880cb66d090e083cb767b299322174f4b4561ae0b403098d73b5acd905b8d6"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Tables/bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/PlaceableItem_bb_table_0c5c5d0e53554e3582f99ad3dde5a18a.asset",
+      "before": "47cae00f90e5fa6f24097b1cb4f12247444caf97245fdea4b161c26e51b1fe55",
+      "after": "0258512584938b0e3bafcfa795808b466ae85fd06ab325d959159de324f3b68f"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Tables/bb_table_40b9adf572e4445b8d85ade6c8cbbd84/PlaceableItem_bb_table_40b9adf572e4445b8d85ade6c8cbbd84.asset",
+      "before": "7f77d3065dd90669992b86d275bf2f48a537bfdbafd26bb42b418f023a1ffea5",
+      "after": "d924aa7de38e3cdf1b67a1bc3c7c85dfa87a8218a76183b6aba419adbbc1474b"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barstool_631e22da6e70449ca5655ab45e72a5ee/PlaceableItem_bb_barstool_631e22da6e70449ca5655ab45e72a5ee.asset",
+      "before": "5bc0c46f95cb6448ef6341d692240c03c1a5f32359ef32980f1154751ffbb48f",
+      "after": "e25c1825a756091721ff3de81f5954320c8039086579b1728f1c8210616370ac"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/PlaceableItem_bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad.asset",
+      "before": "f6bc2a9ccb7ca3eb3d5fce6958e0d73cd5a4a0c12e97faee113974f6041f9537",
+      "after": "ad933b71f0e6e172204dbadbf85099465b1a0a2fb6a0a90b437fe62b810260c0"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db/PlaceableItem_bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db.asset",
+      "before": "7f2c76ea618e58675d0fcdc4f3862864b125b0551f29d47e54965781e406eae8",
+      "after": "736fedea21517377c67c4be01bbc6a36fba23b49cf74870eed290d0a7c9a3dc7"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_decoration_a449367f6d1541bab6e59493c357d586/PlaceableItem_bb_decoration_a449367f6d1541bab6e59493c357d586.asset",
+      "before": "589360907df623e95f6ef9a4fd36cf4522803fd0ba0bbd8efff633cf2eb9b3b7",
+      "after": "a986b23e9f952721e17eb2107338ee463118886e15ebb1367b8c8e67bf8fa2f3"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barcounter_a790cc592bd44915a934db197178564d/PlaceableItem_bb_barcounter_a790cc592bd44915a934db197178564d.asset",
+      "before": "d922c41182583dea5a747274b8fa7be59648a88ead5dbf0a340454f409d18eed",
+      "after": "cad0b27c7d81ee11d393d9b42ee0ca93c5e82d2e19dab60e0e07c794e8a65344"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Tables/bb_table_b90c47bde3e949918ec76a13dc17c61c/PlaceableItem_bb_table_b90c47bde3e949918ec76a13dc17c61c.asset",
+      "before": "ad3af67b1f47ad5f22f1909d4dd1e6bc6113a22c2f306255f65d5a195ac19126",
+      "after": "19d9cb9ba81ca5ae5d9d6b233836d67360632de442e686977a35cb997e9a2a3e"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/PlaceableItem_bb_barstool_bab4d97bded34d2f9e716a4cee34f24b.asset",
+      "before": "57b88fc3fa780fbe9606edba3989cb4f44bb373781d1d0cb779c061110c14e63",
+      "after": "8d9b32e60ee2ef1554835fddb49fb3e010c64f6ea1896e52da7654bd270eacaf"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/PlaceableItem_bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab.asset",
+      "before": "4bfec877859f182f9fe8358ee4e8c534f4ca01e32e08f955f4ff39fe5df1739f",
+      "after": "43cb73b187d2bc5ce35ca492c2b4dce985edf3f89cf9c815daecbc30f3e07812"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/PlaceableItem_bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7.asset",
+      "before": "bf97149ca0b91d67c469ae92b22d28d9b6b91cdb048ff84548b284bd1965bd73",
+      "after": "df5887e277423ae61d7a4430b1087cce1c3592961c79fcbee747082831f8ab0e"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9/PlaceableItem_bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9.asset",
+      "before": "7d502af6a8044c9114c31b175476844dbd967923567e752b9a31bfb5ad25cea1",
+      "after": "7628b882de7ce0100dfec2c3a29fc761f436dcf1f2293ff5693deffe17da24ec"
+    }
+  ],
+  "build": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_StyledAssets_Categories_20261014",
+  "description": "Explicit SAVIC subcategories; native gallery groups; product descriptions preserve authored text.",
+  "candidateIdenticalDefinitions": [
+    "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/PlaceableItem_bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e.asset",
+    "Assets/Generated/BistroBuilder/SAVIC/Published/Tables/bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/PlaceableItem_bb_table_0c5c5d0e53554e3582f99ad3dde5a18a.asset",
+    "Assets/Generated/BistroBuilder/SAVIC/Published/Tables/bb_table_40b9adf572e4445b8d85ade6c8cbbd84/PlaceableItem_bb_table_40b9adf572e4445b8d85ade6c8cbbd84.asset",
+    "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barstool_631e22da6e70449ca5655ab45e72a5ee/PlaceableItem_bb_barstool_631e22da6e70449ca5655ab45e72a5ee.asset",
+    "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/PlaceableItem_bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad.asset",
+    "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db/PlaceableItem_bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db.asset",
+    "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_decoration_a449367f6d1541bab6e59493c357d586/PlaceableItem_bb_decoration_a449367f6d1541bab6e59493c357d586.asset",
+    "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barcounter_a790cc592bd44915a934db197178564d/PlaceableItem_bb_barcounter_a790cc592bd44915a934db197178564d.asset",
+    "Assets/Generated/BistroBuilder/SAVIC/Published/Tables/bb_table_b90c47bde3e949918ec76a13dc17c61c/PlaceableItem_bb_table_b90c47bde3e949918ec76a13dc17c61c.asset",
+    "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/PlaceableItem_bb_barstool_bab4d97bded34d2f9e716a4cee34f24b.asset",
+    "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/PlaceableItem_bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab.asset",
+    "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/PlaceableItem_bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7.asset",
+    "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9/PlaceableItem_bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9.asset"
+  ]
+}

@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: Profile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: bb_roomkit_arctic_curve_four_seats_inspector
+  displayName: Arctic Curve Bar
+  sourceAsset: {fileID: 4220485346515019467, guid: 69a7eeb05869f4a4dbb800b5e384a14d, type: 3}
+  defaultVariantId: original
+  zones:
+  - id: surface_0
+    displayName: Acabado general
+    family: 7
+    compatibleFamilies: 07000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Visual/SourceModel
+      materialIndex: 0
+    allowedFinishIds:
+    - bistro_stylized_paint_cream
+    - bb_roomkit_arctic_curve_four_seats_surface_0_warm
+    - bb_roomkit_arctic_curve_four_seats_surface_0_graphite
+    - bb_roomkit_arctic_curve_four_seats_surface_0_olive
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: 790acdd08f61ecd4db0f61c6fb1eb3a9, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: cd1172f45207af143a712ee07145e26f, type: 2}
+  - id: warm
+    displayName: "C\xE1lido"
+    thumbnail: {fileID: 2800000, guid: e72ec1005f919ae42bd4f42045db3eb3, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: a667b191dd3f7ee4f89d2dd9dd9ba60f, type: 2}
+  - id: graphite
+    displayName: Grafito
+    thumbnail: {fileID: 2800000, guid: e7dde7e74c1092e459549b43af6a2d65, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: ed6fb709172464b45a7d6919707229eb, type: 2}
+  - id: olive
+    displayName: Oliva
+    thumbnail: {fileID: 2800000, guid: c979d5532249dc242b1c84325d927971, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 1888ebddc29210c4290aa8b9c708986e, type: 2}
+  availableFinishes:
+  - {fileID: 11400000, guid: cd1172f45207af143a712ee07145e26f, type: 2}
+  - {fileID: 11400000, guid: a667b191dd3f7ee4f89d2dd9dd9ba60f, type: 2}
+  - {fileID: 11400000, guid: ed6fb709172464b45a7d6919707229eb, type: 2}
+  - {fileID: 11400000, guid: 1888ebddc29210c4290aa8b9c708986e, type: 2}
+  photographyContext: Bar

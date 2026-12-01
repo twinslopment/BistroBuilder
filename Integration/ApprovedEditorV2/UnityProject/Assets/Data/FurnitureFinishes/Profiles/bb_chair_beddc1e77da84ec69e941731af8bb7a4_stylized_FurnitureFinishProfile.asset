@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: bb_chair_beddc1e77da84ec69e941731af8bb7a4_stylized_FurnitureFinishProfile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: bb_chair_beddc1e77da84ec69e941731af8bb7a4_stylized
+  displayName: Contemporary Restaura
+  sourceAsset: {fileID: 763294477946175599, guid: af9c502c1ea7e2c47882125fdc2c34ce, type: 3}
+  defaultVariantId: styled_v1
+  zones:
+  - id: styled_zone_0
+    displayName: Pintura verde salvia
+    family: 7
+    compatibleFamilies: 07000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: OperationalMotionRoot/Visual/SourceModel
+      materialIndex: 0
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: 93611c9297596be4682df6d723aa90dc, type: 3}
+    bindings:
+    - zoneId: styled_zone_0
+      finish: {fileID: 11400000, guid: 248d622ce29cc1845bce01b71edfbb31, type: 2}
+  - id: styled_v1
+    displayName: Acabado estilizado
+    thumbnail: {fileID: 2800000, guid: fae2252a602025743a1e066f757eb9e4, type: 3}
+    bindings:
+    - zoneId: styled_zone_0
+      finish: {fileID: 11400000, guid: a9b808d34c537d942abc1462b78e4504, type: 2}

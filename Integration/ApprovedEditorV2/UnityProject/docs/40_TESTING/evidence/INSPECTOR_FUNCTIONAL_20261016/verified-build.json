@@ -1,0 +1,112 @@
+{
+  "utc": "2026-10-16T20:50:20.6935261Z",
+  "nativeChecks": 1540,
+  "galleryChecks": 607,
+  "catalogAssets": 28,
+  "variants": 112,
+  "resolution": "1920x1080",
+  "sources": [
+    {
+      "path": "Assets/BistroBuilderFurnitureFinishes/Runtime/FurnitureFinishRuntimeBinding.cs",
+      "sha256": "208DCA7E4F6B24CD2F6EC9437E7A492CE5625D0E2D9969F87DD14896EE17FE2F"
+    },
+    {
+      "path": "Assets/BistroBuilderFurnitureFinishes/Runtime/FurnitureFinishProfile.cs",
+      "sha256": "9A2E051B564C8446E9C8703E66296C78B933CCCABBB7CEFECBECBF3971882119"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderEditorV2ItemDetailsView.cs",
+      "sha256": "649B8BC6E7D831250211B73237BB0612796B8B16C1388ED59822F0A75C44E682"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderEditorV2ItemDetailsView.Transforms.cs",
+      "sha256": "5845524E4C805DA99F8984604F6A6E0B4BD1A3ACD04FBF1F50DF6B888AA0E73F"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/RestaurantPlaceableInspectorPanel.cs",
+      "sha256": "DD87D7734BBE4880E61239435E7BEB89270ABF013ECE9A9694D5C7C5C3C0284C"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderEditorV2SelectionInspector.cs",
+      "sha256": "E88A97687B16F0C3A8613B98A4FB7F2BC0570393DA1AB047B0EEE752BAA8F121"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/RestaurantEditInteractionController.InspectorTransforms.cs",
+      "sha256": "CD424D6D8CD12F138E7A908CAAC7D0AB6760CCE056B1DC310E80C0CC1F317B47"
+    },
+    {
+      "path": "Assets/Scripts/Application/Persistence/Restaurant/RestaurantStructureSaveData.cs",
+      "sha256": "00E3A61733C1E042640715CEE42630BD111B02BEFEA3E99C9E496663B124AE10"
+    },
+    {
+      "path": "Assets/Scripts/Application/Persistence/Restaurant/RestaurantStructureSaveSectionProvider.cs",
+      "sha256": "3BDAD45CC5B94CBE4EE91E7D1D46EFAF7886CD0E071418018DC6E623C3697802"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderResizeEQaDriver.cs",
+      "sha256": "4377EE5C52E89F8F94E0564132ACE6704BE43479D46B575FA5C7AD21F1816F13"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/Build/BistroBuilderResizeEBuild.cs",
+      "sha256": "D51FED0353E962F955DC208D4C2771D5688D55EF3D2DB3E5B407D2A0E97B233E"
+    },
+    {
+      "path": "Assets/BistroBuilderFurnitureFinishes/Runtime/FurnitureFinishConfiguration.cs",
+      "sha256": "0CB3F4B47B8AC37DD0D76B11AC3AB6967FC57433AEC73DE18E7B1227E8412239"
+    },
+    {
+      "path": "Assets/BistroBuilderFurnitureFinishes/Editor/FurnitureFinishPublisher.cs",
+      "sha256": "1A45D7642862C0948B9404DC6104232DCD7A396CE2584A741BFA648E774B7DEA"
+    },
+    {
+      "path": "Assets/Scripts/Application/Restaurant/EditMode/EditorV2/BistroBuilderFurnitureFinishEditing.cs",
+      "sha256": "E42038307AA5A8AF019205532A5D5EAE6DB59DA39758DD9A4FB57422667D34C9"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/RestaurantEditInteractionController.InspectorFinishes.cs",
+      "sha256": "329DA19068A87FBB61072E6006C5390E594369EE6FFE220387B5121FD999AD92"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderEditorV2ItemDetailsView.Finishes.cs",
+      "sha256": "A2B7E49EDA761FA1BEFFBD47BA67D42BF16DB45CEA735BA1198335E4348DC7EE"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderInspectorFinishPhotography.cs",
+      "sha256": "9850867BB8D2B0DE331B664303CF7B043A9F89331761C997E67A86228781AC9A"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/EditMode/BistroBuilderInspectorFinishInstaller.cs",
+      "sha256": "09A031E9E061107D1E281DE2C74FC7E2D30D64F1667847C79137AE394D33326F"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderInspectorFinishAcceptance.cs",
+      "sha256": "B15CC0ADE6AC6A684F380D15A420A4310EED07D56F6B2FB853E5DFFF3FCA6B69"
+    },
+    {
+      "path": "Assets/Scripts/Application/Restaurant/EditMode/Creation/RestaurantPlaceableCreationService.Batch.cs",
+      "sha256": "49770DBA2EDB7D276412EF7100774533DC936D105CB6755D0D530D831DA00443"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Preview/BistroBuilderFurniturePreviewProxyRenderer.cs",
+      "sha256": "4EA7E029DE6D3EDCEEBD90E14911CF8839DA6671CD7621BBF722328D690F48B6"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/Placeables/Thumbnails/BistroBuilderCatalogPhotographySettings.cs",
+      "sha256": "21D11F0F94B27406B313119354F56DE401775E2746CC6C4B740F2CC63E3A670F"
+    }
+  ],
+  "binaries": [
+    {
+      "path": "BistroBuilder_EditorV2_InspectorFunctional.exe",
+      "sha256": "70ED4BAFFC5BF8CBA6116A39811A9C0D2AADFBBACF3836EA822592EC6484A1CA"
+    },
+    {
+      "path": "BistroBuilder_EditorV2_InspectorFunctional_Data/Managed/Assembly-CSharp.dll",
+      "sha256": "3B1EC9B5FF067330716AB182D8614E3FF42BDA36C09AAFDDE2809127B65CB65D"
+    },
+    {
+      "path": "BistroBuilder_EditorV2_InspectorFunctional_Data/Managed/BistroBuilder.FurnitureFinishes.Runtime.dll",
+      "sha256": "4792C047F2CB040B131FF61F58DA6B94D20BB6456607BB467438AA087718696B"
+    }
+  ]
+}

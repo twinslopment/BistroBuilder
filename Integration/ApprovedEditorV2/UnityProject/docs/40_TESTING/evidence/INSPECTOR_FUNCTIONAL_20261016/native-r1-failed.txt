@@ -1,0 +1,572 @@
+FAIL
+Edit mode is entered through its canonical service
+Furniture selection tool is active through the coordinator
+One native resize service and a bound Finance authority exist
+Bootstrap is idempotent; no duplicate control layers
+Expansion price derives from published price and added relative volume
+Shrinking never creates a refund
+Authored zero tariff is supported
+NaN and overflowing quotes are rejected
+One B composition owns catalog details: Ornate Wooden Pedesta
+The arched preview uses the actual published image: Ornate Wooden Pedesta
+The photo covers the arch centered and without distortion: Ornate Wooden Pedesta
+The full published name fits the centered editorial title: Ornate Wooden Pedesta
+Width/depth show real dimensions; no height control exists: Ornate Wooden Pedesta
+Each asset retains its genuine resize policy: Ornate Wooden Pedesta
+The fixed footer shows the applicable expansion price clearly: Ornate Wooden Pedesta
+All actual variants and material samples are represented: Ornate Wooden Pedesta
+Long finish strips remain inside the panel: Ornate Wooden Pedesta
+GPU capture contains visible rendered content: inspector_b_catalog_01
+Native GPU capture inspector_b_catalog_01 at 1920×1080
+Native pointer raycast reaches editorial control: Favorite depth=18 culled=False point=(1846.55, 945.72) hits=Favorite/Favorite,EditorialPaper/
+Editorial favorite uses the canonical favorites query
+Native pointer raycast reaches editorial control: Favorite depth=18 culled=False point=(1846.55, 945.72) hits=Favorite/Favorite,EditorialPaper/
+Favorite acceptance restores the original user state
+The fixed editorial footer shows the real Finance expansion quote from a catalog edit
+GPU capture contains visible rendered content: inspector_b_coste_catalogo
+Native GPU capture inspector_b_coste_catalogo at 1920×1080
+Native pointer raycast reaches editorial control: Zoom depth=14 culled=False point=(1873.29, 706.65) hits=Zoom/Zoom,EditorialPaper/
+The arched photo opens the actual full product image
+GPU capture contains visible rendered content: inspector_b_zoom
+Native GPU capture inspector_b_zoom at 1920×1080
+Native pointer raycast reaches editorial control: CloseZoom depth=3 culled=False point=(1843.10, 863.08) hits=CloseZoom/CloseZoom,EditorialPaper/
+Editorial photo zoom closes cleanly
+Native editorial paper replaces the old frame and consumes empty-space input
+One B composition owns catalog details: Realistic Contemporar
+The arched preview uses the actual published image: Realistic Contemporar
+The photo covers the arch centered and without distortion: Realistic Contemporar
+The full published name fits the centered editorial title: Realistic Contemporar
+Width/depth show real dimensions; no height control exists: Realistic Contemporar
+Each asset retains its genuine resize policy: Realistic Contemporar
+The fixed footer shows the applicable expansion price clearly: Realistic Contemporar
+All actual variants and material samples are represented: Realistic Contemporar
+Long finish strips remain inside the panel: Realistic Contemporar
+One B composition owns catalog details: Realistic freestanding contemporary storage cabinet
+The arched preview uses the actual published image: Realistic freestanding contemporary storage cabinet
+The photo covers the arch centered and without distortion: Realistic freestanding contemporary storage cabinet
+The full published name fits the centered editorial title: Realistic freestanding contemporary storage cabinet
+Width/depth show real dimensions; no height control exists: Realistic freestanding contemporary storage cabinet
+Each asset retains its genuine resize policy: Realistic freestanding contemporary storage cabinet
+The fixed footer shows the applicable expansion price clearly: Realistic freestanding contemporary storage cabinet
+All actual variants and material samples are represented: Realistic freestanding contemporary storage cabinet
+Long finish strips remain inside the panel: Realistic freestanding contemporary storage cabinet
+GPU capture contains visible rendered content: inspector_b_catalog_02
+Native GPU capture inspector_b_catalog_02 at 1920×1080
+One B composition owns catalog details: Wooden Bistro Table
+The arched preview uses the actual published image: Wooden Bistro Table
+The photo covers the arch centered and without distortion: Wooden Bistro Table
+The full published name fits the centered editorial title: Wooden Bistro Table
+Width/depth show real dimensions; no height control exists: Wooden Bistro Table
+Each asset retains its genuine resize policy: Wooden Bistro Table
+The fixed footer shows the applicable expansion price clearly: Wooden Bistro Table
+All actual variants and material samples are represented: Wooden Bistro Table
+Long finish strips remain inside the panel: Wooden Bistro Table
+One B composition owns catalog details: Black Cushioned Bar Stool
+The arched preview uses the actual published image: Black Cushioned Bar Stool
+The photo covers the arch centered and without distortion: Black Cushioned Bar Stool
+The full published name fits the centered editorial title: Black Cushioned Bar Stool
+Width/depth show real dimensions; no height control exists: Black Cushioned Bar Stool
+Each asset retains its genuine resize policy: Black Cushioned Bar Stool
+The fixed footer shows the applicable expansion price clearly: Black Cushioned Bar Stool
+All actual variants and material samples are represented: Black Cushioned Bar Stool
+Long finish strips remain inside the panel: Black Cushioned Bar Stool
+GPU capture contains visible rendered content: inspector_b_catalog_03
+Native GPU capture inspector_b_catalog_03 at 1920×1080
+One B composition owns catalog details: Blue Quilted Bar Stool
+The arched preview uses the actual published image: Blue Quilted Bar Stool
+The photo covers the arch centered and without distortion: Blue Quilted Bar Stool
+The full published name fits the centered editorial title: Blue Quilted Bar Stool
+Width/depth show real dimensions; no height control exists: Blue Quilted Bar Stool
+Each asset retains its genuine resize policy: Blue Quilted Bar Stool
+The fixed footer shows the applicable expansion price clearly: Blue Quilted Bar Stool
+All actual variants and material samples are represented: Blue Quilted Bar Stool
+Long finish strips remain inside the panel: Blue Quilted Bar Stool
+One B composition owns catalog details: Contemporary Restaura
+The arched preview uses the actual published image: Contemporary Restaura
+The photo covers the arch centered and without distortion: Contemporary Restaura
+The full published name fits the centered editorial title: Contemporary Restaura
+Width/depth show real dimensions; no height control exists: Contemporary Restaura
+Each asset retains its genuine resize policy: Contemporary Restaura
+The fixed footer shows the applicable expansion price clearly: Contemporary Restaura
+All actual variants and material samples are represented: Contemporary Restaura
+Long finish strips remain inside the panel: Contemporary Restaura
+One B composition owns catalog details: Contemporary Restaura
+The arched preview uses the actual published image: Contemporary Restaura
+The photo covers the arch centered and without distortion: Contemporary Restaura
+The full published name fits the centered editorial title: Contemporary Restaura
+Width/depth show real dimensions; no height control exists: Contemporary Restaura
+Each asset retains its genuine resize policy: Contemporary Restaura
+The fixed footer shows the applicable expansion price clearly: Contemporary Restaura
+All actual variants and material samples are represented: Contemporary Restaura
+Long finish strips remain inside the panel: Contemporary Restaura
+One B composition owns catalog details: Light Wooden Spindle
+The arched preview uses the actual published image: Light Wooden Spindle
+The photo covers the arch centered and without distortion: Light Wooden Spindle
+The full published name fits the centered editorial title: Light Wooden Spindle
+Width/depth show real dimensions; no height control exists: Light Wooden Spindle
+Each asset retains its genuine resize policy: Light Wooden Spindle
+The fixed footer shows the applicable expansion price clearly: Light Wooden Spindle
+All actual variants and material samples are represented: Light Wooden Spindle
+Long finish strips remain inside the panel: Light Wooden Spindle
+One B composition owns catalog details: Modern Black Dining C
+The arched preview uses the actual published image: Modern Black Dining C
+The photo covers the arch centered and without distortion: Modern Black Dining C
+The full published name fits the centered editorial title: Modern Black Dining C
+Width/depth show real dimensions; no height control exists: Modern Black Dining C
+Each asset retains its genuine resize policy: Modern Black Dining C
+The fixed footer shows the applicable expansion price clearly: Modern Black Dining C
+All actual variants and material samples are represented: Modern Black Dining C
+Long finish strips remain inside the panel: Modern Black Dining C
+One B composition owns catalog details: Silla bistró — Blanco
+The arched preview uses the actual published image: Silla bistró — Blanco
+The photo covers the arch centered and without distortion: Silla bistró — Blanco
+The full published name fits the centered editorial title: Silla bistró — Blanco
+Width/depth show real dimensions; no height control exists: Silla bistró — Blanco
+Each asset retains its genuine resize policy: Silla bistró — Blanco
+The fixed footer shows the applicable expansion price clearly: Silla bistró — Blanco
+All actual variants and material samples are represented: Silla bistró — Blanco
+Long finish strips remain inside the panel: Silla bistró — Blanco
+One B composition owns catalog details: Silla bistró — Negro
+The arched preview uses the actual published image: Silla bistró — Negro
+The photo covers the arch centered and without distortion: Silla bistró — Negro
+The full published name fits the centered editorial title: Silla bistró — Negro
+Width/depth show real dimensions; no height control exists: Silla bistró — Negro
+Each asset retains its genuine resize policy: Silla bistró — Negro
+The fixed footer shows the applicable expansion price clearly: Silla bistró — Negro
+All actual variants and material samples are represented: Silla bistró — Negro
+Long finish strips remain inside the panel: Silla bistró — Negro
+One B composition owns catalog details: Silla bistró — Nogal oscuro
+The arched preview uses the actual published image: Silla bistró — Nogal oscuro
+The photo covers the arch centered and without distortion: Silla bistró — Nogal oscuro
+The full published name fits the centered editorial title: Silla bistró — Nogal oscuro
+Width/depth show real dimensions; no height control exists: Silla bistró — Nogal oscuro
+Each asset retains its genuine resize policy: Silla bistró — Nogal oscuro
+The fixed footer shows the applicable expansion price clearly: Silla bistró — Nogal oscuro
+All actual variants and material samples are represented: Silla bistró — Nogal oscuro
+Long finish strips remain inside the panel: Silla bistró — Nogal oscuro
+One B composition owns catalog details: Silla bistró — Roble cálido
+The arched preview uses the actual published image: Silla bistró — Roble cálido
+The photo covers the arch centered and without distortion: Silla bistró — Roble cálido
+The full published name fits the centered editorial title: Silla bistró — Roble cálido
+Width/depth show real dimensions; no height control exists: Silla bistró — Roble cálido
+Each asset retains its genuine resize policy: Silla bistró — Roble cálido
+The fixed footer shows the applicable expansion price clearly: Silla bistró — Roble cálido
+All actual variants and material samples are represented: Silla bistró — Roble cálido
+Long finish strips remain inside the panel: Silla bistró — Roble cálido
+One B composition owns catalog details: Silla bistró — Verde salvia
+The arched preview uses the actual published image: Silla bistró — Verde salvia
+The photo covers the arch centered and without distortion: Silla bistró — Verde salvia
+The full published name fits the centered editorial title: Silla bistró — Verde salvia
+Width/depth show real dimensions; no height control exists: Silla bistró — Verde salvia
+Each asset retains its genuine resize policy: Silla bistró — Verde salvia
+The fixed footer shows the applicable expansion price clearly: Silla bistró — Verde salvia
+All actual variants and material samples are represented: Silla bistró — Verde salvia
+Long finish strips remain inside the panel: Silla bistró — Verde salvia
+One B composition owns catalog details: Silla bistró de madera
+The arched preview uses the actual published image: Silla bistró de madera
+The photo covers the arch centered and without distortion: Silla bistró de madera
+The full published name fits the centered editorial title: Silla bistró de madera
+Width/depth show real dimensions; no height control exists: Silla bistró de madera
+Each asset retains its genuine resize policy: Silla bistró de madera
+The fixed footer shows the applicable expansion price clearly: Silla bistró de madera
+All actual variants and material samples are represented: Silla bistró de madera
+Long finish strips remain inside the panel: Silla bistró de madera
+One B composition owns catalog details: Silla contemporánea — Amarilla
+The arched preview uses the actual published image: Silla contemporánea — Amarilla
+The photo covers the arch centered and without distortion: Silla contemporánea — Amarilla
+The full published name fits the centered editorial title: Silla contemporánea — Amarilla
+Width/depth show real dimensions; no height control exists: Silla contemporánea — Amarilla
+Each asset retains its genuine resize policy: Silla contemporánea — Amarilla
+The fixed footer shows the applicable expansion price clearly: Silla contemporánea — Amarilla
+All actual variants and material samples are represented: Silla contemporánea — Amarilla
+Long finish strips remain inside the panel: Silla contemporánea — Amarilla
+One B composition owns catalog details: Silla contemporánea — Blanca
+The arched preview uses the actual published image: Silla contemporánea — Blanca
+The photo covers the arch centered and without distortion: Silla contemporánea — Blanca
+The full published name fits the centered editorial title: Silla contemporánea — Blanca
+Width/depth show real dimensions; no height control exists: Silla contemporánea — Blanca
+Each asset retains its genuine resize policy: Silla contemporánea — Blanca
+The fixed footer shows the applicable expansion price clearly: Silla contemporánea — Blanca
+All actual variants and material samples are represented: Silla contemporánea — Blanca
+Long finish strips remain inside the panel: Silla contemporánea — Blanca
+One B composition owns catalog details: Silla contemporánea — Oliva
+The arched preview uses the actual published image: Silla contemporánea — Oliva
+The photo covers the arch centered and without distortion: Silla contemporánea — Oliva
+The full published name fits the centered editorial title: Silla contemporánea — Oliva
+Width/depth show real dimensions; no height control exists: Silla contemporánea — Oliva
+Each asset retains its genuine resize policy: Silla contemporánea — Oliva
+The fixed footer shows the applicable expansion price clearly: Silla contemporánea — Oliva
+All actual variants and material samples are represented: Silla contemporánea — Oliva
+Long finish strips remain inside the panel: Silla contemporánea — Oliva
+One B composition owns catalog details: Silla contemporánea — Roja
+The arched preview uses the actual published image: Silla contemporánea — Roja
+The photo covers the arch centered and without distortion: Silla contemporánea — Roja
+The full published name fits the centered editorial title: Silla contemporánea — Roja
+Width/depth show real dimensions; no height control exists: Silla contemporánea — Roja
+Each asset retains its genuine resize policy: Silla contemporánea — Roja
+The fixed footer shows the applicable expansion price clearly: Silla contemporánea — Roja
+All actual variants and material samples are represented: Silla contemporánea — Roja
+Long finish strips remain inside the panel: Silla contemporánea — Roja
+One B composition owns catalog details: Silla contemporánea de madera y metal
+The arched preview uses the actual published image: Silla contemporánea de madera y metal
+The photo covers the arch centered and without distortion: Silla contemporánea de madera y metal
+The full published name fits the centered editorial title: Silla contemporánea de madera y metal
+Width/depth show real dimensions; no height control exists: Silla contemporánea de madera y metal
+Each asset retains its genuine resize policy: Silla contemporánea de madera y metal
+The fixed footer shows the applicable expansion price clearly: Silla contemporánea de madera y metal
+All actual variants and material samples are represented: Silla contemporánea de madera y metal
+Long finish strips remain inside the panel: Silla contemporánea de madera y metal
+One B composition owns catalog details: Silver Ring Bar Stool
+The arched preview uses the actual published image: Silver Ring Bar Stool
+The photo covers the arch centered and without distortion: Silver Ring Bar Stool
+The full published name fits the centered editorial title: Silver Ring Bar Stool
+Width/depth show real dimensions; no height control exists: Silver Ring Bar Stool
+Each asset retains its genuine resize policy: Silver Ring Bar Stool
+The fixed footer shows the applicable expansion price clearly: Silver Ring Bar Stool
+All actual variants and material samples are represented: Silver Ring Bar Stool
+Long finish strips remain inside the panel: Silver Ring Bar Stool
+One B composition owns catalog details: Realistic contemporary floor lamp with a clearly readable modular structure
+The arched preview uses the actual published image: Realistic contemporary floor lamp with a clearly readable modular structure
+The photo covers the arch centered and without distortion: Realistic contemporary floor lamp with a clearly readable modular structure
+The full published name fits the centered editorial title: Realistic contemporary floor lamp with a clearly readable modular structure
+Width/depth show real dimensions; no height control exists: Realistic contemporary floor lamp with a clearly readable modular structure
+Each asset retains its genuine resize policy: Realistic contemporary floor lamp with a clearly readable modular structure
+The fixed footer shows the applicable expansion price clearly: Realistic contemporary floor lamp with a clearly readable modular structure
+All actual variants and material samples are represented: Realistic contemporary floor lamp with a clearly readable modular structure
+Long finish strips remain inside the panel: Realistic contemporary floor lamp with a clearly readable modular structure
+GPU capture contains visible rendered content: inspector_b_catalog_04
+Native GPU capture inspector_b_catalog_04 at 1920×1080
+One B composition owns catalog details: Black Framed Floor Mi 0922102652
+The arched preview uses the actual published image: Black Framed Floor Mi 0922102652
+The photo covers the arch centered and without distortion: Black Framed Floor Mi 0922102652
+The full published name fits the centered editorial title: Black Framed Floor Mi 0922102652
+Width/depth show real dimensions; no height control exists: Black Framed Floor Mi 0922102652
+Each asset retains its genuine resize policy: Black Framed Floor Mi 0922102652
+The fixed footer shows the applicable expansion price clearly: Black Framed Floor Mi 0922102652
+All actual variants and material samples are represented: Black Framed Floor Mi 0922102652
+Long finish strips remain inside the panel: Black Framed Floor Mi 0922102652
+GPU capture contains visible rendered content: inspector_b_catalog_05
+Native GPU capture inspector_b_catalog_05 at 1920×1080
+One B composition owns catalog details: Commercial Kitchen Exhaust Hood
+The arched preview uses the actual published image: Commercial Kitchen Exhaust Hood
+The photo covers the arch centered and without distortion: Commercial Kitchen Exhaust Hood
+The full published name fits the centered editorial title: Commercial Kitchen Exhaust Hood
+Width/depth show real dimensions; no height control exists: Commercial Kitchen Exhaust Hood
+Each asset retains its genuine resize policy: Commercial Kitchen Exhaust Hood
+The fixed footer shows the applicable expansion price clearly: Commercial Kitchen Exhaust Hood
+All actual variants and material samples are represented: Commercial Kitchen Exhaust Hood
+Long finish strips remain inside the panel: Commercial Kitchen Exhaust Hood
+GPU capture contains visible rendered content: inspector_b_catalog_06
+Native GPU capture inspector_b_catalog_06 at 1920×1080
+One B composition owns catalog details: Wine Cooler Cabinet 0922115804
+The arched preview uses the actual published image: Wine Cooler Cabinet 0922115804
+The photo covers the arch centered and without distortion: Wine Cooler Cabinet 0922115804
+The full published name fits the centered editorial title: Wine Cooler Cabinet 0922115804
+Width/depth show real dimensions; no height control exists: Wine Cooler Cabinet 0922115804
+Each asset retains its genuine resize policy: Wine Cooler Cabinet 0922115804
+The fixed footer shows the applicable expansion price clearly: Wine Cooler Cabinet 0922115804
+All actual variants and material samples are represented: Wine Cooler Cabinet 0922115804
+Long finish strips remain inside the panel: Wine Cooler Cabinet 0922115804
+One B composition owns catalog details: Wine Cooler Cabinet 1001081746
+The arched preview uses the actual published image: Wine Cooler Cabinet 1001081746
+The photo covers the arch centered and without distortion: Wine Cooler Cabinet 1001081746
+The full published name fits the centered editorial title: Wine Cooler Cabinet 1001081746
+Width/depth show real dimensions; no height control exists: Wine Cooler Cabinet 1001081746
+Each asset retains its genuine resize policy: Wine Cooler Cabinet 1001081746
+The fixed footer shows the applicable expansion price clearly: Wine Cooler Cabinet 1001081746
+All actual variants and material samples are represented: Wine Cooler Cabinet 1001081746
+Long finish strips remain inside the panel: Wine Cooler Cabinet 1001081746
+One B composition owns catalog details: Arctic Curve Bar
+The arched preview uses the actual published image: Arctic Curve Bar
+The photo covers the arch centered and without distortion: Arctic Curve Bar
+The full published name fits the centered editorial title: Arctic Curve Bar
+Width/depth show real dimensions; no height control exists: Arctic Curve Bar
+Each asset retains its genuine resize policy: Arctic Curve Bar
+The fixed footer shows the applicable expansion price clearly: Arctic Curve Bar
+All actual variants and material samples are represented: Arctic Curve Bar
+Long finish strips remain inside the panel: Arctic Curve Bar
+GPU capture contains visible rendered content: inspector_b_catalog_07
+Native GPU capture inspector_b_catalog_07 at 1920×1080
+Editorial captures cover multiple real furniture families
+Real world selection opens B: Ornate Wooden Pedesta
+The world inspector reuses B with no duplicate catalog panel
+World selection binds its own actual asset photograph
+The editorial table reports canonical capacity and idle expansion cost
+GPU capture contains visible rendered content: inspector_b_world_mesa
+Native GPU capture inspector_b_world_mesa at 1920×1080
+Real world selection opens B: Silla bistró de madera
+The world inspector reuses B with no duplicate catalog panel
+World selection binds its own actual asset photograph
+Non-tables expose reference dimensions without fictitious expansion prices
+GPU capture contains visible rendered content: inspector_b_world_silla
+Native GPU capture inspector_b_world_silla at 1920×1080
+Real world selection opens B: Arctic Curve Bar
+The world inspector reuses B with no duplicate catalog panel
+World selection binds its own actual asset photograph
+Non-tables expose reference dimensions without fictitious expansion prices
+GPU capture contains visible rendered content: inspector_b_world_barra
+Native GPU capture inspector_b_world_barra at 1920×1080
+Browsing editorial inspectors changes no furniture, finances or history
+Selectable finish content exists: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+Catalog prepares a genuine finish: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+Configured furniture enters the actual creation lifecycle: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+New furniture inherits the exact catalog finish on its real meshes: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+Runtime variant changes every real material binding: bb_table_40b9adf572e4445b8d85ade6c8cbbd84/original
+Runtime variant changes every real material binding: bb_table_40b9adf572e4445b8d85ade6c8cbbd84/warm
+Runtime variant changes every real material binding: bb_table_40b9adf572e4445b8d85ade6c8cbbd84/graphite
+Runtime variant changes every real material binding: bb_table_40b9adf572e4445b8d85ade6c8cbbd84/olive
+Cancel discards configured provisional: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+Selectable finish content exists: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a
+Catalog prepares a genuine finish: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a
+Configured furniture enters the actual creation lifecycle: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a
+New furniture inherits the exact catalog finish on its real meshes: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a
+Runtime variant changes every real material binding: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/original
+Runtime variant changes every real material binding: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/warm
+Runtime variant changes every real material binding: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/graphite
+Runtime variant changes every real material binding: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/olive
+Cancel discards configured provisional: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a
+Selectable finish content exists: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad
+Catalog prepares a genuine finish: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad
+Configured furniture enters the actual creation lifecycle: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad
+New furniture inherits the exact catalog finish on its real meshes: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad
+Runtime variant changes every real material binding: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/original
+Runtime variant changes every real material binding: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/warm
+Runtime variant changes every real material binding: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/graphite
+Runtime variant changes every real material binding: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/olive
+Cancel discards configured provisional: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad
+Selectable finish content exists: bb_table_b90c47bde3e949918ec76a13dc17c61c
+Catalog prepares a genuine finish: bb_table_b90c47bde3e949918ec76a13dc17c61c
+Configured furniture enters the actual creation lifecycle: bb_table_b90c47bde3e949918ec76a13dc17c61c
+New furniture inherits the exact catalog finish on its real meshes: bb_table_b90c47bde3e949918ec76a13dc17c61c
+Runtime variant changes every real material binding: bb_table_b90c47bde3e949918ec76a13dc17c61c/original
+Runtime variant changes every real material binding: bb_table_b90c47bde3e949918ec76a13dc17c61c/warm
+Runtime variant changes every real material binding: bb_table_b90c47bde3e949918ec76a13dc17c61c/graphite
+Runtime variant changes every real material binding: bb_table_b90c47bde3e949918ec76a13dc17c61c/olive
+Cancel discards configured provisional: bb_table_b90c47bde3e949918ec76a13dc17c61c
+Selectable finish content exists: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b
+Catalog prepares a genuine finish: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b
+Configured furniture enters the actual creation lifecycle: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b
+New furniture inherits the exact catalog finish on its real meshes: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b
+Runtime variant changes every real material binding: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/original
+Runtime variant changes every real material binding: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/warm
+Runtime variant changes every real material binding: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/graphite
+Runtime variant changes every real material binding: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/olive
+Cancel discards configured provisional: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b
+Selectable finish content exists: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e
+Catalog prepares a genuine finish: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e
+Configured furniture enters the actual creation lifecycle: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e
+New furniture inherits the exact catalog finish on its real meshes: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e
+Runtime variant changes every real material binding: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/original
+Runtime variant changes every real material binding: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/warm
+Runtime variant changes every real material binding: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/graphite
+Runtime variant changes every real material binding: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/olive
+Cancel discards configured provisional: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e
+Selectable finish content exists: bb_chair_beddc1e77da84ec69e941731af8bb7a4
+Catalog prepares a genuine finish: bb_chair_beddc1e77da84ec69e941731af8bb7a4
+Configured furniture enters the actual creation lifecycle: bb_chair_beddc1e77da84ec69e941731af8bb7a4
+New furniture inherits the exact catalog finish on its real meshes: bb_chair_beddc1e77da84ec69e941731af8bb7a4
+Runtime variant changes every real material binding: bb_chair_beddc1e77da84ec69e941731af8bb7a4/original
+Runtime variant changes every real material binding: bb_chair_beddc1e77da84ec69e941731af8bb7a4/warm
+Runtime variant changes every real material binding: bb_chair_beddc1e77da84ec69e941731af8bb7a4/graphite
+Runtime variant changes every real material binding: bb_chair_beddc1e77da84ec69e941731af8bb7a4/olive
+Cancel discards configured provisional: bb_chair_beddc1e77da84ec69e941731af8bb7a4
+Selectable finish content exists: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4
+Catalog prepares a genuine finish: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4
+Configured furniture enters the actual creation lifecycle: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4
+New furniture inherits the exact catalog finish on its real meshes: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4
+Runtime variant changes every real material binding: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/original
+Runtime variant changes every real material binding: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/warm
+Runtime variant changes every real material binding: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/graphite
+Runtime variant changes every real material binding: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/olive
+Cancel discards configured provisional: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4
+Selectable finish content exists: bb_chair_658f416fd62b42909fccec951f0d9dfa
+Catalog prepares a genuine finish: bb_chair_658f416fd62b42909fccec951f0d9dfa
+Configured furniture enters the actual creation lifecycle: bb_chair_658f416fd62b42909fccec951f0d9dfa
+New furniture inherits the exact catalog finish on its real meshes: bb_chair_658f416fd62b42909fccec951f0d9dfa
+Runtime variant changes every real material binding: bb_chair_658f416fd62b42909fccec951f0d9dfa/original
+Runtime variant changes every real material binding: bb_chair_658f416fd62b42909fccec951f0d9dfa/warm
+Runtime variant changes every real material binding: bb_chair_658f416fd62b42909fccec951f0d9dfa/graphite
+Runtime variant changes every real material binding: bb_chair_658f416fd62b42909fccec951f0d9dfa/olive
+Cancel discards configured provisional: bb_chair_658f416fd62b42909fccec951f0d9dfa
+Selectable finish content exists: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d
+Catalog prepares a genuine finish: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d
+Configured furniture enters the actual creation lifecycle: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d
+New furniture inherits the exact catalog finish on its real meshes: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d
+Runtime variant changes every real material binding: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/original
+Runtime variant changes every real material binding: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/warm
+Runtime variant changes every real material binding: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/graphite
+Runtime variant changes every real material binding: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/olive
+Cancel discards configured provisional: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d
+Selectable finish content exists: chair_bistro_01_painted_white
+Catalog prepares a genuine finish: chair_bistro_01_painted_white
+Configured furniture enters the actual creation lifecycle: chair_bistro_01_painted_white
+New furniture inherits the exact catalog finish on its real meshes: chair_bistro_01_painted_white
+Runtime variant changes every real material binding: chair_bistro_01_painted_white/original
+Runtime variant changes every real material binding: chair_bistro_01_painted_white/warm
+Runtime variant changes every real material binding: chair_bistro_01_painted_white/graphite
+Runtime variant changes every real material binding: chair_bistro_01_painted_white/olive
+Cancel discards configured provisional: chair_bistro_01_painted_white
+Selectable finish content exists: chair_bistro_01_painted_black
+Catalog prepares a genuine finish: chair_bistro_01_painted_black
+Configured furniture enters the actual creation lifecycle: chair_bistro_01_painted_black
+New furniture inherits the exact catalog finish on its real meshes: chair_bistro_01_painted_black
+Runtime variant changes every real material binding: chair_bistro_01_painted_black/original
+Runtime variant changes every real material binding: chair_bistro_01_painted_black/warm
+Runtime variant changes every real material binding: chair_bistro_01_painted_black/graphite
+Runtime variant changes every real material binding: chair_bistro_01_painted_black/olive
+Cancel discards configured provisional: chair_bistro_01_painted_black
+Selectable finish content exists: chair_bistro_01_walnut_dark
+Catalog prepares a genuine finish: chair_bistro_01_walnut_dark
+Configured furniture enters the actual creation lifecycle: chair_bistro_01_walnut_dark
+New furniture inherits the exact catalog finish on its real meshes: chair_bistro_01_walnut_dark
+Runtime variant changes every real material binding: chair_bistro_01_walnut_dark/original
+Runtime variant changes every real material binding: chair_bistro_01_walnut_dark/warm
+Runtime variant changes every real material binding: chair_bistro_01_walnut_dark/graphite
+Runtime variant changes every real material binding: chair_bistro_01_walnut_dark/olive
+Cancel discards configured provisional: chair_bistro_01_walnut_dark
+Selectable finish content exists: chair_bistro_01_oak_warm
+Catalog prepares a genuine finish: chair_bistro_01_oak_warm
+Configured furniture enters the actual creation lifecycle: chair_bistro_01_oak_warm
+New furniture inherits the exact catalog finish on its real meshes: chair_bistro_01_oak_warm
+Runtime variant changes every real material binding: chair_bistro_01_oak_warm/original
+Runtime variant changes every real material binding: chair_bistro_01_oak_warm/warm
+Runtime variant changes every real material binding: chair_bistro_01_oak_warm/graphite
+Runtime variant changes every real material binding: chair_bistro_01_oak_warm/olive
+Cancel discards configured provisional: chair_bistro_01_oak_warm
+Selectable finish content exists: chair_bistro_01_sage_green
+Catalog prepares a genuine finish: chair_bistro_01_sage_green
+Configured furniture enters the actual creation lifecycle: chair_bistro_01_sage_green
+New furniture inherits the exact catalog finish on its real meshes: chair_bistro_01_sage_green
+Runtime variant changes every real material binding: chair_bistro_01_sage_green/original
+Runtime variant changes every real material binding: chair_bistro_01_sage_green/warm
+Runtime variant changes every real material binding: chair_bistro_01_sage_green/graphite
+Runtime variant changes every real material binding: chair_bistro_01_sage_green/olive
+Cancel discards configured provisional: chair_bistro_01_sage_green
+Selectable finish content exists: chair_bistro_01
+Catalog prepares a genuine finish: chair_bistro_01
+Configured furniture enters the actual creation lifecycle: chair_bistro_01
+New furniture inherits the exact catalog finish on its real meshes: chair_bistro_01
+Runtime variant changes every real material binding: chair_bistro_01/original
+Runtime variant changes every real material binding: chair_bistro_01/warm
+Runtime variant changes every real material binding: chair_bistro_01/graphite
+Runtime variant changes every real material binding: chair_bistro_01/olive
+Cancel discards configured provisional: chair_bistro_01
+Selectable finish content exists: pf_bb_chair_master_001_yellow
+Catalog prepares a genuine finish: pf_bb_chair_master_001_yellow
+Configured furniture enters the actual creation lifecycle: pf_bb_chair_master_001_yellow
+New furniture inherits the exact catalog finish on its real meshes: pf_bb_chair_master_001_yellow
+Runtime variant changes every real material binding: pf_bb_chair_master_001_yellow/original
+Runtime variant changes every real material binding: pf_bb_chair_master_001_yellow/warm
+Runtime variant changes every real material binding: pf_bb_chair_master_001_yellow/graphite
+Runtime variant changes every real material binding: pf_bb_chair_master_001_yellow/olive
+Cancel discards configured provisional: pf_bb_chair_master_001_yellow
+Selectable finish content exists: pf_bb_chair_master_001_white
+Catalog prepares a genuine finish: pf_bb_chair_master_001_white
+Configured furniture enters the actual creation lifecycle: pf_bb_chair_master_001_white
+New furniture inherits the exact catalog finish on its real meshes: pf_bb_chair_master_001_white
+Runtime variant changes every real material binding: pf_bb_chair_master_001_white/original
+Runtime variant changes every real material binding: pf_bb_chair_master_001_white/warm
+Runtime variant changes every real material binding: pf_bb_chair_master_001_white/graphite
+Runtime variant changes every real material binding: pf_bb_chair_master_001_white/olive
+Cancel discards configured provisional: pf_bb_chair_master_001_white
+Selectable finish content exists: pf_bb_chair_master_001_olive
+Catalog prepares a genuine finish: pf_bb_chair_master_001_olive
+Configured furniture enters the actual creation lifecycle: pf_bb_chair_master_001_olive
+New furniture inherits the exact catalog finish on its real meshes: pf_bb_chair_master_001_olive
+Runtime variant changes every real material binding: pf_bb_chair_master_001_olive/original
+Runtime variant changes every real material binding: pf_bb_chair_master_001_olive/warm
+Runtime variant changes every real material binding: pf_bb_chair_master_001_olive/graphite
+Runtime variant changes every real material binding: pf_bb_chair_master_001_olive/olive
+Cancel discards configured provisional: pf_bb_chair_master_001_olive
+Selectable finish content exists: pf_bb_chair_master_001_red
+Catalog prepares a genuine finish: pf_bb_chair_master_001_red
+Configured furniture enters the actual creation lifecycle: pf_bb_chair_master_001_red
+New furniture inherits the exact catalog finish on its real meshes: pf_bb_chair_master_001_red
+Runtime variant changes every real material binding: pf_bb_chair_master_001_red/original
+Runtime variant changes every real material binding: pf_bb_chair_master_001_red/warm
+Runtime variant changes every real material binding: pf_bb_chair_master_001_red/graphite
+Runtime variant changes every real material binding: pf_bb_chair_master_001_red/olive
+Cancel discards configured provisional: pf_bb_chair_master_001_red
+Selectable finish content exists: bb_chair_master_002
+Catalog prepares a genuine finish: bb_chair_master_002
+Configured furniture enters the actual creation lifecycle: bb_chair_master_002
+New furniture inherits the exact catalog finish on its real meshes: bb_chair_master_002
+Runtime variant changes every real material binding: bb_chair_master_002/original
+Runtime variant changes every real material binding: bb_chair_master_002/warm
+Runtime variant changes every real material binding: bb_chair_master_002/graphite
+Runtime variant changes every real material binding: bb_chair_master_002/olive
+Cancel discards configured provisional: bb_chair_master_002
+Selectable finish content exists: bb_barstool_631e22da6e70449ca5655ab45e72a5ee
+Catalog prepares a genuine finish: bb_barstool_631e22da6e70449ca5655ab45e72a5ee
+Configured furniture enters the actual creation lifecycle: bb_barstool_631e22da6e70449ca5655ab45e72a5ee
+New furniture inherits the exact catalog finish on its real meshes: bb_barstool_631e22da6e70449ca5655ab45e72a5ee
+Runtime variant changes every real material binding: bb_barstool_631e22da6e70449ca5655ab45e72a5ee/original
+Runtime variant changes every real material binding: bb_barstool_631e22da6e70449ca5655ab45e72a5ee/warm
+Runtime variant changes every real material binding: bb_barstool_631e22da6e70449ca5655ab45e72a5ee/graphite
+Runtime variant changes every real material binding: bb_barstool_631e22da6e70449ca5655ab45e72a5ee/olive
+Cancel discards configured provisional: bb_barstool_631e22da6e70449ca5655ab45e72a5ee
+Selectable finish content exists: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab
+Catalog prepares a genuine finish: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab
+Configured furniture enters the actual creation lifecycle: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab
+New furniture inherits the exact catalog finish on its real meshes: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab
+Runtime variant changes every real material binding: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/original
+Runtime variant changes every real material binding: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/warm
+Runtime variant changes every real material binding: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/graphite
+Runtime variant changes every real material binding: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/olive
+Cancel discards configured provisional: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab
+Selectable finish content exists: bb_decoration_a449367f6d1541bab6e59493c357d586
+Catalog prepares a genuine finish: bb_decoration_a449367f6d1541bab6e59493c357d586
+Configured furniture enters the actual creation lifecycle: bb_decoration_a449367f6d1541bab6e59493c357d586
+New furniture inherits the exact catalog finish on its real meshes: bb_decoration_a449367f6d1541bab6e59493c357d586
+Runtime variant changes every real material binding: bb_decoration_a449367f6d1541bab6e59493c357d586/original
+Runtime variant changes every real material binding: bb_decoration_a449367f6d1541bab6e59493c357d586/warm
+Runtime variant changes every real material binding: bb_decoration_a449367f6d1541bab6e59493c357d586/graphite
+Runtime variant changes every real material binding: bb_decoration_a449367f6d1541bab6e59493c357d586/olive
+Cancel discards configured provisional: bb_decoration_a449367f6d1541bab6e59493c357d586
+Selectable finish content exists: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7
+Catalog prepares a genuine finish: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7
+Configured furniture enters the actual creation lifecycle: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7
+New furniture inherits the exact catalog finish on its real meshes: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7
+Runtime variant changes every real material binding: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/original
+Runtime variant changes every real material binding: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/warm
+Runtime variant changes every real material binding: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/graphite
+Runtime variant changes every real material binding: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/olive
+Cancel discards configured provisional: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7
+Selectable finish content exists: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9
+Catalog prepares a genuine finish: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9
+Configured furniture enters the actual creation lifecycle: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9
+New furniture inherits the exact catalog finish on its real meshes: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9
+Runtime variant changes every real material binding: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9/original
+Runtime variant changes every real material binding: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9/warm
+Runtime variant changes every real material binding: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9/graphite
+Runtime variant changes every real material binding: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9/olive
+Cancel discards configured provisional: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9
+Selectable finish content exists: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db
+Catalog prepares a genuine finish: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db
+Configured furniture enters the actual creation lifecycle: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db
+New furniture inherits the exact catalog finish on its real meshes: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db
+Runtime variant changes every real material binding: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db/original
+Runtime variant changes every real material binding: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db/warm
+Runtime variant changes every real material binding: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db/graphite
+Runtime variant changes every real material binding: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db/olive
+Cancel discards configured provisional: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db
+Selectable finish content exists: bb_roomkit_arctic_curve_four_seats
+Catalog prepares a genuine finish: bb_roomkit_arctic_curve_four_seats
+Configured furniture enters the actual creation lifecycle: bb_roomkit_arctic_curve_four_seats
+New furniture inherits the exact catalog finish on its real meshes: bb_roomkit_arctic_curve_four_seats
+Runtime variant changes every real material binding: bb_roomkit_arctic_curve_four_seats/original
+Runtime variant changes every real material binding: bb_roomkit_arctic_curve_four_seats/warm
+Runtime variant changes every real material binding: bb_roomkit_arctic_curve_four_seats/graphite
+Runtime variant changes every real material binding: bb_roomkit_arctic_curve_four_seats/olive
+Cancel discards configured provisional: bb_roomkit_arctic_curve_four_seats
+Catalog variants and cancelled creation change no money, registered furniture or global history
+A real placed furniture opens the operational finish inspector: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+Native raycast reaches operational finish control: Variant_warm
+Native variant click changes the placed furniture and records exactly one global action
+The large photograph follows the actual chosen finish
+CHECKS=565
+System.InvalidOperationException: Native raycast reaches operational finish control: Variant_warm
+  at BistroBuilderResizeEQaDriver.Check (System.Boolean condition, System.String name) [0x00003] in <4d7b80a1f5bf4f38a610383c483f1529>:0 
+  at BistroBuilderInspectorFinishAcceptance.Click (UnityEngine.UI.Button button, System.Action`2[T1,T2] check) [0x0009a] in <4d7b80a1f5bf4f38a610383c483f1529>:0 
+  at BistroBuilderInspectorFinishAcceptance+<Run>d__0.MoveNext () [0x00791] in <4d7b80a1f5bf4f38a610383c483f1529>:0 
+  at BistroBuilderResizeEQaDriver+<Start>d__11.MoveNext () [0x000b6] in <4d7b80a1f5bf4f38a610383c483f1529>:0 

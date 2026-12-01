@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f57d025fdf828e042bdd5497a58c8c98, type: 3}
+  m_Name: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9_inspector_FurnitureFinishSet
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishPublishedSet
+  furnitureId: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9_inspector
+  sourceAsset: {fileID: 863387054917556873, guid: 6af6eec17fcc2054985891473e67383c, type: 3}
+  defaultVariantId: original
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: a8cb20b32a8d5c340ad6bc68eecbff1f, type: 3}
+    bindings:
+    - rendererPath: Visual/SourceModel
+      materialIndex: 0
+      material: {fileID: 3263931781923126087, guid: ce6cd26cf6a1b334eacfd2b7571fc9c6, type: 3}
+  - id: warm
+    displayName: "C\xE1lido"
+    thumbnail: {fileID: 2800000, guid: 39d49d27d361dc841a0689997923bf67, type: 3}
+    bindings:
+    - rendererPath: Visual/SourceModel
+      materialIndex: 0
+      material: {fileID: 2100000, guid: 9c1f9e82c9cdbc940a192dfdada563d5, type: 2}
+  - id: graphite
+    displayName: Grafito
+    thumbnail: {fileID: 2800000, guid: b958a7cdebe704d4e8de45a7aa1673b3, type: 3}
+    bindings:
+    - rendererPath: Visual/SourceModel
+      materialIndex: 0
+      material: {fileID: 2100000, guid: e43ee539f2527574f8741d9ddc794b0e, type: 2}
+  - id: olive
+    displayName: Oliva
+    thumbnail: {fileID: 2800000, guid: 099aea407173ef943becbde62fa6d40c, type: 3}
+    bindings:
+    - rendererPath: Visual/SourceModel
+      materialIndex: 0
+      material: {fileID: 2100000, guid: a1311d15672328345b0dc318fc577e62, type: 2}

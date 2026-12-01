@@ -1,0 +1,4 @@
+Assets\Editor\BistroBuilder\UI\BistroBuilderEditSectionsPlayTest.cs(42,236): error CS0103: The name 'BistroBuilderPlaytestBuild' does not exist in the current context
+Assets\Editor\BistroBuilder\UI\BistroBuilderEditSectionsPlayTest.cs(42,236): error CS0103: The name 'BistroBuilderPlaytestBuild' does not exist in the current context
+Assets\Editor\BistroBuilder\UI\BistroBuilderEditSectionsPlayTest.cs(42,236): error CS0103: The name 'BistroBuilderPlaytestBuild' does not exist in the current context
+Scripts have compiler errors.

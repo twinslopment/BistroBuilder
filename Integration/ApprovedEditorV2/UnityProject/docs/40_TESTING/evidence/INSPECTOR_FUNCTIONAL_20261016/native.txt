@@ -1,0 +1,1542 @@
+PASS
+Edit mode is entered through its canonical service
+Furniture selection tool is active through the coordinator
+One native resize service and a bound Finance authority exist
+Bootstrap is idempotent; no duplicate control layers
+Expansion price derives from published price and added relative volume
+Shrinking never creates a refund
+Authored zero tariff is supported
+NaN and overflowing quotes are rejected
+One B composition owns catalog details: Ornate Wooden Pedesta
+The arched preview uses the actual published image: Ornate Wooden Pedesta
+The photo covers the arch centered and without distortion: Ornate Wooden Pedesta
+The full published name fits the centered editorial title: Ornate Wooden Pedesta
+Width/depth show real dimensions; no height control exists: Ornate Wooden Pedesta
+Each asset retains its genuine resize policy: Ornate Wooden Pedesta
+The fixed footer shows the applicable expansion price clearly: Ornate Wooden Pedesta
+All actual variants and material samples are represented: Ornate Wooden Pedesta
+Long finish strips remain inside the panel: Ornate Wooden Pedesta
+GPU capture contains visible rendered content: inspector_b_catalog_01
+Native GPU capture inspector_b_catalog_01 at 1920×1080
+Native pointer raycast reaches editorial control: Favorite depth=18 culled=False point=(1846.55, 945.72) hits=Favorite/Favorite,EditorialPaper/
+Editorial favorite uses the canonical favorites query
+Native pointer raycast reaches editorial control: Favorite depth=18 culled=False point=(1846.55, 945.72) hits=Favorite/Favorite,EditorialPaper/
+Favorite acceptance restores the original user state
+The fixed editorial footer shows the real Finance expansion quote from a catalog edit
+GPU capture contains visible rendered content: inspector_b_coste_catalogo
+Native GPU capture inspector_b_coste_catalogo at 1920×1080
+Native pointer raycast reaches editorial control: Zoom depth=14 culled=False point=(1873.29, 706.65) hits=Zoom/Zoom,EditorialPaper/
+The arched photo opens the actual full product image
+GPU capture contains visible rendered content: inspector_b_zoom
+Native GPU capture inspector_b_zoom at 1920×1080
+Native pointer raycast reaches editorial control: CloseZoom depth=3 culled=False point=(1843.10, 863.08) hits=CloseZoom/CloseZoom,EditorialPaper/
+Editorial photo zoom closes cleanly
+Native editorial paper replaces the old frame and consumes empty-space input
+One B composition owns catalog details: Realistic Contemporar
+The arched preview uses the actual published image: Realistic Contemporar
+The photo covers the arch centered and without distortion: Realistic Contemporar
+The full published name fits the centered editorial title: Realistic Contemporar
+Width/depth show real dimensions; no height control exists: Realistic Contemporar
+Each asset retains its genuine resize policy: Realistic Contemporar
+The fixed footer shows the applicable expansion price clearly: Realistic Contemporar
+All actual variants and material samples are represented: Realistic Contemporar
+Long finish strips remain inside the panel: Realistic Contemporar
+One B composition owns catalog details: Realistic freestanding contemporary storage cabinet
+The arched preview uses the actual published image: Realistic freestanding contemporary storage cabinet
+The photo covers the arch centered and without distortion: Realistic freestanding contemporary storage cabinet
+The full published name fits the centered editorial title: Realistic freestanding contemporary storage cabinet
+Width/depth show real dimensions; no height control exists: Realistic freestanding contemporary storage cabinet
+Each asset retains its genuine resize policy: Realistic freestanding contemporary storage cabinet
+The fixed footer shows the applicable expansion price clearly: Realistic freestanding contemporary storage cabinet
+All actual variants and material samples are represented: Realistic freestanding contemporary storage cabinet
+Long finish strips remain inside the panel: Realistic freestanding contemporary storage cabinet
+GPU capture contains visible rendered content: inspector_b_catalog_02
+Native GPU capture inspector_b_catalog_02 at 1920×1080
+One B composition owns catalog details: Wooden Bistro Table
+The arched preview uses the actual published image: Wooden Bistro Table
+The photo covers the arch centered and without distortion: Wooden Bistro Table
+The full published name fits the centered editorial title: Wooden Bistro Table
+Width/depth show real dimensions; no height control exists: Wooden Bistro Table
+Each asset retains its genuine resize policy: Wooden Bistro Table
+The fixed footer shows the applicable expansion price clearly: Wooden Bistro Table
+All actual variants and material samples are represented: Wooden Bistro Table
+Long finish strips remain inside the panel: Wooden Bistro Table
+One B composition owns catalog details: Black Cushioned Bar Stool
+The arched preview uses the actual published image: Black Cushioned Bar Stool
+The photo covers the arch centered and without distortion: Black Cushioned Bar Stool
+The full published name fits the centered editorial title: Black Cushioned Bar Stool
+Width/depth show real dimensions; no height control exists: Black Cushioned Bar Stool
+Each asset retains its genuine resize policy: Black Cushioned Bar Stool
+The fixed footer shows the applicable expansion price clearly: Black Cushioned Bar Stool
+All actual variants and material samples are represented: Black Cushioned Bar Stool
+Long finish strips remain inside the panel: Black Cushioned Bar Stool
+GPU capture contains visible rendered content: inspector_b_catalog_03
+Native GPU capture inspector_b_catalog_03 at 1920×1080
+One B composition owns catalog details: Blue Quilted Bar Stool
+The arched preview uses the actual published image: Blue Quilted Bar Stool
+The photo covers the arch centered and without distortion: Blue Quilted Bar Stool
+The full published name fits the centered editorial title: Blue Quilted Bar Stool
+Width/depth show real dimensions; no height control exists: Blue Quilted Bar Stool
+Each asset retains its genuine resize policy: Blue Quilted Bar Stool
+The fixed footer shows the applicable expansion price clearly: Blue Quilted Bar Stool
+All actual variants and material samples are represented: Blue Quilted Bar Stool
+Long finish strips remain inside the panel: Blue Quilted Bar Stool
+One B composition owns catalog details: Contemporary Restaura
+The arched preview uses the actual published image: Contemporary Restaura
+The photo covers the arch centered and without distortion: Contemporary Restaura
+The full published name fits the centered editorial title: Contemporary Restaura
+Width/depth show real dimensions; no height control exists: Contemporary Restaura
+Each asset retains its genuine resize policy: Contemporary Restaura
+The fixed footer shows the applicable expansion price clearly: Contemporary Restaura
+All actual variants and material samples are represented: Contemporary Restaura
+Long finish strips remain inside the panel: Contemporary Restaura
+One B composition owns catalog details: Contemporary Restaura
+The arched preview uses the actual published image: Contemporary Restaura
+The photo covers the arch centered and without distortion: Contemporary Restaura
+The full published name fits the centered editorial title: Contemporary Restaura
+Width/depth show real dimensions; no height control exists: Contemporary Restaura
+Each asset retains its genuine resize policy: Contemporary Restaura
+The fixed footer shows the applicable expansion price clearly: Contemporary Restaura
+All actual variants and material samples are represented: Contemporary Restaura
+Long finish strips remain inside the panel: Contemporary Restaura
+One B composition owns catalog details: Light Wooden Spindle
+The arched preview uses the actual published image: Light Wooden Spindle
+The photo covers the arch centered and without distortion: Light Wooden Spindle
+The full published name fits the centered editorial title: Light Wooden Spindle
+Width/depth show real dimensions; no height control exists: Light Wooden Spindle
+Each asset retains its genuine resize policy: Light Wooden Spindle
+The fixed footer shows the applicable expansion price clearly: Light Wooden Spindle
+All actual variants and material samples are represented: Light Wooden Spindle
+Long finish strips remain inside the panel: Light Wooden Spindle
+One B composition owns catalog details: Modern Black Dining C
+The arched preview uses the actual published image: Modern Black Dining C
+The photo covers the arch centered and without distortion: Modern Black Dining C
+The full published name fits the centered editorial title: Modern Black Dining C
+Width/depth show real dimensions; no height control exists: Modern Black Dining C
+Each asset retains its genuine resize policy: Modern Black Dining C
+The fixed footer shows the applicable expansion price clearly: Modern Black Dining C
+All actual variants and material samples are represented: Modern Black Dining C
+Long finish strips remain inside the panel: Modern Black Dining C
+One B composition owns catalog details: Silla bistró — Blanco
+The arched preview uses the actual published image: Silla bistró — Blanco
+The photo covers the arch centered and without distortion: Silla bistró — Blanco
+The full published name fits the centered editorial title: Silla bistró — Blanco
+Width/depth show real dimensions; no height control exists: Silla bistró — Blanco
+Each asset retains its genuine resize policy: Silla bistró — Blanco
+The fixed footer shows the applicable expansion price clearly: Silla bistró — Blanco
+All actual variants and material samples are represented: Silla bistró — Blanco
+Long finish strips remain inside the panel: Silla bistró — Blanco
+One B composition owns catalog details: Silla bistró — Negro
+The arched preview uses the actual published image: Silla bistró — Negro
+The photo covers the arch centered and without distortion: Silla bistró — Negro
+The full published name fits the centered editorial title: Silla bistró — Negro
+Width/depth show real dimensions; no height control exists: Silla bistró — Negro
+Each asset retains its genuine resize policy: Silla bistró — Negro
+The fixed footer shows the applicable expansion price clearly: Silla bistró — Negro
+All actual variants and material samples are represented: Silla bistró — Negro
+Long finish strips remain inside the panel: Silla bistró — Negro
+One B composition owns catalog details: Silla bistró — Nogal oscuro
+The arched preview uses the actual published image: Silla bistró — Nogal oscuro
+The photo covers the arch centered and without distortion: Silla bistró — Nogal oscuro
+The full published name fits the centered editorial title: Silla bistró — Nogal oscuro
+Width/depth show real dimensions; no height control exists: Silla bistró — Nogal oscuro
+Each asset retains its genuine resize policy: Silla bistró — Nogal oscuro
+The fixed footer shows the applicable expansion price clearly: Silla bistró — Nogal oscuro
+All actual variants and material samples are represented: Silla bistró — Nogal oscuro
+Long finish strips remain inside the panel: Silla bistró — Nogal oscuro
+One B composition owns catalog details: Silla bistró — Roble cálido
+The arched preview uses the actual published image: Silla bistró — Roble cálido
+The photo covers the arch centered and without distortion: Silla bistró — Roble cálido
+The full published name fits the centered editorial title: Silla bistró — Roble cálido
+Width/depth show real dimensions; no height control exists: Silla bistró — Roble cálido
+Each asset retains its genuine resize policy: Silla bistró — Roble cálido
+The fixed footer shows the applicable expansion price clearly: Silla bistró — Roble cálido
+All actual variants and material samples are represented: Silla bistró — Roble cálido
+Long finish strips remain inside the panel: Silla bistró — Roble cálido
+One B composition owns catalog details: Silla bistró — Verde salvia
+The arched preview uses the actual published image: Silla bistró — Verde salvia
+The photo covers the arch centered and without distortion: Silla bistró — Verde salvia
+The full published name fits the centered editorial title: Silla bistró — Verde salvia
+Width/depth show real dimensions; no height control exists: Silla bistró — Verde salvia
+Each asset retains its genuine resize policy: Silla bistró — Verde salvia
+The fixed footer shows the applicable expansion price clearly: Silla bistró — Verde salvia
+All actual variants and material samples are represented: Silla bistró — Verde salvia
+Long finish strips remain inside the panel: Silla bistró — Verde salvia
+One B composition owns catalog details: Silla bistró de madera
+The arched preview uses the actual published image: Silla bistró de madera
+The photo covers the arch centered and without distortion: Silla bistró de madera
+The full published name fits the centered editorial title: Silla bistró de madera
+Width/depth show real dimensions; no height control exists: Silla bistró de madera
+Each asset retains its genuine resize policy: Silla bistró de madera
+The fixed footer shows the applicable expansion price clearly: Silla bistró de madera
+All actual variants and material samples are represented: Silla bistró de madera
+Long finish strips remain inside the panel: Silla bistró de madera
+One B composition owns catalog details: Silla contemporánea — Amarilla
+The arched preview uses the actual published image: Silla contemporánea — Amarilla
+The photo covers the arch centered and without distortion: Silla contemporánea — Amarilla
+The full published name fits the centered editorial title: Silla contemporánea — Amarilla
+Width/depth show real dimensions; no height control exists: Silla contemporánea — Amarilla
+Each asset retains its genuine resize policy: Silla contemporánea — Amarilla
+The fixed footer shows the applicable expansion price clearly: Silla contemporánea — Amarilla
+All actual variants and material samples are represented: Silla contemporánea — Amarilla
+Long finish strips remain inside the panel: Silla contemporánea — Amarilla
+One B composition owns catalog details: Silla contemporánea — Blanca
+The arched preview uses the actual published image: Silla contemporánea — Blanca
+The photo covers the arch centered and without distortion: Silla contemporánea — Blanca
+The full published name fits the centered editorial title: Silla contemporánea — Blanca
+Width/depth show real dimensions; no height control exists: Silla contemporánea — Blanca
+Each asset retains its genuine resize policy: Silla contemporánea — Blanca
+The fixed footer shows the applicable expansion price clearly: Silla contemporánea — Blanca
+All actual variants and material samples are represented: Silla contemporánea — Blanca
+Long finish strips remain inside the panel: Silla contemporánea — Blanca
+One B composition owns catalog details: Silla contemporánea — Oliva
+The arched preview uses the actual published image: Silla contemporánea — Oliva
+The photo covers the arch centered and without distortion: Silla contemporánea — Oliva
+The full published name fits the centered editorial title: Silla contemporánea — Oliva
+Width/depth show real dimensions; no height control exists: Silla contemporánea — Oliva
+Each asset retains its genuine resize policy: Silla contemporánea — Oliva
+The fixed footer shows the applicable expansion price clearly: Silla contemporánea — Oliva
+All actual variants and material samples are represented: Silla contemporánea — Oliva
+Long finish strips remain inside the panel: Silla contemporánea — Oliva
+One B composition owns catalog details: Silla contemporánea — Roja
+The arched preview uses the actual published image: Silla contemporánea — Roja
+The photo covers the arch centered and without distortion: Silla contemporánea — Roja
+The full published name fits the centered editorial title: Silla contemporánea — Roja
+Width/depth show real dimensions; no height control exists: Silla contemporánea — Roja
+Each asset retains its genuine resize policy: Silla contemporánea — Roja
+The fixed footer shows the applicable expansion price clearly: Silla contemporánea — Roja
+All actual variants and material samples are represented: Silla contemporánea — Roja
+Long finish strips remain inside the panel: Silla contemporánea — Roja
+One B composition owns catalog details: Silla contemporánea de madera y metal
+The arched preview uses the actual published image: Silla contemporánea de madera y metal
+The photo covers the arch centered and without distortion: Silla contemporánea de madera y metal
+The full published name fits the centered editorial title: Silla contemporánea de madera y metal
+Width/depth show real dimensions; no height control exists: Silla contemporánea de madera y metal
+Each asset retains its genuine resize policy: Silla contemporánea de madera y metal
+The fixed footer shows the applicable expansion price clearly: Silla contemporánea de madera y metal
+All actual variants and material samples are represented: Silla contemporánea de madera y metal
+Long finish strips remain inside the panel: Silla contemporánea de madera y metal
+One B composition owns catalog details: Silver Ring Bar Stool
+The arched preview uses the actual published image: Silver Ring Bar Stool
+The photo covers the arch centered and without distortion: Silver Ring Bar Stool
+The full published name fits the centered editorial title: Silver Ring Bar Stool
+Width/depth show real dimensions; no height control exists: Silver Ring Bar Stool
+Each asset retains its genuine resize policy: Silver Ring Bar Stool
+The fixed footer shows the applicable expansion price clearly: Silver Ring Bar Stool
+All actual variants and material samples are represented: Silver Ring Bar Stool
+Long finish strips remain inside the panel: Silver Ring Bar Stool
+One B composition owns catalog details: Realistic contemporary floor lamp with a clearly readable modular structure
+The arched preview uses the actual published image: Realistic contemporary floor lamp with a clearly readable modular structure
+The photo covers the arch centered and without distortion: Realistic contemporary floor lamp with a clearly readable modular structure
+The full published name fits the centered editorial title: Realistic contemporary floor lamp with a clearly readable modular structure
+Width/depth show real dimensions; no height control exists: Realistic contemporary floor lamp with a clearly readable modular structure
+Each asset retains its genuine resize policy: Realistic contemporary floor lamp with a clearly readable modular structure
+The fixed footer shows the applicable expansion price clearly: Realistic contemporary floor lamp with a clearly readable modular structure
+All actual variants and material samples are represented: Realistic contemporary floor lamp with a clearly readable modular structure
+Long finish strips remain inside the panel: Realistic contemporary floor lamp with a clearly readable modular structure
+GPU capture contains visible rendered content: inspector_b_catalog_04
+Native GPU capture inspector_b_catalog_04 at 1920×1080
+One B composition owns catalog details: Black Framed Floor Mi 0922102652
+The arched preview uses the actual published image: Black Framed Floor Mi 0922102652
+The photo covers the arch centered and without distortion: Black Framed Floor Mi 0922102652
+The full published name fits the centered editorial title: Black Framed Floor Mi 0922102652
+Width/depth show real dimensions; no height control exists: Black Framed Floor Mi 0922102652
+Each asset retains its genuine resize policy: Black Framed Floor Mi 0922102652
+The fixed footer shows the applicable expansion price clearly: Black Framed Floor Mi 0922102652
+All actual variants and material samples are represented: Black Framed Floor Mi 0922102652
+Long finish strips remain inside the panel: Black Framed Floor Mi 0922102652
+GPU capture contains visible rendered content: inspector_b_catalog_05
+Native GPU capture inspector_b_catalog_05 at 1920×1080
+One B composition owns catalog details: Commercial Kitchen Exhaust Hood
+The arched preview uses the actual published image: Commercial Kitchen Exhaust Hood
+The photo covers the arch centered and without distortion: Commercial Kitchen Exhaust Hood
+The full published name fits the centered editorial title: Commercial Kitchen Exhaust Hood
+Width/depth show real dimensions; no height control exists: Commercial Kitchen Exhaust Hood
+Each asset retains its genuine resize policy: Commercial Kitchen Exhaust Hood
+The fixed footer shows the applicable expansion price clearly: Commercial Kitchen Exhaust Hood
+All actual variants and material samples are represented: Commercial Kitchen Exhaust Hood
+Long finish strips remain inside the panel: Commercial Kitchen Exhaust Hood
+GPU capture contains visible rendered content: inspector_b_catalog_06
+Native GPU capture inspector_b_catalog_06 at 1920×1080
+One B composition owns catalog details: Wine Cooler Cabinet 0922115804
+The arched preview uses the actual published image: Wine Cooler Cabinet 0922115804
+The photo covers the arch centered and without distortion: Wine Cooler Cabinet 0922115804
+The full published name fits the centered editorial title: Wine Cooler Cabinet 0922115804
+Width/depth show real dimensions; no height control exists: Wine Cooler Cabinet 0922115804
+Each asset retains its genuine resize policy: Wine Cooler Cabinet 0922115804
+The fixed footer shows the applicable expansion price clearly: Wine Cooler Cabinet 0922115804
+All actual variants and material samples are represented: Wine Cooler Cabinet 0922115804
+Long finish strips remain inside the panel: Wine Cooler Cabinet 0922115804
+One B composition owns catalog details: Wine Cooler Cabinet 1001081746
+The arched preview uses the actual published image: Wine Cooler Cabinet 1001081746
+The photo covers the arch centered and without distortion: Wine Cooler Cabinet 1001081746
+The full published name fits the centered editorial title: Wine Cooler Cabinet 1001081746
+Width/depth show real dimensions; no height control exists: Wine Cooler Cabinet 1001081746
+Each asset retains its genuine resize policy: Wine Cooler Cabinet 1001081746
+The fixed footer shows the applicable expansion price clearly: Wine Cooler Cabinet 1001081746
+All actual variants and material samples are represented: Wine Cooler Cabinet 1001081746
+Long finish strips remain inside the panel: Wine Cooler Cabinet 1001081746
+One B composition owns catalog details: Arctic Curve Bar
+The arched preview uses the actual published image: Arctic Curve Bar
+The photo covers the arch centered and without distortion: Arctic Curve Bar
+The full published name fits the centered editorial title: Arctic Curve Bar
+Width/depth show real dimensions; no height control exists: Arctic Curve Bar
+Each asset retains its genuine resize policy: Arctic Curve Bar
+The fixed footer shows the applicable expansion price clearly: Arctic Curve Bar
+All actual variants and material samples are represented: Arctic Curve Bar
+Long finish strips remain inside the panel: Arctic Curve Bar
+GPU capture contains visible rendered content: inspector_b_catalog_07
+Native GPU capture inspector_b_catalog_07 at 1920×1080
+Editorial captures cover multiple real furniture families
+Real world selection opens B: Ornate Wooden Pedesta
+The world inspector reuses B with no duplicate catalog panel
+World selection binds its own actual asset photograph
+The editorial table reports canonical capacity and idle expansion cost
+GPU capture contains visible rendered content: inspector_b_world_mesa
+Native GPU capture inspector_b_world_mesa at 1920×1080
+Real world selection opens B: Silla bistró de madera
+The world inspector reuses B with no duplicate catalog panel
+World selection binds its own actual asset photograph
+Non-tables expose reference dimensions without fictitious expansion prices
+GPU capture contains visible rendered content: inspector_b_world_silla
+Native GPU capture inspector_b_world_silla at 1920×1080
+Real world selection opens B: Arctic Curve Bar
+The world inspector reuses B with no duplicate catalog panel
+World selection binds its own actual asset photograph
+Non-tables expose reference dimensions without fictitious expansion prices
+GPU capture contains visible rendered content: inspector_b_world_barra
+Native GPU capture inspector_b_world_barra at 1920×1080
+Browsing editorial inspectors changes no furniture, finances or history
+Selectable finish content exists: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+Catalog prepares a genuine finish: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+Configured furniture enters the actual creation lifecycle: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+The authoring publisher validates and registers all runtime variants: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+New furniture inherits the exact catalog finish on its real meshes: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+Runtime variant changes every real material binding: bb_table_40b9adf572e4445b8d85ade6c8cbbd84/original
+Floating placement proxy displays the current finish: bb_table_40b9adf572e4445b8d85ade6c8cbbd84/original
+Published alternatives change the real shader colour rather than only a material reference: bb_table_40b9adf572e4445b8d85ade6c8cbbd84/warm
+Runtime variant changes every real material binding: bb_table_40b9adf572e4445b8d85ade6c8cbbd84/warm
+Floating placement proxy displays the current finish: bb_table_40b9adf572e4445b8d85ade6c8cbbd84/warm
+Published alternatives change the real shader colour rather than only a material reference: bb_table_40b9adf572e4445b8d85ade6c8cbbd84/graphite
+Runtime variant changes every real material binding: bb_table_40b9adf572e4445b8d85ade6c8cbbd84/graphite
+Floating placement proxy displays the current finish: bb_table_40b9adf572e4445b8d85ade6c8cbbd84/graphite
+Published alternatives change the real shader colour rather than only a material reference: bb_table_40b9adf572e4445b8d85ade6c8cbbd84/olive
+Runtime variant changes every real material binding: bb_table_40b9adf572e4445b8d85ade6c8cbbd84/olive
+Floating placement proxy displays the current finish: bb_table_40b9adf572e4445b8d85ade6c8cbbd84/olive
+Cancel discards configured provisional: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+Selectable finish content exists: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a
+Catalog prepares a genuine finish: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a
+Configured furniture enters the actual creation lifecycle: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a
+The authoring publisher validates and registers all runtime variants: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a
+New furniture inherits the exact catalog finish on its real meshes: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a
+Runtime variant changes every real material binding: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/original
+Floating placement proxy displays the current finish: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/original
+Published alternatives change the real shader colour rather than only a material reference: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/warm
+Runtime variant changes every real material binding: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/warm
+Floating placement proxy displays the current finish: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/warm
+Published alternatives change the real shader colour rather than only a material reference: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/graphite
+Runtime variant changes every real material binding: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/graphite
+Floating placement proxy displays the current finish: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/graphite
+Published alternatives change the real shader colour rather than only a material reference: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/olive
+Runtime variant changes every real material binding: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/olive
+Floating placement proxy displays the current finish: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/olive
+Cancel discards configured provisional: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a
+Selectable finish content exists: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad
+Catalog prepares a genuine finish: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad
+Configured furniture enters the actual creation lifecycle: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad
+The authoring publisher validates and registers all runtime variants: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad
+New furniture inherits the exact catalog finish on its real meshes: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad
+Runtime variant changes every real material binding: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/original
+Floating placement proxy displays the current finish: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/original
+Published alternatives change the real shader colour rather than only a material reference: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/warm
+Runtime variant changes every real material binding: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/warm
+Floating placement proxy displays the current finish: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/warm
+Published alternatives change the real shader colour rather than only a material reference: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/graphite
+Runtime variant changes every real material binding: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/graphite
+Floating placement proxy displays the current finish: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/graphite
+Published alternatives change the real shader colour rather than only a material reference: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/olive
+Runtime variant changes every real material binding: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/olive
+Floating placement proxy displays the current finish: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/olive
+Cancel discards configured provisional: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad
+Selectable finish content exists: bb_table_b90c47bde3e949918ec76a13dc17c61c
+Catalog prepares a genuine finish: bb_table_b90c47bde3e949918ec76a13dc17c61c
+Configured furniture enters the actual creation lifecycle: bb_table_b90c47bde3e949918ec76a13dc17c61c
+The authoring publisher validates and registers all runtime variants: bb_table_b90c47bde3e949918ec76a13dc17c61c
+New furniture inherits the exact catalog finish on its real meshes: bb_table_b90c47bde3e949918ec76a13dc17c61c
+Runtime variant changes every real material binding: bb_table_b90c47bde3e949918ec76a13dc17c61c/original
+Floating placement proxy displays the current finish: bb_table_b90c47bde3e949918ec76a13dc17c61c/original
+Published alternatives change the real shader colour rather than only a material reference: bb_table_b90c47bde3e949918ec76a13dc17c61c/warm
+Runtime variant changes every real material binding: bb_table_b90c47bde3e949918ec76a13dc17c61c/warm
+Floating placement proxy displays the current finish: bb_table_b90c47bde3e949918ec76a13dc17c61c/warm
+Published alternatives change the real shader colour rather than only a material reference: bb_table_b90c47bde3e949918ec76a13dc17c61c/graphite
+Runtime variant changes every real material binding: bb_table_b90c47bde3e949918ec76a13dc17c61c/graphite
+Floating placement proxy displays the current finish: bb_table_b90c47bde3e949918ec76a13dc17c61c/graphite
+Published alternatives change the real shader colour rather than only a material reference: bb_table_b90c47bde3e949918ec76a13dc17c61c/olive
+Runtime variant changes every real material binding: bb_table_b90c47bde3e949918ec76a13dc17c61c/olive
+Floating placement proxy displays the current finish: bb_table_b90c47bde3e949918ec76a13dc17c61c/olive
+Cancel discards configured provisional: bb_table_b90c47bde3e949918ec76a13dc17c61c
+Selectable finish content exists: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b
+Catalog prepares a genuine finish: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b
+Configured furniture enters the actual creation lifecycle: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b
+The authoring publisher validates and registers all runtime variants: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b
+New furniture inherits the exact catalog finish on its real meshes: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b
+Runtime variant changes every real material binding: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/original
+Floating placement proxy displays the current finish: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/original
+Published alternatives change the real shader colour rather than only a material reference: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/warm
+Runtime variant changes every real material binding: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/warm
+Floating placement proxy displays the current finish: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/warm
+Published alternatives change the real shader colour rather than only a material reference: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/graphite
+Runtime variant changes every real material binding: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/graphite
+Floating placement proxy displays the current finish: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/graphite
+Published alternatives change the real shader colour rather than only a material reference: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/olive
+Runtime variant changes every real material binding: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/olive
+Floating placement proxy displays the current finish: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/olive
+Cancel discards configured provisional: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b
+Selectable finish content exists: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e
+Catalog prepares a genuine finish: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e
+Configured furniture enters the actual creation lifecycle: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e
+The authoring publisher validates and registers all runtime variants: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e
+New furniture inherits the exact catalog finish on its real meshes: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e
+Runtime variant changes every real material binding: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/original
+Floating placement proxy displays the current finish: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/original
+Published alternatives change the real shader colour rather than only a material reference: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/warm
+Runtime variant changes every real material binding: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/warm
+Floating placement proxy displays the current finish: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/warm
+Published alternatives change the real shader colour rather than only a material reference: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/graphite
+Runtime variant changes every real material binding: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/graphite
+Floating placement proxy displays the current finish: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/graphite
+Published alternatives change the real shader colour rather than only a material reference: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/olive
+Runtime variant changes every real material binding: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/olive
+Floating placement proxy displays the current finish: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/olive
+Cancel discards configured provisional: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e
+Selectable finish content exists: bb_chair_beddc1e77da84ec69e941731af8bb7a4
+Catalog prepares a genuine finish: bb_chair_beddc1e77da84ec69e941731af8bb7a4
+Configured furniture enters the actual creation lifecycle: bb_chair_beddc1e77da84ec69e941731af8bb7a4
+The authoring publisher validates and registers all runtime variants: bb_chair_beddc1e77da84ec69e941731af8bb7a4
+New furniture inherits the exact catalog finish on its real meshes: bb_chair_beddc1e77da84ec69e941731af8bb7a4
+Runtime variant changes every real material binding: bb_chair_beddc1e77da84ec69e941731af8bb7a4/original
+Floating placement proxy displays the current finish: bb_chair_beddc1e77da84ec69e941731af8bb7a4/original
+Published alternatives change the real shader colour rather than only a material reference: bb_chair_beddc1e77da84ec69e941731af8bb7a4/warm
+Runtime variant changes every real material binding: bb_chair_beddc1e77da84ec69e941731af8bb7a4/warm
+Floating placement proxy displays the current finish: bb_chair_beddc1e77da84ec69e941731af8bb7a4/warm
+Published alternatives change the real shader colour rather than only a material reference: bb_chair_beddc1e77da84ec69e941731af8bb7a4/graphite
+Runtime variant changes every real material binding: bb_chair_beddc1e77da84ec69e941731af8bb7a4/graphite
+Floating placement proxy displays the current finish: bb_chair_beddc1e77da84ec69e941731af8bb7a4/graphite
+Published alternatives change the real shader colour rather than only a material reference: bb_chair_beddc1e77da84ec69e941731af8bb7a4/olive
+Runtime variant changes every real material binding: bb_chair_beddc1e77da84ec69e941731af8bb7a4/olive
+Floating placement proxy displays the current finish: bb_chair_beddc1e77da84ec69e941731af8bb7a4/olive
+Cancel discards configured provisional: bb_chair_beddc1e77da84ec69e941731af8bb7a4
+Selectable finish content exists: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4
+Catalog prepares a genuine finish: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4
+Configured furniture enters the actual creation lifecycle: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4
+The authoring publisher validates and registers all runtime variants: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4
+New furniture inherits the exact catalog finish on its real meshes: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4
+Runtime variant changes every real material binding: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/original
+Floating placement proxy displays the current finish: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/original
+Published alternatives change the real shader colour rather than only a material reference: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/warm
+Runtime variant changes every real material binding: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/warm
+Floating placement proxy displays the current finish: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/warm
+Published alternatives change the real shader colour rather than only a material reference: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/graphite
+Runtime variant changes every real material binding: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/graphite
+Floating placement proxy displays the current finish: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/graphite
+Published alternatives change the real shader colour rather than only a material reference: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/olive
+Runtime variant changes every real material binding: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/olive
+Floating placement proxy displays the current finish: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/olive
+Cancel discards configured provisional: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4
+Selectable finish content exists: bb_chair_658f416fd62b42909fccec951f0d9dfa
+Catalog prepares a genuine finish: bb_chair_658f416fd62b42909fccec951f0d9dfa
+Configured furniture enters the actual creation lifecycle: bb_chair_658f416fd62b42909fccec951f0d9dfa
+The authoring publisher validates and registers all runtime variants: bb_chair_658f416fd62b42909fccec951f0d9dfa
+New furniture inherits the exact catalog finish on its real meshes: bb_chair_658f416fd62b42909fccec951f0d9dfa
+Runtime variant changes every real material binding: bb_chair_658f416fd62b42909fccec951f0d9dfa/original
+Floating placement proxy displays the current finish: bb_chair_658f416fd62b42909fccec951f0d9dfa/original
+Published alternatives change the real shader colour rather than only a material reference: bb_chair_658f416fd62b42909fccec951f0d9dfa/warm
+Runtime variant changes every real material binding: bb_chair_658f416fd62b42909fccec951f0d9dfa/warm
+Floating placement proxy displays the current finish: bb_chair_658f416fd62b42909fccec951f0d9dfa/warm
+Published alternatives change the real shader colour rather than only a material reference: bb_chair_658f416fd62b42909fccec951f0d9dfa/graphite
+Runtime variant changes every real material binding: bb_chair_658f416fd62b42909fccec951f0d9dfa/graphite
+Floating placement proxy displays the current finish: bb_chair_658f416fd62b42909fccec951f0d9dfa/graphite
+Published alternatives change the real shader colour rather than only a material reference: bb_chair_658f416fd62b42909fccec951f0d9dfa/olive
+Runtime variant changes every real material binding: bb_chair_658f416fd62b42909fccec951f0d9dfa/olive
+Floating placement proxy displays the current finish: bb_chair_658f416fd62b42909fccec951f0d9dfa/olive
+Cancel discards configured provisional: bb_chair_658f416fd62b42909fccec951f0d9dfa
+Selectable finish content exists: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d
+Catalog prepares a genuine finish: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d
+Configured furniture enters the actual creation lifecycle: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d
+The authoring publisher validates and registers all runtime variants: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d
+New furniture inherits the exact catalog finish on its real meshes: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d
+Runtime variant changes every real material binding: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/original
+Floating placement proxy displays the current finish: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/original
+Published alternatives change the real shader colour rather than only a material reference: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/warm
+Runtime variant changes every real material binding: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/warm
+Floating placement proxy displays the current finish: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/warm
+Published alternatives change the real shader colour rather than only a material reference: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/graphite
+Runtime variant changes every real material binding: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/graphite
+Floating placement proxy displays the current finish: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/graphite
+Published alternatives change the real shader colour rather than only a material reference: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/olive
+Runtime variant changes every real material binding: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/olive
+Floating placement proxy displays the current finish: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/olive
+Cancel discards configured provisional: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d
+Selectable finish content exists: chair_bistro_01_painted_white
+Catalog prepares a genuine finish: chair_bistro_01_painted_white
+Configured furniture enters the actual creation lifecycle: chair_bistro_01_painted_white
+The authoring publisher validates and registers all runtime variants: chair_bistro_01_painted_white
+New furniture inherits the exact catalog finish on its real meshes: chair_bistro_01_painted_white
+Runtime variant changes every real material binding: chair_bistro_01_painted_white/original
+Floating placement proxy displays the current finish: chair_bistro_01_painted_white/original
+Published alternatives change the real shader colour rather than only a material reference: chair_bistro_01_painted_white/warm
+Runtime variant changes every real material binding: chair_bistro_01_painted_white/warm
+Floating placement proxy displays the current finish: chair_bistro_01_painted_white/warm
+Published alternatives change the real shader colour rather than only a material reference: chair_bistro_01_painted_white/graphite
+Runtime variant changes every real material binding: chair_bistro_01_painted_white/graphite
+Floating placement proxy displays the current finish: chair_bistro_01_painted_white/graphite
+Published alternatives change the real shader colour rather than only a material reference: chair_bistro_01_painted_white/olive
+Runtime variant changes every real material binding: chair_bistro_01_painted_white/olive
+Floating placement proxy displays the current finish: chair_bistro_01_painted_white/olive
+Cancel discards configured provisional: chair_bistro_01_painted_white
+Selectable finish content exists: chair_bistro_01_painted_black
+Catalog prepares a genuine finish: chair_bistro_01_painted_black
+Configured furniture enters the actual creation lifecycle: chair_bistro_01_painted_black
+The authoring publisher validates and registers all runtime variants: chair_bistro_01_painted_black
+New furniture inherits the exact catalog finish on its real meshes: chair_bistro_01_painted_black
+Runtime variant changes every real material binding: chair_bistro_01_painted_black/original
+Floating placement proxy displays the current finish: chair_bistro_01_painted_black/original
+Published alternatives change the real shader colour rather than only a material reference: chair_bistro_01_painted_black/warm
+Runtime variant changes every real material binding: chair_bistro_01_painted_black/warm
+Floating placement proxy displays the current finish: chair_bistro_01_painted_black/warm
+Published alternatives change the real shader colour rather than only a material reference: chair_bistro_01_painted_black/graphite
+Runtime variant changes every real material binding: chair_bistro_01_painted_black/graphite
+Floating placement proxy displays the current finish: chair_bistro_01_painted_black/graphite
+Published alternatives change the real shader colour rather than only a material reference: chair_bistro_01_painted_black/olive
+Runtime variant changes every real material binding: chair_bistro_01_painted_black/olive
+Floating placement proxy displays the current finish: chair_bistro_01_painted_black/olive
+Cancel discards configured provisional: chair_bistro_01_painted_black
+Selectable finish content exists: chair_bistro_01_walnut_dark
+Catalog prepares a genuine finish: chair_bistro_01_walnut_dark
+Configured furniture enters the actual creation lifecycle: chair_bistro_01_walnut_dark
+The authoring publisher validates and registers all runtime variants: chair_bistro_01_walnut_dark
+New furniture inherits the exact catalog finish on its real meshes: chair_bistro_01_walnut_dark
+Runtime variant changes every real material binding: chair_bistro_01_walnut_dark/original
+Floating placement proxy displays the current finish: chair_bistro_01_walnut_dark/original
+Published alternatives change the real shader colour rather than only a material reference: chair_bistro_01_walnut_dark/warm
+Runtime variant changes every real material binding: chair_bistro_01_walnut_dark/warm
+Floating placement proxy displays the current finish: chair_bistro_01_walnut_dark/warm
+Published alternatives change the real shader colour rather than only a material reference: chair_bistro_01_walnut_dark/graphite
+Runtime variant changes every real material binding: chair_bistro_01_walnut_dark/graphite
+Floating placement proxy displays the current finish: chair_bistro_01_walnut_dark/graphite
+Published alternatives change the real shader colour rather than only a material reference: chair_bistro_01_walnut_dark/olive
+Runtime variant changes every real material binding: chair_bistro_01_walnut_dark/olive
+Floating placement proxy displays the current finish: chair_bistro_01_walnut_dark/olive
+Cancel discards configured provisional: chair_bistro_01_walnut_dark
+Selectable finish content exists: chair_bistro_01_oak_warm
+Catalog prepares a genuine finish: chair_bistro_01_oak_warm
+Configured furniture enters the actual creation lifecycle: chair_bistro_01_oak_warm
+The authoring publisher validates and registers all runtime variants: chair_bistro_01_oak_warm
+New furniture inherits the exact catalog finish on its real meshes: chair_bistro_01_oak_warm
+Runtime variant changes every real material binding: chair_bistro_01_oak_warm/original
+Floating placement proxy displays the current finish: chair_bistro_01_oak_warm/original
+Published alternatives change the real shader colour rather than only a material reference: chair_bistro_01_oak_warm/warm
+Runtime variant changes every real material binding: chair_bistro_01_oak_warm/warm
+Floating placement proxy displays the current finish: chair_bistro_01_oak_warm/warm
+Published alternatives change the real shader colour rather than only a material reference: chair_bistro_01_oak_warm/graphite
+Runtime variant changes every real material binding: chair_bistro_01_oak_warm/graphite
+Floating placement proxy displays the current finish: chair_bistro_01_oak_warm/graphite
+Published alternatives change the real shader colour rather than only a material reference: chair_bistro_01_oak_warm/olive
+Runtime variant changes every real material binding: chair_bistro_01_oak_warm/olive
+Floating placement proxy displays the current finish: chair_bistro_01_oak_warm/olive
+Cancel discards configured provisional: chair_bistro_01_oak_warm
+Selectable finish content exists: chair_bistro_01_sage_green
+Catalog prepares a genuine finish: chair_bistro_01_sage_green
+Configured furniture enters the actual creation lifecycle: chair_bistro_01_sage_green
+The authoring publisher validates and registers all runtime variants: chair_bistro_01_sage_green
+New furniture inherits the exact catalog finish on its real meshes: chair_bistro_01_sage_green
+Runtime variant changes every real material binding: chair_bistro_01_sage_green/original
+Floating placement proxy displays the current finish: chair_bistro_01_sage_green/original
+Published alternatives change the real shader colour rather than only a material reference: chair_bistro_01_sage_green/warm
+Runtime variant changes every real material binding: chair_bistro_01_sage_green/warm
+Floating placement proxy displays the current finish: chair_bistro_01_sage_green/warm
+Published alternatives change the real shader colour rather than only a material reference: chair_bistro_01_sage_green/graphite
+Runtime variant changes every real material binding: chair_bistro_01_sage_green/graphite
+Floating placement proxy displays the current finish: chair_bistro_01_sage_green/graphite
+Published alternatives change the real shader colour rather than only a material reference: chair_bistro_01_sage_green/olive
+Runtime variant changes every real material binding: chair_bistro_01_sage_green/olive
+Floating placement proxy displays the current finish: chair_bistro_01_sage_green/olive
+Cancel discards configured provisional: chair_bistro_01_sage_green
+Selectable finish content exists: chair_bistro_01
+Catalog prepares a genuine finish: chair_bistro_01
+Configured furniture enters the actual creation lifecycle: chair_bistro_01
+The authoring publisher validates and registers all runtime variants: chair_bistro_01
+New furniture inherits the exact catalog finish on its real meshes: chair_bistro_01
+Runtime variant changes every real material binding: chair_bistro_01/original
+Floating placement proxy displays the current finish: chair_bistro_01/original
+Published alternatives change the real shader colour rather than only a material reference: chair_bistro_01/warm
+Runtime variant changes every real material binding: chair_bistro_01/warm
+Floating placement proxy displays the current finish: chair_bistro_01/warm
+Published alternatives change the real shader colour rather than only a material reference: chair_bistro_01/graphite
+Runtime variant changes every real material binding: chair_bistro_01/graphite
+Floating placement proxy displays the current finish: chair_bistro_01/graphite
+Published alternatives change the real shader colour rather than only a material reference: chair_bistro_01/olive
+Runtime variant changes every real material binding: chair_bistro_01/olive
+Floating placement proxy displays the current finish: chair_bistro_01/olive
+Cancel discards configured provisional: chair_bistro_01
+Selectable finish content exists: pf_bb_chair_master_001_yellow
+Catalog prepares a genuine finish: pf_bb_chair_master_001_yellow
+Configured furniture enters the actual creation lifecycle: pf_bb_chair_master_001_yellow
+The authoring publisher validates and registers all runtime variants: pf_bb_chair_master_001_yellow
+New furniture inherits the exact catalog finish on its real meshes: pf_bb_chair_master_001_yellow
+Runtime variant changes every real material binding: pf_bb_chair_master_001_yellow/original
+Floating placement proxy displays the current finish: pf_bb_chair_master_001_yellow/original
+Published alternatives change the real shader colour rather than only a material reference: pf_bb_chair_master_001_yellow/warm
+Runtime variant changes every real material binding: pf_bb_chair_master_001_yellow/warm
+Floating placement proxy displays the current finish: pf_bb_chair_master_001_yellow/warm
+Published alternatives change the real shader colour rather than only a material reference: pf_bb_chair_master_001_yellow/graphite
+Runtime variant changes every real material binding: pf_bb_chair_master_001_yellow/graphite
+Floating placement proxy displays the current finish: pf_bb_chair_master_001_yellow/graphite
+Published alternatives change the real shader colour rather than only a material reference: pf_bb_chair_master_001_yellow/olive
+Runtime variant changes every real material binding: pf_bb_chair_master_001_yellow/olive
+Floating placement proxy displays the current finish: pf_bb_chair_master_001_yellow/olive
+Cancel discards configured provisional: pf_bb_chair_master_001_yellow
+Selectable finish content exists: pf_bb_chair_master_001_white
+Catalog prepares a genuine finish: pf_bb_chair_master_001_white
+Configured furniture enters the actual creation lifecycle: pf_bb_chair_master_001_white
+The authoring publisher validates and registers all runtime variants: pf_bb_chair_master_001_white
+New furniture inherits the exact catalog finish on its real meshes: pf_bb_chair_master_001_white
+Runtime variant changes every real material binding: pf_bb_chair_master_001_white/original
+Floating placement proxy displays the current finish: pf_bb_chair_master_001_white/original
+Published alternatives change the real shader colour rather than only a material reference: pf_bb_chair_master_001_white/warm
+Runtime variant changes every real material binding: pf_bb_chair_master_001_white/warm
+Floating placement proxy displays the current finish: pf_bb_chair_master_001_white/warm
+Published alternatives change the real shader colour rather than only a material reference: pf_bb_chair_master_001_white/graphite
+Runtime variant changes every real material binding: pf_bb_chair_master_001_white/graphite
+Floating placement proxy displays the current finish: pf_bb_chair_master_001_white/graphite
+Published alternatives change the real shader colour rather than only a material reference: pf_bb_chair_master_001_white/olive
+Runtime variant changes every real material binding: pf_bb_chair_master_001_white/olive
+Floating placement proxy displays the current finish: pf_bb_chair_master_001_white/olive
+Cancel discards configured provisional: pf_bb_chair_master_001_white
+Selectable finish content exists: pf_bb_chair_master_001_olive
+Catalog prepares a genuine finish: pf_bb_chair_master_001_olive
+Configured furniture enters the actual creation lifecycle: pf_bb_chair_master_001_olive
+The authoring publisher validates and registers all runtime variants: pf_bb_chair_master_001_olive
+New furniture inherits the exact catalog finish on its real meshes: pf_bb_chair_master_001_olive
+Runtime variant changes every real material binding: pf_bb_chair_master_001_olive/original
+Floating placement proxy displays the current finish: pf_bb_chair_master_001_olive/original
+Published alternatives change the real shader colour rather than only a material reference: pf_bb_chair_master_001_olive/warm
+Runtime variant changes every real material binding: pf_bb_chair_master_001_olive/warm
+Floating placement proxy displays the current finish: pf_bb_chair_master_001_olive/warm
+Published alternatives change the real shader colour rather than only a material reference: pf_bb_chair_master_001_olive/graphite
+Runtime variant changes every real material binding: pf_bb_chair_master_001_olive/graphite
+Floating placement proxy displays the current finish: pf_bb_chair_master_001_olive/graphite
+Published alternatives change the real shader colour rather than only a material reference: pf_bb_chair_master_001_olive/olive
+Runtime variant changes every real material binding: pf_bb_chair_master_001_olive/olive
+Floating placement proxy displays the current finish: pf_bb_chair_master_001_olive/olive
+Cancel discards configured provisional: pf_bb_chair_master_001_olive
+Selectable finish content exists: pf_bb_chair_master_001_red
+Catalog prepares a genuine finish: pf_bb_chair_master_001_red
+Configured furniture enters the actual creation lifecycle: pf_bb_chair_master_001_red
+The authoring publisher validates and registers all runtime variants: pf_bb_chair_master_001_red
+New furniture inherits the exact catalog finish on its real meshes: pf_bb_chair_master_001_red
+Runtime variant changes every real material binding: pf_bb_chair_master_001_red/original
+Floating placement proxy displays the current finish: pf_bb_chair_master_001_red/original
+Published alternatives change the real shader colour rather than only a material reference: pf_bb_chair_master_001_red/warm
+Runtime variant changes every real material binding: pf_bb_chair_master_001_red/warm
+Floating placement proxy displays the current finish: pf_bb_chair_master_001_red/warm
+Published alternatives change the real shader colour rather than only a material reference: pf_bb_chair_master_001_red/graphite
+Runtime variant changes every real material binding: pf_bb_chair_master_001_red/graphite
+Floating placement proxy displays the current finish: pf_bb_chair_master_001_red/graphite
+Published alternatives change the real shader colour rather than only a material reference: pf_bb_chair_master_001_red/olive
+Runtime variant changes every real material binding: pf_bb_chair_master_001_red/olive
+Floating placement proxy displays the current finish: pf_bb_chair_master_001_red/olive
+Cancel discards configured provisional: pf_bb_chair_master_001_red
+Selectable finish content exists: bb_chair_master_002
+Catalog prepares a genuine finish: bb_chair_master_002
+Configured furniture enters the actual creation lifecycle: bb_chair_master_002
+The authoring publisher validates and registers all runtime variants: bb_chair_master_002
+New furniture inherits the exact catalog finish on its real meshes: bb_chair_master_002
+Runtime variant changes every real material binding: bb_chair_master_002/original
+Floating placement proxy displays the current finish: bb_chair_master_002/original
+Published alternatives change the real shader colour rather than only a material reference: bb_chair_master_002/warm
+Runtime variant changes every real material binding: bb_chair_master_002/warm
+Floating placement proxy displays the current finish: bb_chair_master_002/warm
+Published alternatives change the real shader colour rather than only a material reference: bb_chair_master_002/graphite
+Runtime variant changes every real material binding: bb_chair_master_002/graphite
+Floating placement proxy displays the current finish: bb_chair_master_002/graphite
+Published alternatives change the real shader colour rather than only a material reference: bb_chair_master_002/olive
+Runtime variant changes every real material binding: bb_chair_master_002/olive
+Floating placement proxy displays the current finish: bb_chair_master_002/olive
+Cancel discards configured provisional: bb_chair_master_002
+Selectable finish content exists: bb_barstool_631e22da6e70449ca5655ab45e72a5ee
+Catalog prepares a genuine finish: bb_barstool_631e22da6e70449ca5655ab45e72a5ee
+Configured furniture enters the actual creation lifecycle: bb_barstool_631e22da6e70449ca5655ab45e72a5ee
+The authoring publisher validates and registers all runtime variants: bb_barstool_631e22da6e70449ca5655ab45e72a5ee
+New furniture inherits the exact catalog finish on its real meshes: bb_barstool_631e22da6e70449ca5655ab45e72a5ee
+Runtime variant changes every real material binding: bb_barstool_631e22da6e70449ca5655ab45e72a5ee/original
+Floating placement proxy displays the current finish: bb_barstool_631e22da6e70449ca5655ab45e72a5ee/original
+Published alternatives change the real shader colour rather than only a material reference: bb_barstool_631e22da6e70449ca5655ab45e72a5ee/warm
+Runtime variant changes every real material binding: bb_barstool_631e22da6e70449ca5655ab45e72a5ee/warm
+Floating placement proxy displays the current finish: bb_barstool_631e22da6e70449ca5655ab45e72a5ee/warm
+Published alternatives change the real shader colour rather than only a material reference: bb_barstool_631e22da6e70449ca5655ab45e72a5ee/graphite
+Runtime variant changes every real material binding: bb_barstool_631e22da6e70449ca5655ab45e72a5ee/graphite
+Floating placement proxy displays the current finish: bb_barstool_631e22da6e70449ca5655ab45e72a5ee/graphite
+Published alternatives change the real shader colour rather than only a material reference: bb_barstool_631e22da6e70449ca5655ab45e72a5ee/olive
+Runtime variant changes every real material binding: bb_barstool_631e22da6e70449ca5655ab45e72a5ee/olive
+Floating placement proxy displays the current finish: bb_barstool_631e22da6e70449ca5655ab45e72a5ee/olive
+Cancel discards configured provisional: bb_barstool_631e22da6e70449ca5655ab45e72a5ee
+Selectable finish content exists: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab
+Catalog prepares a genuine finish: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab
+Configured furniture enters the actual creation lifecycle: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab
+The authoring publisher validates and registers all runtime variants: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab
+New furniture inherits the exact catalog finish on its real meshes: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab
+Runtime variant changes every real material binding: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/original
+Floating placement proxy displays the current finish: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/original
+Published alternatives change the real shader colour rather than only a material reference: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/warm
+Runtime variant changes every real material binding: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/warm
+Floating placement proxy displays the current finish: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/warm
+Published alternatives change the real shader colour rather than only a material reference: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/graphite
+Runtime variant changes every real material binding: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/graphite
+Floating placement proxy displays the current finish: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/graphite
+Published alternatives change the real shader colour rather than only a material reference: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/olive
+Runtime variant changes every real material binding: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/olive
+Floating placement proxy displays the current finish: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/olive
+Cancel discards configured provisional: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab
+Selectable finish content exists: bb_decoration_a449367f6d1541bab6e59493c357d586
+Catalog prepares a genuine finish: bb_decoration_a449367f6d1541bab6e59493c357d586
+Configured furniture enters the actual creation lifecycle: bb_decoration_a449367f6d1541bab6e59493c357d586
+The authoring publisher validates and registers all runtime variants: bb_decoration_a449367f6d1541bab6e59493c357d586
+New furniture inherits the exact catalog finish on its real meshes: bb_decoration_a449367f6d1541bab6e59493c357d586
+Runtime variant changes every real material binding: bb_decoration_a449367f6d1541bab6e59493c357d586/original
+Floating placement proxy displays the current finish: bb_decoration_a449367f6d1541bab6e59493c357d586/original
+Published alternatives change the real shader colour rather than only a material reference: bb_decoration_a449367f6d1541bab6e59493c357d586/warm
+Runtime variant changes every real material binding: bb_decoration_a449367f6d1541bab6e59493c357d586/warm
+Floating placement proxy displays the current finish: bb_decoration_a449367f6d1541bab6e59493c357d586/warm
+Published alternatives change the real shader colour rather than only a material reference: bb_decoration_a449367f6d1541bab6e59493c357d586/graphite
+Runtime variant changes every real material binding: bb_decoration_a449367f6d1541bab6e59493c357d586/graphite
+Floating placement proxy displays the current finish: bb_decoration_a449367f6d1541bab6e59493c357d586/graphite
+Published alternatives change the real shader colour rather than only a material reference: bb_decoration_a449367f6d1541bab6e59493c357d586/olive
+Runtime variant changes every real material binding: bb_decoration_a449367f6d1541bab6e59493c357d586/olive
+Floating placement proxy displays the current finish: bb_decoration_a449367f6d1541bab6e59493c357d586/olive
+Cancel discards configured provisional: bb_decoration_a449367f6d1541bab6e59493c357d586
+Selectable finish content exists: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7
+Catalog prepares a genuine finish: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7
+Configured furniture enters the actual creation lifecycle: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7
+The authoring publisher validates and registers all runtime variants: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7
+New furniture inherits the exact catalog finish on its real meshes: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7
+Runtime variant changes every real material binding: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/original
+Floating placement proxy displays the current finish: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/original
+Published alternatives change the real shader colour rather than only a material reference: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/warm
+Runtime variant changes every real material binding: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/warm
+Floating placement proxy displays the current finish: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/warm
+Published alternatives change the real shader colour rather than only a material reference: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/graphite
+Runtime variant changes every real material binding: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/graphite
+Floating placement proxy displays the current finish: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/graphite
+Published alternatives change the real shader colour rather than only a material reference: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/olive
+Runtime variant changes every real material binding: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/olive
+Floating placement proxy displays the current finish: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/olive
+Cancel discards configured provisional: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7
+Selectable finish content exists: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9
+Catalog prepares a genuine finish: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9
+Configured furniture enters the actual creation lifecycle: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9
+The authoring publisher validates and registers all runtime variants: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9
+New furniture inherits the exact catalog finish on its real meshes: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9
+Runtime variant changes every real material binding: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9/original
+Floating placement proxy displays the current finish: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9/original
+Published alternatives change the real shader colour rather than only a material reference: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9/warm
+Runtime variant changes every real material binding: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9/warm
+Floating placement proxy displays the current finish: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9/warm
+Published alternatives change the real shader colour rather than only a material reference: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9/graphite
+Runtime variant changes every real material binding: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9/graphite
+Floating placement proxy displays the current finish: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9/graphite
+Published alternatives change the real shader colour rather than only a material reference: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9/olive
+Runtime variant changes every real material binding: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9/olive
+Floating placement proxy displays the current finish: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9/olive
+Cancel discards configured provisional: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9
+Selectable finish content exists: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db
+Catalog prepares a genuine finish: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db
+Configured furniture enters the actual creation lifecycle: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db
+The authoring publisher validates and registers all runtime variants: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db
+New furniture inherits the exact catalog finish on its real meshes: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db
+Runtime variant changes every real material binding: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db/original
+Floating placement proxy displays the current finish: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db/original
+Published alternatives change the real shader colour rather than only a material reference: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db/warm
+Runtime variant changes every real material binding: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db/warm
+Floating placement proxy displays the current finish: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db/warm
+Published alternatives change the real shader colour rather than only a material reference: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db/graphite
+Runtime variant changes every real material binding: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db/graphite
+Floating placement proxy displays the current finish: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db/graphite
+Published alternatives change the real shader colour rather than only a material reference: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db/olive
+Runtime variant changes every real material binding: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db/olive
+Floating placement proxy displays the current finish: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db/olive
+Cancel discards configured provisional: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db
+Selectable finish content exists: bb_roomkit_arctic_curve_four_seats
+Catalog prepares a genuine finish: bb_roomkit_arctic_curve_four_seats
+Configured furniture enters the actual creation lifecycle: bb_roomkit_arctic_curve_four_seats
+The authoring publisher validates and registers all runtime variants: bb_roomkit_arctic_curve_four_seats
+New furniture inherits the exact catalog finish on its real meshes: bb_roomkit_arctic_curve_four_seats
+Runtime variant changes every real material binding: bb_roomkit_arctic_curve_four_seats/original
+Floating placement proxy displays the current finish: bb_roomkit_arctic_curve_four_seats/original
+Published alternatives change the real shader colour rather than only a material reference: bb_roomkit_arctic_curve_four_seats/warm
+Runtime variant changes every real material binding: bb_roomkit_arctic_curve_four_seats/warm
+Floating placement proxy displays the current finish: bb_roomkit_arctic_curve_four_seats/warm
+Published alternatives change the real shader colour rather than only a material reference: bb_roomkit_arctic_curve_four_seats/graphite
+Runtime variant changes every real material binding: bb_roomkit_arctic_curve_four_seats/graphite
+Floating placement proxy displays the current finish: bb_roomkit_arctic_curve_four_seats/graphite
+Published alternatives change the real shader colour rather than only a material reference: bb_roomkit_arctic_curve_four_seats/olive
+Runtime variant changes every real material binding: bb_roomkit_arctic_curve_four_seats/olive
+Floating placement proxy displays the current finish: bb_roomkit_arctic_curve_four_seats/olive
+Cancel discards configured provisional: bb_roomkit_arctic_curve_four_seats
+Catalog variants and cancelled creation change no money, registered furniture or global history
+A real placed furniture opens the operational finish inspector: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+Native raycast reaches operational finish control: Variant_warm depth=619 culled=False point=(1661.76, 230.12) hits=Variant_warm/Variant_warm,Variants/,EditorialPaper/
+Native variant click changes the placed furniture and records exactly one global action
+The large photograph follows the actual chosen finish
+GPU capture contains visible rendered content: finishes_mesa
+Native GPU capture finishes_mesa at 1920×1080
+Native raycast reaches operational finish control: Variant_warm depth=619 culled=False point=(1661.76, 230.12) hits=Variant_warm/Variant_warm,Variants/,EditorialPaper/
+Choosing the already selected variant creates no spurious history entry
+Undo restores all original renderer materials
+Redo restores the exact chosen variant
+Native raycast reaches operational finish control: Material_0 depth=603 culled=False point=(1644.55, 319.06) hits=Material_0/Material_0,Materials/,EditorialPaper/
+GPU capture contains visible rendered content: finishes_materiales_mesa
+Native GPU capture finishes_materiales_mesa at 1920×1080
+Native raycast reaches operational finish control: Finish_bistro_stylized_wood_dark depth=638 culled=False point=(1720.30, 462.53) hits=Finish_bistro_stylized_wood_dark/Finish_bistro_stylized_wood_dark,Options/,FinishMenu/,EditorialPaper/
+The native material menu applies a compatible finish to its own surface
+Changing one surface preserves all the other selected finishes
+Finishes preserve physical pose, scale, capacity contracts and the Finance ledger
+Applying a finish never edits the shared source prefab/materials
+Both individual finish actions undo atomically to the original appearance
+A real placed furniture opens the operational finish inspector: chair_bistro_01
+Native raycast reaches operational finish control: Variant_warm depth=619 culled=False point=(1661.76, 230.12) hits=Variant_warm/Variant_warm,Variants/,EditorialPaper/
+Native variant click changes the placed furniture and records exactly one global action
+The large photograph follows the actual chosen finish
+GPU capture contains visible rendered content: finishes_silla
+Native GPU capture finishes_silla at 1920×1080
+Native raycast reaches operational finish control: Variant_warm depth=619 culled=False point=(1661.76, 230.12) hits=Variant_warm/Variant_warm,Variants/,EditorialPaper/
+Choosing the already selected variant creates no spurious history entry
+Undo restores all original renderer materials
+Redo restores the exact chosen variant
+Native raycast reaches operational finish control: Material_0 depth=603 culled=False point=(1644.55, 319.06) hits=Material_0/Material_0,Materials/,EditorialPaper/
+GPU capture contains visible rendered content: finishes_materiales_silla
+Native GPU capture finishes_materiales_silla at 1920×1080
+Native raycast reaches operational finish control: Finish_chair_bistro_01_surface_0_original depth=638 culled=False point=(1720.30, 462.53) hits=Finish_chair_bistro_01_surface_0_original/Finish_chair_bistro_01_surface_0_original,Options/,FinishMenu/,EditorialPaper/
+The native material menu applies a compatible finish to its own surface
+Changing one surface preserves all the other selected finishes
+Finishes preserve physical pose, scale, capacity contracts and the Finance ledger
+Applying a finish never edits the shared source prefab/materials
+Both individual finish actions undo atomically to the original appearance
+A real placed furniture opens the operational finish inspector: bb_roomkit_arctic_curve_four_seats
+The large bar inherits its approved spacious dark photographic context and front-facing camera
+Native raycast reaches operational finish control: Variant_warm depth=619 culled=False point=(1661.76, 230.12) hits=Variant_warm/Variant_warm,Variants/,EditorialPaper/
+Native variant click changes the placed furniture and records exactly one global action
+The large photograph follows the actual chosen finish
+GPU capture contains visible rendered content: finishes_barra
+Native GPU capture finishes_barra at 1920×1080
+Native raycast reaches operational finish control: Variant_warm depth=619 culled=False point=(1661.76, 230.12) hits=Variant_warm/Variant_warm,Variants/,EditorialPaper/
+Choosing the already selected variant creates no spurious history entry
+Undo restores all original renderer materials
+Redo restores the exact chosen variant
+Native raycast reaches operational finish control: Material_0 depth=603 culled=False point=(1644.55, 319.06) hits=Material_0/Material_0,Materials/,EditorialPaper/
+GPU capture contains visible rendered content: finishes_materiales_barra
+Native GPU capture finishes_materiales_barra at 1920×1080
+Native raycast reaches operational finish control: Finish_bistro_stylized_paint_cream depth=638 culled=False point=(1720.30, 462.53) hits=Finish_bistro_stylized_paint_cream/Finish_bistro_stylized_paint_cream,Options/,FinishMenu/,EditorialPaper/
+The native material menu applies a compatible finish to its own surface
+Changing one surface preserves all the other selected finishes
+Finishes preserve physical pose, scale, capacity contracts and the Finance ledger
+Applying a finish never edits the shared source prefab/materials
+Both individual finish actions undo atomically to the original appearance
+A multi-surface catalog configuration changes only its chosen material
+A genuine mixed configuration renders a full-resolution photograph with a bounded cache
+GPU capture contains visible rendered content: finishes_multisuperficie
+Native GPU capture finishes_multisuperficie at 1920×1080
+A mixed finish state is applied before the file round trip
+Structure captures real finish IDs without serializing Materials
+The real finish JSON file validates through canonical Structure
+Unknown finish IDs are rejected before destroying or rebuilding the restaurant
+Canonical disk reload restores the selected variant and exact per-surface materials
+Reload duplicates no furniture or finish charges
+Existing saves without finish data remain valid
+Legacy disk state loads the original approved materials without migration loss
+A real finished table is prepared for Duplicate
+Duplicate retains the exact selected finish and physical dimensions through canonical creation
+Undo Duplicate removes its complete purchase and restores exact funds
+Redo Duplicate retains the configured furniture appearance
+Duplicate acceptance restores original furniture count and exact funds
+The source finish action remains correctly ordered below Duplicate
+Retired gray bar fixture no longer exists in the scene
+Gray kitchen block, counter and cylinder stools are permanently absent
+Exactly one real published-geometry bar replaces the gray prototype
+The four authored bar places are registered through native service authority
+Four real catalog stools replace the four cylinders
+All four bar places have unique canonical identities
+Real stool native association: roomkit-bar-stool-1 
+Real stool passes placement/BBSIS: roomkit-bar-stool-1 
+Real stool native association: roomkit-bar-stool-2 
+Real stool passes placement/BBSIS: roomkit-bar-stool-2 
+Real stool native association: roomkit-bar-stool-3 
+Real stool passes placement/BBSIS: roomkit-bar-stool-3 
+Real stool native association: roomkit-bar-stool-4 
+Real stool passes placement/BBSIS: roomkit-bar-stool-4 
+Real curved bar and access pass BBSIS: 
+The curved bar's real solid body still rejects a stool inside it
+The original premises have four real walls, four windows and an entrance
+Immutable premises are projected from their existing boundary without duplicating the player document
+Walls retain the original 20 by 20 metre premises footprint
+Wall geometry has a genuine aperture: premises-opening-0
+Solid wall beside the opening retains collision: premises-opening-0
+Wall geometry has a genuine aperture: premises-opening-1
+Solid wall beside the opening retains collision: premises-opening-1
+Wall geometry has a genuine aperture: premises-opening-2
+Solid wall beside the opening retains collision: premises-opening-2
+Wall geometry has a genuine aperture: premises-opening-3
+Solid wall beside the opening retains collision: premises-opening-3
+Wall geometry has a genuine aperture: premises-opening-4
+Solid wall beside the opening retains collision: premises-opening-4
+Catalog shows one bar entry, with no original/variant duplicate
+Older saves can still resolve the unchanged original single-place bar definition
+GPU capture contains visible rendered content: 00_local_barra_paredes_ventanas
+Native GPU capture 00_local_barra_paredes_ventanas at 1920×1080
+A real chair can be selected for the K5 visual
+The native K5 shader actually renders the selected chair silhouette
+No chair bounding-box overlay is created
+Micro-oscillation is alive and remains below one pixel per axis
+K5 movement changes no real furniture pose or dimensions
+K5 oscillation creates no cost or history
+GPU capture contains visible rendered content: 01_k5_seleccion_oscilante
+Native GPU capture 01_k5_seleccion_oscilante at 1920×1080
+Deselection removes the envelope without persistent ghosts
+Native bar and all four stool links capture through ordinary structure persistence
+Four-seat bar JSON validates: 
+Reload reconstructs the real bar and four stools: 
+Reload retains the four-seat prefab and original bar identity
+Reload retains native bar association: roomkit-bar-stool-1
+Reload retains native bar association: roomkit-bar-stool-2
+Reload retains native bar association: roomkit-bar-stool-3
+Reload retains native bar association: roomkit-bar-stool-4
+Room reload does not buy or charge the seeded furniture again
+Premises shell remains after furniture reload
+A real published table is created provisionally through the existing lifecycle
+A table configured before placement has a real Finance expansion quote
+Table is committed in a BBSIS-validated empty area with room to expand
+Configured creation charges the base table and the exact expansion shown in its inspector
+Undo of configured creation refunds its exact complete purchase
+Redo of configured creation restores the same exact complete purchase
+Configured purchase history preserves the table identity
+The actual world table is singly selected
+Camera framing uses the existing inspection authority
+Graphite/gold controls appear on the configurable selected asset
+Begin dimension axis 0
+Live preview follows axis 0 sample 0
+Live preview follows axis 0 sample 1
+Live preview follows axis 0 sample 2
+Live preview follows axis 0 sample 3
+Live preview follows axis 0 sample 4
+Live preview follows axis 0 sample 5
+Live preview follows axis 0 sample 6
+Live preview follows axis 0 sample 7
+Live preview follows axis 0 sample 8
+Live preview follows axis 0 sample 9
+Live preview follows axis 0 sample 10
+Live preview follows axis 0 sample 11
+Opposite face/floor remains anchored for axis 0
+Continuous previews create no history and charge no money for axis 0
+Preview survives frames: message=Suelta para aplicar · Esc cancela selections=1 primary=8b287743435a4ab1a624029070710ce6 target=8b287743435a4ab1a624029070710ce6 transaction=True
+Right inspector follows the real live geometry for axis 0 field=222,3 real=222,3117
+Cancel restores exact scale and position for axis 0
+Begin dimension axis 2
+Live preview follows axis 2 sample 0
+Live preview follows axis 2 sample 1
+Live preview follows axis 2 sample 2
+Live preview follows axis 2 sample 3
+Live preview follows axis 2 sample 4
+Live preview follows axis 2 sample 5
+Live preview follows axis 2 sample 6
+Live preview follows axis 2 sample 7
+Live preview follows axis 2 sample 8
+Live preview follows axis 2 sample 9
+Live preview follows axis 2 sample 10
+Live preview follows axis 2 sample 11
+Opposite face/floor remains anchored for axis 2
+Continuous previews create no history and charge no money for axis 2
+Preview survives frames: message=Suelta para aplicar · Esc cancela selections=1 primary=8b287743435a4ab1a624029070710ce6 target=8b287743435a4ab1a624029070710ce6 transaction=True
+Right inspector follows the real live geometry for axis 2 field=125,6 real=125,644
+Cancel restores exact scale and position for axis 2
+Invalid dimensions cannot enter the transform
+Finance refuses an unaffordable expansion
+Spatial rejection gesture starts
+Invalid spatial commit rolls back without charge or history
+GPU capture contains visible rendered content: 01_seleccion
+Native GPU capture 01_seleccion at 1920×1080
+Native mouse press hit-tests and captures the visible width ring: screen=1920x1080 safe=(x:-938.00, y:-435.00, width:1507.55, height:875.00) width=(1322.06, 653.70)/True depth=(960.00, 532.47)/True hover=0 target=8b287743435a4ab1a624029070710ce6 currentMouse=True held=True service=Suelta para aplicar · Esc cancela
+Resizing captures camera navigation without moving the camera directly
+GPU capture contains visible rendered content: 02_arrastre_diagnostico
+Native GPU capture 02_arrastre_diagnostico at 1920×1080
+Mouse drag grows the real asset and updates a positive authoritative quote: before=(208.94, 81.11, 118.09) now=(219.00, 81.11, 118.09) cost=953 active=True mouse=(1358.06, 653.70) current=True service=Suelta para aplicar · Esc cancela screen=1920x1080 safe=(x:-938.00, y:-435.00, width:1507.55, height:875.00) width=(1356.93, 653.70)/True depth=(979.97, 532.47)/True hover=0 target=8b287743435a4ab1a624029070710ce6
+Dragged enlarged table remains valid through BBSIS
+Graphite price label preserves a clear clickable ring beside the inspector
+Vector controls remain within a bounded UGUI geometry budget
+Mouse hold remains an uncharged preview
+GPU capture contains visible rendered content: 02_arrastre_ancho
+Native GPU capture 02_arrastre_ancho at 1920×1080
+Mouse release commits exactly ONE global history entry
+Mouse release charges precisely the displayed expansion cost
+GPU capture contains visible rendered content: 03_aplicado
+Native GPU capture 03_aplicado at 1920×1080
+Global Undo restores exact geometry and exact paid cents 0
+Global Redo reapplies exact geometry and exact cost 0
+Global Undo restores exact geometry and exact paid cents 1
+Global Redo reapplies exact geometry and exact cost 1
+Depth ring receives real pointer input
+Escape cancels the live gesture without exiting edit mode, history or charge
+Height axis has no ring and cannot start a transaction
+The right inspector contains no editable height field
+World API rejects a height change before starting placement
+Width control begins for focus cancellation
+Width preview updates geometry before focus cancellation
+GPU capture contains visible rendered content: 04_altura_bloqueada
+Native GPU capture 04_altura_bloqueada at 1920×1080
+Losing application focus restores the original gesture snapshot
+Canonical persistence captures the resized world
+Actual JSON file validates through the canonical structure provider
+Canonical reload restores exact resized scale, anchor position and identity
+Reload creates no extra resize charges or duplicated finance entries
+Reload duplicates no asset identities
+All three published tables have authored construction profiles
+Non-table resize is blocked in content, inspector and API: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad
+Non-table resize is blocked in content, inspector and API: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b
+Non-table resize is blocked in content, inspector and API: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e
+Non-table resize is blocked in content, inspector and API: bb_chair_beddc1e77da84ec69e941731af8bb7a4
+Non-table resize is blocked in content, inspector and API: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4
+Non-table resize is blocked in content, inspector and API: bb_chair_658f416fd62b42909fccec951f0d9dfa
+Non-table resize is blocked in content, inspector and API: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d
+Non-table resize is blocked in content, inspector and API: chair_bistro_01_painted_white
+Non-table resize is blocked in content, inspector and API: chair_bistro_01_painted_black
+Non-table resize is blocked in content, inspector and API: chair_bistro_01_walnut_dark
+Non-table resize is blocked in content, inspector and API: chair_bistro_01_oak_warm
+Non-table resize is blocked in content, inspector and API: chair_bistro_01_sage_green
+Non-table resize is blocked in content, inspector and API: chair_bistro_01
+Non-table resize is blocked in content, inspector and API: pf_bb_chair_master_001_yellow
+Non-table resize is blocked in content, inspector and API: pf_bb_chair_master_001_white
+Non-table resize is blocked in content, inspector and API: pf_bb_chair_master_001_olive
+Non-table resize is blocked in content, inspector and API: pf_bb_chair_master_001_red
+Non-table resize is blocked in content, inspector and API: bb_chair_master_002
+Non-table resize is blocked in content, inspector and API: bb_barstool_631e22da6e70449ca5655ab45e72a5ee
+Non-table resize is blocked in content, inspector and API: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab
+Non-table resize is blocked in content, inspector and API: bb_decoration_a449367f6d1541bab6e59493c357d586
+Non-table resize is blocked in content, inspector and API: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7
+Non-table resize is blocked in content, inspector and API: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9
+Non-table resize is blocked in content, inspector and API: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db
+Non-table resize is blocked in content, inspector and API: bb_roomkit_arctic_curve_four_seats
+Select an actual chair to test the disabled controls
+A selected chair shows read-only dimensions and no resize rings
+The world resize command also rejects a real chair without changing its geometry
+The full-capacity fixtures use the actual dining area after canonical test-world cleanup
+Original dimensions are legal: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+Construction rejects excessive dimensions: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+Legal deformation cannot fold or invert its mesh 0:-10-1
+Legal deformation cannot fold or invert its mesh 0:-100
+Legal deformation cannot fold or invert its mesh 0:-101
+Legal deformation cannot fold or invert its mesh 0:-11-1
+Legal deformation cannot fold or invert its mesh 0:-110
+Legal deformation cannot fold or invert its mesh 0:-111
+Legal deformation cannot fold or invert its mesh 0:-12-1
+Legal deformation cannot fold or invert its mesh 0:-120
+Legal deformation cannot fold or invert its mesh 0:-121
+Legal deformation cannot fold or invert its mesh 0:-13-1
+Legal deformation cannot fold or invert its mesh 0:-130
+Legal deformation cannot fold or invert its mesh 0:-131
+Legal deformation cannot fold or invert its mesh 0:-14-1
+Legal deformation cannot fold or invert its mesh 0:-140
+Legal deformation cannot fold or invert its mesh 0:-141
+Legal deformation cannot fold or invert its mesh 0:00-1
+Legal deformation cannot fold or invert its mesh 0:000
+Legal deformation cannot fold or invert its mesh 0:001
+Legal deformation cannot fold or invert its mesh 0:01-1
+Legal deformation cannot fold or invert its mesh 0:010
+Legal deformation cannot fold or invert its mesh 0:011
+Legal deformation cannot fold or invert its mesh 0:02-1
+Legal deformation cannot fold or invert its mesh 0:020
+Legal deformation cannot fold or invert its mesh 0:021
+Legal deformation cannot fold or invert its mesh 0:03-1
+Legal deformation cannot fold or invert its mesh 0:030
+Legal deformation cannot fold or invert its mesh 0:031
+Legal deformation cannot fold or invert its mesh 0:04-1
+Legal deformation cannot fold or invert its mesh 0:040
+Legal deformation cannot fold or invert its mesh 0:041
+Legal deformation cannot fold or invert its mesh 0:10-1
+Legal deformation cannot fold or invert its mesh 0:100
+Legal deformation cannot fold or invert its mesh 0:101
+Legal deformation cannot fold or invert its mesh 0:11-1
+Legal deformation cannot fold or invert its mesh 0:110
+Legal deformation cannot fold or invert its mesh 0:111
+Legal deformation cannot fold or invert its mesh 0:12-1
+Legal deformation cannot fold or invert its mesh 0:120
+Legal deformation cannot fold or invert its mesh 0:121
+Legal deformation cannot fold or invert its mesh 0:13-1
+Legal deformation cannot fold or invert its mesh 0:130
+Legal deformation cannot fold or invert its mesh 0:131
+Legal deformation cannot fold or invert its mesh 0:14-1
+Legal deformation cannot fold or invert its mesh 0:140
+Legal deformation cannot fold or invert its mesh 0:141
+Actual mesh dimensions agree with displayed legal dimensions within 3 mm: 0 requested=(59.18, 68.00, 59.18) actual=(59.18, 68.00, 59.18)
+Legal deformation cannot fold or invert its mesh 0:-10-1
+Legal deformation cannot fold or invert its mesh 0:-100
+Legal deformation cannot fold or invert its mesh 0:-101
+Legal deformation cannot fold or invert its mesh 0:-11-1
+Legal deformation cannot fold or invert its mesh 0:-110
+Legal deformation cannot fold or invert its mesh 0:-111
+Legal deformation cannot fold or invert its mesh 0:-12-1
+Legal deformation cannot fold or invert its mesh 0:-120
+Legal deformation cannot fold or invert its mesh 0:-121
+Legal deformation cannot fold or invert its mesh 0:-13-1
+Legal deformation cannot fold or invert its mesh 0:-130
+Legal deformation cannot fold or invert its mesh 0:-131
+Legal deformation cannot fold or invert its mesh 0:-14-1
+Legal deformation cannot fold or invert its mesh 0:-140
+Legal deformation cannot fold or invert its mesh 0:-141
+Legal deformation cannot fold or invert its mesh 0:00-1
+Legal deformation cannot fold or invert its mesh 0:000
+Legal deformation cannot fold or invert its mesh 0:001
+Legal deformation cannot fold or invert its mesh 0:01-1
+Legal deformation cannot fold or invert its mesh 0:010
+Legal deformation cannot fold or invert its mesh 0:011
+Legal deformation cannot fold or invert its mesh 0:02-1
+Legal deformation cannot fold or invert its mesh 0:020
+Legal deformation cannot fold or invert its mesh 0:021
+Legal deformation cannot fold or invert its mesh 0:03-1
+Legal deformation cannot fold or invert its mesh 0:030
+Legal deformation cannot fold or invert its mesh 0:031
+Legal deformation cannot fold or invert its mesh 0:04-1
+Legal deformation cannot fold or invert its mesh 0:040
+Legal deformation cannot fold or invert its mesh 0:041
+Legal deformation cannot fold or invert its mesh 0:10-1
+Legal deformation cannot fold or invert its mesh 0:100
+Legal deformation cannot fold or invert its mesh 0:101
+Legal deformation cannot fold or invert its mesh 0:11-1
+Legal deformation cannot fold or invert its mesh 0:110
+Legal deformation cannot fold or invert its mesh 0:111
+Legal deformation cannot fold or invert its mesh 0:12-1
+Legal deformation cannot fold or invert its mesh 0:120
+Legal deformation cannot fold or invert its mesh 0:121
+Legal deformation cannot fold or invert its mesh 0:13-1
+Legal deformation cannot fold or invert its mesh 0:130
+Legal deformation cannot fold or invert its mesh 0:131
+Legal deformation cannot fold or invert its mesh 0:14-1
+Legal deformation cannot fold or invert its mesh 0:140
+Legal deformation cannot fold or invert its mesh 0:141
+Actual mesh dimensions agree with displayed legal dimensions within 3 mm: 0 requested=(120.00, 85.00, 120.00) actual=(120.00, 85.00, 120.00)
+Canonical table fixture starts: 0
+Real table fixture has BBSIS room for enlargement and chairs: 0
+Chair uses canonical creation: 0:0
+Chair is spatially valid at its real table slot: 0:0
+Chair uses canonical creation: 0:1
+Chair is spatially valid at its real table slot: 0:1
+Real chairs enable the original capacity: 0
+Select real table fixture: 0
+GPU capture contains visible rendered content: table_0_original
+Native GPU capture table_0_original at 1920×1080
+Height gesture is blocked before a transaction: 0
+World APIs preserve height, geometry and real chairs: 0
+An active width transaction cannot smuggle in a height change: 0
+Table width gesture begins: 0
+Enlargement including linked chairs passes BBSIS: 0 Suelta para aplicar · Esc cancela
+Wider tabletop updates the operative diner capacity: 0
+Empty new slots cannot seat imaginary diners: 0
+Slot geometry and capacity share one authority: 0
+Existing chairs follow the table and remain associated: 0
+Chairs retain their original proportions: 0
+Measured base/foot shape remains rigid rather than stretched: 0 points=92503 maxError=5,37269E-08
+Real tabletop retains its thickness: 0
+Only the per-instance visual mesh changes; source mesh is intact: 0
+Idle selected table performs no mesh rebuilds: 0
+Right inspector reports the live diner capacity: 0
+GPU capture contains visible rendered content: table_0_enlarging
+Native GPU capture table_0_enlarging at 1920×1080
+Atomic resize commits table and chairs: 0
+One gesture, one history entry and one exact charge: 0
+Undo restores table dimensions, capacity and exact money: 0:0
+Undo restores every linked chair pose: 0:0
+Redo restores parametric dimensions and exact charge: 0:0
+Redo restores every linked chair pose: 0:0
+Undo restores table dimensions, capacity and exact money: 0:1
+Undo restores every linked chair pose: 0:1
+Redo restores parametric dimensions and exact charge: 0:1
+Redo restores every linked chair pose: 0:1
+GPU capture contains visible rendered content: table_0_compensated
+Native GPU capture table_0_compensated at 1920×1080
+Return to baseline before depth acceptance: 0
+Depth changes the true diner capacity too: 0 Suelta para aplicar · Esc cancela status=Valid reason= conflict= capacity=4 original=2
+Cancel restores dimensions, capacity and associated chairs: 0
+Numeric input cannot bypass realistic construction limits: 0
+Leave a genuinely resized table for file round-trip: 0
+A new real chair is created for the enlarged table: 0:0
+The added chair passes real seating and access validation: 0:0 
+A new real chair is created for the enlarged table: 0:3
+The added chair passes real seating and access validation: 0:3 
+Newly furnished places really support a larger customer group: 0
+GPU capture contains visible rendered content: table_0_full_capacity
+Native GPU capture table_0_full_capacity at 1920×1080
+Occupied reduction remains previewable but cannot commit: 0
+All surplus chairs are identified exactly once across every affected side: 0
+GPU capture contains visible rendered content: table_0_shrink_preview
+Native GPU capture table_0_shrink_preview at 1920×1080
+Release restores the table and opens the actionable reduction notice: 0
+Native guidance visibly outlines the exact surplus chairs: 0
+Surplus highlights persist after the original capacity is restored: 0
+Blocked release moves or sells no chair, charges nothing and creates no history: 0
+GPU capture contains visible rendered content: table_0_shrink_notice
+Native GPU capture table_0_shrink_notice at 1920×1080
+The player can select a highlighted chair for ordinary relocation: 0
+Chair selection preserves guidance without displaying table resize controls: 0
+Acknowledging the notice keeps the affected chairs outlined: 0
+A highlighted chair still uses ordinary Placement: 0
+A reversible chair movement preview keeps the highlight: 0
+Canceling relocation keeps the unresolved chair marked at its original position: 0
+Original dimensions are legal: bb_table_b90c47bde3e949918ec76a13dc17c61c
+Construction rejects excessive dimensions: bb_table_b90c47bde3e949918ec76a13dc17c61c
+Legal deformation cannot fold or invert its mesh 1:-10-1
+Legal deformation cannot fold or invert its mesh 1:-100
+Legal deformation cannot fold or invert its mesh 1:-101
+Legal deformation cannot fold or invert its mesh 1:-11-1
+Legal deformation cannot fold or invert its mesh 1:-110
+Legal deformation cannot fold or invert its mesh 1:-111
+Legal deformation cannot fold or invert its mesh 1:-12-1
+Legal deformation cannot fold or invert its mesh 1:-120
+Legal deformation cannot fold or invert its mesh 1:-121
+Legal deformation cannot fold or invert its mesh 1:-13-1
+Legal deformation cannot fold or invert its mesh 1:-130
+Legal deformation cannot fold or invert its mesh 1:-131
+Legal deformation cannot fold or invert its mesh 1:-14-1
+Legal deformation cannot fold or invert its mesh 1:-140
+Legal deformation cannot fold or invert its mesh 1:-141
+Legal deformation cannot fold or invert its mesh 1:00-1
+Legal deformation cannot fold or invert its mesh 1:000
+Legal deformation cannot fold or invert its mesh 1:001
+Legal deformation cannot fold or invert its mesh 1:01-1
+Legal deformation cannot fold or invert its mesh 1:010
+Legal deformation cannot fold or invert its mesh 1:011
+Legal deformation cannot fold or invert its mesh 1:02-1
+Legal deformation cannot fold or invert its mesh 1:020
+Legal deformation cannot fold or invert its mesh 1:021
+Legal deformation cannot fold or invert its mesh 1:03-1
+Legal deformation cannot fold or invert its mesh 1:030
+Legal deformation cannot fold or invert its mesh 1:031
+Legal deformation cannot fold or invert its mesh 1:04-1
+Legal deformation cannot fold or invert its mesh 1:040
+Legal deformation cannot fold or invert its mesh 1:041
+Legal deformation cannot fold or invert its mesh 1:10-1
+Legal deformation cannot fold or invert its mesh 1:100
+Legal deformation cannot fold or invert its mesh 1:101
+Legal deformation cannot fold or invert its mesh 1:11-1
+Legal deformation cannot fold or invert its mesh 1:110
+Legal deformation cannot fold or invert its mesh 1:111
+Legal deformation cannot fold or invert its mesh 1:12-1
+Legal deformation cannot fold or invert its mesh 1:120
+Legal deformation cannot fold or invert its mesh 1:121
+Legal deformation cannot fold or invert its mesh 1:13-1
+Legal deformation cannot fold or invert its mesh 1:130
+Legal deformation cannot fold or invert its mesh 1:131
+Legal deformation cannot fold or invert its mesh 1:14-1
+Legal deformation cannot fold or invert its mesh 1:140
+Legal deformation cannot fold or invert its mesh 1:141
+Actual mesh dimensions agree with displayed legal dimensions within 3 mm: 1 requested=(80.00, 68.00, 67.58) actual=(80.00, 68.00, 67.58)
+Legal deformation cannot fold or invert its mesh 1:-10-1
+Legal deformation cannot fold or invert its mesh 1:-100
+Legal deformation cannot fold or invert its mesh 1:-101
+Legal deformation cannot fold or invert its mesh 1:-11-1
+Legal deformation cannot fold or invert its mesh 1:-110
+Legal deformation cannot fold or invert its mesh 1:-111
+Legal deformation cannot fold or invert its mesh 1:-12-1
+Legal deformation cannot fold or invert its mesh 1:-120
+Legal deformation cannot fold or invert its mesh 1:-121
+Legal deformation cannot fold or invert its mesh 1:-13-1
+Legal deformation cannot fold or invert its mesh 1:-130
+Legal deformation cannot fold or invert its mesh 1:-131
+Legal deformation cannot fold or invert its mesh 1:-14-1
+Legal deformation cannot fold or invert its mesh 1:-140
+Legal deformation cannot fold or invert its mesh 1:-141
+Legal deformation cannot fold or invert its mesh 1:00-1
+Legal deformation cannot fold or invert its mesh 1:000
+Legal deformation cannot fold or invert its mesh 1:001
+Legal deformation cannot fold or invert its mesh 1:01-1
+Legal deformation cannot fold or invert its mesh 1:010
+Legal deformation cannot fold or invert its mesh 1:011
+Legal deformation cannot fold or invert its mesh 1:02-1
+Legal deformation cannot fold or invert its mesh 1:020
+Legal deformation cannot fold or invert its mesh 1:021
+Legal deformation cannot fold or invert its mesh 1:03-1
+Legal deformation cannot fold or invert its mesh 1:030
+Legal deformation cannot fold or invert its mesh 1:031
+Legal deformation cannot fold or invert its mesh 1:04-1
+Legal deformation cannot fold or invert its mesh 1:040
+Legal deformation cannot fold or invert its mesh 1:041
+Legal deformation cannot fold or invert its mesh 1:10-1
+Legal deformation cannot fold or invert its mesh 1:100
+Legal deformation cannot fold or invert its mesh 1:101
+Legal deformation cannot fold or invert its mesh 1:11-1
+Legal deformation cannot fold or invert its mesh 1:110
+Legal deformation cannot fold or invert its mesh 1:111
+Legal deformation cannot fold or invert its mesh 1:12-1
+Legal deformation cannot fold or invert its mesh 1:120
+Legal deformation cannot fold or invert its mesh 1:121
+Legal deformation cannot fold or invert its mesh 1:13-1
+Legal deformation cannot fold or invert its mesh 1:130
+Legal deformation cannot fold or invert its mesh 1:131
+Legal deformation cannot fold or invert its mesh 1:14-1
+Legal deformation cannot fold or invert its mesh 1:140
+Legal deformation cannot fold or invert its mesh 1:141
+Actual mesh dimensions agree with displayed legal dimensions within 3 mm: 1 requested=(220.00, 90.00, 130.00) actual=(220.00, 90.00, 130.00)
+Canonical table fixture starts: 1
+Real table fixture has BBSIS room for enlargement and chairs: 1
+Chair uses canonical creation: 1:0
+Chair is spatially valid at its real table slot: 1:0
+Chair uses canonical creation: 1:1
+Chair is spatially valid at its real table slot: 1:1
+Real chairs enable the original capacity: 1
+Select real table fixture: 1
+GPU capture contains visible rendered content: table_1_original
+Native GPU capture table_1_original at 1920×1080
+Height gesture is blocked before a transaction: 1
+World APIs preserve height, geometry and real chairs: 1
+An active width transaction cannot smuggle in a height change: 1
+Table width gesture begins: 1
+Enlargement including linked chairs passes BBSIS: 1 Suelta para aplicar · Esc cancela
+Wider tabletop updates the operative diner capacity: 1
+Empty new slots cannot seat imaginary diners: 1
+Slot geometry and capacity share one authority: 1
+Existing chairs follow the table and remain associated: 1
+Chairs retain their original proportions: 1
+Measured base/foot shape remains rigid rather than stretched: 1 points=11140 maxError=1,192093E-07
+Real tabletop retains its thickness: 1
+Only the per-instance visual mesh changes; source mesh is intact: 1
+Idle selected table performs no mesh rebuilds: 1
+Right inspector reports the live diner capacity: 1
+GPU capture contains visible rendered content: table_1_enlarging
+Native GPU capture table_1_enlarging at 1920×1080
+Atomic resize commits table and chairs: 1
+One gesture, one history entry and one exact charge: 1
+Undo restores table dimensions, capacity and exact money: 1:0
+Undo restores every linked chair pose: 1:0
+Redo restores parametric dimensions and exact charge: 1:0
+Redo restores every linked chair pose: 1:0
+Undo restores table dimensions, capacity and exact money: 1:1
+Undo restores every linked chair pose: 1:1
+Redo restores parametric dimensions and exact charge: 1:1
+Redo restores every linked chair pose: 1:1
+GPU capture contains visible rendered content: table_1_compensated
+Native GPU capture table_1_compensated at 1920×1080
+Return to baseline before depth acceptance: 1
+Depth changes the true diner capacity too: 1 Suelta para aplicar · Esc cancela status=Valid reason= conflict= capacity=4 original=2
+Cancel restores dimensions, capacity and associated chairs: 1
+Numeric input cannot bypass realistic construction limits: 1
+Leave a genuinely resized table for file round-trip: 1
+A new real chair is created for the enlarged table: 1:0
+The added chair passes real seating and access validation: 1:0 
+A new real chair is created for the enlarged table: 1:2
+The added chair passes real seating and access validation: 1:2 
+A new real chair is created for the enlarged table: 1:3
+The added chair passes real seating and access validation: 1:3 
+A new real chair is created for the enlarged table: 1:5
+The added chair passes real seating and access validation: 1:5 
+Newly furnished places really support a larger customer group: 1
+GPU capture contains visible rendered content: table_1_full_capacity
+Native GPU capture table_1_full_capacity at 1920×1080
+Occupied reduction remains previewable but cannot commit: 1
+All surplus chairs are identified exactly once across every affected side: 1
+GPU capture contains visible rendered content: table_1_shrink_preview
+Native GPU capture table_1_shrink_preview at 1920×1080
+Release restores the table and opens the actionable reduction notice: 1
+Native guidance visibly outlines the exact surplus chairs: 1
+Surplus highlights persist after the original capacity is restored: 1
+Blocked release moves or sells no chair, charges nothing and creates no history: 1
+GPU capture contains visible rendered content: table_1_shrink_notice
+Native GPU capture table_1_shrink_notice at 1920×1080
+The player can select a highlighted chair for ordinary relocation: 1
+Chair selection preserves guidance without displaying table resize controls: 1
+Acknowledging the notice keeps the affected chairs outlined: 1
+A highlighted chair still uses ordinary Placement: 1
+A reversible chair movement preview keeps the highlight: 1
+Canceling relocation keeps the unresolved chair marked at its original position: 1
+Original dimensions are legal: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a
+Construction rejects excessive dimensions: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a
+Legal deformation cannot fold or invert its mesh 2:-10-1
+Legal deformation cannot fold or invert its mesh 2:-100
+Legal deformation cannot fold or invert its mesh 2:-101
+Legal deformation cannot fold or invert its mesh 2:-11-1
+Legal deformation cannot fold or invert its mesh 2:-110
+Legal deformation cannot fold or invert its mesh 2:-111
+Legal deformation cannot fold or invert its mesh 2:-12-1
+Legal deformation cannot fold or invert its mesh 2:-120
+Legal deformation cannot fold or invert its mesh 2:-121
+Legal deformation cannot fold or invert its mesh 2:-13-1
+Legal deformation cannot fold or invert its mesh 2:-130
+Legal deformation cannot fold or invert its mesh 2:-131
+Legal deformation cannot fold or invert its mesh 2:-14-1
+Legal deformation cannot fold or invert its mesh 2:-140
+Legal deformation cannot fold or invert its mesh 2:-141
+Legal deformation cannot fold or invert its mesh 2:00-1
+Legal deformation cannot fold or invert its mesh 2:000
+Legal deformation cannot fold or invert its mesh 2:001
+Legal deformation cannot fold or invert its mesh 2:01-1
+Legal deformation cannot fold or invert its mesh 2:010
+Legal deformation cannot fold or invert its mesh 2:011
+Legal deformation cannot fold or invert its mesh 2:02-1
+Legal deformation cannot fold or invert its mesh 2:020
+Legal deformation cannot fold or invert its mesh 2:021
+Legal deformation cannot fold or invert its mesh 2:03-1
+Legal deformation cannot fold or invert its mesh 2:030
+Legal deformation cannot fold or invert its mesh 2:031
+Legal deformation cannot fold or invert its mesh 2:04-1
+Legal deformation cannot fold or invert its mesh 2:040
+Legal deformation cannot fold or invert its mesh 2:041
+Legal deformation cannot fold or invert its mesh 2:10-1
+Legal deformation cannot fold or invert its mesh 2:100
+Legal deformation cannot fold or invert its mesh 2:101
+Legal deformation cannot fold or invert its mesh 2:11-1
+Legal deformation cannot fold or invert its mesh 2:110
+Legal deformation cannot fold or invert its mesh 2:111
+Legal deformation cannot fold or invert its mesh 2:12-1
+Legal deformation cannot fold or invert its mesh 2:120
+Legal deformation cannot fold or invert its mesh 2:121
+Legal deformation cannot fold or invert its mesh 2:13-1
+Legal deformation cannot fold or invert its mesh 2:130
+Legal deformation cannot fold or invert its mesh 2:131
+Legal deformation cannot fold or invert its mesh 2:14-1
+Legal deformation cannot fold or invert its mesh 2:140
+Legal deformation cannot fold or invert its mesh 2:141
+Actual mesh dimensions agree with displayed legal dimensions within 3 mm: 2 requested=(130.00, 68.00, 100.00) actual=(130.00, 68.00, 100.00)
+Legal deformation cannot fold or invert its mesh 2:-10-1
+Legal deformation cannot fold or invert its mesh 2:-100
+Legal deformation cannot fold or invert its mesh 2:-101
+Legal deformation cannot fold or invert its mesh 2:-11-1
+Legal deformation cannot fold or invert its mesh 2:-110
+Legal deformation cannot fold or invert its mesh 2:-111
+Legal deformation cannot fold or invert its mesh 2:-12-1
+Legal deformation cannot fold or invert its mesh 2:-120
+Legal deformation cannot fold or invert its mesh 2:-121
+Legal deformation cannot fold or invert its mesh 2:-13-1
+Legal deformation cannot fold or invert its mesh 2:-130
+Legal deformation cannot fold or invert its mesh 2:-131
+Legal deformation cannot fold or invert its mesh 2:-14-1
+Legal deformation cannot fold or invert its mesh 2:-140
+Legal deformation cannot fold or invert its mesh 2:-141
+Legal deformation cannot fold or invert its mesh 2:00-1
+Legal deformation cannot fold or invert its mesh 2:000
+Legal deformation cannot fold or invert its mesh 2:001
+Legal deformation cannot fold or invert its mesh 2:01-1
+Legal deformation cannot fold or invert its mesh 2:010
+Legal deformation cannot fold or invert its mesh 2:011
+Legal deformation cannot fold or invert its mesh 2:02-1
+Legal deformation cannot fold or invert its mesh 2:020
+Legal deformation cannot fold or invert its mesh 2:021
+Legal deformation cannot fold or invert its mesh 2:03-1
+Legal deformation cannot fold or invert its mesh 2:030
+Legal deformation cannot fold or invert its mesh 2:031
+Legal deformation cannot fold or invert its mesh 2:04-1
+Legal deformation cannot fold or invert its mesh 2:040
+Legal deformation cannot fold or invert its mesh 2:041
+Legal deformation cannot fold or invert its mesh 2:10-1
+Legal deformation cannot fold or invert its mesh 2:100
+Legal deformation cannot fold or invert its mesh 2:101
+Legal deformation cannot fold or invert its mesh 2:11-1
+Legal deformation cannot fold or invert its mesh 2:110
+Legal deformation cannot fold or invert its mesh 2:111
+Legal deformation cannot fold or invert its mesh 2:12-1
+Legal deformation cannot fold or invert its mesh 2:120
+Legal deformation cannot fold or invert its mesh 2:121
+Legal deformation cannot fold or invert its mesh 2:13-1
+Legal deformation cannot fold or invert its mesh 2:130
+Legal deformation cannot fold or invert its mesh 2:131
+Legal deformation cannot fold or invert its mesh 2:14-1
+Legal deformation cannot fold or invert its mesh 2:140
+Legal deformation cannot fold or invert its mesh 2:141
+Actual mesh dimensions agree with displayed legal dimensions within 3 mm: 2 requested=(300.00, 95.00, 160.00) actual=(300.00, 95.00, 160.00)
+Canonical table fixture starts: 2
+Real table fixture has BBSIS room for enlargement and chairs: 2
+Chair uses canonical creation: 2:0
+Chair is spatially valid at its real table slot: 2:0
+Chair uses canonical creation: 2:1
+Chair is spatially valid at its real table slot: 2:1
+Chair uses canonical creation: 2:2
+Chair is spatially valid at its real table slot: 2:2
+Chair uses canonical creation: 2:3
+Chair is spatially valid at its real table slot: 2:3
+Real chairs enable the original capacity: 2
+Select real table fixture: 2
+GPU capture contains visible rendered content: table_2_original
+Native GPU capture table_2_original at 1920×1080
+Height gesture is blocked before a transaction: 2
+World APIs preserve height, geometry and real chairs: 2
+An active width transaction cannot smuggle in a height change: 2
+Table width gesture begins: 2
+Enlargement including linked chairs passes BBSIS: 2 Suelta para aplicar · Esc cancela
+Wider tabletop updates the operative diner capacity: 2
+Empty new slots cannot seat imaginary diners: 2
+Slot geometry and capacity share one authority: 2
+Existing chairs follow the table and remain associated: 2
+Chairs retain their original proportions: 2
+Measured base/foot shape remains rigid rather than stretched: 2 points=3621 maxError=1,192093E-07
+Real tabletop retains its thickness: 2
+Only the per-instance visual mesh changes; source mesh is intact: 2
+Idle selected table performs no mesh rebuilds: 2
+Right inspector reports the live diner capacity: 2
+GPU capture contains visible rendered content: table_2_enlarging
+Native GPU capture table_2_enlarging at 1920×1080
+Atomic resize commits table and chairs: 2
+One gesture, one history entry and one exact charge: 2
+Undo restores table dimensions, capacity and exact money: 2:0
+Undo restores every linked chair pose: 2:0
+Redo restores parametric dimensions and exact charge: 2:0
+Redo restores every linked chair pose: 2:0
+Undo restores table dimensions, capacity and exact money: 2:1
+Undo restores every linked chair pose: 2:1
+Redo restores parametric dimensions and exact charge: 2:1
+Redo restores every linked chair pose: 2:1
+GPU capture contains visible rendered content: table_2_compensated
+Native GPU capture table_2_compensated at 1920×1080
+Return to baseline before depth acceptance: 2
+Depth changes the true diner capacity too: 2 Suelta para aplicar · Esc cancela status=Valid reason= conflict= capacity=6 original=4
+Cancel restores dimensions, capacity and associated chairs: 2
+Shrinking below the existing chair count is rejected instead of deleting chairs: 2
+Rejected shrink restores the whole group and charges nothing: 2
+Numeric input cannot bypass realistic construction limits: 2
+Leave a genuinely resized table for file round-trip: 2
+A new real chair is created for the enlarged table: 2:0
+The added chair passes real seating and access validation: 2:0 
+A new real chair is created for the enlarged table: 2:2
+The added chair passes real seating and access validation: 2:2 
+A new real chair is created for the enlarged table: 2:5
+The added chair passes real seating and access validation: 2:5 
+A new real chair is created for the enlarged table: 2:7
+The added chair passes real seating and access validation: 2:7 
+Newly furnished places really support a larger customer group: 2
+GPU capture contains visible rendered content: table_2_full_capacity
+Native GPU capture table_2_full_capacity at 1920×1080
+Occupied reduction remains previewable but cannot commit: 2
+All surplus chairs are identified exactly once across every affected side: 2
+GPU capture contains visible rendered content: table_2_shrink_preview
+Native GPU capture table_2_shrink_preview at 1920×1080
+Release restores the table and opens the actionable reduction notice: 2
+Native guidance visibly outlines the exact surplus chairs: 2
+Surplus highlights persist after the original capacity is restored: 2
+Blocked release moves or sells no chair, charges nothing and creates no history: 2
+GPU capture contains visible rendered content: table_2_shrink_notice
+Native GPU capture table_2_shrink_notice at 1920×1080
+The player can select a highlighted chair for ordinary relocation: 2
+Chair selection preserves guidance without displaying table resize controls: 2
+Acknowledging the notice keeps the affected chairs outlined: 2
+A highlighted chair still uses ordinary Placement: 2
+A reversible chair movement preview keeps the highlight: 2
+Canceling relocation keeps the unresolved chair marked at its original position: 2
+All parametric tables and chairs capture through canonical persistence
+Adaptive table structure JSON validates
+Canonical reload restores all adaptive table seat links: 
+Reload restores the exact persisted size and identity: 0
+Reload preserves adaptive capacity and real usable chairs: 0
+Reload reconstructs the compensated instance without mutating the shared original: 0
+Reload restores the exact persisted size and identity: 1
+Reload preserves adaptive capacity and real usable chairs: 1
+Reload reconstructs the compensated instance without mutating the shared original: 1
+Reload restores the exact persisted size and identity: 2
+Reload preserves adaptive capacity and real usable chairs: 2
+Reload reconstructs the compensated instance without mutating the shared original: 2
+Reload adds no resize charges or ledger duplicates
+Runtime console contains no unexpected Error, Exception or Assert
+CHECKS=1540

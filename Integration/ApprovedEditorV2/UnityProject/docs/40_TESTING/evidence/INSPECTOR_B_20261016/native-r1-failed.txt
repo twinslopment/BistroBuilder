@@ -1,0 +1,21 @@
+FAIL
+Edit mode is entered through its canonical service
+Furniture selection tool is active through the coordinator
+One native resize service and a bound Finance authority exist
+Bootstrap is idempotent; no duplicate control layers
+Expansion price derives from published price and added relative volume
+Shrinking never creates a refund
+Authored zero tariff is supported
+NaN and overflowing quotes are rejected
+One B composition owns catalog details: Ornate Wooden Pedesta
+The arched preview uses the actual published image: Ornate Wooden Pedesta
+The photo covers the arch centered and without distortion: Ornate Wooden Pedesta
+The full published name fits the centered editorial title: Ornate Wooden Pedesta
+Width/depth show real dimensions; no height control exists: Ornate Wooden Pedesta
+Each asset retains its genuine resize policy: Ornate Wooden Pedesta
+All actual variants and material samples are represented: Ornate Wooden Pedesta
+CHECKS=15
+System.InvalidOperationException: Long finish strips remain inside the panel: Ornate Wooden Pedesta
+  at BistroBuilderResizeEQaDriver.Check (System.Boolean condition, System.String name) [0x00003] in <87a707fbcaab48679f0cc83f6647e2ef>:0 
+  at BistroBuilderEditorialInspectorAcceptance+<Run>d__0.MoveNext () [0x006ba] in <87a707fbcaab48679f0cc83f6647e2ef>:0 
+  at BistroBuilderResizeEQaDriver+<Start>d__11.MoveNext () [0x000b6] in <87a707fbcaab48679f0cc83f6647e2ef>:0 

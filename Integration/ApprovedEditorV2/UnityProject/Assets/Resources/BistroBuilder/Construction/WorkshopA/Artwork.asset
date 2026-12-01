@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22067794b32d3a848bf56927fc680b34, type: 3}
+  m_Name: Artwork
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderWorkshopAArtwork
+  approved: {fileID: 2800000, guid: 94a7e1f925cbe614b8b351e2cb702ffe, type: 3}
+  backgroundMask: {fileID: 2800000, guid: f3fa0c9fb269f8842a7956e757bc6dfc, type: 3}
+  backgroundRamps: {fileID: 2800000, guid: e69fcbcba240592498d703e2fbae63fa, type: 3}
+  toolbarUv:
+    serializedVersion: 2
+    x: 0.014277216
+    y: 0.3696581
+    width: 0.97442
+    height: 0.40811965
+  tiles:
+  - serializedVersion: 2
+    x: 0.014277216
+    y: 0.3696581
+    width: 0.16894706
+    height: 0.40811965
+  - serializedVersion: 2
+    x: 0.18322428
+    y: 0.3696581
+    width: 0.15942891
+    height: 0.40811965
+  - serializedVersion: 2
+    x: 0.3426532
+    y: 0.3696581
+    width: 0.15942891
+    height: 0.40811965
+  - serializedVersion: 2
+    x: 0.5020821
+    y: 0.3696581
+    width: 0.15883403
+    height: 0.40811965
+  - serializedVersion: 2
+    x: 0.66091615
+    y: 0.3696581
+    width: 0.16240333
+    height: 0.40811965
+  - serializedVersion: 2
+    x: 0.82331944
+    y: 0.3696581
+    width: 0.16537775
+    height: 0.40811965
+  sourceSha256: A3D5F82E0A9F4626AE8E5AC5944B075AA0574C63DC52FA845703DC7E77A56888
+  sourceWidth: 1638
+  sourceHeight: 382

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59bc86e4fb8b02b47b1a6a07f3401903, type: 3}
+  m_Name: surface_0_warm
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishDefinition
+  finishId: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_surface_0_warm
+  displayName: "C\xE1lido"
+  family: 7
+  material: {fileID: 2100000, guid: 0a32fbe6f23211442a46b27195f3680a, type: 2}
+  providedChannels: 0
+  tags:
+  - InspectorB
+  - Published
+  - Tonal

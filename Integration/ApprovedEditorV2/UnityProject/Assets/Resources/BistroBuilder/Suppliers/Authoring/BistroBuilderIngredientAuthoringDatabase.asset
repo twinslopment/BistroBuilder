@@ -1,0 +1,2221 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 530e05247f424bff84fb1564a0e44ee6, type: 3}
+  m_Name: BistroBuilderIngredientAuthoringDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderIngredientAuthoringDatabase
+  schemaId: ingredient.authoring
+  schemaVersion: 2
+  contentRevision: 14
+  ingredients:
+  - ingredientId: ingredient_aceite_oliva
+    displayNameSnapshot: Aceite de oliva
+    canonicalUnitSnapshot: Milliliter
+    categorySnapshot: Condiment
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_aceite_oliva_bottle_1l
+      displayName: Botella 1 L
+      packageType: Botella
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_aceite_oliva_jug_5l
+      displayName: Garrafa 5 L
+      packageType: Garrafa
+      netQuantityMicrounits: 5000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_aceitunas_alinadas
+    displayNameSnapshot: Aceitunas verdes
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_aceitunas_alinadas_tray_1kg
+      displayName: Bandeja 1 kg
+      packageType: Bandeja
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_aceitunas_alinadas_box_3kg
+      displayName: Caja 3 kg
+      packageType: Caja
+      netQuantityMicrounits: 3000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_agua_cocina
+    displayNameSnapshot: Agua de cocina
+    canonicalUnitSnapshot: Milliliter
+    categorySnapshot: Other
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_agua_cocina_jug_5l
+      displayName: Garrafa 5 L
+      packageType: Garrafa
+      netQuantityMicrounits: 5000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    - packageFormatId: package_ingredient_agua_cocina_jug_10l
+      displayName: Garrafa 10 L
+      packageType: Garrafa
+      netQuantityMicrounits: 10000000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_ajo
+    displayNameSnapshot: Ajo
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_ajo_mesh_1kg
+      displayName: Malla 1 kg
+      packageType: Malla
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_ajo_box_3kg
+      displayName: Caja 3 kg
+      packageType: Caja
+      netQuantityMicrounits: 3000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_azucar
+    displayNameSnapshot: "Az\xFAcar"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DryGoods
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_azucar_pack_1kg
+      displayName: Paquete 1 kg
+      packageType: Paquete
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_azucar_sack_5kg
+      displayName: Saco 5 kg
+      packageType: Saco
+      netQuantityMicrounits: 5000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_botella_agua_mineral
+    displayNameSnapshot: Botella de agua mineral
+    canonicalUnitSnapshot: Unit
+    categorySnapshot: Beverage
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_botella_agua_mineral_pack_6u
+      displayName: Pack 6 uds.
+      packageType: Paquete
+      netQuantityMicrounits: 6000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_botella_agua_mineral_box_24u
+      displayName: Caja 24 uds.
+      packageType: Caja
+      netQuantityMicrounits: 24000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_cebolla
+    displayNameSnapshot: Cebolla
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_cebolla_mesh_5kg
+      displayName: Malla 5 kg
+      packageType: Malla
+      netQuantityMicrounits: 5000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    - packageFormatId: package_ingredient_cebolla_sack_10kg
+      displayName: Saco 10 kg
+      packageType: Saco
+      netQuantityMicrounits: 10000000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_chorizo
+    displayNameSnapshot: Chorizo
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Meat
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_chorizo_tray_2kg
+      displayName: Bandeja 2 kg
+      packageType: Bandeja
+      netQuantityMicrounits: 2000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_chorizo_box_5kg
+      displayName: Caja 5 kg
+      packageType: Caja
+      netQuantityMicrounits: 5000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_fabes
+    displayNameSnapshot: Fabes
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DryGoods
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_fabes_pack_1kg
+      displayName: Paquete 1 kg
+      packageType: Paquete
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_fabes_sack_5kg
+      displayName: Saco 5 kg
+      packageType: Saco
+      netQuantityMicrounits: 5000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_galleta
+    displayNameSnapshot: Galleta
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DryGoods
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_galleta_box_1kg
+      displayName: Caja 1 kg
+      packageType: Caja
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_galleta_box_3kg
+      displayName: Caja 3 kg
+      packageType: Caja
+      netQuantityMicrounits: 3000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_huevo
+    displayNameSnapshot: Huevo
+    canonicalUnitSnapshot: Unit
+    categorySnapshot: DairyAndEggs
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_huevo_box_12u
+      displayName: Caja 12 uds.
+      packageType: Caja
+      netQuantityMicrounits: 12000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_huevo_box_30u
+      displayName: Caja 30 uds.
+      packageType: Caja
+      netQuantityMicrounits: 30000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_limon
+    displayNameSnapshot: "Lim\xF3n"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_limon_mesh_2kg
+      displayName: Malla 2 kg
+      packageType: Malla
+      netQuantityMicrounits: 2000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_limon_box_5kg
+      displayName: Caja 5 kg
+      packageType: Caja
+      netQuantityMicrounits: 5000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_mantequilla
+    displayNameSnapshot: Mantequilla
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DairyAndEggs
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_mantequilla_block_1kg
+      displayName: Bloque 1 kg
+      packageType: Bloque
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_mantequilla_case_5kg
+      displayName: Caja 5 kg
+      packageType: Caja
+      netQuantityMicrounits: 5000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_merluza
+    displayNameSnapshot: Merluza
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: FishAndSeafood
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_merluza_box_3kg
+      displayName: Caja 3 kg
+      packageType: Caja
+      netQuantityMicrounits: 3000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    - packageFormatId: package_ingredient_merluza_box_6kg
+      displayName: Caja 6 kg
+      packageType: Caja
+      netQuantityMicrounits: 6000000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_morcilla
+    displayNameSnapshot: Morcilla
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Meat
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_morcilla_tray_2kg
+      displayName: Bandeja 2 kg
+      packageType: Bandeja
+      netQuantityMicrounits: 2000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_morcilla_box_5kg
+      displayName: Caja 5 kg
+      packageType: Caja
+      netQuantityMicrounits: 5000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_nata
+    displayNameSnapshot: Nata
+    canonicalUnitSnapshot: Milliliter
+    categorySnapshot: DairyAndEggs
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_nata_bottle_1l
+      displayName: Botella 1 L
+      packageType: Botella
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_nata_jug_5l
+      displayName: Garrafa 5 L
+      packageType: Garrafa
+      netQuantityMicrounits: 5000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_panceta
+    displayNameSnapshot: Panceta
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Meat
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_panceta_tray_2kg
+      displayName: Bandeja 2 kg
+      packageType: Bandeja
+      netQuantityMicrounits: 2000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_panceta_box_5kg
+      displayName: Caja 5 kg
+      packageType: Caja
+      netQuantityMicrounits: 5000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_patata
+    displayNameSnapshot: Patata
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_patata_box_3kg
+      displayName: Caja 3 kg
+      packageType: Caja
+      netQuantityMicrounits: 3000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    - packageFormatId: package_ingredient_patata_box_5kg
+      displayName: Caja 5 kg
+      packageType: Caja
+      netQuantityMicrounits: 5000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_queso_crema
+    displayNameSnapshot: Queso crema
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DairyAndEggs
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_queso_crema_pack_1kg
+      displayName: Paquete 1 kg
+      packageType: Paquete
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_queso_crema_case_5kg
+      displayName: Caja 5 kg
+      packageType: Caja
+      netQuantityMicrounits: 5000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_refresco_lata
+    displayNameSnapshot: Refresco en lata
+    canonicalUnitSnapshot: Unit
+    categorySnapshot: Beverage
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_refresco_lata_pack_6u
+      displayName: Pack 6 uds.
+      packageType: Paquete
+      netQuantityMicrounits: 6000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_refresco_lata_box_24u
+      displayName: Caja 24 uds.
+      packageType: Caja
+      netQuantityMicrounits: 24000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_sal
+    displayNameSnapshot: Sal
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Condiment
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_sal_jar_500g
+      displayName: Bote 500 g
+      packageType: Bote
+      netQuantityMicrounits: 500000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_sal_case_2kg
+      displayName: Caja 2 kg
+      packageType: Caja
+      netQuantityMicrounits: 2000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_vino_casa
+    displayNameSnapshot: Vino de la casa
+    canonicalUnitSnapshot: Milliliter
+    categorySnapshot: Beverage
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_vino_casa_bottle_1l
+      displayName: Botella 1 L
+      packageType: Botella
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_vino_casa_jug_5l
+      displayName: Garrafa 5 L
+      packageType: Garrafa
+      netQuantityMicrounits: 5000000000
+      packageImage: {fileID: 0}
+      logisticSize: 1
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_arroz_bomba
+    displayNameSnapshot: Arroz bomba
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DryGoods
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_arroz_bomba_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_arroz_bomba_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_azafran
+    displayNameSnapshot: "Azafr\xE1n"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Condiment
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_azafran_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 8000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_azafran_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 24000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_bacalao
+    displayNameSnapshot: Bacalao
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: FishAndSeafood
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_bacalao_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_bacalao_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3600000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_conejo
+    displayNameSnapshot: Conejo
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Meat
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_conejo_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_conejo_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3000000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_garrofon
+    displayNameSnapshot: "Garrof\xF3n"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DryGoods
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_garrofon_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_garrofon_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_jamon_serrano
+    displayNameSnapshot: "Jam\xF3n serrano"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Meat
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_jamon_serrano_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_jamon_serrano_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3000000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_judia_verde
+    displayNameSnapshot: "Jud\xEDa verde"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_judia_verde_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_judia_verde_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_pan
+    displayNameSnapshot: Pan
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DryGoods
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_pan_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_pan_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_pollo
+    displayNameSnapshot: Pollo
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Meat
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_pollo_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_pollo_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3000000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_tomate
+    displayNameSnapshot: Tomate
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_tomate_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_tomate_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_gamba
+    displayNameSnapshot: Gamba
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: FishAndSeafood
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_gamba_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_gamba_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3600000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_arroz_redondo
+    displayNameSnapshot: Arroz redondo
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DryGoods
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_arroz_redondo_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_arroz_redondo_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_canela
+    displayNameSnapshot: Canela
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Condiment
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_canela_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 40000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_canela_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 120000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_fideo_fideua
+    displayNameSnapshot: "Fideos para fideu\xE1"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DryGoods
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_fideo_fideua_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_fideo_fideua_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_harina_trigo
+    displayNameSnapshot: Harina de trigo
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DryGoods
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_harina_trigo_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_harina_trigo_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_langostino
+    displayNameSnapshot: Langostino
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: FishAndSeafood
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_langostino_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_langostino_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3600000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_leche_entera
+    displayNameSnapshot: Leche entera
+    canonicalUnitSnapshot: Milliliter
+    categorySnapshot: DairyAndEggs
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_leche_entera_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_leche_entera_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_pan_rallado
+    displayNameSnapshot: Pan rallado
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DryGoods
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_pan_rallado_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_pan_rallado_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_rape
+    displayNameSnapshot: Rape
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: FishAndSeafood
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_rape_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_rape_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3600000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_sepia
+    displayNameSnapshot: Sepia
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: FishAndSeafood
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_sepia_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_sepia_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3600000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_tinta_calamar
+    displayNameSnapshot: Tinta de calamar
+    canonicalUnitSnapshot: Unit
+    categorySnapshot: FishAndSeafood
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_tinta_calamar_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 8000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_tinta_calamar_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 24000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_calamar
+    displayNameSnapshot: Calamar
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: FishAndSeafood
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_calamar_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_calamar_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3600000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_perejil
+    displayNameSnapshot: Perejil
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_perejil_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 24000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_perejil_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 72000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_vino_blanco_cocina
+    displayNameSnapshot: Vino blanco para cocinar
+    canonicalUnitSnapshot: Milliliter
+    categorySnapshot: Condiment
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_vino_blanco_cocina_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 40000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_vino_blanco_cocina_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 120000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_boquerones
+    displayNameSnapshot: Boquerones
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: FishAndSeafood
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_boquerones_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_boquerones_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3600000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_vinagre_vino
+    displayNameSnapshot: Vinagre de vino
+    canonicalUnitSnapshot: Milliliter
+    categorySnapshot: Condiment
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_vinagre_vino_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 40000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_vinagre_vino_blanco
+    displayNameSnapshot: Vinagre de vino blanco
+    canonicalUnitSnapshot: Milliliter
+    categorySnapshot: Condiment
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_vinagre_vino_blanco_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 40000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_vinagre_vino_blanco_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 120000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_queso_manchego
+    displayNameSnapshot: Queso manchego
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DairyAndEggs
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_queso_manchego_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_queso_manchego_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_carne_picada_mixta
+    displayNameSnapshot: Carne picada mixta
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Meat
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_carne_picada_mixta_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_carne_picada_mixta_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3000000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_almeja
+    displayNameSnapshot: Almeja
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: FishAndSeafood
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_almeja_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_almeja_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3600000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_secreto_cerdo
+    displayNameSnapshot: Secreto de cerdo
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Meat
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_secreto_cerdo_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_secreto_cerdo_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3000000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_maicena
+    displayNameSnapshot: "Harina fina de ma\xEDz"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DryGoods
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_maicena_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_maicena_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_champinon
+    displayNameSnapshot: "Champi\xF1\xF3n"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_champinon_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_champinon_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_anchoas
+    displayNameSnapshot: Anchoas
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: FishAndSeafood
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_anchoas_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_anchoas_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3600000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_atun
+    displayNameSnapshot: "At\xFAn"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: FishAndSeafood
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_atun_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_atun_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3600000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_berza
+    displayNameSnapshot: Berza
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_berza_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_berza_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_bonito
+    displayNameSnapshot: Bonito
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: FishAndSeafood
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_bonito_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_bonito_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3600000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_cazon
+    displayNameSnapshot: "Caz\xF3n"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: FishAndSeafood
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_cazon_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_cazon_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3600000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_chistorra
+    displayNameSnapshot: Chistorra
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Meat
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_chistorra_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_chistorra_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3000000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_chorizo_iberico
+    displayNameSnapshot: "Chorizo ib\xE9rico"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Meat
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_chorizo_iberico_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_chorizo_iberico_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3000000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_esparrago
+    displayNameSnapshot: "Esp\xE1rrago"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_esparrago_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_esparrago_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_fideo_sopa
+    displayNameSnapshot: Fideo fino para sopa
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DryGoods
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_fideo_sopa_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_fideo_sopa_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_fresa
+    displayNameSnapshot: Fresa
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_fresa_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_fresa_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_garbanzos
+    displayNameSnapshot: Garbanzos
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DryGoods
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_garbanzos_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_garbanzos_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_guisante
+    displayNameSnapshot: Guisante
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_guisante_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_guisante_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_jamon_iberico
+    displayNameSnapshot: "Jam\xF3n ib\xE9rico"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Meat
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_jamon_iberico_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_jamon_iberico_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3000000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_lentejas
+    displayNameSnapshot: Lentejas
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DryGoods
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_lentejas_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_lentejas_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_mejillon
+    displayNameSnapshot: "Mejill\xF3n"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: FishAndSeafood
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_mejillon_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_mejillon_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3600000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_pan_barra_dia
+    displayNameSnapshot: "Pan de barra del d\xEDa"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DryGoods
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_pan_barra_dia_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_pan_barra_dia_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_pepino
+    displayNameSnapshot: Pepino
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_pepino_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_pepino_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_pimenton_dulce
+    displayNameSnapshot: "Piment\xF3n dulce"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Condiment
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_pimenton_dulce_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 40000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_pimenton_dulce_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 120000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_pimenton_picante
+    displayNameSnapshot: "Piment\xF3n picante"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Condiment
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_pimenton_picante_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 40000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_pimenton_picante_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 120000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_pimiento_padron
+    displayNameSnapshot: "Pimiento de Padr\xF3n"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_pimiento_padron_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_pimiento_padron_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_pimiento_rojo
+    displayNameSnapshot: Pimiento rojo
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_pimiento_rojo_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_pimiento_rojo_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_pimiento_verde
+    displayNameSnapshot: Pimiento verde
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_pimiento_verde_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_pimiento_verde_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_pulpo
+    displayNameSnapshot: Pulpo
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: FishAndSeafood
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_pulpo_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_pulpo_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3600000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_queso_azul
+    displayNameSnapshot: Queso azul
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: DairyAndEggs
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_queso_azul_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_queso_azul_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_repollo
+    displayNameSnapshot: Repollo
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_repollo_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_repollo_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_sal_gruesa
+    displayNameSnapshot: Sal gruesa
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Condiment
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_sal_gruesa_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 40000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_sal_gruesa_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 120000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_salchichon_iberico
+    displayNameSnapshot: "Salchich\xF3n ib\xE9rico"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Meat
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_salchichon_iberico_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_salchichon_iberico_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3000000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_ternera_guisar
+    displayNameSnapshot: Ternera para guisar
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Meat
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_ternera_guisar_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1000000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_ternera_guisar_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3000000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_zamburina
+    displayNameSnapshot: "Zamburi\xF1a"
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: FishAndSeafood
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_zamburina_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_zamburina_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 3600000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1
+  - ingredientId: ingredient_zanahoria
+    displayNameSnapshot: Zanahoria
+    canonicalUnitSnapshot: Gram
+    categorySnapshot: Produce
+    displayImage: {fileID: 0}
+    commercialPackages:
+    - packageFormatId: package_ingredient_zanahoria_pack_8ud
+      displayName: Paquete de 8 ud.
+      packageType: Caja
+      netQuantityMicrounits: 400000000
+      packageImage: {fileID: 0}
+      logisticSize: 0
+      isActive: 1
+    - packageFormatId: package_ingredient_zanahoria_pack_24ud
+      displayName: Paquete de 24 ud.
+      packageType: Caja
+      netQuantityMicrounits: 1200000000
+      packageImage: {fileID: 0}
+      logisticSize: 2
+      isActive: 1
+    futureSourcing:
+      qualityTierId: 
+      originId: 
+      producerId: 
+      certificationIds: []
+    isActive: 1

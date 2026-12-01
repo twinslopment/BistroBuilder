@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: bb_barcounter_a790cc592bd44915a934db197178564d_stylized_FurnitureFinishProfile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: bb_barcounter_a790cc592bd44915a934db197178564d_stylized
+  displayName: Arctic Curve Bar
+  sourceAsset: {fileID: 7246929116481046900, guid: 3c3c780010f10054bb8e27fe237e4e8e, type: 3}
+  defaultVariantId: styled_v1
+  zones:
+  - id: styled_zone_0
+    displayName: "Laca crema c\xE1lida"
+    family: 7
+    compatibleFamilies: 07000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Visual/SourceModel
+      materialIndex: 0
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: c83896be536470f4492ca870c27a883b, type: 3}
+    bindings:
+    - zoneId: styled_zone_0
+      finish: {fileID: 11400000, guid: c7bd2d1e3df975f4c8d92295cbf98f50, type: 2}
+  - id: styled_v1
+    displayName: Acabado estilizado
+    thumbnail: {fileID: 2800000, guid: 98de4fab8e9c78740b70d77f3a4dd3a4, type: 3}
+    bindings:
+    - zoneId: styled_zone_0
+      finish: {fileID: 11400000, guid: cd1172f45207af143a712ee07145e26f, type: 2}

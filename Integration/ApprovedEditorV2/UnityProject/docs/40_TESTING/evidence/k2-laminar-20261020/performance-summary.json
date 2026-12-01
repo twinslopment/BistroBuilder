@@ -1,0 +1,44 @@
+{
+  "K_muro/Baseline": {
+    "frame_median_ms": 31.67915,
+    "frame_p95_ms": 36.168,
+    "effect_cpu_median_ms": 0.0,
+    "effect_cpu_p95_ms": 0.0,
+    "effect_gc_max_bytes": 0.0
+  },
+  "K_muro/Optimized": {
+    "frame_median_ms": 31.5162,
+    "frame_p95_ms": 34.0209,
+    "effect_cpu_median_ms": 0.7394000000000001,
+    "effect_cpu_p95_ms": 1.3703,
+    "effect_gc_max_bytes": 0.0
+  },
+  "K_muro/Ultra": {
+    "frame_median_ms": 31.139499999999998,
+    "frame_p95_ms": 34.8107,
+    "effect_cpu_median_ms": 1.00565,
+    "effect_cpu_p95_ms": 3.0054,
+    "effect_gc_max_bytes": 0.0
+  },
+  "K_habitacion/Baseline": {
+    "frame_median_ms": 27.80605,
+    "frame_p95_ms": 33.3152,
+    "effect_cpu_median_ms": 0.0,
+    "effect_cpu_p95_ms": 0.0,
+    "effect_gc_max_bytes": 0.0
+  },
+  "K_habitacion/Optimized": {
+    "frame_median_ms": 28.25405,
+    "frame_p95_ms": 31.3417,
+    "effect_cpu_median_ms": 0.8008,
+    "effect_cpu_p95_ms": 1.4698,
+    "effect_gc_max_bytes": 0.0
+  },
+  "K_habitacion/Ultra": {
+    "frame_median_ms": 28.7699,
+    "frame_p95_ms": 33.4121,
+    "effect_cpu_median_ms": 1.09645,
+    "effect_cpu_p95_ms": 4.0488,
+    "effect_gc_max_bytes": 0.0
+  }
+}

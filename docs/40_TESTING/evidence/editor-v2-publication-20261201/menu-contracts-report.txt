@@ -1,0 +1,22 @@
+BISTRO BUILDER - AUTOTEST 2.1H/I
+Pruebas superadas: 19
+Pruebas fallidas: 0
+- OK: menu.state publica la versión 5 de forma coherente.
+- OK: La migración V4→V5 produce un contrato v5.
+- OK: La migración conserva la carta operativa y crea un portfolio.
+- OK: La carta histórica se convierte en Carta principal sin perder revisión.
+- OK: La migración no inventa reglas, eventos ni promociones.
+- OK: Una regla compuesta completa es válida.
+- OK: Una regla de evento sin EventId se rechaza.
+- OK: Una franja horaria incompleta se rechaza.
+- OK: Un rango de fechas inválido se rechaza.
+- OK: Una franja nocturna incluye las 23:30.
+- OK: Una franja nocturna excluye el mediodía.
+- OK: Una regla de evento reconoce su señal activa.
+- OK: Una regla de promoción reconoce su señal activa.
+- OK: La prioridad mayor gana el conflicto.
+- OK: A igual prioridad gana la regla más específica.
+- OK: El RuleId ordinal resuelve empates de forma estable.
+- OK: Las cartas duplicadas no comparten sus entradas mutables.
+- OK: Cada carta conserva una revisión independiente.
+- OK: El round-trip JSON conserva cartas, reglas y señales.

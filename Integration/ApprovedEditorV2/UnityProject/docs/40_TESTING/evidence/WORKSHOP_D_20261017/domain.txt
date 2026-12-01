@@ -1,0 +1,170 @@
+PASS
+Twenty published surface definitions exist
+Four real finishes for floor
+Correct measured coverage minus union of openings: floor
+Measurement is independent of boundary winding: floor
+Valid finite visual mesh for floor
+Material and swatch are real and renderable: finish.floor.default
+Canonical surface command executes: finish.floor.default
+Surface change updates the canonical fingerprint: finish.floor.default
+Undo exactly restores the previous surface document: finish.floor.default
+Redo exactly restores the configured surface document: finish.floor.default
+Finance prices the actual surface measure: finish.floor.default
+Serialized surface identity round-trips: finish.floor.default
+Material and swatch are real and renderable: finish.floor.oak
+Canonical surface command executes: finish.floor.oak
+Surface change updates the canonical fingerprint: finish.floor.oak
+Undo exactly restores the previous surface document: finish.floor.oak
+Redo exactly restores the configured surface document: finish.floor.oak
+Finance prices the actual surface measure: finish.floor.oak
+Serialized surface identity round-trips: finish.floor.oak
+Material and swatch are real and renderable: finish.floor.walnut
+Canonical surface command executes: finish.floor.walnut
+Surface change updates the canonical fingerprint: finish.floor.walnut
+Undo exactly restores the previous surface document: finish.floor.walnut
+Redo exactly restores the configured surface document: finish.floor.walnut
+Finance prices the actual surface measure: finish.floor.walnut
+Serialized surface identity round-trips: finish.floor.walnut
+Material and swatch are real and renderable: finish.floor.mosaic
+Canonical surface command executes: finish.floor.mosaic
+Surface change updates the canonical fingerprint: finish.floor.mosaic
+Undo exactly restores the previous surface document: finish.floor.mosaic
+Redo exactly restores the configured surface document: finish.floor.mosaic
+Finance prices the actual surface measure: finish.floor.mosaic
+Serialized surface identity round-trips: finish.floor.mosaic
+Four real finishes for wall
+Correct measured coverage minus union of openings: wall
+Measurement is independent of boundary winding: wall
+Valid finite visual mesh for wall
+Material and swatch are real and renderable: finish.wall.default
+Canonical surface command executes: finish.wall.default
+Surface change updates the canonical fingerprint: finish.wall.default
+Undo exactly restores the previous surface document: finish.wall.default
+Redo exactly restores the configured surface document: finish.wall.default
+Finance prices the actual surface measure: finish.wall.default
+Serialized surface identity round-trips: finish.wall.default
+Material and swatch are real and renderable: finish.wall.olive
+Canonical surface command executes: finish.wall.olive
+Surface change updates the canonical fingerprint: finish.wall.olive
+Undo exactly restores the previous surface document: finish.wall.olive
+Redo exactly restores the configured surface document: finish.wall.olive
+Finance prices the actual surface measure: finish.wall.olive
+Serialized surface identity round-trips: finish.wall.olive
+Material and swatch are real and renderable: finish.wall.walnut
+Canonical surface command executes: finish.wall.walnut
+Surface change updates the canonical fingerprint: finish.wall.walnut
+Undo exactly restores the previous surface document: finish.wall.walnut
+Redo exactly restores the configured surface document: finish.wall.walnut
+Finance prices the actual surface measure: finish.wall.walnut
+Serialized surface identity round-trips: finish.wall.walnut
+Material and swatch are real and renderable: finish.wall.tile
+Canonical surface command executes: finish.wall.tile
+Surface change updates the canonical fingerprint: finish.wall.tile
+Undo exactly restores the previous surface document: finish.wall.tile
+Redo exactly restores the configured surface document: finish.wall.tile
+Finance prices the actual surface measure: finish.wall.tile
+Serialized surface identity round-trips: finish.wall.tile
+Four real finishes for ceiling
+Correct measured coverage minus union of openings: ceiling
+Measurement is independent of boundary winding: ceiling
+Valid finite visual mesh for ceiling
+Material and swatch are real and renderable: finish.ceiling.ivory
+Canonical surface command executes: finish.ceiling.ivory
+Surface change updates the canonical fingerprint: finish.ceiling.ivory
+Undo exactly restores the previous surface document: finish.ceiling.ivory
+Redo exactly restores the configured surface document: finish.ceiling.ivory
+Finance prices the actual surface measure: finish.ceiling.ivory
+Serialized surface identity round-trips: finish.ceiling.ivory
+Material and swatch are real and renderable: finish.ceiling.white
+Canonical surface command executes: finish.ceiling.white
+Surface change updates the canonical fingerprint: finish.ceiling.white
+Undo exactly restores the previous surface document: finish.ceiling.white
+Redo exactly restores the configured surface document: finish.ceiling.white
+Finance prices the actual surface measure: finish.ceiling.white
+Serialized surface identity round-trips: finish.ceiling.white
+Material and swatch are real and renderable: finish.ceiling.cream
+Canonical surface command executes: finish.ceiling.cream
+Surface change updates the canonical fingerprint: finish.ceiling.cream
+Undo exactly restores the previous surface document: finish.ceiling.cream
+Redo exactly restores the configured surface document: finish.ceiling.cream
+Finance prices the actual surface measure: finish.ceiling.cream
+Serialized surface identity round-trips: finish.ceiling.cream
+Material and swatch are real and renderable: finish.ceiling.olive
+Canonical surface command executes: finish.ceiling.olive
+Surface change updates the canonical fingerprint: finish.ceiling.olive
+Undo exactly restores the previous surface document: finish.ceiling.olive
+Redo exactly restores the configured surface document: finish.ceiling.olive
+Finance prices the actual surface measure: finish.ceiling.olive
+Serialized surface identity round-trips: finish.ceiling.olive
+Four real finishes for skirting
+Correct measured coverage minus union of openings: skirting
+Measurement is independent of boundary winding: skirting
+Valid finite visual mesh for skirting
+Material and swatch are real and renderable: finish.skirting.oak
+Canonical surface command executes: finish.skirting.oak
+Surface change updates the canonical fingerprint: finish.skirting.oak
+Undo exactly restores the previous surface document: finish.skirting.oak
+Redo exactly restores the configured surface document: finish.skirting.oak
+Finance prices the actual surface measure: finish.skirting.oak
+Serialized surface identity round-trips: finish.skirting.oak
+Material and swatch are real and renderable: finish.skirting.walnut
+Canonical surface command executes: finish.skirting.walnut
+Surface change updates the canonical fingerprint: finish.skirting.walnut
+Undo exactly restores the previous surface document: finish.skirting.walnut
+Redo exactly restores the configured surface document: finish.skirting.walnut
+Finance prices the actual surface measure: finish.skirting.walnut
+Serialized surface identity round-trips: finish.skirting.walnut
+Material and swatch are real and renderable: finish.skirting.ivory
+Canonical surface command executes: finish.skirting.ivory
+Surface change updates the canonical fingerprint: finish.skirting.ivory
+Undo exactly restores the previous surface document: finish.skirting.ivory
+Redo exactly restores the configured surface document: finish.skirting.ivory
+Finance prices the actual surface measure: finish.skirting.ivory
+Serialized surface identity round-trips: finish.skirting.ivory
+Material and swatch are real and renderable: finish.skirting.graphite
+Canonical surface command executes: finish.skirting.graphite
+Surface change updates the canonical fingerprint: finish.skirting.graphite
+Undo exactly restores the previous surface document: finish.skirting.graphite
+Redo exactly restores the configured surface document: finish.skirting.graphite
+Finance prices the actual surface measure: finish.skirting.graphite
+Serialized surface identity round-trips: finish.skirting.graphite
+Four real finishes for exterior
+Correct measured coverage minus union of openings: exterior
+Measurement is independent of boundary winding: exterior
+Valid finite visual mesh for exterior
+Material and swatch are real and renderable: finish.exterior.stone
+Canonical surface command executes: finish.exterior.stone
+Surface change updates the canonical fingerprint: finish.exterior.stone
+Undo exactly restores the previous surface document: finish.exterior.stone
+Redo exactly restores the configured surface document: finish.exterior.stone
+Finance prices the actual surface measure: finish.exterior.stone
+Serialized surface identity round-trips: finish.exterior.stone
+Material and swatch are real and renderable: finish.exterior.brick
+Canonical surface command executes: finish.exterior.brick
+Surface change updates the canonical fingerprint: finish.exterior.brick
+Undo exactly restores the previous surface document: finish.exterior.brick
+Redo exactly restores the configured surface document: finish.exterior.brick
+Finance prices the actual surface measure: finish.exterior.brick
+Serialized surface identity round-trips: finish.exterior.brick
+Material and swatch are real and renderable: finish.exterior.plaster
+Canonical surface command executes: finish.exterior.plaster
+Surface change updates the canonical fingerprint: finish.exterior.plaster
+Undo exactly restores the previous surface document: finish.exterior.plaster
+Redo exactly restores the configured surface document: finish.exterior.plaster
+Finance prices the actual surface measure: finish.exterior.plaster
+Serialized surface identity round-trips: finish.exterior.plaster
+Material and swatch are real and renderable: finish.exterior.slate
+Canonical surface command executes: finish.exterior.slate
+Surface change updates the canonical fingerprint: finish.exterior.slate
+Undo exactly restores the previous surface document: finish.exterior.slate
+Redo exactly restores the configured surface document: finish.exterior.slate
+Finance prices the actual surface measure: finish.exterior.slate
+Serialized surface identity round-trips: finish.exterior.slate
+Unknown published finish IDs are rejected before load
+Non-finite saved surface geometry is rejected
+Immutable premises use the same wall/opening geometry for appearance and cost
+Overlapping opening rectangles are subtracted as a union, not billed twice
+Room floor finishes override the premises base without coplanar flickering
+A nested room finish has deterministic priority over its containing room without coplanar flicker
+A candidate preview renders only its target while preserving its committed layering context
+CHECKS=168

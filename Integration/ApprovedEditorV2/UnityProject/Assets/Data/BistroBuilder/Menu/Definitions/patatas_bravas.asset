@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8985597454092394081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9295bc6fca0140039becbd7d9c4530f8, type: 3}
+  m_Name: Receta de Patatas bravas
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderRecipeDefinition
+  recipeId: recipe_patatas_bravas
+  dish: {fileID: 11400000}
+  yieldPortions: 1
+  wasteBasisPoints: 0
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: 762af75bf0c200248bd8848a134e7785, type: 2}
+    amount: 200
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: 73d56f638d84e2645826683b7b1a0fc7, type: 2}
+    amount: 3
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: 3dc74cfef22d0da44a2b64fd923bcd0f, type: 2}
+    amount: 2.5
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: e4640ddf43d6a1c46b91ed33d8735c48, type: 2}
+    amount: 12.5
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: b95de29709a682b4dbfeb884a6cf77ab, type: 2}
+    amount: 20
+    unit: 2
+  notes: "Patatas doradas con salsa brava de piment\xF3n dulce y picante hecha en
+    cocina."
+  sourceUrl: https://www.rtve.es/television/20240620/truco-para-hacer-buena-salsa-brava-lista-minutos/16155134.shtml
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af4b9d22e7c54d8674c13d02b2f31f0e, type: 3}
+  m_Name: patatas_bravas
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderDishDefinition
+  definitionVersion: 1
+  dishId: patatas_bravas
+  displayName: Patatas bravas
+  description: "Patatas doradas con salsa brava de piment\xF3n dulce y picante hecha
+    en cocina."
+  category: 0
+  categoryId: category_starter
+  additionalCategoryIds: []
+  course: 2
+  defaultAvailability: 6
+  allowedServiceModes: 3
+  requiredStation: 4
+  basePreparationSeconds: 420
+  complexity: 3
+  recipeId: recipe_patatas_bravas
+  basePriceCents: 700
+  shareable: 0
+  minimumConsumers: 1
+  maximumConsumers: 1

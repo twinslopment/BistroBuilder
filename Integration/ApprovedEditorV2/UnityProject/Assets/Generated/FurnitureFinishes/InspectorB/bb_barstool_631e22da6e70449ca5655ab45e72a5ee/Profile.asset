@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: Profile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: bb_barstool_631e22da6e70449ca5655ab45e72a5ee_inspector
+  displayName: Silver Ring Bar Stool
+  sourceAsset: {fileID: 4089732481634631586, guid: a96058bfd01b6194daf484e4fd98e162, type: 3}
+  defaultVariantId: original
+  zones:
+  - id: surface_0
+    displayName: Acabado general
+    family: 4
+    compatibleFamilies: 04000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Visual/SourceModel
+      materialIndex: 0
+    allowedFinishIds:
+    - bistro_stylized_metal_silver
+    - bb_barstool_631e22da6e70449ca5655ab45e72a5ee_surface_0_warm
+    - bb_barstool_631e22da6e70449ca5655ab45e72a5ee_surface_0_graphite
+    - bb_barstool_631e22da6e70449ca5655ab45e72a5ee_surface_0_olive
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: 240e907d6d0135e4097bc7d1127f1a61, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: efca9b81858f795448d406408f2503ba, type: 2}
+  - id: warm
+    displayName: "C\xE1lido"
+    thumbnail: {fileID: 2800000, guid: 277c7fbdc472a294aa0b18106044926d, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 030c019fcb939a84b962c17c2eb10b44, type: 2}
+  - id: graphite
+    displayName: Grafito
+    thumbnail: {fileID: 2800000, guid: 358ef4789fc94c640b477a9fc4b0d35c, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 04ba802238864454688d39f20fb56959, type: 2}
+  - id: olive
+    displayName: Oliva
+    thumbnail: {fileID: 2800000, guid: 3ca6b65d389309244b6d4f36a825a0d8, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 3c13184969568824f9bf9e64e89a118e, type: 2}
+  availableFinishes:
+  - {fileID: 11400000, guid: efca9b81858f795448d406408f2503ba, type: 2}
+  - {fileID: 11400000, guid: 030c019fcb939a84b962c17c2eb10b44, type: 2}
+  - {fileID: 11400000, guid: 04ba802238864454688d39f20fb56959, type: 2}
+  - {fileID: 11400000, guid: 3c13184969568824f9bf9e64e89a118e, type: 2}
+  photographyContext: Dining

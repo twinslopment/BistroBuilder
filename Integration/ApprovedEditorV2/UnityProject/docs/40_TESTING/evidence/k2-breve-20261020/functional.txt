@@ -1,0 +1,133 @@
+PASS
+CHECKS=131
+Canonical edit mode active
+Shared presentation shader and native selector initialized
+Clear visible plan area supports actual room and wall gestures
+Visible selector receives actual UI pointer: Effect_A
+Native pointer selects A · Trazo de luz
+Live A ghost follows wall drag
+Canonical construction commits immediately: A False
+Confirmed A animates only corresponding projection renderers
+Completed A restores authoritative renderers
+Draft animation adds no Finance transactions: A False
+Global undo after A False
+Undo removes the exact construction gesture: A False
+Live A ghost follows room drag
+Canonical construction commits immediately: A True
+Confirmed A animates only corresponding projection renderers
+Completed A restores authoritative renderers
+Draft animation adds no Finance transactions: A True
+Global undo after A True
+Undo removes the exact construction gesture: A True
+Demo completes and cleans up: A
+Demo A is presentation only
+Visible selector receives actual UI pointer: Effect_C
+Native pointer selects C · Ensamblaje flotante
+Live C ghost follows wall drag
+Canonical construction commits immediately: C False
+Confirmed C animates only corresponding projection renderers
+Completed C restores authoritative renderers
+Draft animation adds no Finance transactions: C False
+Global undo after C False
+Undo removes the exact construction gesture: C False
+Live C ghost follows room drag
+Canonical construction commits immediately: C True
+Confirmed C animates only corresponding projection renderers
+Global undo is accepted during an active floating assembly
+History interruption restores all hidden renderer states
+Global redo restores the interrupted room without replaying presentation
+Completed C restores authoritative renderers
+Draft animation adds no Finance transactions: C True
+Global undo after C True
+Undo removes the exact construction gesture: C True
+Demo completes and cleans up: C
+Demo C is presentation only
+Visible selector receives actual UI pointer: Effect_E
+Native pointer selects E · Pliegue arquitectónico
+Live E ghost follows wall drag
+Canonical construction commits immediately: E False
+Confirmed E animates only corresponding projection renderers
+Completed E restores authoritative renderers
+Draft animation adds no Finance transactions: E False
+Global undo after E False
+Undo removes the exact construction gesture: E False
+Live E ghost follows room drag
+Canonical construction commits immediately: E True
+Confirmed E animates only corresponding projection renderers
+Completed E restores authoritative renderers
+Draft animation adds no Finance transactions: E True
+Global undo after E True
+Undo removes the exact construction gesture: E True
+Demo completes and cleans up: E
+Demo E is presentation only
+Visible selector receives actual UI pointer: Effect_I
+Native pointer selects I · Estratos en ascenso
+Live I ghost follows wall drag
+Canonical construction commits immediately: I False
+Confirmed I animates only corresponding projection renderers
+Completed I restores authoritative renderers
+Draft animation adds no Finance transactions: I False
+Global undo after I False
+Undo removes the exact construction gesture: I False
+Live I ghost follows room drag
+Canonical construction commits immediately: I True
+Confirmed I animates only corresponding projection renderers
+Completed I restores authoritative renderers
+Draft animation adds no Finance transactions: I True
+Global undo after I True
+Undo removes the exact construction gesture: I True
+Demo completes and cleans up: I
+Demo I is presentation only
+Visible selector receives actual UI pointer: Effect_K
+Native pointer selects K · Encaje laminar
+Live K ghost follows wall drag
+Canonical construction commits immediately: K False
+Confirmed K animates only corresponding projection renderers
+Completed K restores authoritative renderers
+Draft animation adds no Finance transactions: K False
+Global undo after K False
+Undo removes the exact construction gesture: K False
+Live K ghost follows room drag
+Canonical construction commits immediately: K True
+Confirmed K animates only corresponding projection renderers
+K2 accepts the next live gesture while the committed room is still animating
+K2 pending next gesture cannot duplicate the committed room
+Cancelling the next gesture preserves the previously committed room
+Completed K restores authoritative renderers
+Draft animation adds no Finance transactions: K True
+Global undo after K True
+Undo removes the exact construction gesture: K True
+Demo completes and cleans up: K
+Demo K is presentation only
+Visible selector receives actual UI pointer: Effect_T
+Native pointer selects T · Molde evanescente
+Live T ghost follows wall drag
+Canonical construction commits immediately: T False
+Confirmed T animates only corresponding projection renderers
+Completed T restores authoritative renderers
+Draft animation adds no Finance transactions: T False
+Global undo after T False
+Undo removes the exact construction gesture: T False
+Live T ghost follows room drag
+Canonical construction commits immediately: T True
+Confirmed T animates only corresponding projection renderers
+Completed T restores authoritative renderers
+Draft animation adds no Finance transactions: T True
+Global undo after T True
+Undo removes the exact construction gesture: T True
+Demo completes and cleans up: T
+Demo T is presentation only
+A live construction gesture exists before cancellation
+Cancelling a live effect leaves no geometry or visuals
+Style switch cleans up an active demo
+Surface mode removes the construction selector and active presentation
+Visible selector receives actual UI pointer: EffectsEnabled
+Native disable switch is functional
+Visible selector receives actual UI pointer: EffectsEnabled
+Disabling presenter restores renderers and clears pooled visuals
+Presentation does not add primitive colliders
+Visible selector receives actual UI pointer: SlowPlayback
+K2 actual UI slow control scales the short visual duration only
+Visible selector receives actual UI pointer: SlowPlayback
+K2 actual UI restores normal speed
+No runtime Errors, Exceptions or Asserts

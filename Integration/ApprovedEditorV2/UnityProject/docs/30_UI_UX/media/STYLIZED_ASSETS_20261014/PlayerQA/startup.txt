@@ -1,0 +1,8 @@
+REAL UNITY PLAYER
+GPU=Intel(R) Iris(R) Xe Graphics
+ReviewStartup_Fullscreen|VisibleInspectors=1
+ReviewStartup_Fullscreen|Resolution=1920x1080|Results=4|Columns=4|Pool=28
+ReviewStartup_Fullscreen|CapturePixels=1920x1080|Supersize=1
+StartupFullScreen=FullScreenWindow
+StartupTool=select
+CAPTURE_COMPLETE

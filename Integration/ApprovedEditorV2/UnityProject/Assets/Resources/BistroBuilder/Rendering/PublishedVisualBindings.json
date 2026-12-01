@@ -1,0 +1,378 @@
+{
+  "entries": [
+    {
+      "itemId": "bb_barcounter_a790cc592bd44915a934db197178564d",
+      "resource": "BistroBuilder/Rendering/Meshes/9a744633154fa064dbd61449103e0866_1050908021570271116",
+      "sourceGuid": "9a744633154fa064dbd61449103e0866",
+      "sourceFileId": "1050908021570271116",
+      "modelPosition": {
+        "x": -0.00030750036,
+        "y": 0.26921088,
+        "z": 0.00046491623
+      },
+      "modelRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "modelScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "itemId": "bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e",
+      "resource": "BistroBuilder/Rendering/Meshes/f797820655966004bb45272974bb5d82_-208029814298811928",
+      "sourceGuid": "f797820655966004bb45272974bb5d82",
+      "sourceFileId": "-208029814298811928",
+      "modelPosition": {
+        "x": -0.0004326403,
+        "y": 0.9530991,
+        "z": -3.3468008e-05
+      },
+      "modelRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "modelScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "itemId": "bb_barstool_631e22da6e70449ca5655ab45e72a5ee",
+      "resource": "BistroBuilder/Rendering/Meshes/88e1e4dc0cf3c09449909ad03f7d22e1_1050908021570271116",
+      "sourceGuid": "88e1e4dc0cf3c09449909ad03f7d22e1",
+      "sourceFileId": "1050908021570271116",
+      "modelPosition": {
+        "x": -0.00047326088,
+        "y": 0.9517175,
+        "z": 0.0001630187
+      },
+      "modelRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "modelScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "itemId": "bb_barstool_bab4d97bded34d2f9e716a4cee34f24b",
+      "resource": "BistroBuilder/Rendering/Meshes/9fc62e3337eaa0e41a923316e3b43dae_1050908021570271116",
+      "sourceGuid": "9fc62e3337eaa0e41a923316e3b43dae",
+      "sourceFileId": "1050908021570271116",
+      "modelPosition": {
+        "x": -0.00041413307,
+        "y": 0.95243293,
+        "z": 0.00041002035
+      },
+      "modelRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "modelScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "itemId": "bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4",
+      "resource": "BistroBuilder/Rendering/Meshes/6c2dfda639fb83f45bde29b275cc5791_-208029814298811928",
+      "sourceGuid": "6c2dfda639fb83f45bde29b275cc5791",
+      "sourceFileId": "-208029814298811928",
+      "modelPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "modelRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "modelScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "itemId": "bb_chair_658f416fd62b42909fccec951f0d9dfa",
+      "resource": "BistroBuilder/Rendering/Meshes/7d117b6b89aa4d64bb48ebab3b02461c_-208029814298811928",
+      "sourceGuid": "7d117b6b89aa4d64bb48ebab3b02461c",
+      "sourceFileId": "-208029814298811928",
+      "modelPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "modelRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "modelScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "itemId": "bb_chair_beddc1e77da84ec69e941731af8bb7a4",
+      "resource": "BistroBuilder/Rendering/Meshes/f4363c67566c82145a35887a94bd0bc1_-208029814298811928",
+      "sourceGuid": "f4363c67566c82145a35887a94bd0bc1",
+      "sourceFileId": "-208029814298811928",
+      "modelPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "modelRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "modelScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "itemId": "bb_chair_e6bcf31ac7a446f185751377a3b7ea9d",
+      "resource": "BistroBuilder/Rendering/Meshes/0770afe658264de4bbbcbd645271ebde_-208029814298811928",
+      "sourceGuid": "0770afe658264de4bbbcbd645271ebde",
+      "sourceFileId": "-208029814298811928",
+      "modelPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "modelRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "modelScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "itemId": "bb_decoration_a449367f6d1541bab6e59493c357d586",
+      "resource": "BistroBuilder/Rendering/Meshes/9944bdc7220bf6f41970cd29b2e3618a_gltf0",
+      "sourceGuid": "9944bdc7220bf6f41970cd29b2e3618a",
+      "sourceFileId": "gltf0",
+      "modelPosition": {
+        "x": -0.0005669892,
+        "y": 0.952441,
+        "z": 0.00043449923
+      },
+      "modelRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "modelScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "itemId": "bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab",
+      "resource": "BistroBuilder/Rendering/Meshes/c23f359df40da574b8703c5a9bb489d6_-208029814298811928",
+      "sourceGuid": "c23f359df40da574b8703c5a9bb489d6",
+      "sourceFileId": "-208029814298811928",
+      "modelPosition": {
+        "x": -0.0009786487,
+        "y": 0.95072544,
+        "z": 0.0009583086
+      },
+      "modelRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "modelScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "itemId": "bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db",
+      "resource": "BistroBuilder/Rendering/Meshes/9150b642b50c5cd4d9d4cab1d99e6341_1050908021570271116",
+      "sourceGuid": "9150b642b50c5cd4d9d4cab1d99e6341",
+      "sourceFileId": "1050908021570271116",
+      "modelPosition": {
+        "x": 0.016294003,
+        "y": 0.952921,
+        "z": 0.0016269982
+      },
+      "modelRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "modelScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "itemId": "bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7",
+      "resource": "BistroBuilder/Rendering/Meshes/60f0fd54a98357d44a8b569e64f7ef6f_1050908021570271116",
+      "sourceGuid": "60f0fd54a98357d44a8b569e64f7ef6f",
+      "sourceFileId": "1050908021570271116",
+      "modelPosition": {
+        "x": -0.00046002865,
+        "y": 0.25160515,
+        "z": 0.0004874766
+      },
+      "modelRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "modelScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "itemId": "bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9",
+      "resource": "BistroBuilder/Rendering/Meshes/ce6cd26cf6a1b334eacfd2b7571fc9c6_1050908021570271116",
+      "sourceGuid": "ce6cd26cf6a1b334eacfd2b7571fc9c6",
+      "sourceFileId": "1050908021570271116",
+      "modelPosition": {
+        "x": 0.016294003,
+        "y": 0.952921,
+        "z": 0.0016269982
+      },
+      "modelRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "modelScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "itemId": "bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad",
+      "resource": "BistroBuilder/Rendering/Meshes/b90a5bf125048ff4d8d7eadbe4a1569c_-208029814298811928",
+      "sourceGuid": "b90a5bf125048ff4d8d7eadbe4a1569c",
+      "sourceFileId": "-208029814298811928",
+      "modelPosition": {
+        "x": -0.0010357499,
+        "y": 0.95065475,
+        "z": 0.0009249151
+      },
+      "modelRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "modelScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "itemId": "bb_table_0c5c5d0e53554e3582f99ad3dde5a18a",
+      "resource": "BistroBuilder/Rendering/Meshes/19b1580d49c5e8f48984cb83c7f4ebe7_-208029814298811928",
+      "sourceGuid": "19b1580d49c5e8f48984cb83c7f4ebe7",
+      "sourceFileId": "-208029814298811928",
+      "modelPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "modelRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "modelScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "itemId": "bb_table_40b9adf572e4445b8d85ade6c8cbbd84",
+      "resource": "BistroBuilder/Rendering/Meshes/1bfcd5b547120784b9a75e022a432b9d_-208029814298811928",
+      "sourceGuid": "1bfcd5b547120784b9a75e022a432b9d",
+      "sourceFileId": "-208029814298811928",
+      "modelPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "modelRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "modelScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "itemId": "bb_table_b90c47bde3e949918ec76a13dc17c61c",
+      "resource": "BistroBuilder/Rendering/Meshes/7d3bdf7fb9844114cbb6f1fa89380ee1_-208029814298811928",
+      "sourceGuid": "7d3bdf7fb9844114cbb6f1fa89380ee1",
+      "sourceFileId": "-208029814298811928",
+      "modelPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "modelRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "modelScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  ]
+}

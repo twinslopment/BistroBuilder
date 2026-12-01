@@ -1,0 +1,52 @@
+# Bistro Builder — servicio, clientes, comandas, cocina y sala
+
+## Clientes y mesas
+El servicio debe mantener grupos/clientes, seating, consumo individual y compartido, cuenta y limpieza. La ficha contextual del cliente/mesa expone información básica y acciones operativas como `Disculpa`, `Explicar demora` o `Agilizar cuenta` cuando proceda.
+
+Las condiciones de aparición, estados semánticos de espera y contrato de UI de estas acciones se centralizan en `docs/30_UI_UX/CONTEXTUAL_ACTION_CATALOG.md`. Los tiempos no se hardcodean en Presentation ni se duplican por acción. Mesa/Cliente reutiliza los contadores canónicos existentes para `WaitingForWaiter`, `WaitingForFood` y `WaitingForBill`. `TakeOrder` usa un perfil configurable; `FoodDelivery` deriva sus umbrales del tiempo esperado real de la comanda, calculado a partir de los tiempos de preparación efectivos de la carta de la partida y con fallback al catálogo canónico; `BillDelivery` conserva su perfil configurable. `Explicar demora` se habilita desde Demora y `Disculpa` desde Incidencia/Crítico o por fallos explícitos recuperables; ninguna de las dos acelera físicamente la tarea. `Agilizar cuenta` sigue siendo exclusiva de la cuenta y eleva únicamente la tarea real `DeliverBill` a través de `WaiterTaskCoordinator`. Recuperaciones, incidencias y priorización sobreviven a Save/Load sin crear autoridades paralelas.
+
+## Comandas
+La comanda canónica soporta líneas, consumidores múltiples y pases. En compartidos, una línea puede permanecer `Served` hasta que todos los consumidores hayan reclamado/consumido; los pases se liberan según política. La autoridad de estados de línea no pertenece a Kitchen ni a UI.
+
+Paella valenciana, arroz negro, arroz del senyoret y fideuá requieren que al menos dos clientes de la misma mesa elijan el mismo plato. Cada preparación cubre de dos a seis personas. Si lo eligen más de seis y hay existencias, la comanda reparte las raciones entre varias preparaciones equilibradas (siete dan cuatro y tres). Quien quede sin un grupo válido elige otro plato disponible. La carta muestra el rango y el precio por persona. Se conserva la receta de un comensal y la comanda multiplica el precio y la reserva de ingredientes por las raciones de cada preparación. El arroz con leche se pide por raciones individuales. Solo se activa esta regla en fichas de platos configurados para compartir.
+
+La primera tanda del 25/11 llevó el catálogo canónico a 25 platos. Incorporó pan con tomate, tortilla de patatas, flan, merluza al horno, croquetas de bacalao, calamares a la romana, pollo al ajillo y sepia a la plancha. Mercado Central y Hostelería Express añadieron calamar, perejil y vino blanco para cocinar.
+
+La segunda tanda lleva el catálogo a 33 fichas con boquerones en vinagre, queso manchego, albóndigas en salsa, merluza a la marinera, croquetas de merluza, secreto a la plancha, natillas y champiñones al ajillo. Los platos conservan la fotografía, el precio y la receta para un comensal del Catálogo Maestro. La selección aprovecha merluza, patata, leche, huevo, perejil y vino ya disponibles. Los platos recorren su estación de preparación y el emplatado. En las partidas existentes se añaden a la carta desde Platos. Los ingredientes nuevos se compran antes de ofrecer los platos que los necesitan.
+
+La publicación completa reúne las 52 fichas del Catálogo Maestro y cinco referencias propias del juego. Añade 24 platos y actualiza en su sitio aceitunas aliñadas, fabada asturiana y tarta de queso. Las tres conservan su identificador de plato y receta. La tarta conserva su ruta de pastelería y emplatado para que un servicio guardado pueda retomarla en la misma estación. Las cartas existentes conservan su selección y sus precios guardados. Las nuevas fichas están disponibles en Carta → Platos con el restaurante cerrado.
+
+## Cocina
+Estados operativos visibles: **Fluida / Cargada / Saturada / Bloqueada**. Acciones de gestión aprobadas: **Reducir entrada**, **Pausar nuevas comandas** por plato y **Priorizar comanda** con máximo 3 prioridades simultáneas.
+
+El puesto de emplatado tiene tres plazas simultáneas. Cada preparación, incluidas las compartidas, ocupa una plaza y libera la anterior al avanzar de estación. Cocina comprueba las plazas físicas libres y sus permisos de uso. Si todas están ocupadas, el siguiente plato espera en cola. La partida guarda la plaza real de las preparaciones activas.
+
+## Camareros
+Gestión por zonas: comedor interior, terraza, barra y apoyo. Asignación automática considera cercanía, carga y prioridad; jefe de sala opcional. No existen descansos manuales como minijuego. Personal laboral y agentes runtime siguen siendo dominios separados.
+
+### Rangos de mesas (D-049)
+Modelo **rango + ayudantes**. Concreta D-007 sin sustituirla.
+
+- **Rango:** cada camarero titular tiene un conjunto fijo de mesas dentro de su zona principal. Un rango nunca mezcla zonas (interior, terraza, barra). Por defecto se reparte automáticamente por zona; el jugador puede redibujar los rangos en planificación/Modo Edición.
+- **Capacidad:** se mide en comensales, no en mesas, y depende del nivel del camarero. Valores iniciales, configurables por datos (D-001): principiante 16, veterano 24. Referencia real: 4–6 mesas en servicio normal.
+- **Tareas del titular (relación con el cliente):** recibir la mesa, tomar nota, cuenta y cobro. Las hace siempre el titular del rango y nunca salen de su zona principal.
+- **Tareas de apoyo:** llevar platos desde el pase, retirar y limpiar. Las hace cualquier camarero libre, con preferencia por el titular y después por la misma zona.
+- **Cruce de zona:** solo para apoyo y solo si el camarero tiene esa zona como secundaria (`BistroBuilderAdvancedWaiterProfile.secondaryZoneIds`), está libre y la zona destino va saturada. El recorrido extra es un coste real de tiempo.
+- **Saturación de rango:** una mesa nueva se asigna al rango con hueco de la misma zona; el jefe de sala (opcional) o la asignación automática hace el reparto. La política de asignación de mesa decide; BBSIS/Navigation resuelven viabilidad y desplazamiento.
+- **Zona sin titular:** sus mesas se cierran; la asignación de mesa no las ofrece. Avisos obligatorios:
+  1. *Planificación:* cada zona muestra camareros y comensales cubiertos ("Terraza: 0 camareros · 24 comensales"); la zona sin titular sale en rojo con "se cerrará al abrir el servicio" y acceso directo a asignar.
+  2. *Servicio:* mesas visiblemente cerradas en el mundo (sillas recogidas o cartel) e indicador discreto en HUD ("Terraza cerrada · sin camarero"); si el titular se va a mitad de servicio, notificación no modal con acceso a asignar.
+  3. *Cierre del día:* línea de consecuencia ("Terraza cerrada 3 h: 14 clientes no pudieron sentarse, ≈ 420 € estimados").
+- **Clima:** si la terraza se cierra por clima, sus camareros pasan automáticamente a apoyo interior y vuelven al reabrirse.
+
+## Entrada, sala y barra
+La espera general se representa mediante lista virtual, evitando masas físicas innecesarias. Solo la barra mantiene espera física cuando corresponde. El HUD puede mostrar `Espera: X clientes`.
+
+## Asignación de mesa
+Algoritmos de política previstos/aprobados: **Equilibrado**, **Priorizar satisfacción**, **Rotación**, **Proteger reservas** y **Equilibrar zonas**. La política selecciona; BBSIS/Navigation resuelven viabilidad y desplazamiento.
+
+## Fin de servicio/día
+El cierre debe agotar o resolver trabajo operativo, consolidar resultados económicos/experiencia y dejar un estado persistible coherente para el siguiente ciclo. El Bloque 15 V1 está cerrado; extensiones deben integrarse sin crear un segundo cierre de día.
+
+## Regla de experiencia
+`Caja` y `Satisfacción` en HUD se refieren al servicio actual. Las métricas históricas pertenecen a sus sistemas de gestión/reputación correspondientes.

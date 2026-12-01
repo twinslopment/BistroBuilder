@@ -1,0 +1,632 @@
+PASS
+Edit mode is entered through its canonical service
+Furniture selection tool is active through the coordinator
+One native resize service and a bound Finance authority exist
+Bootstrap is idempotent; no duplicate control layers
+Expansion price derives from published price and added relative volume
+Shrinking never creates a refund
+Authored zero tariff is supported
+NaN and overflowing quotes are rejected
+A real published table is created provisionally through the existing lifecycle
+Table is committed in a BBSIS-validated empty area with room to expand
+The actual world table is singly selected
+Camera framing uses the existing inspection authority
+Graphite/gold controls appear on the configurable selected asset
+Begin dimension axis 0
+Live preview follows axis 0 sample 0
+Live preview follows axis 0 sample 1
+Live preview follows axis 0 sample 2
+Live preview follows axis 0 sample 3
+Live preview follows axis 0 sample 4
+Live preview follows axis 0 sample 5
+Live preview follows axis 0 sample 6
+Live preview follows axis 0 sample 7
+Live preview follows axis 0 sample 8
+Live preview follows axis 0 sample 9
+Live preview follows axis 0 sample 10
+Live preview follows axis 0 sample 11
+Opposite face/floor remains anchored for axis 0
+Continuous previews create no history and charge no money for axis 0
+Preview survives frames: message=Suelta para aplicar · Esc cancela selections=1 primary=dac15d6f80d14f8884db62ce6cb18a98 target=dac15d6f80d14f8884db62ce6cb18a98 transaction=True
+Right inspector follows the real live geometry for axis 0 field=202,1 real=202,1015
+Cancel restores exact scale and position for axis 0
+Begin dimension axis 2
+Live preview follows axis 2 sample 0
+Live preview follows axis 2 sample 1
+Live preview follows axis 2 sample 2
+Live preview follows axis 2 sample 3
+Live preview follows axis 2 sample 4
+Live preview follows axis 2 sample 5
+Live preview follows axis 2 sample 6
+Live preview follows axis 2 sample 7
+Live preview follows axis 2 sample 8
+Live preview follows axis 2 sample 9
+Live preview follows axis 2 sample 10
+Live preview follows axis 2 sample 11
+Opposite face/floor remains anchored for axis 2
+Continuous previews create no history and charge no money for axis 2
+Preview survives frames: message=Suelta para aplicar · Esc cancela selections=1 primary=dac15d6f80d14f8884db62ce6cb18a98 target=dac15d6f80d14f8884db62ce6cb18a98 transaction=True
+Right inspector follows the real live geometry for axis 2 field=125,6 real=125,644
+Cancel restores exact scale and position for axis 2
+Invalid dimensions cannot enter the transform
+Finance refuses an unaffordable expansion
+Spatial rejection gesture starts
+Invalid spatial commit rolls back without charge or history
+GPU capture contains visible rendered content: 01_seleccion
+Native GPU capture 01_seleccion at 1920×1080
+Native mouse press hit-tests and captures the visible width ring: screen=1920x1080 safe=(x:-938.00, y:-435.00, width:1507.55, height:875.00) width=(1403.56, 728.07)/True depth=(1122.59, 628.79)/True hover=0 target=dac15d6f80d14f8884db62ce6cb18a98 currentMouse=True held=True service=Suelta para aplicar · Esc cancela
+Resizing captures camera navigation without moving the camera directly
+GPU capture contains visible rendered content: 02_arrastre_diagnostico
+Native GPU capture 02_arrastre_diagnostico at 1920×1080
+Mouse drag grows the real asset and updates a positive authoritative quote: before=(189.95, 81.11, 118.09) now=(201.00, 81.11, 118.09) cost=1048 active=True mouse=(1402.73, 704.13) current=True service=Suelta para aplicar · Esc cancela screen=1920x1080 safe=(x:-938.00, y:-435.00, width:1507.55, height:875.00) width=(1438.46, 728.07)/True depth=(1142.32, 628.79)/True hover=0 target=dac15d6f80d14f8884db62ce6cb18a98
+Dragged enlarged table remains valid through BBSIS
+Graphite price label preserves a clear clickable ring beside the inspector
+Vector controls remain within a bounded UGUI geometry budget
+Mouse hold remains an uncharged preview
+GPU capture contains visible rendered content: 02_arrastre_ancho
+Native GPU capture 02_arrastre_ancho at 1920×1080
+Mouse release commits exactly ONE global history entry
+Mouse release charges precisely the displayed expansion cost
+GPU capture contains visible rendered content: 03_aplicado
+Native GPU capture 03_aplicado at 1920×1080
+Global Undo restores exact geometry and exact paid cents 0
+Global Redo reapplies exact geometry and exact cost 0
+Global Undo restores exact geometry and exact paid cents 1
+Global Redo reapplies exact geometry and exact cost 1
+Depth ring receives real pointer input
+Escape cancels the live gesture without exiting edit mode, history or charge
+Height axis has no ring and cannot start a transaction
+The right inspector contains no editable height field
+World API rejects a height change before starting placement
+Width control begins for focus cancellation
+Width preview updates geometry before focus cancellation
+GPU capture contains visible rendered content: 04_altura_bloqueada
+Native GPU capture 04_altura_bloqueada at 1920×1080
+Losing application focus restores the original gesture snapshot
+Canonical persistence captures the resized world
+Actual JSON file validates through the canonical structure provider
+Canonical reload restores exact resized scale, anchor position and identity
+Reload creates no extra resize charges or duplicated finance entries
+Reload duplicates no asset identities
+All three published tables have authored construction profiles
+Non-table resize is blocked in content, inspector and API: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad
+Non-table resize is blocked in content, inspector and API: bb_barstool_bab4d97bded34d2f9e716a4cee34f24b
+Non-table resize is blocked in content, inspector and API: bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e
+Non-table resize is blocked in content, inspector and API: bb_chair_beddc1e77da84ec69e941731af8bb7a4
+Non-table resize is blocked in content, inspector and API: bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4
+Non-table resize is blocked in content, inspector and API: bb_chair_658f416fd62b42909fccec951f0d9dfa
+Non-table resize is blocked in content, inspector and API: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d
+Non-table resize is blocked in content, inspector and API: chair_bistro_01_painted_white
+Non-table resize is blocked in content, inspector and API: chair_bistro_01_painted_black
+Non-table resize is blocked in content, inspector and API: chair_bistro_01_walnut_dark
+Non-table resize is blocked in content, inspector and API: chair_bistro_01_oak_warm
+Non-table resize is blocked in content, inspector and API: chair_bistro_01_sage_green
+Non-table resize is blocked in content, inspector and API: chair_bistro_01
+Non-table resize is blocked in content, inspector and API: pf_bb_chair_master_001_yellow
+Non-table resize is blocked in content, inspector and API: pf_bb_chair_master_001_white
+Non-table resize is blocked in content, inspector and API: pf_bb_chair_master_001_olive
+Non-table resize is blocked in content, inspector and API: pf_bb_chair_master_001_red
+Non-table resize is blocked in content, inspector and API: bb_chair_master_002
+Non-table resize is blocked in content, inspector and API: bb_barstool_631e22da6e70449ca5655ab45e72a5ee
+Non-table resize is blocked in content, inspector and API: bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab
+Non-table resize is blocked in content, inspector and API: bb_decoration_a449367f6d1541bab6e59493c357d586
+Non-table resize is blocked in content, inspector and API: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7
+Non-table resize is blocked in content, inspector and API: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9
+Non-table resize is blocked in content, inspector and API: bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db
+Non-table resize is blocked in content, inspector and API: bb_barcounter_a790cc592bd44915a934db197178564d
+Select an actual chair to test the disabled controls
+A selected chair shows read-only dimensions and no resize rings
+The world resize command also rejects a real chair without changing its geometry
+The full-capacity fixtures use the actual dining area after canonical test-world cleanup
+Original dimensions are legal: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+Construction rejects excessive dimensions: bb_table_40b9adf572e4445b8d85ade6c8cbbd84
+Legal deformation cannot fold or invert its mesh 0:-10-1
+Legal deformation cannot fold or invert its mesh 0:-100
+Legal deformation cannot fold or invert its mesh 0:-101
+Legal deformation cannot fold or invert its mesh 0:-11-1
+Legal deformation cannot fold or invert its mesh 0:-110
+Legal deformation cannot fold or invert its mesh 0:-111
+Legal deformation cannot fold or invert its mesh 0:-12-1
+Legal deformation cannot fold or invert its mesh 0:-120
+Legal deformation cannot fold or invert its mesh 0:-121
+Legal deformation cannot fold or invert its mesh 0:-13-1
+Legal deformation cannot fold or invert its mesh 0:-130
+Legal deformation cannot fold or invert its mesh 0:-131
+Legal deformation cannot fold or invert its mesh 0:-14-1
+Legal deformation cannot fold or invert its mesh 0:-140
+Legal deformation cannot fold or invert its mesh 0:-141
+Legal deformation cannot fold or invert its mesh 0:00-1
+Legal deformation cannot fold or invert its mesh 0:000
+Legal deformation cannot fold or invert its mesh 0:001
+Legal deformation cannot fold or invert its mesh 0:01-1
+Legal deformation cannot fold or invert its mesh 0:010
+Legal deformation cannot fold or invert its mesh 0:011
+Legal deformation cannot fold or invert its mesh 0:02-1
+Legal deformation cannot fold or invert its mesh 0:020
+Legal deformation cannot fold or invert its mesh 0:021
+Legal deformation cannot fold or invert its mesh 0:03-1
+Legal deformation cannot fold or invert its mesh 0:030
+Legal deformation cannot fold or invert its mesh 0:031
+Legal deformation cannot fold or invert its mesh 0:04-1
+Legal deformation cannot fold or invert its mesh 0:040
+Legal deformation cannot fold or invert its mesh 0:041
+Legal deformation cannot fold or invert its mesh 0:10-1
+Legal deformation cannot fold or invert its mesh 0:100
+Legal deformation cannot fold or invert its mesh 0:101
+Legal deformation cannot fold or invert its mesh 0:11-1
+Legal deformation cannot fold or invert its mesh 0:110
+Legal deformation cannot fold or invert its mesh 0:111
+Legal deformation cannot fold or invert its mesh 0:12-1
+Legal deformation cannot fold or invert its mesh 0:120
+Legal deformation cannot fold or invert its mesh 0:121
+Legal deformation cannot fold or invert its mesh 0:13-1
+Legal deformation cannot fold or invert its mesh 0:130
+Legal deformation cannot fold or invert its mesh 0:131
+Legal deformation cannot fold or invert its mesh 0:14-1
+Legal deformation cannot fold or invert its mesh 0:140
+Legal deformation cannot fold or invert its mesh 0:141
+Actual mesh dimensions agree with displayed legal dimensions within 3 mm: 0 requested=(59.18, 68.00, 59.18) actual=(59.18, 68.00, 59.18)
+Legal deformation cannot fold or invert its mesh 0:-10-1
+Legal deformation cannot fold or invert its mesh 0:-100
+Legal deformation cannot fold or invert its mesh 0:-101
+Legal deformation cannot fold or invert its mesh 0:-11-1
+Legal deformation cannot fold or invert its mesh 0:-110
+Legal deformation cannot fold or invert its mesh 0:-111
+Legal deformation cannot fold or invert its mesh 0:-12-1
+Legal deformation cannot fold or invert its mesh 0:-120
+Legal deformation cannot fold or invert its mesh 0:-121
+Legal deformation cannot fold or invert its mesh 0:-13-1
+Legal deformation cannot fold or invert its mesh 0:-130
+Legal deformation cannot fold or invert its mesh 0:-131
+Legal deformation cannot fold or invert its mesh 0:-14-1
+Legal deformation cannot fold or invert its mesh 0:-140
+Legal deformation cannot fold or invert its mesh 0:-141
+Legal deformation cannot fold or invert its mesh 0:00-1
+Legal deformation cannot fold or invert its mesh 0:000
+Legal deformation cannot fold or invert its mesh 0:001
+Legal deformation cannot fold or invert its mesh 0:01-1
+Legal deformation cannot fold or invert its mesh 0:010
+Legal deformation cannot fold or invert its mesh 0:011
+Legal deformation cannot fold or invert its mesh 0:02-1
+Legal deformation cannot fold or invert its mesh 0:020
+Legal deformation cannot fold or invert its mesh 0:021
+Legal deformation cannot fold or invert its mesh 0:03-1
+Legal deformation cannot fold or invert its mesh 0:030
+Legal deformation cannot fold or invert its mesh 0:031
+Legal deformation cannot fold or invert its mesh 0:04-1
+Legal deformation cannot fold or invert its mesh 0:040
+Legal deformation cannot fold or invert its mesh 0:041
+Legal deformation cannot fold or invert its mesh 0:10-1
+Legal deformation cannot fold or invert its mesh 0:100
+Legal deformation cannot fold or invert its mesh 0:101
+Legal deformation cannot fold or invert its mesh 0:11-1
+Legal deformation cannot fold or invert its mesh 0:110
+Legal deformation cannot fold or invert its mesh 0:111
+Legal deformation cannot fold or invert its mesh 0:12-1
+Legal deformation cannot fold or invert its mesh 0:120
+Legal deformation cannot fold or invert its mesh 0:121
+Legal deformation cannot fold or invert its mesh 0:13-1
+Legal deformation cannot fold or invert its mesh 0:130
+Legal deformation cannot fold or invert its mesh 0:131
+Legal deformation cannot fold or invert its mesh 0:14-1
+Legal deformation cannot fold or invert its mesh 0:140
+Legal deformation cannot fold or invert its mesh 0:141
+Actual mesh dimensions agree with displayed legal dimensions within 3 mm: 0 requested=(120.00, 85.00, 120.00) actual=(120.00, 85.00, 120.00)
+Canonical table fixture starts: 0
+Real table fixture has BBSIS room for enlargement and chairs: 0
+Chair uses canonical creation: 0:0
+Chair is spatially valid at its real table slot: 0:0
+Chair uses canonical creation: 0:1
+Chair is spatially valid at its real table slot: 0:1
+Real chairs enable the original capacity: 0
+Select real table fixture: 0
+GPU capture contains visible rendered content: table_0_original
+Native GPU capture table_0_original at 1920×1080
+Height gesture is blocked before a transaction: 0
+World APIs preserve height, geometry and real chairs: 0
+An active width transaction cannot smuggle in a height change: 0
+Table width gesture begins: 0
+Enlargement including linked chairs passes BBSIS: 0 Suelta para aplicar · Esc cancela
+Wider tabletop updates the operative diner capacity: 0
+Empty new slots cannot seat imaginary diners: 0
+Slot geometry and capacity share one authority: 0
+Existing chairs follow the table and remain associated: 0
+Chairs retain their original proportions: 0
+Measured base/foot shape remains rigid rather than stretched: 0 points=92503 maxError=5,37269E-08
+Real tabletop retains its thickness: 0
+Only the per-instance visual mesh changes; source mesh is intact: 0
+Idle selected table performs no mesh rebuilds: 0
+Right inspector reports the live diner capacity: 0
+GPU capture contains visible rendered content: table_0_enlarging
+Native GPU capture table_0_enlarging at 1920×1080
+Atomic resize commits table and chairs: 0
+One gesture, one history entry and one exact charge: 0
+Undo restores table dimensions, capacity and exact money: 0:0
+Undo restores every linked chair pose: 0:0
+Redo restores parametric dimensions and exact charge: 0:0
+Redo restores every linked chair pose: 0:0
+Undo restores table dimensions, capacity and exact money: 0:1
+Undo restores every linked chair pose: 0:1
+Redo restores parametric dimensions and exact charge: 0:1
+Redo restores every linked chair pose: 0:1
+GPU capture contains visible rendered content: table_0_compensated
+Native GPU capture table_0_compensated at 1920×1080
+Return to baseline before depth acceptance: 0
+Depth changes the true diner capacity too: 0 Suelta para aplicar · Esc cancela status=Valid reason= conflict= capacity=4 original=2
+Cancel restores dimensions, capacity and associated chairs: 0
+Numeric input cannot bypass realistic construction limits: 0
+Leave a genuinely resized table for file round-trip: 0
+A new real chair is created for the enlarged table: 0:0
+The added chair passes real seating and access validation: 0:0 
+A new real chair is created for the enlarged table: 0:3
+The added chair passes real seating and access validation: 0:3 
+Newly furnished places really support a larger customer group: 0
+GPU capture contains visible rendered content: table_0_full_capacity
+Native GPU capture table_0_full_capacity at 1920×1080
+Occupied reduction remains previewable but cannot commit: 0
+All surplus chairs are identified exactly once across every affected side: 0
+GPU capture contains visible rendered content: table_0_shrink_preview
+Native GPU capture table_0_shrink_preview at 1920×1080
+Release restores the table and opens the actionable reduction notice: 0
+Native guidance visibly outlines the exact surplus chairs: 0
+Surplus highlights persist after the original capacity is restored: 0
+Blocked release moves or sells no chair, charges nothing and creates no history: 0
+GPU capture contains visible rendered content: table_0_shrink_notice
+Native GPU capture table_0_shrink_notice at 1920×1080
+The player can select a highlighted chair for ordinary relocation: 0
+Chair selection preserves guidance without displaying table resize controls: 0
+Acknowledging the notice keeps the affected chairs outlined: 0
+A highlighted chair still uses ordinary Placement: 0
+A reversible chair movement preview keeps the highlight: 0
+Canceling relocation keeps the unresolved chair marked at its original position: 0
+Original dimensions are legal: bb_table_b90c47bde3e949918ec76a13dc17c61c
+Construction rejects excessive dimensions: bb_table_b90c47bde3e949918ec76a13dc17c61c
+Legal deformation cannot fold or invert its mesh 1:-10-1
+Legal deformation cannot fold or invert its mesh 1:-100
+Legal deformation cannot fold or invert its mesh 1:-101
+Legal deformation cannot fold or invert its mesh 1:-11-1
+Legal deformation cannot fold or invert its mesh 1:-110
+Legal deformation cannot fold or invert its mesh 1:-111
+Legal deformation cannot fold or invert its mesh 1:-12-1
+Legal deformation cannot fold or invert its mesh 1:-120
+Legal deformation cannot fold or invert its mesh 1:-121
+Legal deformation cannot fold or invert its mesh 1:-13-1
+Legal deformation cannot fold or invert its mesh 1:-130
+Legal deformation cannot fold or invert its mesh 1:-131
+Legal deformation cannot fold or invert its mesh 1:-14-1
+Legal deformation cannot fold or invert its mesh 1:-140
+Legal deformation cannot fold or invert its mesh 1:-141
+Legal deformation cannot fold or invert its mesh 1:00-1
+Legal deformation cannot fold or invert its mesh 1:000
+Legal deformation cannot fold or invert its mesh 1:001
+Legal deformation cannot fold or invert its mesh 1:01-1
+Legal deformation cannot fold or invert its mesh 1:010
+Legal deformation cannot fold or invert its mesh 1:011
+Legal deformation cannot fold or invert its mesh 1:02-1
+Legal deformation cannot fold or invert its mesh 1:020
+Legal deformation cannot fold or invert its mesh 1:021
+Legal deformation cannot fold or invert its mesh 1:03-1
+Legal deformation cannot fold or invert its mesh 1:030
+Legal deformation cannot fold or invert its mesh 1:031
+Legal deformation cannot fold or invert its mesh 1:04-1
+Legal deformation cannot fold or invert its mesh 1:040
+Legal deformation cannot fold or invert its mesh 1:041
+Legal deformation cannot fold or invert its mesh 1:10-1
+Legal deformation cannot fold or invert its mesh 1:100
+Legal deformation cannot fold or invert its mesh 1:101
+Legal deformation cannot fold or invert its mesh 1:11-1
+Legal deformation cannot fold or invert its mesh 1:110
+Legal deformation cannot fold or invert its mesh 1:111
+Legal deformation cannot fold or invert its mesh 1:12-1
+Legal deformation cannot fold or invert its mesh 1:120
+Legal deformation cannot fold or invert its mesh 1:121
+Legal deformation cannot fold or invert its mesh 1:13-1
+Legal deformation cannot fold or invert its mesh 1:130
+Legal deformation cannot fold or invert its mesh 1:131
+Legal deformation cannot fold or invert its mesh 1:14-1
+Legal deformation cannot fold or invert its mesh 1:140
+Legal deformation cannot fold or invert its mesh 1:141
+Actual mesh dimensions agree with displayed legal dimensions within 3 mm: 1 requested=(80.00, 68.00, 67.58) actual=(80.00, 68.00, 67.58)
+Legal deformation cannot fold or invert its mesh 1:-10-1
+Legal deformation cannot fold or invert its mesh 1:-100
+Legal deformation cannot fold or invert its mesh 1:-101
+Legal deformation cannot fold or invert its mesh 1:-11-1
+Legal deformation cannot fold or invert its mesh 1:-110
+Legal deformation cannot fold or invert its mesh 1:-111
+Legal deformation cannot fold or invert its mesh 1:-12-1
+Legal deformation cannot fold or invert its mesh 1:-120
+Legal deformation cannot fold or invert its mesh 1:-121
+Legal deformation cannot fold or invert its mesh 1:-13-1
+Legal deformation cannot fold or invert its mesh 1:-130
+Legal deformation cannot fold or invert its mesh 1:-131
+Legal deformation cannot fold or invert its mesh 1:-14-1
+Legal deformation cannot fold or invert its mesh 1:-140
+Legal deformation cannot fold or invert its mesh 1:-141
+Legal deformation cannot fold or invert its mesh 1:00-1
+Legal deformation cannot fold or invert its mesh 1:000
+Legal deformation cannot fold or invert its mesh 1:001
+Legal deformation cannot fold or invert its mesh 1:01-1
+Legal deformation cannot fold or invert its mesh 1:010
+Legal deformation cannot fold or invert its mesh 1:011
+Legal deformation cannot fold or invert its mesh 1:02-1
+Legal deformation cannot fold or invert its mesh 1:020
+Legal deformation cannot fold or invert its mesh 1:021
+Legal deformation cannot fold or invert its mesh 1:03-1
+Legal deformation cannot fold or invert its mesh 1:030
+Legal deformation cannot fold or invert its mesh 1:031
+Legal deformation cannot fold or invert its mesh 1:04-1
+Legal deformation cannot fold or invert its mesh 1:040
+Legal deformation cannot fold or invert its mesh 1:041
+Legal deformation cannot fold or invert its mesh 1:10-1
+Legal deformation cannot fold or invert its mesh 1:100
+Legal deformation cannot fold or invert its mesh 1:101
+Legal deformation cannot fold or invert its mesh 1:11-1
+Legal deformation cannot fold or invert its mesh 1:110
+Legal deformation cannot fold or invert its mesh 1:111
+Legal deformation cannot fold or invert its mesh 1:12-1
+Legal deformation cannot fold or invert its mesh 1:120
+Legal deformation cannot fold or invert its mesh 1:121
+Legal deformation cannot fold or invert its mesh 1:13-1
+Legal deformation cannot fold or invert its mesh 1:130
+Legal deformation cannot fold or invert its mesh 1:131
+Legal deformation cannot fold or invert its mesh 1:14-1
+Legal deformation cannot fold or invert its mesh 1:140
+Legal deformation cannot fold or invert its mesh 1:141
+Actual mesh dimensions agree with displayed legal dimensions within 3 mm: 1 requested=(220.00, 90.00, 130.00) actual=(220.00, 90.00, 130.00)
+Canonical table fixture starts: 1
+Real table fixture has BBSIS room for enlargement and chairs: 1
+Chair uses canonical creation: 1:0
+Chair is spatially valid at its real table slot: 1:0
+Chair uses canonical creation: 1:1
+Chair is spatially valid at its real table slot: 1:1
+Real chairs enable the original capacity: 1
+Select real table fixture: 1
+GPU capture contains visible rendered content: table_1_original
+Native GPU capture table_1_original at 1920×1080
+Height gesture is blocked before a transaction: 1
+World APIs preserve height, geometry and real chairs: 1
+An active width transaction cannot smuggle in a height change: 1
+Table width gesture begins: 1
+Enlargement including linked chairs passes BBSIS: 1 Suelta para aplicar · Esc cancela
+Wider tabletop updates the operative diner capacity: 1
+Empty new slots cannot seat imaginary diners: 1
+Slot geometry and capacity share one authority: 1
+Existing chairs follow the table and remain associated: 1
+Chairs retain their original proportions: 1
+Measured base/foot shape remains rigid rather than stretched: 1 points=11140 maxError=1,192093E-07
+Real tabletop retains its thickness: 1
+Only the per-instance visual mesh changes; source mesh is intact: 1
+Idle selected table performs no mesh rebuilds: 1
+Right inspector reports the live diner capacity: 1
+GPU capture contains visible rendered content: table_1_enlarging
+Native GPU capture table_1_enlarging at 1920×1080
+Atomic resize commits table and chairs: 1
+One gesture, one history entry and one exact charge: 1
+Undo restores table dimensions, capacity and exact money: 1:0
+Undo restores every linked chair pose: 1:0
+Redo restores parametric dimensions and exact charge: 1:0
+Redo restores every linked chair pose: 1:0
+Undo restores table dimensions, capacity and exact money: 1:1
+Undo restores every linked chair pose: 1:1
+Redo restores parametric dimensions and exact charge: 1:1
+Redo restores every linked chair pose: 1:1
+GPU capture contains visible rendered content: table_1_compensated
+Native GPU capture table_1_compensated at 1920×1080
+Return to baseline before depth acceptance: 1
+Depth changes the true diner capacity too: 1 Suelta para aplicar · Esc cancela status=Valid reason= conflict= capacity=4 original=2
+Cancel restores dimensions, capacity and associated chairs: 1
+Numeric input cannot bypass realistic construction limits: 1
+Leave a genuinely resized table for file round-trip: 1
+A new real chair is created for the enlarged table: 1:0
+The added chair passes real seating and access validation: 1:0 
+A new real chair is created for the enlarged table: 1:2
+The added chair passes real seating and access validation: 1:2 
+A new real chair is created for the enlarged table: 1:3
+The added chair passes real seating and access validation: 1:3 
+A new real chair is created for the enlarged table: 1:5
+The added chair passes real seating and access validation: 1:5 
+Newly furnished places really support a larger customer group: 1
+GPU capture contains visible rendered content: table_1_full_capacity
+Native GPU capture table_1_full_capacity at 1920×1080
+Occupied reduction remains previewable but cannot commit: 1
+All surplus chairs are identified exactly once across every affected side: 1
+GPU capture contains visible rendered content: table_1_shrink_preview
+Native GPU capture table_1_shrink_preview at 1920×1080
+Release restores the table and opens the actionable reduction notice: 1
+Native guidance visibly outlines the exact surplus chairs: 1
+Surplus highlights persist after the original capacity is restored: 1
+Blocked release moves or sells no chair, charges nothing and creates no history: 1
+GPU capture contains visible rendered content: table_1_shrink_notice
+Native GPU capture table_1_shrink_notice at 1920×1080
+The player can select a highlighted chair for ordinary relocation: 1
+Chair selection preserves guidance without displaying table resize controls: 1
+Acknowledging the notice keeps the affected chairs outlined: 1
+A highlighted chair still uses ordinary Placement: 1
+A reversible chair movement preview keeps the highlight: 1
+Canceling relocation keeps the unresolved chair marked at its original position: 1
+Original dimensions are legal: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a
+Construction rejects excessive dimensions: bb_table_0c5c5d0e53554e3582f99ad3dde5a18a
+Legal deformation cannot fold or invert its mesh 2:-10-1
+Legal deformation cannot fold or invert its mesh 2:-100
+Legal deformation cannot fold or invert its mesh 2:-101
+Legal deformation cannot fold or invert its mesh 2:-11-1
+Legal deformation cannot fold or invert its mesh 2:-110
+Legal deformation cannot fold or invert its mesh 2:-111
+Legal deformation cannot fold or invert its mesh 2:-12-1
+Legal deformation cannot fold or invert its mesh 2:-120
+Legal deformation cannot fold or invert its mesh 2:-121
+Legal deformation cannot fold or invert its mesh 2:-13-1
+Legal deformation cannot fold or invert its mesh 2:-130
+Legal deformation cannot fold or invert its mesh 2:-131
+Legal deformation cannot fold or invert its mesh 2:-14-1
+Legal deformation cannot fold or invert its mesh 2:-140
+Legal deformation cannot fold or invert its mesh 2:-141
+Legal deformation cannot fold or invert its mesh 2:00-1
+Legal deformation cannot fold or invert its mesh 2:000
+Legal deformation cannot fold or invert its mesh 2:001
+Legal deformation cannot fold or invert its mesh 2:01-1
+Legal deformation cannot fold or invert its mesh 2:010
+Legal deformation cannot fold or invert its mesh 2:011
+Legal deformation cannot fold or invert its mesh 2:02-1
+Legal deformation cannot fold or invert its mesh 2:020
+Legal deformation cannot fold or invert its mesh 2:021
+Legal deformation cannot fold or invert its mesh 2:03-1
+Legal deformation cannot fold or invert its mesh 2:030
+Legal deformation cannot fold or invert its mesh 2:031
+Legal deformation cannot fold or invert its mesh 2:04-1
+Legal deformation cannot fold or invert its mesh 2:040
+Legal deformation cannot fold or invert its mesh 2:041
+Legal deformation cannot fold or invert its mesh 2:10-1
+Legal deformation cannot fold or invert its mesh 2:100
+Legal deformation cannot fold or invert its mesh 2:101
+Legal deformation cannot fold or invert its mesh 2:11-1
+Legal deformation cannot fold or invert its mesh 2:110
+Legal deformation cannot fold or invert its mesh 2:111
+Legal deformation cannot fold or invert its mesh 2:12-1
+Legal deformation cannot fold or invert its mesh 2:120
+Legal deformation cannot fold or invert its mesh 2:121
+Legal deformation cannot fold or invert its mesh 2:13-1
+Legal deformation cannot fold or invert its mesh 2:130
+Legal deformation cannot fold or invert its mesh 2:131
+Legal deformation cannot fold or invert its mesh 2:14-1
+Legal deformation cannot fold or invert its mesh 2:140
+Legal deformation cannot fold or invert its mesh 2:141
+Actual mesh dimensions agree with displayed legal dimensions within 3 mm: 2 requested=(130.00, 68.00, 100.00) actual=(130.00, 68.00, 100.00)
+Legal deformation cannot fold or invert its mesh 2:-10-1
+Legal deformation cannot fold or invert its mesh 2:-100
+Legal deformation cannot fold or invert its mesh 2:-101
+Legal deformation cannot fold or invert its mesh 2:-11-1
+Legal deformation cannot fold or invert its mesh 2:-110
+Legal deformation cannot fold or invert its mesh 2:-111
+Legal deformation cannot fold or invert its mesh 2:-12-1
+Legal deformation cannot fold or invert its mesh 2:-120
+Legal deformation cannot fold or invert its mesh 2:-121
+Legal deformation cannot fold or invert its mesh 2:-13-1
+Legal deformation cannot fold or invert its mesh 2:-130
+Legal deformation cannot fold or invert its mesh 2:-131
+Legal deformation cannot fold or invert its mesh 2:-14-1
+Legal deformation cannot fold or invert its mesh 2:-140
+Legal deformation cannot fold or invert its mesh 2:-141
+Legal deformation cannot fold or invert its mesh 2:00-1
+Legal deformation cannot fold or invert its mesh 2:000
+Legal deformation cannot fold or invert its mesh 2:001
+Legal deformation cannot fold or invert its mesh 2:01-1
+Legal deformation cannot fold or invert its mesh 2:010
+Legal deformation cannot fold or invert its mesh 2:011
+Legal deformation cannot fold or invert its mesh 2:02-1
+Legal deformation cannot fold or invert its mesh 2:020
+Legal deformation cannot fold or invert its mesh 2:021
+Legal deformation cannot fold or invert its mesh 2:03-1
+Legal deformation cannot fold or invert its mesh 2:030
+Legal deformation cannot fold or invert its mesh 2:031
+Legal deformation cannot fold or invert its mesh 2:04-1
+Legal deformation cannot fold or invert its mesh 2:040
+Legal deformation cannot fold or invert its mesh 2:041
+Legal deformation cannot fold or invert its mesh 2:10-1
+Legal deformation cannot fold or invert its mesh 2:100
+Legal deformation cannot fold or invert its mesh 2:101
+Legal deformation cannot fold or invert its mesh 2:11-1
+Legal deformation cannot fold or invert its mesh 2:110
+Legal deformation cannot fold or invert its mesh 2:111
+Legal deformation cannot fold or invert its mesh 2:12-1
+Legal deformation cannot fold or invert its mesh 2:120
+Legal deformation cannot fold or invert its mesh 2:121
+Legal deformation cannot fold or invert its mesh 2:13-1
+Legal deformation cannot fold or invert its mesh 2:130
+Legal deformation cannot fold or invert its mesh 2:131
+Legal deformation cannot fold or invert its mesh 2:14-1
+Legal deformation cannot fold or invert its mesh 2:140
+Legal deformation cannot fold or invert its mesh 2:141
+Actual mesh dimensions agree with displayed legal dimensions within 3 mm: 2 requested=(300.00, 95.00, 160.00) actual=(300.00, 95.00, 160.00)
+Canonical table fixture starts: 2
+Real table fixture has BBSIS room for enlargement and chairs: 2
+Chair uses canonical creation: 2:0
+Chair is spatially valid at its real table slot: 2:0
+Chair uses canonical creation: 2:1
+Chair is spatially valid at its real table slot: 2:1
+Chair uses canonical creation: 2:2
+Chair is spatially valid at its real table slot: 2:2
+Chair uses canonical creation: 2:3
+Chair is spatially valid at its real table slot: 2:3
+Real chairs enable the original capacity: 2
+Select real table fixture: 2
+GPU capture contains visible rendered content: table_2_original
+Native GPU capture table_2_original at 1920×1080
+Height gesture is blocked before a transaction: 2
+World APIs preserve height, geometry and real chairs: 2
+An active width transaction cannot smuggle in a height change: 2
+Table width gesture begins: 2
+Enlargement including linked chairs passes BBSIS: 2 Suelta para aplicar · Esc cancela
+Wider tabletop updates the operative diner capacity: 2
+Empty new slots cannot seat imaginary diners: 2
+Slot geometry and capacity share one authority: 2
+Existing chairs follow the table and remain associated: 2
+Chairs retain their original proportions: 2
+Measured base/foot shape remains rigid rather than stretched: 2 points=3621 maxError=1,192093E-07
+Real tabletop retains its thickness: 2
+Only the per-instance visual mesh changes; source mesh is intact: 2
+Idle selected table performs no mesh rebuilds: 2
+Right inspector reports the live diner capacity: 2
+GPU capture contains visible rendered content: table_2_enlarging
+Native GPU capture table_2_enlarging at 1920×1080
+Atomic resize commits table and chairs: 2
+One gesture, one history entry and one exact charge: 2
+Undo restores table dimensions, capacity and exact money: 2:0
+Undo restores every linked chair pose: 2:0
+Redo restores parametric dimensions and exact charge: 2:0
+Redo restores every linked chair pose: 2:0
+Undo restores table dimensions, capacity and exact money: 2:1
+Undo restores every linked chair pose: 2:1
+Redo restores parametric dimensions and exact charge: 2:1
+Redo restores every linked chair pose: 2:1
+GPU capture contains visible rendered content: table_2_compensated
+Native GPU capture table_2_compensated at 1920×1080
+Return to baseline before depth acceptance: 2
+Depth changes the true diner capacity too: 2 Suelta para aplicar · Esc cancela status=Valid reason= conflict= capacity=6 original=4
+Cancel restores dimensions, capacity and associated chairs: 2
+Shrinking below the existing chair count is rejected instead of deleting chairs: 2
+Rejected shrink restores the whole group and charges nothing: 2
+Numeric input cannot bypass realistic construction limits: 2
+Leave a genuinely resized table for file round-trip: 2
+A new real chair is created for the enlarged table: 2:0
+The added chair passes real seating and access validation: 2:0 
+A new real chair is created for the enlarged table: 2:2
+The added chair passes real seating and access validation: 2:2 
+A new real chair is created for the enlarged table: 2:5
+The added chair passes real seating and access validation: 2:5 
+A new real chair is created for the enlarged table: 2:7
+The added chair passes real seating and access validation: 2:7 
+Newly furnished places really support a larger customer group: 2
+GPU capture contains visible rendered content: table_2_full_capacity
+Native GPU capture table_2_full_capacity at 1920×1080
+Occupied reduction remains previewable but cannot commit: 2
+All surplus chairs are identified exactly once across every affected side: 2
+GPU capture contains visible rendered content: table_2_shrink_preview
+Native GPU capture table_2_shrink_preview at 1920×1080
+Release restores the table and opens the actionable reduction notice: 2
+Native guidance visibly outlines the exact surplus chairs: 2
+Surplus highlights persist after the original capacity is restored: 2
+Blocked release moves or sells no chair, charges nothing and creates no history: 2
+GPU capture contains visible rendered content: table_2_shrink_notice
+Native GPU capture table_2_shrink_notice at 1920×1080
+The player can select a highlighted chair for ordinary relocation: 2
+Chair selection preserves guidance without displaying table resize controls: 2
+Acknowledging the notice keeps the affected chairs outlined: 2
+A highlighted chair still uses ordinary Placement: 2
+A reversible chair movement preview keeps the highlight: 2
+Canceling relocation keeps the unresolved chair marked at its original position: 2
+All parametric tables and chairs capture through canonical persistence
+Adaptive table structure JSON validates
+Canonical reload restores all adaptive table seat links: 
+Reload restores the exact persisted size and identity: 0
+Reload preserves adaptive capacity and real usable chairs: 0
+Reload reconstructs the compensated instance without mutating the shared original: 0
+Reload restores the exact persisted size and identity: 1
+Reload preserves adaptive capacity and real usable chairs: 1
+Reload reconstructs the compensated instance without mutating the shared original: 1
+Reload restores the exact persisted size and identity: 2
+Reload preserves adaptive capacity and real usable chairs: 2
+Reload reconstructs the compensated instance without mutating the shared original: 2
+Reload adds no resize charges or ledger duplicates
+Runtime console contains no unexpected Error, Exception or Assert
+CHECKS=630

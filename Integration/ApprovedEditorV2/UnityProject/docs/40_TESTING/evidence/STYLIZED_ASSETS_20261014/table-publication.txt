@@ -1,0 +1,1 @@
+PASS: fresh two-seat and four-seat tables published from real source models using neutral recipes; QA artifacts removed; catalog restored.

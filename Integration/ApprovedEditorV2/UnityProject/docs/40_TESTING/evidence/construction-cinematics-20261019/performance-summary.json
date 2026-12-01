@@ -1,0 +1,1898 @@
+{
+  "A_habitacion": {
+    "Baseline": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 64.6916,
+        "p95": 77.2394,
+        "max": 88.0179,
+        "min": 46.2675
+      },
+      "cpu_frame_ms": {
+        "median": 65.8275,
+        "p95": 78.8799,
+        "max": 99.0797,
+        "min": 46.3054
+      },
+      "gpu_ms": {
+        "median": 63.39635,
+        "p95": 76.7527,
+        "max": 83.1364,
+        "min": 48.0502
+      },
+      "effect_cpu_ms": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "draw_calls": {
+        "median": 424.0,
+        "p95": 424.0,
+        "max": 424.0,
+        "min": 424.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906793076.0,
+        "p95": 906794852.0,
+        "max": 906794963.0,
+        "min": 906793020.0
+      },
+      "mono_used_bytes": {
+        "median": 41029632.0,
+        "p95": 43290624.0,
+        "max": 43429888.0,
+        "min": 40415232.0
+      }
+    },
+    "Optimized": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 59.43605,
+        "p95": 92.3791,
+        "max": 131.036,
+        "min": 30.0094
+      },
+      "cpu_frame_ms": {
+        "median": 59.422650000000004,
+        "p95": 92.3926,
+        "max": 130.9687,
+        "min": 30.4456
+      },
+      "gpu_ms": {
+        "median": 56.25805,
+        "p95": 80.9267,
+        "max": 87.7665,
+        "min": 40.7854
+      },
+      "effect_cpu_ms": {
+        "median": 0.45520000000000005,
+        "p95": 0.8123,
+        "max": 2.4439,
+        "min": 0.1344
+      },
+      "draw_calls": {
+        "median": 407.0,
+        "p95": 411.0,
+        "max": 425.0,
+        "min": 406.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906809044.0,
+        "p95": 906811004.0,
+        "max": 906811067.0,
+        "min": 906794988.0
+      },
+      "mono_used_bytes": {
+        "median": 41474048.0,
+        "p95": 43208704.0,
+        "max": 43532288.0,
+        "min": 40820736.0
+      }
+    },
+    "Ultra": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 61.68575,
+        "p95": 81.8193,
+        "max": 119.9616,
+        "min": 36.2715
+      },
+      "cpu_frame_ms": {
+        "median": 61.308800000000005,
+        "p95": 81.8331,
+        "max": 119.9296,
+        "min": 36.2588
+      },
+      "gpu_ms": {
+        "median": 62.0526,
+        "p95": 78.5663,
+        "max": 79.4855,
+        "min": 49.3141
+      },
+      "effect_cpu_ms": {
+        "median": 0.42585,
+        "p95": 0.7328,
+        "max": 1.4782,
+        "min": 0.1636
+      },
+      "draw_calls": {
+        "median": 401.0,
+        "p95": 405.0,
+        "max": 419.0,
+        "min": 400.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906803940.0,
+        "p95": 906806292.0,
+        "max": 906806411.0,
+        "min": 906790900.0
+      },
+      "mono_used_bytes": {
+        "median": 41867264.0,
+        "p95": 43753472.0,
+        "max": 44826624.0,
+        "min": 41377792.0
+      }
+    }
+  },
+  "A_muro": {
+    "Baseline": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 66.1414,
+        "p95": 79.5616,
+        "max": 111.393,
+        "min": 51.5074
+      },
+      "cpu_frame_ms": {
+        "median": 66.15344999999999,
+        "p95": 78.6677,
+        "max": 105.8087,
+        "min": 47.7715
+      },
+      "gpu_ms": {
+        "median": 64.2146,
+        "p95": 77.5447,
+        "max": 91.0416,
+        "min": 53.595
+      },
+      "effect_cpu_ms": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "draw_calls": {
+        "median": 386.0,
+        "p95": 386.0,
+        "max": 386.0,
+        "min": 386.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906558556.0,
+        "p95": 906559100.0,
+        "max": 906559131.0,
+        "min": 906557068.0
+      },
+      "mono_used_bytes": {
+        "median": 43509760.0,
+        "p95": 45240320.0,
+        "max": 45428736.0,
+        "min": 42180608.0
+      }
+    },
+    "Optimized": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 74.826,
+        "p95": 93.5003,
+        "max": 142.6295,
+        "min": 53.3786
+      },
+      "cpu_frame_ms": {
+        "median": 74.79195,
+        "p95": 93.5029,
+        "max": 142.5449,
+        "min": 47.4663
+      },
+      "gpu_ms": {
+        "median": 74.11699999999999,
+        "p95": 85.544,
+        "max": 89.9167,
+        "min": 49.289
+      },
+      "effect_cpu_ms": {
+        "median": 0.22605,
+        "p95": 0.3771,
+        "max": 0.7103,
+        "min": 0.074
+      },
+      "draw_calls": {
+        "median": 386.0,
+        "p95": 387.0,
+        "max": 387.0,
+        "min": 381.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906561636.0,
+        "p95": 906562748.0,
+        "max": 906562748.0,
+        "min": 906559540.0
+      },
+      "mono_used_bytes": {
+        "median": 43509760.0,
+        "p95": 45289472.0,
+        "max": 45510656.0,
+        "min": 42721280.0
+      }
+    },
+    "Ultra": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 76.36340000000001,
+        "p95": 87.5159,
+        "max": 106.5138,
+        "min": 48.3717
+      },
+      "cpu_frame_ms": {
+        "median": 76.3215,
+        "p95": 87.5512,
+        "max": 106.4904,
+        "min": 48.5075
+      },
+      "gpu_ms": {
+        "median": 76.31725,
+        "p95": 83.072,
+        "max": 85.8832,
+        "min": 56.4822
+      },
+      "effect_cpu_ms": {
+        "median": 0.2329,
+        "p95": 0.421,
+        "max": 0.607,
+        "min": 0.1155
+      },
+      "draw_calls": {
+        "median": 380.0,
+        "p95": 381.0,
+        "max": 381.0,
+        "min": 375.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906571844.0,
+        "p95": 906579804.0,
+        "max": 906580939.0,
+        "min": 906555540.0
+      },
+      "mono_used_bytes": {
+        "median": 44001280.0,
+        "p95": 45514752.0,
+        "max": 45785088.0,
+        "min": 43270144.0
+      }
+    }
+  },
+  "C_habitacion": {
+    "Baseline": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 46.23535,
+        "p95": 76.8772,
+        "max": 96.0818,
+        "min": 36.5524
+      },
+      "cpu_frame_ms": {
+        "median": 46.32955,
+        "p95": 76.788,
+        "max": 96.0944,
+        "min": 36.5871
+      },
+      "gpu_ms": {
+        "median": 46.279,
+        "p95": 68.8097,
+        "max": 71.9304,
+        "min": 39.0471
+      },
+      "effect_cpu_ms": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "draw_calls": {
+        "median": 424.0,
+        "p95": 424.0,
+        "max": 424.0,
+        "min": 424.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906745612.0,
+        "p95": 906746164.0,
+        "max": 906746211.0,
+        "min": 906745164.0
+      },
+      "mono_used_bytes": {
+        "median": 41793536.0,
+        "p95": 43761664.0,
+        "max": 43839488.0,
+        "min": 40947712.0
+      }
+    },
+    "Optimized": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 45.09665,
+        "p95": 56.8571,
+        "max": 66.9129,
+        "min": 35.5621
+      },
+      "cpu_frame_ms": {
+        "median": 45.219750000000005,
+        "p95": 56.816,
+        "max": 66.8325,
+        "min": 35.5978
+      },
+      "gpu_ms": {
+        "median": 44.869200000000006,
+        "p95": 49.7222,
+        "max": 53.9178,
+        "min": 39.6556
+      },
+      "effect_cpu_ms": {
+        "median": 0.30735,
+        "p95": 0.5831,
+        "max": 0.798,
+        "min": 0.0373
+      },
+      "draw_calls": {
+        "median": 407.0,
+        "p95": 407.0,
+        "max": 425.0,
+        "min": 407.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906746444.0,
+        "p95": 906762356.0,
+        "max": 906762395.0,
+        "min": 906746308.0
+      },
+      "mono_used_bytes": {
+        "median": 42115072.0,
+        "p95": 43999232.0,
+        "max": 44515328.0,
+        "min": 41537536.0
+      }
+    },
+    "Ultra": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 44.2334,
+        "p95": 62.7554,
+        "max": 83.5615,
+        "min": 34.0147
+      },
+      "cpu_frame_ms": {
+        "median": 43.8682,
+        "p95": 62.731,
+        "max": 83.5651,
+        "min": 34.0003
+      },
+      "gpu_ms": {
+        "median": 44.105599999999995,
+        "p95": 54.668,
+        "max": 63.3452,
+        "min": 38.8029
+      },
+      "effect_cpu_ms": {
+        "median": 0.3139,
+        "p95": 0.6408,
+        "max": 0.8276,
+        "min": 0.0636
+      },
+      "draw_calls": {
+        "median": 401.0,
+        "p95": 401.0,
+        "max": 419.0,
+        "min": 401.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906740304.0,
+        "p95": 906756180.0,
+        "max": 906756259.0,
+        "min": 906740028.0
+      },
+      "mono_used_bytes": {
+        "median": 42385408.0,
+        "p95": 44290048.0,
+        "max": 44597248.0,
+        "min": 41971712.0
+      }
+    }
+  },
+  "C_muro": {
+    "Baseline": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 63.70595,
+        "p95": 83.0944,
+        "max": 113.7717,
+        "min": 42.53
+      },
+      "cpu_frame_ms": {
+        "median": 64.4348,
+        "p95": 83.1272,
+        "max": 113.7357,
+        "min": 46.8999
+      },
+      "gpu_ms": {
+        "median": 62.54415,
+        "p95": 81.0724,
+        "max": 90.8094,
+        "min": 53.1336
+      },
+      "effect_cpu_ms": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "draw_calls": {
+        "median": 386.0,
+        "p95": 386.0,
+        "max": 386.0,
+        "min": 386.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906512276.0,
+        "p95": 906512908.0,
+        "max": 906512908.0,
+        "min": 906510580.0
+      },
+      "mono_used_bytes": {
+        "median": 41359360.0,
+        "p95": 43319296.0,
+        "max": 43888640.0,
+        "min": 40464384.0
+      }
+    },
+    "Optimized": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 63.063050000000004,
+        "p95": 81.7724,
+        "max": 118.4068,
+        "min": 44.429
+      },
+      "cpu_frame_ms": {
+        "median": 63.05385,
+        "p95": 77.4661,
+        "max": 145.019,
+        "min": 44.4009
+      },
+      "gpu_ms": {
+        "median": 62.54715,
+        "p95": 76.3111,
+        "max": 94.2897,
+        "min": 47.4155
+      },
+      "effect_cpu_ms": {
+        "median": 0.1847,
+        "p95": 0.3515,
+        "max": 1.0229,
+        "min": 0.046
+      },
+      "draw_calls": {
+        "median": 386.0,
+        "p95": 386.0,
+        "max": 387.0,
+        "min": 386.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906515412.0,
+        "p95": 906521012.0,
+        "max": 906521059.0,
+        "min": 906513636.0
+      },
+      "mono_used_bytes": {
+        "median": 41676800.0,
+        "p95": 43384832.0,
+        "max": 43962368.0,
+        "min": 41164800.0
+      }
+    },
+    "Ultra": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 52.4118,
+        "p95": 79.9354,
+        "max": 102.9986,
+        "min": 40.6199
+      },
+      "cpu_frame_ms": {
+        "median": 52.1999,
+        "p95": 80.0024,
+        "max": 102.9774,
+        "min": 40.6212
+      },
+      "gpu_ms": {
+        "median": 51.0928,
+        "p95": 79.123,
+        "max": 82.5693,
+        "min": 44.1217
+      },
+      "effect_cpu_ms": {
+        "median": 0.2094,
+        "p95": 0.3209,
+        "max": 0.3807,
+        "min": 0.048
+      },
+      "draw_calls": {
+        "median": 380.0,
+        "p95": 380.0,
+        "max": 381.0,
+        "min": 380.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906533460.0,
+        "p95": 906537436.0,
+        "max": 906537515.0,
+        "min": 906532468.0
+      },
+      "mono_used_bytes": {
+        "median": 41965568.0,
+        "p95": 43294720.0,
+        "max": 44142592.0,
+        "min": 41607168.0
+      }
+    }
+  },
+  "E_habitacion": {
+    "Baseline": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 25.85895,
+        "p95": 29.6919,
+        "max": 30.5849,
+        "min": 24.0557
+      },
+      "cpu_frame_ms": {
+        "median": 25.920749999999998,
+        "p95": 29.6195,
+        "max": 30.6462,
+        "min": 24.0343
+      },
+      "gpu_ms": {
+        "median": 25.416800000000002,
+        "p95": 29.2544,
+        "max": 30.329,
+        "min": 24.0181
+      },
+      "effect_cpu_ms": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "draw_calls": {
+        "median": 424.0,
+        "p95": 424.0,
+        "max": 424.0,
+        "min": 424.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906761800.0,
+        "p95": 906761828.0,
+        "max": 906761907.0,
+        "min": 906761692.0
+      },
+      "mono_used_bytes": {
+        "median": 41605120.0,
+        "p95": 43261952.0,
+        "max": 43311104.0,
+        "min": 40218624.0
+      }
+    },
+    "Optimized": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 26.4257,
+        "p95": 30.4017,
+        "max": 34.0588,
+        "min": 24.4383
+      },
+      "cpu_frame_ms": {
+        "median": 26.499650000000003,
+        "p95": 30.4247,
+        "max": 34.1479,
+        "min": 24.4149
+      },
+      "gpu_ms": {
+        "median": 26.056,
+        "p95": 29.737,
+        "max": 33.8127,
+        "min": 24.7065
+      },
+      "effect_cpu_ms": {
+        "median": 0.14475,
+        "p95": 0.3106,
+        "max": 0.5399,
+        "min": 0.0333
+      },
+      "draw_calls": {
+        "median": 407.0,
+        "p95": 407.0,
+        "max": 425.0,
+        "min": 407.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906776092.0,
+        "p95": 906776212.0,
+        "max": 906776275.0,
+        "min": 906760124.0
+      },
+      "mono_used_bytes": {
+        "median": 41302016.0,
+        "p95": 43298816.0,
+        "max": 43380736.0,
+        "min": 40550400.0
+      }
+    },
+    "Ultra": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 25.89385,
+        "p95": 30.4739,
+        "max": 33.2975,
+        "min": 23.8917
+      },
+      "cpu_frame_ms": {
+        "median": 25.7768,
+        "p95": 30.4442,
+        "max": 33.3245,
+        "min": 23.8849
+      },
+      "gpu_ms": {
+        "median": 25.42335,
+        "p95": 30.0245,
+        "max": 32.9494,
+        "min": 23.743
+      },
+      "effect_cpu_ms": {
+        "median": 0.1506,
+        "p95": 0.3561,
+        "max": 0.4103,
+        "min": 0.038
+      },
+      "draw_calls": {
+        "median": 401.0,
+        "p95": 401.0,
+        "max": 419.0,
+        "min": 401.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906769676.0,
+        "p95": 906769708.0,
+        "max": 906769763.0,
+        "min": 906753604.0
+      },
+      "mono_used_bytes": {
+        "median": 41537536.0,
+        "p95": 43241472.0,
+        "max": 43495424.0,
+        "min": 40820736.0
+      }
+    }
+  },
+  "E_muro": {
+    "Baseline": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 29.4013,
+        "p95": 33.9643,
+        "max": 34.6687,
+        "min": 27.8372
+      },
+      "cpu_frame_ms": {
+        "median": 29.38035,
+        "p95": 33.8528,
+        "max": 34.6852,
+        "min": 27.841
+      },
+      "gpu_ms": {
+        "median": 29.15155,
+        "p95": 33.2699,
+        "max": 34.1733,
+        "min": 27.669
+      },
+      "effect_cpu_ms": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "draw_calls": {
+        "median": 386.0,
+        "p95": 386.0,
+        "max": 386.0,
+        "min": 386.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906552236.0,
+        "p95": 906553780.0,
+        "max": 906553804.0,
+        "min": 906551508.0
+      },
+      "mono_used_bytes": {
+        "median": 41889792.0,
+        "p95": 43929600.0,
+        "max": 44007424.0,
+        "min": 40665088.0
+      }
+    },
+    "Optimized": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 30.817700000000002,
+        "p95": 41.172,
+        "max": 43.0432,
+        "min": 28.2868
+      },
+      "cpu_frame_ms": {
+        "median": 30.78895,
+        "p95": 41.1434,
+        "max": 43.0206,
+        "min": 28.3038
+      },
+      "gpu_ms": {
+        "median": 30.35445,
+        "p95": 40.7626,
+        "max": 42.766,
+        "min": 27.9764
+      },
+      "effect_cpu_ms": {
+        "median": 0.1048,
+        "p95": 0.1944,
+        "max": 0.7511,
+        "min": 0.0368
+      },
+      "draw_calls": {
+        "median": 386.0,
+        "p95": 386.0,
+        "max": 387.0,
+        "min": 386.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906559044.0,
+        "p95": 906559356.0,
+        "max": 906559411.0,
+        "min": 906555092.0
+      },
+      "mono_used_bytes": {
+        "median": 42104832.0,
+        "p95": 43909120.0,
+        "max": 43995136.0,
+        "min": 40964096.0
+      }
+    },
+    "Ultra": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 28.885800000000003,
+        "p95": 32.0877,
+        "max": 32.8857,
+        "min": 27.3413
+      },
+      "cpu_frame_ms": {
+        "median": 28.875,
+        "p95": 32.0988,
+        "max": 32.9159,
+        "min": 27.3434
+      },
+      "gpu_ms": {
+        "median": 28.4977,
+        "p95": 31.6241,
+        "max": 32.486,
+        "min": 27.0796
+      },
+      "effect_cpu_ms": {
+        "median": 0.1,
+        "p95": 0.2043,
+        "max": 0.3002,
+        "min": 0.0313
+      },
+      "draw_calls": {
+        "median": 380.0,
+        "p95": 380.0,
+        "max": 381.0,
+        "min": 380.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906553916.0,
+        "p95": 906554812.0,
+        "max": 906554868.0,
+        "min": 906549964.0
+      },
+      "mono_used_bytes": {
+        "median": 41928704.0,
+        "p95": 43986944.0,
+        "max": 44077056.0,
+        "min": 41160704.0
+      }
+    }
+  },
+  "I_habitacion": {
+    "Baseline": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 52.5146,
+        "p95": 75.4827,
+        "max": 112.3741,
+        "min": 37.5569
+      },
+      "cpu_frame_ms": {
+        "median": 52.1086,
+        "p95": 76.1697,
+        "max": 112.2977,
+        "min": 35.4005
+      },
+      "gpu_ms": {
+        "median": 50.1914,
+        "p95": 73.7231,
+        "max": 77.0401,
+        "min": 40.0933
+      },
+      "effect_cpu_ms": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "draw_calls": {
+        "median": 424.0,
+        "p95": 424.0,
+        "max": 424.0,
+        "min": 424.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906881916.0,
+        "p95": 906882092.0,
+        "max": 906882171.0,
+        "min": 906880956.0
+      },
+      "mono_used_bytes": {
+        "median": 42764288.0,
+        "p95": 45154304.0,
+        "max": 45359104.0,
+        "min": 42074112.0
+      }
+    },
+    "Optimized": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 47.939750000000004,
+        "p95": 61.3119,
+        "max": 70.0837,
+        "min": 32.2933
+      },
+      "cpu_frame_ms": {
+        "median": 47.939,
+        "p95": 60.0654,
+        "max": 69.6,
+        "min": 32.3262
+      },
+      "gpu_ms": {
+        "median": 47.2051,
+        "p95": 56.3246,
+        "max": 60.3853,
+        "min": 42.2136
+      },
+      "effect_cpu_ms": {
+        "median": 1.2454,
+        "p95": 1.9703,
+        "max": 2.3424,
+        "min": 0.0705
+      },
+      "draw_calls": {
+        "median": 406.0,
+        "p95": 406.0,
+        "max": 424.0,
+        "min": 406.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906882683.5,
+        "p95": 906884564.0,
+        "max": 906884628.0,
+        "min": 906785492.0
+      },
+      "mono_used_bytes": {
+        "median": 43472896.0,
+        "p95": 45137920.0,
+        "max": 45412352.0,
+        "min": 42475520.0
+      }
+    },
+    "Ultra": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 45.894800000000004,
+        "p95": 71.0081,
+        "max": 101.9203,
+        "min": 28.9688
+      },
+      "cpu_frame_ms": {
+        "median": 46.0303,
+        "p95": 70.9727,
+        "max": 101.892,
+        "min": 28.9745
+      },
+      "gpu_ms": {
+        "median": 45.4323,
+        "p95": 63.693,
+        "max": 72.0319,
+        "min": 39.4001
+      },
+      "effect_cpu_ms": {
+        "median": 1.0429499999999998,
+        "p95": 1.7206,
+        "max": 2.3649,
+        "min": 0.0994
+      },
+      "draw_calls": {
+        "median": 400.0,
+        "p95": 400.0,
+        "max": 418.0,
+        "min": 400.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906879447.5,
+        "p95": 906881116.0,
+        "max": 906881372.0,
+        "min": 906781380.0
+      },
+      "mono_used_bytes": {
+        "median": 43376640.0,
+        "p95": 45322240.0,
+        "max": 45473792.0,
+        "min": 42967040.0
+      }
+    }
+  },
+  "I_muro": {
+    "Baseline": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 51.904700000000005,
+        "p95": 69.3703,
+        "max": 82.3136,
+        "min": 37.8263
+      },
+      "cpu_frame_ms": {
+        "median": 51.91865,
+        "p95": 69.3593,
+        "max": 82.3114,
+        "min": 37.8547
+      },
+      "gpu_ms": {
+        "median": 51.6279,
+        "p95": 56.6028,
+        "max": 61.0418,
+        "min": 46.2831
+      },
+      "effect_cpu_ms": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "draw_calls": {
+        "median": 386.0,
+        "p95": 386.0,
+        "max": 386.0,
+        "min": 386.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906581884.0,
+        "p95": 906582444.0,
+        "max": 906582644.0,
+        "min": 906580412.0
+      },
+      "mono_used_bytes": {
+        "median": 42229760.0,
+        "p95": 44113920.0,
+        "max": 44380160.0,
+        "min": 41213952.0
+      }
+    },
+    "Optimized": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 50.61835,
+        "p95": 60.5572,
+        "max": 75.3546,
+        "min": 40.7544
+      },
+      "cpu_frame_ms": {
+        "median": 50.98395,
+        "p95": 60.5018,
+        "max": 75.3055,
+        "min": 40.7881
+      },
+      "gpu_ms": {
+        "median": 50.2069,
+        "p95": 56.5576,
+        "max": 66.7102,
+        "min": 43.4056
+      },
+      "effect_cpu_ms": {
+        "median": 0.3732,
+        "p95": 0.6406,
+        "max": 0.8282,
+        "min": 0.027
+      },
+      "draw_calls": {
+        "median": 385.0,
+        "p95": 385.0,
+        "max": 386.0,
+        "min": 385.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906584580.0,
+        "p95": 906585868.0,
+        "max": 906585923.0,
+        "min": 906559084.0
+      },
+      "mono_used_bytes": {
+        "median": 42393600.0,
+        "p95": 44363776.0,
+        "max": 44535808.0,
+        "min": 41652224.0
+      }
+    },
+    "Ultra": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 49.35185,
+        "p95": 72.3999,
+        "max": 94.1568,
+        "min": 41.0334
+      },
+      "cpu_frame_ms": {
+        "median": 49.389700000000005,
+        "p95": 72.3755,
+        "max": 94.1269,
+        "min": 41.0796
+      },
+      "gpu_ms": {
+        "median": 48.8969,
+        "p95": 54.5244,
+        "max": 74.2878,
+        "min": 42.6689
+      },
+      "effect_cpu_ms": {
+        "median": 0.37115,
+        "p95": 0.6882,
+        "max": 0.9979,
+        "min": 0.0386
+      },
+      "draw_calls": {
+        "median": 379.0,
+        "p95": 379.0,
+        "max": 380.0,
+        "min": 379.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906580028.0,
+        "p95": 906581460.0,
+        "max": 906581524.0,
+        "min": 906555380.0
+      },
+      "mono_used_bytes": {
+        "median": 42518528.0,
+        "p95": 44224512.0,
+        "max": 44707840.0,
+        "min": 41996288.0
+      }
+    }
+  },
+  "K_habitacion": {
+    "Baseline": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 47.15675,
+        "p95": 60.1884,
+        "max": 86.3048,
+        "min": 35.9971
+      },
+      "cpu_frame_ms": {
+        "median": 47.399,
+        "p95": 60.6199,
+        "max": 86.3057,
+        "min": 36.0126
+      },
+      "gpu_ms": {
+        "median": 46.7359,
+        "p95": 52.8318,
+        "max": 55.2742,
+        "min": 40.2476
+      },
+      "effect_cpu_ms": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "draw_calls": {
+        "median": 424.0,
+        "p95": 424.0,
+        "max": 424.0,
+        "min": 424.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906795132.0,
+        "p95": 906795604.0,
+        "max": 906795683.0,
+        "min": 906794500.0
+      },
+      "mono_used_bytes": {
+        "median": 42944512.0,
+        "p95": 44994560.0,
+        "max": 45379584.0,
+        "min": 42135552.0
+      }
+    },
+    "Optimized": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 47.0055,
+        "p95": 60.6946,
+        "max": 79.3595,
+        "min": 38.0896
+      },
+      "cpu_frame_ms": {
+        "median": 46.88665,
+        "p95": 60.5194,
+        "max": 79.3193,
+        "min": 38.1407
+      },
+      "gpu_ms": {
+        "median": 46.3998,
+        "p95": 50.9535,
+        "max": 58.2813,
+        "min": 41.4635
+      },
+      "effect_cpu_ms": {
+        "median": 0.675,
+        "p95": 1.2271,
+        "max": 5.2601,
+        "min": 0.0765
+      },
+      "draw_calls": {
+        "median": 409.0,
+        "p95": 410.0,
+        "max": 425.0,
+        "min": 406.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906833712.0,
+        "p95": 906837228.0,
+        "max": 906849324.0,
+        "min": 906798004.0
+      },
+      "mono_used_bytes": {
+        "median": 43145216.0,
+        "p95": 45080576.0,
+        "max": 45473792.0,
+        "min": 42614784.0
+      }
+    },
+    "Ultra": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 45.993300000000005,
+        "p95": 58.228,
+        "max": 68.5045,
+        "min": 35.2499
+      },
+      "cpu_frame_ms": {
+        "median": 46.06525,
+        "p95": 58.6977,
+        "max": 70.067,
+        "min": 35.2578
+      },
+      "gpu_ms": {
+        "median": 45.3831,
+        "p95": 49.2791,
+        "max": 56.2998,
+        "min": 40.149
+      },
+      "effect_cpu_ms": {
+        "median": 0.6346,
+        "p95": 0.9879,
+        "max": 1.6633,
+        "min": 0.0957
+      },
+      "draw_calls": {
+        "median": 403.0,
+        "p95": 404.0,
+        "max": 419.0,
+        "min": 400.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906829880.0,
+        "p95": 906833828.0,
+        "max": 906834404.0,
+        "min": 906795156.0
+      },
+      "mono_used_bytes": {
+        "median": 43511808.0,
+        "p95": 44949504.0,
+        "max": 45641728.0,
+        "min": 43077632.0
+      }
+    }
+  },
+  "K_muro": {
+    "Baseline": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 57.694050000000004,
+        "p95": 83.0501,
+        "max": 109.0594,
+        "min": 39.4397
+      },
+      "cpu_frame_ms": {
+        "median": 58.1797,
+        "p95": 82.8576,
+        "max": 109.0247,
+        "min": 39.4788
+      },
+      "gpu_ms": {
+        "median": 56.39635,
+        "p95": 80.7217,
+        "max": 84.0129,
+        "min": 46.7512
+      },
+      "effect_cpu_ms": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "draw_calls": {
+        "median": 386.0,
+        "p95": 386.0,
+        "max": 386.0,
+        "min": 386.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906561639.5,
+        "p95": 906563124.0,
+        "max": 906563268.0,
+        "min": 906560388.0
+      },
+      "mono_used_bytes": {
+        "median": 40894464.0,
+        "p95": 42930176.0,
+        "max": 43261952.0,
+        "min": 40013824.0
+      }
+    },
+    "Optimized": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 56.92055,
+        "p95": 80.4923,
+        "max": 93.2404,
+        "min": 42.5555
+      },
+      "cpu_frame_ms": {
+        "median": 56.8784,
+        "p95": 80.4563,
+        "max": 93.2559,
+        "min": 42.6842
+      },
+      "gpu_ms": {
+        "median": 55.76665,
+        "p95": 79.2162,
+        "max": 83.4483,
+        "min": 47.9971
+      },
+      "effect_cpu_ms": {
+        "median": 0.6496,
+        "p95": 0.9449,
+        "max": 1.1168,
+        "min": 0.0773
+      },
+      "draw_calls": {
+        "median": 387.0,
+        "p95": 387.0,
+        "max": 387.0,
+        "min": 382.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906597852.0,
+        "p95": 906599491.0,
+        "max": 906599628.0,
+        "min": 906564780.0
+      },
+      "mono_used_bytes": {
+        "median": 41289728.0,
+        "p95": 43016192.0,
+        "max": 43098112.0,
+        "min": 40652800.0
+      }
+    },
+    "Ultra": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 55.5743,
+        "p95": 76.7714,
+        "max": 108.9734,
+        "min": 34.7397
+      },
+      "cpu_frame_ms": {
+        "median": 55.0796,
+        "p95": 76.7048,
+        "max": 108.9585,
+        "min": 34.748
+      },
+      "gpu_ms": {
+        "median": 53.809749999999994,
+        "p95": 70.9988,
+        "max": 84.3467,
+        "min": 45.8003
+      },
+      "effect_cpu_ms": {
+        "median": 0.65115,
+        "p95": 1.0024,
+        "max": 2.0838,
+        "min": 0.0915
+      },
+      "draw_calls": {
+        "median": 381.0,
+        "p95": 381.0,
+        "max": 381.0,
+        "min": 376.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 906594132.0,
+        "p95": 906615732.0,
+        "max": 906621973.0,
+        "min": 906560828.0
+      },
+      "mono_used_bytes": {
+        "median": 41648128.0,
+        "p95": 43118592.0,
+        "max": 43610112.0,
+        "min": 41250816.0
+      }
+    }
+  },
+  "T_habitacion": {
+    "Baseline": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 28.853650000000002,
+        "p95": 34.5622,
+        "max": 51.3261,
+        "min": 19.709
+      },
+      "cpu_frame_ms": {
+        "median": 28.8664,
+        "p95": 34.5656,
+        "max": 51.3005,
+        "min": 19.7111
+      },
+      "gpu_ms": {
+        "median": 28.5699,
+        "p95": 32.7304,
+        "max": 35.0353,
+        "min": 25.1519
+      },
+      "effect_cpu_ms": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "draw_calls": {
+        "median": 424.0,
+        "p95": 424.0,
+        "max": 424.0,
+        "min": 424.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 911150180.0,
+        "p95": 911150204.0,
+        "max": 911150267.0,
+        "min": 911150076.0
+      },
+      "mono_used_bytes": {
+        "median": 42369024.0,
+        "p95": 47341568.0,
+        "max": 47448064.0,
+        "min": 39395328.0
+      }
+    },
+    "Optimized": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 27.88875,
+        "p95": 34.5045,
+        "max": 77.4833,
+        "min": 20.9222
+      },
+      "cpu_frame_ms": {
+        "median": 27.914250000000003,
+        "p95": 34.4778,
+        "max": 77.4554,
+        "min": 20.9611
+      },
+      "gpu_ms": {
+        "median": 27.3059,
+        "p95": 32.1251,
+        "max": 34.773,
+        "min": 25.3106
+      },
+      "effect_cpu_ms": {
+        "median": 1.52905,
+        "p95": 5.8062,
+        "max": 7.729,
+        "min": 0.0473
+      },
+      "draw_calls": {
+        "median": 459.0,
+        "p95": 459.0,
+        "max": 477.0,
+        "min": 424.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 911590244.0,
+        "p95": 911606540.0,
+        "max": 911625900.0,
+        "min": 911150156.0
+      },
+      "mono_used_bytes": {
+        "median": 40482816.0,
+        "p95": 42418176.0,
+        "max": 42500096.0,
+        "min": 39661568.0
+      }
+    },
+    "Ultra": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 30.51375,
+        "p95": 40.7515,
+        "max": 57.9969,
+        "min": 19.3741
+      },
+      "cpu_frame_ms": {
+        "median": 30.43475,
+        "p95": 40.7069,
+        "max": 57.9915,
+        "min": 19.3998
+      },
+      "gpu_ms": {
+        "median": 29.59395,
+        "p95": 36.3841,
+        "max": 40.4025,
+        "min": 25.629
+      },
+      "effect_cpu_ms": {
+        "median": 2.34775,
+        "p95": 6.1617,
+        "max": 9.6142,
+        "min": 0.0489
+      },
+      "draw_calls": {
+        "median": 453.0,
+        "p95": 453.0,
+        "max": 471.0,
+        "min": 418.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 911818332.0,
+        "p95": 911819276.0,
+        "max": 911819339.0,
+        "min": 911166444.0
+      },
+      "mono_used_bytes": {
+        "median": 40378368.0,
+        "p95": 42422272.0,
+        "max": 42848256.0,
+        "min": 39809024.0
+      }
+    }
+  },
+  "T_muro": {
+    "Baseline": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 30.88975,
+        "p95": 34.7722,
+        "max": 63.0129,
+        "min": 20.8573
+      },
+      "cpu_frame_ms": {
+        "median": 30.9472,
+        "p95": 35.5377,
+        "max": 63.0054,
+        "min": 20.8901
+      },
+      "gpu_ms": {
+        "median": 30.8033,
+        "p95": 33.3536,
+        "max": 34.573,
+        "min": 28.5121
+      },
+      "effect_cpu_ms": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "draw_calls": {
+        "median": 386.0,
+        "p95": 386.0,
+        "max": 386.0,
+        "min": 386.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 907802644.0,
+        "p95": 907803148.0,
+        "max": 907803227.0,
+        "min": 907801236.0
+      },
+      "mono_used_bytes": {
+        "median": 41787392.0,
+        "p95": 43487232.0,
+        "max": 43515904.0,
+        "min": 40607744.0
+      }
+    },
+    "Optimized": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 33.834149999999994,
+        "p95": 45.8381,
+        "max": 65.3166,
+        "min": 22.458
+      },
+      "cpu_frame_ms": {
+        "median": 33.83005,
+        "p95": 45.8384,
+        "max": 65.27,
+        "min": 22.4481
+      },
+      "gpu_ms": {
+        "median": 32.89555,
+        "p95": 37.2079,
+        "max": 43.2674,
+        "min": 29.5608
+      },
+      "effect_cpu_ms": {
+        "median": 0.9714,
+        "p95": 2.1589,
+        "max": 2.5021,
+        "min": 0.0211
+      },
+      "draw_calls": {
+        "median": 399.0,
+        "p95": 399.0,
+        "max": 400.0,
+        "min": 386.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 907915172.0,
+        "p95": 907915428.0,
+        "max": 907915483.0,
+        "min": 907805276.0
+      },
+      "mono_used_bytes": {
+        "median": 41463808.0,
+        "p95": 43618304.0,
+        "max": 43843584.0,
+        "min": 40800256.0
+      }
+    },
+    "Ultra": {
+      "samples": 120,
+      "frame_ms": {
+        "median": 33.7474,
+        "p95": 48.2511,
+        "max": 70.8459,
+        "min": 23.6314
+      },
+      "cpu_frame_ms": {
+        "median": 33.48635,
+        "p95": 48.2165,
+        "max": 70.8089,
+        "min": 23.6497
+      },
+      "gpu_ms": {
+        "median": 32.7268,
+        "p95": 39.0279,
+        "max": 42.4084,
+        "min": 30.4121
+      },
+      "effect_cpu_ms": {
+        "median": 1.18785,
+        "p95": 2.6535,
+        "max": 3.4365,
+        "min": 0.0383
+      },
+      "draw_calls": {
+        "median": 393.0,
+        "p95": 393.0,
+        "max": 394.0,
+        "min": 380.0
+      },
+      "gc_frame_bytes": null,
+      "effect_gc_bytes": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "min": 0.0
+      },
+      "total_used_bytes": {
+        "median": 907962052.0,
+        "p95": 907962220.0,
+        "max": 907962291.0,
+        "min": 907799036.0
+      },
+      "mono_used_bytes": {
+        "median": 41756672.0,
+        "p95": 43667456.0,
+        "max": 44175360.0,
+        "min": 41140224.0
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+    "success": true,
+    "errors": 0,
+    "warnings": 1,
+    "bytes": 1762706411,
+    "version": "0.28.23-tilos-clima.20261130",
+    "scenePath": "Assets/UIReviewSnapshot/Prototype_Restaurant.unity",
+    "sceneSha256": "6a30bae258c21d638d09c972051584b52514a359e55b700dadd7d3d22b556cf4",
+    "source": "Approved Editor V2 with road rain, seeded puddles, planar reflections and wind-deformed leaves and awnings in Barrio de los Tilos.",
+    "normalStartup": "Approved Ivory opening menu. No review/skip-opening flags. Separate preview saves."
+}

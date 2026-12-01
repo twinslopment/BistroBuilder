@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af4b9d22e7c54d8674c13d02b2f31f0e, type: 3}
+  m_Name: arroz_negro_alioli
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderDishDefinition
+  definitionVersion: 1
+  dishId: arroz_negro_alioli
+  displayName: Arroz negro con alioli
+  description: Arroz de tinta con sepia y alioli de ajo emulsionado en cocina.
+  category: 1
+  categoryId: category_main_course
+  additionalCategoryIds: []
+  course: 3
+  defaultAvailability: 6
+  allowedServiceModes: 1
+  requiredStation: 2
+  basePreparationSeconds: 600
+  complexity: 6
+  recipeId: recipe_arroz_negro_alioli
+  basePriceCents: 1850
+  shareable: 1
+  minimumConsumers: 2
+  maximumConsumers: 6
+--- !u!114 &5750544450844395155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9295bc6fca0140039becbd7d9c4530f8, type: 3}
+  m_Name: Receta de Arroz negro con alioli
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderRecipeDefinition
+  recipeId: recipe_arroz_negro_alioli
+  dish: {fileID: 11400000}
+  yieldPortions: 1
+  wasteBasisPoints: 0
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: 7e95b43fde4849448a759db45c6e8294, type: 2}
+    amount: 100
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: 44a86e63218f72143a97a7e7742acca2, type: 2}
+    amount: 150
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: 2c5c25319a4623f40aa06ee4f983db4d, type: 2}
+    amount: 1
+    unit: 4
+  - ingredient: {fileID: 11400000, guid: c37e2c1554fa6c441afacdf742384112, type: 2}
+    amount: 5
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: 82d091f43ad4fde4590f9f1c38e9523e, type: 2}
+    amount: 0.25
+    unit: 4
+  - ingredient: {fileID: 11400000, guid: b95de29709a682b4dbfeb884a6cf77ab, type: 2}
+    amount: 20
+    unit: 2
+  notes: Arroz de tinta con sepia y alioli de ajo emulsionado en cocina.
+  sourceUrl: https://www.hogarmania.com/cocina/recetas/arroces-cereales/arroz-negro-sepia-alioli-morron-33143.html

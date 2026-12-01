@@ -1,0 +1,172 @@
+{
+  "utc": "2026-10-15T11:53:37.463230+00:00",
+  "checks": 696,
+  "native_ui_checks": 604,
+  "pipeline_checks": 64,
+  "photographic_reference_checks": 28,
+  "gpu": "CAPTURE_COMPLETE",
+  "categories": {
+    "Todos": 28,
+    "Mesas": 3,
+    "Asientos": 18,
+    "Barra": 1,
+    "Cocina": 3,
+    "Almacenamiento": 1,
+    "Iluminacion": 1,
+    "Decoracion": 1,
+    "Exterior": 0
+  },
+  "display": "1920x1080 FullScreenWindow; larger captures are 2x supersampling",
+  "bar": "B explicitly selected by human",
+  "hood": "B provisional preview; question still open",
+  "definitions": "Only photo references and null/empty serialized defaults changed",
+  "photos": [
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\bb_barcounter_a790cc592bd44915a934db197178564d.png",
+      "sha256": "036cc16c6be7324d9ce8ab922b309d3971e90cda4b9ea8caa318700895df1d66",
+      "context": "Bar"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e.png",
+      "sha256": "a49ffb33307c21232750e8960e0d68d4e357630343c1d565ac4e3197149b64b9",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\bb_barstool_631e22da6e70449ca5655ab45e72a5ee.png",
+      "sha256": "a9c5cca5ada3dc42db5a497db850ecb2d5ef0c626ac8c9bfbc5123a2738d3d6f",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\bb_barstool_bab4d97bded34d2f9e716a4cee34f24b.png",
+      "sha256": "06abe20a232dfa332afb1d434387866afcd427ca7302654230f0c24510577e1d",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4.png",
+      "sha256": "0cc4d4b5c269067a14cab046d802436885f4b03e067b7bd08d949a43c81f7ff6",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\bb_chair_658f416fd62b42909fccec951f0d9dfa.png",
+      "sha256": "28bb2ce4c452353990a8169a558d2b78877b1b2d6f932cdc00f9e25cc44ca20a",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\bb_chair_beddc1e77da84ec69e941731af8bb7a4.png",
+      "sha256": "43b1093780dd71bf6ef7229a546e4608828ff9c7464d5f91aa9b4ed910513b15",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\bb_chair_e6bcf31ac7a446f185751377a3b7ea9d.png",
+      "sha256": "a1e9a6e3fc1a941b0c8a941187beb1f40ecbd4c54807b6790bbd683a1c0851c4",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\bb_chair_master_002.png",
+      "sha256": "1cef4141fc7adac141ddafac316cc6286a1858cf817d8dcdbc2da3a42b86d012",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\bb_decoration_a449367f6d1541bab6e59493c357d586.png",
+      "sha256": "7e7c2fcca1cd2037b1ca632bff1f3556fad63354436fd5784cc7d54187932f42",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab.png",
+      "sha256": "2a9a5f7ae57b07909d03339cd0ef451f22c1540a41b78ab07f3ed762854629bc",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\bb_kitchenequipment_a277db61032b4eaaacf45794d62a11db.png",
+      "sha256": "8b88f97d9398a2248fd41213c74c805acdb3a3775ad8ee5b7b0243441f87dc16",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7.png",
+      "sha256": "221151b23fb0782a38ed2909b371a729d9015f30db6d48b8d02b9ba630143cff",
+      "context": "KitchenWallAngle"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9.png",
+      "sha256": "f55199bcb874b1fa8a196069c0517b491a438884a1f4bf78f4041b4058b10aa5",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad.png",
+      "sha256": "3f41a5d9acd0051252faa634e805097ef0a6e3d0353444091a149d0ac515ac85",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\bb_table_0c5c5d0e53554e3582f99ad3dde5a18a.png",
+      "sha256": "99d9afa644da244c46a60a8ee017df5d47306ece9ce77cfab9d9a8b7fa501eb6",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\bb_table_40b9adf572e4445b8d85ade6c8cbbd84.png",
+      "sha256": "df0328762492068929cff98a9ff33a70c86ba1387ee250b7e673f1f093fa4b90",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\bb_table_b90c47bde3e949918ec76a13dc17c61c.png",
+      "sha256": "e462095d7f953c500538a50107fa605c0b865ec8def0e673f09a4357d287ea04",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\chair_bistro_01.png",
+      "sha256": "579a2feeca380aa7d00f5b741ca870ac1adc64bd2cabf7119ea0ebf24e53456a",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\chair_bistro_01_oak_warm.png",
+      "sha256": "42e128f7671ed7f27e0aec5ad5eedeafe01d5ded7bb5893482a956b91cc26a76",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\chair_bistro_01_painted_black.png",
+      "sha256": "110bc3e8cfefa2bf9ac1a06b4193dba5dda7a31fa3cc82a100178e38a624de84",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\chair_bistro_01_painted_white.png",
+      "sha256": "e7de5cbe2e50ac636ffc0a3624a90dac2c050a2dc0a30f7672da7d14155dab05",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\chair_bistro_01_sage_green.png",
+      "sha256": "3dc56ad549eff54100abf8b14141ab1cdc85df103228df59de43c07ba21e49f0",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\chair_bistro_01_walnut_dark.png",
+      "sha256": "9dc509144dca2aa0f221ac7c06818b73bab42d8cbab51ff56cc67f80309c643a",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\pf_bb_chair_master_001_olive.png",
+      "sha256": "bfa29608aa2e350b07f728e3159febcd39a068edfd0adfb8011a667a4a57dbd7",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\pf_bb_chair_master_001_red.png",
+      "sha256": "af05d10966e75f4afda6f46e6bf926feb3b2c94f1ec9933e8ea80ffdc204afd3",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\pf_bb_chair_master_001_white.png",
+      "sha256": "49e6a82426c64501d6914e6587323780b0ebf9d69822e4439e5f45247e516bf0",
+      "context": "Dining"
+    },
+    {
+      "path": "Assets\\Generated\\BistroBuilder\\CatalogIcons\\EditorialR3\\pf_bb_chair_master_001_yellow.png",
+      "sha256": "47445089f1953dff36d9221a20960b946c403208188d91d079f7fa0e83a7b996",
+      "context": "Dining"
+    }
+  ],
+  "sources_sha256": {
+    "Assets/Editor/BistroBuilder/Placeables/Thumbnails/BistroBuilderCatalogThumbnailService.Editorial.cs": "4ff52bd2cffd33d8d5a5d9a309f0fc1bc9adb7e81a99288b9874701f7bd3d1c2",
+    "Assets/Editor/BistroBuilder/Placeables/Thumbnails/BistroBuilderCatalogPhotographySettings.cs": "09b93678d8b1e1d830a285112a2a9697506c679f336bf2d85f3e3e265a230fee",
+    "Assets/Editor/BistroBuilder/Placeables/Thumbnails/BistroBuilderCatalogThumbnailService.cs": "aba07c1f375489fe160ddba78c22f0d6e71e87868a9430bee5c34b35db306a67",
+    "Assets/Editor/BistroBuilder/SAVIC/Preview/SavicPreviewRenderer.cs": "f9583544ff69f7187f6e946f86e3de0ed06dfcac1cdd15306896da59e07b965c",
+    "Assets/Settings/BistroBuilderCatalogPhotography.asset": "76f26c05e6a959a13e5a1694b7e3b6602c9a83d1ca910aa2b11427b44a4b554b"
+  }
+}

@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: Profile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: bb_table_b90c47bde3e949918ec76a13dc17c61c_inspector
+  displayName: Wooden Bistro Table
+  sourceAsset: {fileID: 7591255835318889883, guid: 9063187630d931d48b85bc09bc45d4ed, type: 3}
+  defaultVariantId: original
+  zones:
+  - id: surface_0
+    displayName: Acabado general
+    family: 1
+    compatibleFamilies: 01000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Visual/SourceModel
+      materialIndex: 0
+    allowedFinishIds:
+    - bistro_stylized_wood_warm
+    - bb_table_b90c47bde3e949918ec76a13dc17c61c_surface_0_warm
+    - bb_table_b90c47bde3e949918ec76a13dc17c61c_surface_0_graphite
+    - bb_table_b90c47bde3e949918ec76a13dc17c61c_surface_0_olive
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: 3c1e78e5ae6609c45bfed4b042f3a32a, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: acf6df4a9570a554ba09e99f80fbe868, type: 2}
+  - id: warm
+    displayName: "C\xE1lido"
+    thumbnail: {fileID: 2800000, guid: 7e33548639d6a9f408d11018d47ebe4c, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 69695a6ed4a771349b55e733032a26b7, type: 2}
+  - id: graphite
+    displayName: Grafito
+    thumbnail: {fileID: 2800000, guid: d58aee3cb75326f469ab32a01cbfd2fe, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: b3fbcafd4029eed4396513e456a81d6a, type: 2}
+  - id: olive
+    displayName: Oliva
+    thumbnail: {fileID: 2800000, guid: 14de64457f9cf244aae17d05aed0f527, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 6449a444acbca72478d945829315e636, type: 2}
+  availableFinishes:
+  - {fileID: 11400000, guid: acf6df4a9570a554ba09e99f80fbe868, type: 2}
+  - {fileID: 11400000, guid: 69695a6ed4a771349b55e733032a26b7, type: 2}
+  - {fileID: 11400000, guid: b3fbcafd4029eed4396513e456a81d6a, type: 2}
+  - {fileID: 11400000, guid: 6449a444acbca72478d945829315e636, type: 2}
+  photographyContext: Dining

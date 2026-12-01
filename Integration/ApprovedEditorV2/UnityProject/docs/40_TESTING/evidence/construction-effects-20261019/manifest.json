@@ -1,0 +1,50 @@
+[
+  {
+    "sha": "369E4D376E3CB842C6CBC075786A533E5E69FB26355D66F8A5F8524FA1B23D8C",
+    "path": "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderConstructionEffects.Selector.cs"
+  },
+  {
+    "sha": "05EAEE3CEA31A03DC43240A76E7ABC85F08B8DC2AD10D5BD9177152F92519AAD",
+    "path": "Assets/Editor/BistroBuilder/Build/BistroBuilderConstructionEffectsBuild.cs"
+  },
+  {
+    "sha": "82D8C052581E0567BEF114BFB3232723E524842DF34D1495D088AA0F8C375689",
+    "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Block18/BistroBuilderConstructionAuthoringRuntimeTool.Effects.cs"
+  },
+  {
+    "sha": "E15C40C9CB3E6C0E3F664585EB1C114D20BACF26347CDE3014284C6BFDA21083",
+    "path": "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderConstructionEffects.cs"
+  },
+  {
+    "sha": "C90747C16CFC1BED45688E25D2907E22AE146FC0ADF9B0BA59F65076C370431D",
+    "path": "Assets/Resources/BistroBuilder/Construction/ConstructionEffects.shader"
+  },
+  {
+    "sha": "B3DCDB5F8AFB3537E6166EAAFE592C99A5AA0488D3CC44F0CC5F38DC958DAC40",
+    "path": "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderConstructionEffectsQA.cs"
+  },
+  {
+    "sha": "B85DAB1BD7C88D612D261A0DDEBFFAE9D785132A0AC8D0E36EEB3D0797BD29D3",
+    "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Block18/BistroBuilderConstructionAuthoringRuntimeTool.cs"
+  },
+  {
+    "sha": "6A30BAE258C21D638D09C972051584B52514A359E55B700DADD7D3D22B556CF4",
+    "path": "Assets/Scenes/Prototype_Restaurant.unity"
+  },
+  {
+    "sha": "F7094DCF1C7DCD606BCA4469E830E7D130AF8D456DC55538AB14ED837F3D1580",
+    "path": "Assets/Resources/BistroBuilder/Finance/BB_EditMode_PlaytestTariffs.asset"
+  },
+  {
+    "sha": "494176549A0B03C16648B5A7E12675FA8DED781D0BF3DBC4728CF53D773BE7D0",
+    "path": "Assets/Resources/BistroBuilder/Construction/WorkshopD/SurfaceLibrary.asset"
+  },
+  {
+    "sha": "70ED4BAFFC5BF8CBA6116A39811A9C0D2AADFBBACF3836EA822592EC6484A1CA",
+    "path": "Builds/Windows/EditorV2_ConstructionEffects_20261019/BistroBuilder_EditorV2.exe"
+  },
+  {
+    "sha": "1C23FBDD6C1D72ADDFE36D583C62AE2F087BFAF584950464C6BF25CBF9422737",
+    "path": "Builds/Windows/EditorV2_ConstructionEffects_20261019/BistroBuilder_EditorV2_Data/Managed/Assembly-CSharp.dll"
+  }
+]

@@ -1,0 +1,8 @@
+K_habitacion_actual_normal.mp4|1920x1080|0.7679791 seconds|23 native Unity frames
+K_habitacion_actual_lento.mp4|1920x1080|1.5666666 seconds|23 native Unity frames
+K_habitacion_anterior_normal.mp4|1920x1080|1.5146458 seconds|45 native Unity frames
+K_habitacion_anterior_lento.mp4|1920x1080|3.0333333 seconds|45 native Unity frames
+K_muro_actual_normal.mp4|1920x1080|0.4053125 seconds|12 native Unity frames
+K_muro_actual_lento.mp4|1920x1080|0.8333333 seconds|12 native Unity frames
+K_muro_anterior_normal.mp4|1920x1080|1.4079791 seconds|42 native Unity frames
+K_muro_anterior_lento.mp4|1920x1080|2.8333333 seconds|42 native Unity frames

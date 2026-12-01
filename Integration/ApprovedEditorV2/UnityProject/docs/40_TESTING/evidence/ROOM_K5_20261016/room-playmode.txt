@@ -1,0 +1,50 @@
+PASS
+Retired gray bar fixture no longer exists in the scene
+Gray kitchen block, counter and cylinder stools are permanently absent
+Exactly one real published-geometry bar replaces the gray prototype
+The four authored bar places are registered through native service authority
+Four real catalog stools replace the four cylinders
+All four bar places have unique canonical identities
+Real stool native association: roomkit-bar-stool-2 
+Real stool passes placement/BBSIS: roomkit-bar-stool-2 
+Real stool native association: roomkit-bar-stool-1 
+Real stool passes placement/BBSIS: roomkit-bar-stool-1 
+Real stool native association: roomkit-bar-stool-4 
+Real stool passes placement/BBSIS: roomkit-bar-stool-4 
+Real stool native association: roomkit-bar-stool-3 
+Real stool passes placement/BBSIS: roomkit-bar-stool-3 
+Real curved bar and access pass BBSIS: 
+The curved bar's real solid body still rejects a stool inside it
+The original premises have four real walls, four windows and an entrance
+Immutable premises are projected from their existing boundary without duplicating the player document
+Walls retain the original 20 by 20 metre premises footprint
+Wall geometry has a genuine aperture: premises-opening-0
+Solid wall beside the opening retains collision: premises-opening-0
+Wall geometry has a genuine aperture: premises-opening-1
+Solid wall beside the opening retains collision: premises-opening-1
+Wall geometry has a genuine aperture: premises-opening-2
+Solid wall beside the opening retains collision: premises-opening-2
+Wall geometry has a genuine aperture: premises-opening-3
+Solid wall beside the opening retains collision: premises-opening-3
+Wall geometry has a genuine aperture: premises-opening-4
+Solid wall beside the opening retains collision: premises-opening-4
+Catalog shows one bar entry, with no original/variant duplicate
+Older saves can still resolve the unchanged original single-place bar definition
+A real chair can be selected for the K5 visual
+The native K5 shader actually renders the selected chair silhouette
+No chair bounding-box overlay is created
+Micro-oscillation is alive and remains below one pixel per axis
+K5 movement changes no real furniture pose or dimensions
+K5 oscillation creates no cost or history
+Deselection removes the envelope without persistent ghosts
+Native bar and all four stool links capture through ordinary structure persistence
+Four-seat bar JSON validates: 
+Reload reconstructs the real bar and four stools: 
+Reload retains the four-seat prefab and original bar identity
+Reload retains native bar association: roomkit-bar-stool-2
+Reload retains native bar association: roomkit-bar-stool-1
+Reload retains native bar association: roomkit-bar-stool-4
+Reload retains native bar association: roomkit-bar-stool-3
+Room reload does not buy or charge the seeded furniture again
+Premises shell remains after furniture reload
+CHECKS=48

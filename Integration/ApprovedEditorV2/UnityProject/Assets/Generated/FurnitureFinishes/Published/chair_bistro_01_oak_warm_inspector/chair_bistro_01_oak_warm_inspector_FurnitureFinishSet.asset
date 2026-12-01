@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f57d025fdf828e042bdd5497a58c8c98, type: 3}
+  m_Name: chair_bistro_01_oak_warm_inspector_FurnitureFinishSet
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishPublishedSet
+  furnitureId: chair_bistro_01_oak_warm_inspector
+  sourceAsset: {fileID: 1548699152439231840, guid: 1e766ba5428cb78429312542aed1674e, type: 3}
+  defaultVariantId: original
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: 5b7b6aa99be288547b506e37b1fef6d6, type: 3}
+    bindings:
+    - rendererPath: OperationalMotionRoot/Visual/VIS_chair_bistro_01/MSH_chair_bistro_01_body
+      materialIndex: 0
+      material: {fileID: 2100000, guid: fd736220c941b644e9231e53809048c6, type: 2}
+  - id: warm
+    displayName: "C\xE1lido"
+    thumbnail: {fileID: 2800000, guid: 6df35342ba2ef8040ade9a5a7ee1d643, type: 3}
+    bindings:
+    - rendererPath: OperationalMotionRoot/Visual/VIS_chair_bistro_01/MSH_chair_bistro_01_body
+      materialIndex: 0
+      material: {fileID: 2100000, guid: 7104c44704c610b41907bb46d61cdc64, type: 2}
+  - id: graphite
+    displayName: Grafito
+    thumbnail: {fileID: 2800000, guid: b21bf695832d7604f89543513adff669, type: 3}
+    bindings:
+    - rendererPath: OperationalMotionRoot/Visual/VIS_chair_bistro_01/MSH_chair_bistro_01_body
+      materialIndex: 0
+      material: {fileID: 2100000, guid: f99a6c5af88de3446a759cc78ba5f124, type: 2}
+  - id: olive
+    displayName: Oliva
+    thumbnail: {fileID: 2800000, guid: af07206c11f03664b93a6ad2efb3b6b5, type: 3}
+    bindings:
+    - rendererPath: OperationalMotionRoot/Visual/VIS_chair_bistro_01/MSH_chair_bistro_01_body
+      materialIndex: 0
+      material: {fileID: 2100000, guid: af2af13f98f4aff4d9ecda0e72fc21a7, type: 2}

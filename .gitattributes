@@ -1,2 +1,11 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Preserve exact approved bytes, including scene hashes.
+* -text
+"Integration/ApprovedEditorV2/UnityProject/Assets/Art/Barrio de los Tilos.asset" filter=lfs diff=lfs merge=lfs -text
+"Integration/ApprovedEditorV2/UnityProject/Assets/Art/Calle Miguel Ángel Blanco.asset" filter=lfs diff=lfs merge=lfs -text
+"Integration/ApprovedEditorV2/UnityProject/Assets/Data/Animation/BBAnimStudio/Waiters/BBAS_Camareros_MeshyWaiter_ServiceRig.fbx" filter=lfs diff=lfs merge=lfs -text
+"Integration/ApprovedEditorV2/UnityProject/Assets/Data/Animation/BBAnimStudio/Waiters/BBAS_Camareros_MeshyWaitress.fbx" filter=lfs diff=lfs merge=lfs -text
+"Integration/ApprovedEditorV2/UnityProject/Assets/Generated/BistroBuilder/SAVIC/SourceMirror/0c/0c599308c9d9d1ce262fb0454ec9ec7d78a2a026311d1f0cd7a8fff4ad8ce455/Meshy_AI_Arctic_Curve_Bar_0922105448_generate.glb" filter=lfs diff=lfs merge=lfs -text
+"Integration/ApprovedEditorV2/UnityProject/Assets/Generated/BistroBuilder/SAVIC/SourceMirror/1f/1f845b80d751bbb2631dec4b87c73c58128e0255ca1873a93ba79e8d150cfc95/Meshy_AI_Wine_Cooler_Cabinet_0922115804_texture.glb" filter=lfs diff=lfs merge=lfs -text
+"Integration/ApprovedEditorV2/UnityProject/Assets/Generated/BistroBuilder/SAVIC/SourceMirror/1f/1fb44487930489b7c936c54b13682d05e13dbca049ab1f683ad4704fd3ef9177/Meshy_AI_Commercial_Kitchen_Ex_0922112026_generate.glb" filter=lfs diff=lfs merge=lfs -text
+"Integration/ApprovedEditorV2/UnityProject/Assets/Generated/BistroBuilder/SAVIC/SourceMirror/23/23e404dd8b62e3bbc97a61cee9aa0f7484386b797aafc003760d73679c9c9707/Meshy_AI_Wine_Cooler_Cabinet_1001081746_texture.glb" filter=lfs diff=lfs merge=lfs -text
+"Integration/ApprovedEditorV2/UnityProject/Assets/Resources/BistroBuilder/Rendering/Meshes/f797820655966004bb45272974bb5d82_-208029814298811928.asset" filter=lfs diff=lfs merge=lfs -text

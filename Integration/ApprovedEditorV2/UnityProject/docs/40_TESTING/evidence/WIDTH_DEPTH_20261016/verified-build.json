@@ -1,0 +1,26 @@
+{
+  "playModeChecks": 504,
+  "exeSHA256": "70ED4BAFFC5BF8CBA6116A39811A9C0D2AADFBBACF3836EA822592EC6484A1CA",
+  "sources": {
+    "Assets/Editor/BistroBuilder/EditMode/BistroBuilderGalleryVivaQaDriver.Transforms.cs": "D16864A01FBFA77ED66E41FFFB2BC3893F87C76795D9359D97E48CF47438ED1D",
+    "Assets/Editor/BistroBuilder/Build/BistroBuilderResizeEBuild.cs": "4F30D65C8433DE2BF615CA05ACE969263815A00A6B7A3B86FC5325E184B28FD4",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderEditorV2RuntimeBootstrap.cs": "77078259E414DE44F3A5B5E6A9D634717FAA450418976ED45BE25CABA921A017",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderEditorV2ResizeGizmo.cs": "23BF7DE33A7273A4772D47AF51267CE6B38010E29E04EA51E7DA0CEE7FA1A546",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderResizeEQaDriver.cs": "56FBC3C5C3E66D39B0ACE062B26CD07CD2B43975BF9F6BB6F0BF69375E1BD07F",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderEditorV2ItemDetailsView.cs": "5F107D1E42885F8196E557AF012BA49B117A696F8B459040E6A5E1F3A0F25267",
+    "Assets/Editor/BistroBuilder/EditMode/BistroBuilderTableResizeSmoke.cs": "6688D9158B75F4A44C55D105903A5503B8BA906E0B9F0009E8C97660E7F5A290",
+    "Assets/Scripts/Application/Restaurant/EditMode/EditorV2/BistroBuilderEditorV2ResizeService.Surplus.cs": "9FE006C74096C6A441DF6FD0F6CED2E7F53C07E0796EAA6DC5B9E2F3C8E1D8CB",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderResizeGraphic.cs": "CEA6C5D44A5D516164036262168299C5F25AD81A47EDBA84CFED31034ADEBF69",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderEditorV2ItemDetailsView.Resize.cs": "843AA4F03CC7FB6BB6A0737663C277A84E2A9ED47AC5BC93C4575D3530DF754B",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/RestaurantEditInteractionController.InspectorTransforms.cs": "D5987D616572FC754418B5D2E9FD6B95A0DD27C290C47721259724E570FD3274",
+    "Assets/Scripts/Application/Restaurant/EditMode/EditorV2/BistroBuilderResizeLinkedSeats.cs": "3AC4AF2EA09A08AB2AE4BF7A4A6D1C441ACC3D77277F234B31CCB930EF57327C",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/Catalog/BistroBuilderEditorV2ItemDetailsView.Transforms.cs": "85D01DB2FA5C401F98F3EEAD6F24328FC892E812FA02F80DEA9F71F4B83158F6",
+    "Assets/Scripts/Application/Restaurant/EditMode/EditorV2/BistroBuilderEditorV2ResizeService.cs": "E3B7B5386BF9A6318DA558B081FCC79B385E1110F686C2FD4CEC0E404C6DC074",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderResizeSurplusView.cs": "85883DECD90B2F28133BE8F5DD6F58D7278F1C09240E7C7763C153B68D6F14A9",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderTableResizeAcceptance.cs": "B42BFC4530CDF586C577F53FCB37A4C98E58F4C039472DF0DDC4640D490AF5C3"
+  },
+  "managedSHA256": "D1CF8AB0EAC9CDC8F8FA5E1FDB09F0C53A7993A79E68E1EA5F711A5C7C7C98D9",
+  "nativeChecks": 630,
+  "galleryChecks": 607,
+  "verifiedUTC": "2026-10-16T09:22:39.6666309Z"
+}

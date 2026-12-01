@@ -1,0 +1,1 @@
+<svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 43h46M14 39a18 18 0 0 1 36 0M29 20v-4h6v4M11 47h42"/><path d="M26 12c-3-3 3-5 0-8M34 13c-3-3 3-5 0-8M42 12c-3-3 3-5 0-8" stroke-width="1.55"/></svg>

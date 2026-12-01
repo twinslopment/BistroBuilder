@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7046045078524432297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9295bc6fca0140039becbd7d9c4530f8, type: 3}
+  m_Name: "Receta de Caz\xF3n en adobo"
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderRecipeDefinition
+  recipeId: recipe_cazon_en_adobo
+  dish: {fileID: 11400000}
+  yieldPortions: 1
+  wasteBasisPoints: 0
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: 30317036d552e2e4bb0d0c6c9d64dc1a, type: 2}
+    amount: 150
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: 2c6e7582f00f91e4598437f2d1eedda8, type: 2}
+    amount: 2
+    unit: 2
+  - ingredient: {fileID: 11400000, guid: c37e2c1554fa6c441afacdf742384112, type: 2}
+    amount: 2.5
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: 73d56f638d84e2645826683b7b1a0fc7, type: 2}
+    amount: 2
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: e4640ddf43d6a1c46b91ed33d8735c48, type: 2}
+    amount: 25
+    unit: 0
+  - ingredient: {fileID: 11400000, guid: b95de29709a682b4dbfeb884a6cf77ab, type: 2}
+    amount: 10
+    unit: 2
+  notes: "Dados de caz\xF3n adobados con vinagre, ajo y piment\xF3n, y fritos con
+    una capa fina de harina."
+  sourceUrl: https://www.rtve.es/television/20240112/receta-cazon-adobo-pescado-carne-crujiente-facil/2470982.shtml
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af4b9d22e7c54d8674c13d02b2f31f0e, type: 3}
+  m_Name: cazon_en_adobo
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderDishDefinition
+  definitionVersion: 1
+  dishId: cazon_en_adobo
+  displayName: "Caz\xF3n en adobo"
+  description: "Dados de caz\xF3n adobados con vinagre, ajo y piment\xF3n, y fritos
+    con una capa fina de harina."
+  category: 0
+  categoryId: category_starter
+  additionalCategoryIds: []
+  course: 2
+  defaultAvailability: 6
+  allowedServiceModes: 3
+  requiredStation: 4
+  basePreparationSeconds: 780
+  complexity: 4
+  recipeId: recipe_cazon_en_adobo
+  basePriceCents: 1050
+  shareable: 0
+  minimumConsumers: 1
+  maximumConsumers: 1

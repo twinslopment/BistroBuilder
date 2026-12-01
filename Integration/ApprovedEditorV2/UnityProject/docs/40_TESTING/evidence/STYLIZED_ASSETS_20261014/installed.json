@@ -1,0 +1,1638 @@
+{
+  "destination": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder",
+  "backup": "C:\\Users\\mruperez\\Assets4All_LocalGate\\v029\\tmp\\asset-dressing-20261014\\live-backup",
+  "files": [
+    {
+      "path": "Assets/BistroBuilderFurnitureFinishes/Editor/FurnitureFinishProfileFactory.cs",
+      "before": "32333dd241708d963203a58e4a282d443acccdd40b21a957f718982966e42e70",
+      "after": "f0e86f870815a2605840db46d672da827fa8f90464bac1f3d14f4cc41500ccec"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/FurnitureFinishLibrary.asset",
+      "before": null,
+      "after": "d7e9301f1728588c9292f0561ed7a072c3b3386537962723bdc7aa1e5f1ffcd0"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/FurnitureFinishLibrary.asset.meta",
+      "before": null,
+      "after": "aa29528a7d88633ae32b6e31890d7d5024ec1740878f6ac3b36965792bbfb4cc"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library.meta",
+      "before": null,
+      "after": "4acd21089f735490c289c810a63af2fe2702e12552d8953f5311141627a8481c"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles.meta",
+      "before": null,
+      "after": "cf15b76fb300ab3bdec1a4d1c8be8f096d78ff884083b7589908ffe1edb5de61"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/StylizedDressingPlan.json",
+      "before": null,
+      "after": "b9a2455671416a764161f0a9580515cc9c6dfbac4c96efa4511ce8d5aadfb9d3"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/StylizedDressingPlan.json.meta",
+      "before": null,
+      "after": "23ab1198d53ff2918ec36be67dde1c61ed20f0ea5f5d17559337dc26fbcda6b2"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/bistro_stylized_ceramic_terracotta.asset",
+      "before": null,
+      "after": "e65dcc4db957eec391b97571d84536485d9e0c9a9aa118c39349432d86dd2f37"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/bistro_stylized_ceramic_terracotta.asset.meta",
+      "before": null,
+      "after": "74fe3a32f394827801763f593f47259288100585bbbe47c7a1dc109d4323ba08"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/bistro_stylized_metal_silver.asset",
+      "before": null,
+      "after": "d1ae069d9e9840633b48382233a9176034f3b71988edf5c7167fd156815cc6a2"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/bistro_stylized_metal_silver.asset.meta",
+      "before": null,
+      "after": "52cbfbed618bd1e7aa0dcff007d0991b7b682f87413d3aed16d90f596c032f08"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/bistro_stylized_paint_blue.asset",
+      "before": null,
+      "after": "a379bfe6b8164ea29fb51415a6783228d73700a225458fdde7a1177402816b7e"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/bistro_stylized_paint_blue.asset.meta",
+      "before": null,
+      "after": "1c3622c2c94f648e8dc1e8cb9f77cddfa8ddef821ebd5c969ddcd78545cce45a"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/bistro_stylized_paint_charcoal.asset",
+      "before": null,
+      "after": "1ba0dac7ea9025929a33cf8bb47c67f96af0410a11ad239f40608d43021e67f8"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/bistro_stylized_paint_charcoal.asset.meta",
+      "before": null,
+      "after": "721b4323ad024b4577fa7bef79c4e03385108ac44df1372c4d3916a3192982ec"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/bistro_stylized_paint_cream.asset",
+      "before": null,
+      "after": "9b01cfa84f5548d0c95010e5c9f144cafa2d182dbec881a439143d32cfd4f130"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/bistro_stylized_paint_cream.asset.meta",
+      "before": null,
+      "after": "b15683151654522b174935a3314fb32cb4cbc6a2cda366f63847e5cba0c6ec27"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/bistro_stylized_paint_olive.asset",
+      "before": null,
+      "after": "c453185c8ff8454ff01589074dbf2a40e32d078d74e0637a5c7c8fc957bb6217"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/bistro_stylized_paint_olive.asset.meta",
+      "before": null,
+      "after": "b227e5be6af088c3aee08c531bc6c00850eb5a77c8a79d46743623449dd62f06"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/bistro_stylized_wood_dark.asset",
+      "before": null,
+      "after": "73bf207a643be8ce345026a935a2390bf7fc81faddba03db43fe16ecfc0ecaf2"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/bistro_stylized_wood_dark.asset.meta",
+      "before": null,
+      "after": "b9adbcd124190389fef3bac0eb1d7f254376b59fb46e03a5bea63ef64eff0157"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/bistro_stylized_wood_warm.asset",
+      "before": null,
+      "after": "b98f211c4a9de47c5da5e0a55e279a3258272597222e7843d4b2f91b46aa66eb"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/bistro_stylized_wood_warm.asset.meta",
+      "before": null,
+      "after": "346f5a3be1a9301d26fa7a18b60024f094c5236bca3e5ce365d6901a9920bd5a"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/original_bb_barcounter_a790cc592bd44915a934db197178564d_stylized_0.asset",
+      "before": null,
+      "after": "e2d4cdfbe7e5649fd6e690610a249f36e06937e4ed217ef159df65a9c3802785"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/original_bb_barcounter_a790cc592bd44915a934db197178564d_stylized_0.asset.meta",
+      "before": null,
+      "after": "e8f6503d61e575804d43c2a7c3c7ac8b96a5bfccae26cc82e60c9ce162185f69"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/original_bb_barstool_631e22da6e70449ca5655ab45e72a5ee_stylized_0.asset",
+      "before": null,
+      "after": "e090244ce2a864b91711f9d227445575f9c87d2eaf6bd9a77cd82df5dfcd4b90"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/original_bb_barstool_631e22da6e70449ca5655ab45e72a5ee_stylized_0.asset.meta",
+      "before": null,
+      "after": "91e784f4a425061494867d092ffd9cfc538d4154f69f7fffdfdcb1f5ed21a419"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/original_bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4_stylized_0.asset",
+      "before": null,
+      "after": "81564fdbe9c31e8eeb9b1de8db624a9e92cd05d2376ae0b3caf48805be310518"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/original_bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4_stylized_0.asset.meta",
+      "before": null,
+      "after": "5569c637d5750a26f0999e92d8d4cf40aded9444fcd03e4d0290921cf9616836"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/original_bb_chair_658f416fd62b42909fccec951f0d9dfa_stylized_0.asset",
+      "before": null,
+      "after": "e1d5931b953365cb6d80807759f096aad51e10e0b0df08980298785f9cf0845b"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/original_bb_chair_658f416fd62b42909fccec951f0d9dfa_stylized_0.asset.meta",
+      "before": null,
+      "after": "cb7b4e519e661884a2acff7cfec07306fd8f845ca1943cbeeb88916117b1bf18"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/original_bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_stylized_0.asset",
+      "before": null,
+      "after": "a201820788a8409c8730e61fc8326d890a6ee79b42e71d71a537081f8edb86df"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Library/original_bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_stylized_0.asset.meta",
+      "before": null,
+      "after": "c93db4cf48e599a949ba6d40bc2aea611f7fb581a4b39993428d6aa3066ab12f"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_barcounter_a790cc592bd44915a934db197178564d_stylized_FurnitureFinishProfile.asset",
+      "before": null,
+      "after": "9357d7821386e289a9493e216ae3f61ff51735846233aca9e6b23020b7a4eff5"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_barcounter_a790cc592bd44915a934db197178564d_stylized_FurnitureFinishProfile.asset.meta",
+      "before": null,
+      "after": "820354fb2b39e239bc69e2b709e162d6266bdc821eb392e844ed398defc17a43"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e_stylized_FurnitureFinishProfile.asset",
+      "before": null,
+      "after": "f3c624e856873ae540424fc268a13f87181af39a7ce3b25effdcef2acf46063c"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e_stylized_FurnitureFinishProfile.asset.meta",
+      "before": null,
+      "after": "88f03662624f96b630dc2ba75c7c41bb6602cb987d3df7bf4d82b89c2c3ad14e"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_barstool_631e22da6e70449ca5655ab45e72a5ee_stylized_FurnitureFinishProfile.asset",
+      "before": null,
+      "after": "e5c76dffa37600901efab4a386f9a20cbfb084380e6071678ffa34456078a005"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_barstool_631e22da6e70449ca5655ab45e72a5ee_stylized_FurnitureFinishProfile.asset.meta",
+      "before": null,
+      "after": "e941148c9e132096cee6cdfe46317573abffc0ef007771bde0fa6fc650f5b3b4"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b_stylized_FurnitureFinishProfile.asset",
+      "before": null,
+      "after": "613c1eae1723c58e01876a58885734222e083eb64069accbc9147a2ea1b8d5a3"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b_stylized_FurnitureFinishProfile.asset.meta",
+      "before": null,
+      "after": "22e915aa77111e9a9769e8a38de7eafdfff7bb8b45e338e1f06a7dbc2ed8e2b0"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4_stylized_FurnitureFinishProfile.asset",
+      "before": null,
+      "after": "a85cc01ea12abb48e0cc344319330604abe1b3d85777bf024b247b406c641a58"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4_stylized_FurnitureFinishProfile.asset.meta",
+      "before": null,
+      "after": "c214cddc0fa6e81224d17419ed0df7bc8f9da799df76e7579be569d17d54f968"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_chair_658f416fd62b42909fccec951f0d9dfa_stylized_FurnitureFinishProfile.asset",
+      "before": null,
+      "after": "4e3cf54450a540279eef50fe2630c6a354e4d6873aace782e9d5f8d53c966a5d"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_chair_658f416fd62b42909fccec951f0d9dfa_stylized_FurnitureFinishProfile.asset.meta",
+      "before": null,
+      "after": "7f07f2d5335dbf03f0d1606339d6161e656efe5d3df2b31b65878c4f99640e17"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_chair_beddc1e77da84ec69e941731af8bb7a4_stylized_FurnitureFinishProfile.asset",
+      "before": null,
+      "after": "0fd670a234bb3d08fd3273e3234cef5b8d611013f587f8fe43ccda0a8263a360"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_chair_beddc1e77da84ec69e941731af8bb7a4_stylized_FurnitureFinishProfile.asset.meta",
+      "before": null,
+      "after": "9c72bfc6c6ee25861bf3047cb335e67c46958e32998613b579983e43e926051a"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_stylized_FurnitureFinishProfile.asset",
+      "before": null,
+      "after": "2fc74d94667becbdad3b33ba0bdadb2cdef10853e54997bb9b74d9f8866f58f2"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_stylized_FurnitureFinishProfile.asset.meta",
+      "before": null,
+      "after": "2a4cf03c7910a1701ed5adf24847951a43bf682bd7fb1bff7272534be62aaaea"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab_stylized_FurnitureFinishProfile.asset",
+      "before": null,
+      "after": "8ad2c4c01493c0f8120d727d8ec2aa4a4497ac78094fafcdd320f49e5788093e"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab_stylized_FurnitureFinishProfile.asset.meta",
+      "before": null,
+      "after": "1c407c82dbe31cb01c213d82d3fb4cae0386ed51c279943685c94d31db971bed"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7_stylized_FurnitureFinishProfile.asset",
+      "before": null,
+      "after": "cd80706435d3efe0232d528419e7a1d28f567fab0708d49cc5fbf87c4950cac4"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7_stylized_FurnitureFinishProfile.asset.meta",
+      "before": null,
+      "after": "abf37529e7c02014554265985ba6e9c5cc9b5ced75fd479d64d33710a510a413"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_stylized_FurnitureFinishProfile.asset",
+      "before": null,
+      "after": "c70c312cd5c0ef2c9c738137e0c9e8b91a30a076ca5b47cde92c445fce583ed6"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_stylized_FurnitureFinishProfile.asset.meta",
+      "before": null,
+      "after": "840ea5cbf80719a217f3ea44ef5269317b0c549a0c8fff7cf6f598b6167848d6"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_table_0c5c5d0e53554e3582f99ad3dde5a18a_stylized_FurnitureFinishProfile.asset",
+      "before": null,
+      "after": "af3203a10332c04760da87a4f7bd2044b9d2b940913dc23b5dafb6b41f2a1c59"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_table_0c5c5d0e53554e3582f99ad3dde5a18a_stylized_FurnitureFinishProfile.asset.meta",
+      "before": null,
+      "after": "864641e90ccef4fa46fab11cee09720c481332a31e89f3dc69672a72cbdc833b"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_table_40b9adf572e4445b8d85ade6c8cbbd84_stylized_FurnitureFinishProfile.asset",
+      "before": null,
+      "after": "e5beba1a32919e54822e12554ebf653e68bb1d5e5119d68e3a51c495bdff0831"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_table_40b9adf572e4445b8d85ade6c8cbbd84_stylized_FurnitureFinishProfile.asset.meta",
+      "before": null,
+      "after": "b1f8c3fd3d5f0693a643089ac021448d3a7b6ee567445514f5ff2bd49550f127"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_table_b90c47bde3e949918ec76a13dc17c61c_stylized_FurnitureFinishProfile.asset",
+      "before": null,
+      "after": "178f69286132c7cdf8403c49eeffa15cd922841bc8ef2f352152e384e7fb962e"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes/Profiles/bb_table_b90c47bde3e949918ec76a13dc17c61c_stylized_FurnitureFinishProfile.asset.meta",
+      "before": null,
+      "after": "6bac3b6c281df52012e9e7a06281582cef5a14f87449ddeeb1fc4cdff280d1db"
+    },
+    {
+      "path": "Assets/Data/Restaurant/EditMode/Catalog/RestaurantPlaceableCatalog_Main.asset",
+      "before": "05504ddba5e2831700d21289ac21e450eb0c5408ec9774a95e5ad8d43021d2cf",
+      "after": "c700227749baa43a79d3b8cebb2d9630d369bb73b5075a23d7e0590eaa28bcc9"
+    },
+    {
+      "path": "Assets/Editor/SavicEditorV2Workspace.cs",
+      "before": "ea942872df279208243c3e1cdc5b1091532f73067ed56fd847b141b3e26bc085",
+      "after": "2540334626cd5250126eab5ac0394cdd20645ed47b20a9d5760a27a84d7e2e66"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/EditMode/BistroBuilderGalleryVivaQa.cs",
+      "before": "1e8a3b2a0f0392bbb0dca27fa0c1b617be6755cdb5a40528046b99afe071da9d",
+      "after": "a1a7c3fd6266c8639dd45c5508cecd76d07cb5dcf6410488684196c176e5cec3"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/EditMode/BistroBuilderGalleryVivaQaDriver.Transforms.cs",
+      "before": "2308a14b30126990eeda6287d1811813a27b4051cbc3030a4b72f5ec44640d26",
+      "after": "92ea80ff92126aeec26a40af58bf49c66c048393f618d313843866b2c42fb0cb"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/Placeables/Thumbnails/BistroBuilderCatalogThumbnailService.cs",
+      "before": "911332abda1b32a10541c152d711044c63b944448392bc442b9a567ebc77a2d2",
+      "after": "689e8c385f5f6e02c5ec0dad3b3804a335bc93b364b23ef708948b359d07d34d"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/SAVIC/Families/Tables/SavicTableAuthoringPlanner.cs",
+      "before": "8f6bb470fd3a3075d5a5db36fa52d29a7f70deb8aa931814d6ab2d178c03fb50",
+      "after": "9259e7d57e2911c0cb0b4a15d640635b0c4d91ef1426b9e217e260555e07920b"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/SAVIC/Intake/SavicAssets4AllService.cs",
+      "before": "431d79712b0901a2e24a99c89ebbd576d28a746660e75ecc3e9d2f100f53f189",
+      "after": "1ead2ef022201b56e5427e5aa98d4f5d83403dd5f64237d49aff0ffd7755a59c"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/SAVIC/Packs/SavicRealisticTestPackV1Installer.cs",
+      "before": "030be8fe6d9a06c4539149219d7295d6b1c3625ad1074489b420757f5a249335",
+      "after": "1ebcbe00d8689fbd7fc9234fb9c0ea5376d084612dcb7046348f9229e5146555"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/SAVIC/Templates/SAVIC_TableRecipe_2.prefab",
+      "before": null,
+      "after": "2f1bf86b03e05314e91f93c61f2a56bc0e5d1e33729c5351e3d81064342615a0"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/SAVIC/Templates/SAVIC_TableRecipe_2.prefab.meta",
+      "before": null,
+      "after": "7e7e93be8f41b181a9dc9e9f7c85cbada4008aa142b1f223fcb6862496bf36be"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/SAVIC/Templates/SAVIC_TableRecipe_4.prefab",
+      "before": null,
+      "after": "88f23b821220e32ee86cf3ae5fffa29fd221e7b531e326b205bbf44c7ed8fcc3"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/SAVIC/Templates/SAVIC_TableRecipe_4.prefab.meta",
+      "before": null,
+      "after": "d5b363795192530735477dfe5e93dc1318f1d69149c70665c7e0b97b3304b3bc"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_barcounter_a790cc592bd44915a934db197178564d.png",
+      "before": null,
+      "after": "ba5ea4935645709058f7cbbc0f196853946f38149b8997112d3715c2a75618c6"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_barcounter_a790cc592bd44915a934db197178564d.png.meta",
+      "before": null,
+      "after": "2c511c7ba82e60d02017a4a979d01933d9e6080c06027ade6509019db58620c7"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e.png",
+      "before": null,
+      "after": "46f5d7cdbd4f4d0c266c43d478a4e05374e4382717b8c0b004895b5909302fe0"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e.png.meta",
+      "before": null,
+      "after": "cfee5ce5b89ef9f5133268c36afb7cc908b0281f6e6abe69be2b108a8f725240"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_barstool_631e22da6e70449ca5655ab45e72a5ee.png",
+      "before": null,
+      "after": "09d0e704e5563727535cbb280b89d8a902bed9d457c2b4d79205fb83b6cb4311"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_barstool_631e22da6e70449ca5655ab45e72a5ee.png.meta",
+      "before": null,
+      "after": "8de148bd2dc93de14223c5dcf972f4f5d322ac2cf9547f1e7c31a8f03a97a0f1"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b.png",
+      "before": null,
+      "after": "19b4de663fee276f36755d0e02bcda6d0955802ab095ec5717d7bd07f0c80683"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b.png.meta",
+      "before": null,
+      "after": "2b656107bb424c9d90b28a50fba543cdcae2830df14a2fb051b1ece5067b9e7b"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4.png",
+      "before": null,
+      "after": "83e2c3d3d0348adcbe65dcdf89d059426a0faa418af30888c2a8f5b4e2c744da"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4.png.meta",
+      "before": null,
+      "after": "7e37b9aeae6db8c3495cf45aa58bebfd51abf6d999193366f024144b58206f7e"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_chair_658f416fd62b42909fccec951f0d9dfa.png",
+      "before": null,
+      "after": "75eb06104fa7248c58dbf5f5596a1ee43b39cc03390fbb651f2f86ad885c026a"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_chair_658f416fd62b42909fccec951f0d9dfa.png.meta",
+      "before": null,
+      "after": "ad78d4c0749c46aeb82f15540d8cb7f126b29760d55252e7a14cf01500811b6e"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_chair_beddc1e77da84ec69e941731af8bb7a4.png",
+      "before": null,
+      "after": "ecc44f8c7b7977b41e0943826ce4ff02ce543e7300e217e04a9f9ec23088fcee"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_chair_beddc1e77da84ec69e941731af8bb7a4.png.meta",
+      "before": null,
+      "after": "e33492f7e9c5fccd5fd81e82dfb099791fab486c72699a99bfefb3b644dd6d89"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_chair_e6bcf31ac7a446f185751377a3b7ea9d.png",
+      "before": null,
+      "after": "f902bfc3795c27c69f5acf67aba4e8430e26db7f072af23c1ba7ad977e26b10a"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_chair_e6bcf31ac7a446f185751377a3b7ea9d.png.meta",
+      "before": null,
+      "after": "edfb0baa74c89808bdf83b025f09e28a6959492283889236bfa75adb342123ab"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab.png",
+      "before": null,
+      "after": "d08030e77360292eee1df50d1d14dd7d75f314ef54c2d956afdaa8b9680c88d4"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab.png.meta",
+      "before": null,
+      "after": "ecb91f51f83b97f3681cf6e5207eb6b2d3cff218804d180538d730633285d588"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7.png",
+      "before": null,
+      "after": "b32f1906b30ed64d8f44bc5fc1118f8c9b018bbf8ceb2f57d3e9ab99037939ae"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7.png.meta",
+      "before": null,
+      "after": "6eae3fab58b014b56e7ac48937de84c686a51e8431a7b2d1b11a0a13b01875cc"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad.png",
+      "before": null,
+      "after": "e9714b76f5c43134c0a1ed68ef0da54fbfb5f417156e13eaf0f700a8d36a9aeb"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad.png.meta",
+      "before": null,
+      "after": "a68075c7b7b5dbff7aa4a9bfcfe477e389acf42f72675f3aaaa05ad34597c1c7"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_table_0c5c5d0e53554e3582f99ad3dde5a18a.png",
+      "before": null,
+      "after": "995828728c314d4f0d8982af047c4ae85e0bca4a26ee0d8bf21338c09cc7e4c5"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_table_0c5c5d0e53554e3582f99ad3dde5a18a.png.meta",
+      "before": null,
+      "after": "31e03a53771d31db3a23f85f2bd17fffe6b194329706cedb487398340db0d840"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_table_40b9adf572e4445b8d85ade6c8cbbd84.png",
+      "before": null,
+      "after": "9cb0403169f380e520bcc075c378c978a5b64851c85f27eb347e7ff2a88ed2be"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_table_40b9adf572e4445b8d85ade6c8cbbd84.png.meta",
+      "before": null,
+      "after": "8774713b586785ecbee415e2b56fa3303a9362744f8d2f34c5f8c514ab0e5bfe"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_table_b90c47bde3e949918ec76a13dc17c61c.png",
+      "before": null,
+      "after": "a9c9d77fd54b91b2c701029a84f0acf1a5d5db0fcd6fe3f3b75e8cf92d09f1f4"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/bb_table_b90c47bde3e949918ec76a13dc17c61c.png.meta",
+      "before": null,
+      "after": "a094022f8e1340bd1dfdbb1db7094767bf9dd5d18d12d0cead3696d9264cf369"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Chairs/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/Chair_bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4.prefab",
+      "before": "8a6beb050c7d2b13a9898b3a445e72acc69435d85878a1aad9b4c1fe61a5b361",
+      "after": "590a86ae6fad4ccbf79f8b97c346d7090ecfe1f3f6aa49495ff821e86c45870c"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Chairs/bb_chair_658f416fd62b42909fccec951f0d9dfa/Chair_bb_chair_658f416fd62b42909fccec951f0d9dfa.prefab",
+      "before": "d904016b0e1a888a911f84e4cbeb490eb2e1640d77d3d74035bd8d0c1ab65e8e",
+      "after": "77b0bf365dc72804726b010b83e520564ac8640c93061ed1c50599bd27919806"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Chairs/bb_chair_beddc1e77da84ec69e941731af8bb7a4/Chair_bb_chair_beddc1e77da84ec69e941731af8bb7a4.prefab",
+      "before": "e8098d5c59109ad4c265980a4e9052c599a86e9d43b95403337c3b229d2e579e",
+      "after": "2463d9dba620d71814aeedb590393bdf4e9fec4ca085f403fdddb42b2057a9c4"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Chairs/bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/Chair_bb_chair_e6bcf31ac7a446f185751377a3b7ea9d.prefab",
+      "before": "868753323a632143c3ff2e1ed32be38453a2bdbc4b0f63136de76397705d1049",
+      "after": "93de45eabf927174b2b1a76cf7677cfb4622c834faab929f68f02fdeaaa3d875"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barcounter_a790cc592bd44915a934db197178564d/Placeable_bb_barcounter_a790cc592bd44915a934db197178564d.prefab",
+      "before": "ee65aea18c10e1aa9e88994c2bdf337218073a6bb7f391fdc6200dd2c492aa80",
+      "after": "71aae16731056321546eb532199e8ec5a91ac7d1c893779de370b313828ec95c"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/Placeable_bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e.prefab",
+      "before": "d1d2b4ece7dabb80924a78e02ca5b2f49c8e22eba676cd343dcf493ab848b322",
+      "after": "56a30412b823e53a2be5cb990fb01fe2363ce84ca9274b4aa1b666b8ec798eb1"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barstool_631e22da6e70449ca5655ab45e72a5ee/Placeable_bb_barstool_631e22da6e70449ca5655ab45e72a5ee.prefab",
+      "before": "43ca4489a301b1b33df91b17defd52024e03717bfee20b01ff2482f0b1eb2bd7",
+      "after": "2778a08edf3e12664c2ea6e13ca836fe15dce7dac5b7e7d26f0d696971db877e"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/Placeable_bb_barstool_bab4d97bded34d2f9e716a4cee34f24b.prefab",
+      "before": "fd7505317c4c6039393af9d145e2f2838badaef1e65e334cdd7aeece05341fd5",
+      "after": "f49be9ee48f249cf0613c2ee8576676351a53a49bc00ddeb24e1669cc78b83b9"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/Placeable_bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab.prefab",
+      "before": "2fb6fbcd42d4462150fdae949f982b3c01d11a82f6e3157b653ef6b0476290bd",
+      "after": "53c7760f38999d2031d95e166409a1fbcb82ab8e4c88c2849d1838d20edd7359"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/Placeable_bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7.prefab",
+      "before": "282d90e74a10b42978ed4c4e398a82c2d1f41aea45ab87adc4944600fe8a7cb9",
+      "after": "35baf870b9fdc805f678fdf721fb189931043f298f8f7036439668e3bbedae4d"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/Placeable_bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad.prefab",
+      "before": "c557a49bad6993410f27309776cdbe26364f23f149f29c592de025ff93d29704",
+      "after": "472f72356cc6e59cbe446d7606613a729e37eb7ea6a63c736cd9514bd50e7c4e"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Tables/bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/Table_bb_table_0c5c5d0e53554e3582f99ad3dde5a18a.prefab",
+      "before": "f5a24eb0b234ac260e95a7595187b556002975411c34491ab24ea2dbe73b3d3f",
+      "after": "4b0182ed75d5e6c0a137e271aa448379e9b6de167c4bb324384e5b92f126c16d"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Tables/bb_table_40b9adf572e4445b8d85ade6c8cbbd84/Table_bb_table_40b9adf572e4445b8d85ade6c8cbbd84.prefab",
+      "before": "ca041d05591aca52f918cf9c27f5c477cd29d5a0e67919c6d7542a2092e4da30",
+      "after": "7216e813fe24e9152e61a7ff292a61059302d6e68f6e0f11d647947520e5bb67"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Tables/bb_table_b90c47bde3e949918ec76a13dc17c61c/Table_bb_table_b90c47bde3e949918ec76a13dc17c61c.prefab",
+      "before": "d3df04a6edebce67df142ad7c20dab49311eb3afefbc3d0c8be762ac5b019849",
+      "after": "007e2595845fb85294553e1b2c441a812b6d22b64fb3d1b264af9931f8af5e00"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/FurnitureFinishRegistry.asset",
+      "before": null,
+      "after": "f58ebba4063688aea5ba340c61b771c3c1a0d102dfad064acf3d38c5769fbddd"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/FurnitureFinishRegistry.asset.meta",
+      "before": null,
+      "after": "49b5701aa1f286bc2472cbb2f01a9fde370f3f9332362f7e373db38c740d93ac"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published.meta",
+      "before": null,
+      "after": "4f63a1c808d984bd5e4224e4677d754bf195077cf022520c666f11a66214e84f"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Stylized.meta",
+      "before": null,
+      "after": "1626d5f1bbf5c398f864270fdbc4af460f4683be1fe8252b810b3a385934ce72"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails.meta",
+      "before": null,
+      "after": "bdac39f920098d484588d0e47cef7159e7f2188ce6209215cacc7c92f322f368"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_barcounter_a790cc592bd44915a934db197178564d_stylized.meta",
+      "before": null,
+      "after": "0d971f6b26feaa0f6a2102a03731f35b9cd305496f8bc90bb0c5840eaf1fbff6"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e_stylized.meta",
+      "before": null,
+      "after": "027e816853a1a2127d8201dab61eac58c3546fe28f01a3855ba762b087588179"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_barstool_631e22da6e70449ca5655ab45e72a5ee_stylized.meta",
+      "before": null,
+      "after": "53ccb08c5488cc058d17604d8f548ccd08fd96058bf6cfd980e7abc2bb76cb99"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b_stylized.meta",
+      "before": null,
+      "after": "8436fb499cc7dddce5a17fceae405a578eedb090e223074b10a70de230f3218b"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4_stylized.meta",
+      "before": null,
+      "after": "a3405a94bff556bacdf629cf9746452dc0dadfbbd8d27d5180b0404feace69dd"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_chair_658f416fd62b42909fccec951f0d9dfa_stylized.meta",
+      "before": null,
+      "after": "53934c91295a6fb874bcbf3bbdacd3bdcdfbdd6c7ac99b891f97ef03db960659"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_chair_beddc1e77da84ec69e941731af8bb7a4_stylized.meta",
+      "before": null,
+      "after": "85f75d30672c86ab3c79744f6040dbe3f0e8ef6a67b202cbc16d60c4fd945968"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_stylized.meta",
+      "before": null,
+      "after": "da37ef69bb296090b1a0d2b7334e8c1d5f46ae2ff4484b9a176b928edf0d0186"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab_stylized.meta",
+      "before": null,
+      "after": "17d05204e409fb84fc9a41c5235a1fadbefaeb1844124a675f67f0a65cfa3f59"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7_stylized.meta",
+      "before": null,
+      "after": "99aaec1d15890986f22f29a6c27489eb23f3262f498096ab0d9a08e193134357"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_stylized.meta",
+      "before": null,
+      "after": "34fa4d86f152127bba5be4e8bb6eff91a8a52e21cf7d30532d3b91bf1d9461fd"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_table_0c5c5d0e53554e3582f99ad3dde5a18a_stylized.meta",
+      "before": null,
+      "after": "305284063dcc708d03614dcc170401813f22157fdd8ba8d831bfa012234ff4cc"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_table_40b9adf572e4445b8d85ade6c8cbbd84_stylized.meta",
+      "before": null,
+      "after": "122757cd11a67bbc9362447743e87b86aed36bf38dc0e0990cd9e43f0e709603"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_table_b90c47bde3e949918ec76a13dc17c61c_stylized.meta",
+      "before": null,
+      "after": "781b1f4f3e5bfad091013dd2ee7385c32ceed441c439ef250c159527e69a07b7"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/factory_test_plant_stylized.meta",
+      "before": null,
+      "after": "be1eeabf0806efc07c7162117ed88ef0f0a08f6384fc2918e48b95f0e6e53643"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/table_basic_4_stylized.meta",
+      "before": null,
+      "after": "bfcc80cddec5b33cf9e08892ea9b57b1a1ba8ade343fd148bb3c6ad072c273bd"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/table_basic_stylized.meta",
+      "before": null,
+      "after": "782f273be6fec69951db5c51d668bf928daf851d4bba82d176e4dabf060aa0a7"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_barcounter_a790cc592bd44915a934db197178564d_stylized/bb_barcounter_a790cc592bd44915a934db197178564d_stylized_FurnitureFinishSet.asset",
+      "before": null,
+      "after": "4326bfdfd46a69c1bf426cc3efc77234df09e418cab51fdf487626e9d29afb1a"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_barcounter_a790cc592bd44915a934db197178564d_stylized/bb_barcounter_a790cc592bd44915a934db197178564d_stylized_FurnitureFinishSet.asset.meta",
+      "before": null,
+      "after": "0f15aa6e4dd18c9df8f72a632b8030b4483e7b3e1feb5210308843ef95a2ab3a"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e_stylized/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e_stylized_FurnitureFinishSet.asset",
+      "before": null,
+      "after": "756d293904a5ffe50a5fedd0793900973eaedff7f1722964b908cda4471ee131"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e_stylized/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e_stylized_FurnitureFinishSet.asset.meta",
+      "before": null,
+      "after": "b01b20530ea44a959322159604bce9b55d1f623168b04680f253a5c5074005e7"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_barstool_631e22da6e70449ca5655ab45e72a5ee_stylized/bb_barstool_631e22da6e70449ca5655ab45e72a5ee_stylized_FurnitureFinishSet.asset",
+      "before": null,
+      "after": "fb44673a6657f3d4e2d0aedc53fe2431e8e3d85ac8cd7e01fdb4837b08dfa466"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_barstool_631e22da6e70449ca5655ab45e72a5ee_stylized/bb_barstool_631e22da6e70449ca5655ab45e72a5ee_stylized_FurnitureFinishSet.asset.meta",
+      "before": null,
+      "after": "e70239c6c96329ec431345013752150c18c29c884af0055d10fede46353e90b7"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b_stylized/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b_stylized_FurnitureFinishSet.asset",
+      "before": null,
+      "after": "86286059865926412c63b2977a2882795b6a1246f3a63c702b177948b55e2bb6"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b_stylized/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b_stylized_FurnitureFinishSet.asset.meta",
+      "before": null,
+      "after": "b4687872564a8a1b3f39d7f6669cf60a30375be5cac2b0a5066a6a4b488424e8"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4_stylized/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4_stylized_FurnitureFinishSet.asset",
+      "before": null,
+      "after": "690d7405b58985e8d29d24e6969755c1c196b30705dc65e1608bfed30a346801"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4_stylized/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4_stylized_FurnitureFinishSet.asset.meta",
+      "before": null,
+      "after": "c24221b566cada8b093ffe5f2d2d7af25210dcdad97f25c2efb8c71f56ffc098"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_chair_658f416fd62b42909fccec951f0d9dfa_stylized/bb_chair_658f416fd62b42909fccec951f0d9dfa_stylized_FurnitureFinishSet.asset",
+      "before": null,
+      "after": "0485ef5ab9cb6a17ef7393fab82ea95341397e4f8df257a63ad0de3732fc34c4"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_chair_658f416fd62b42909fccec951f0d9dfa_stylized/bb_chair_658f416fd62b42909fccec951f0d9dfa_stylized_FurnitureFinishSet.asset.meta",
+      "before": null,
+      "after": "292aa4d790970d96de1efdf6bfeecdb720db71665361794c1fbfec062fb14e49"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_chair_beddc1e77da84ec69e941731af8bb7a4_stylized/bb_chair_beddc1e77da84ec69e941731af8bb7a4_stylized_FurnitureFinishSet.asset",
+      "before": null,
+      "after": "ae26e77846c6fae02553a2851dbf5dc5e69f52adc9bde0e131b8f81289d6063f"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_chair_beddc1e77da84ec69e941731af8bb7a4_stylized/bb_chair_beddc1e77da84ec69e941731af8bb7a4_stylized_FurnitureFinishSet.asset.meta",
+      "before": null,
+      "after": "35d5c75c3a77372d2dc19580e791b603596675bae194c76d810884142ba3e826"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_stylized/bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_stylized_FurnitureFinishSet.asset",
+      "before": null,
+      "after": "b066693c9015704a9c1b375f2782c150f4a4cedcd3ed5b84c9e48d8e9a472ba1"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_stylized/bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_stylized_FurnitureFinishSet.asset.meta",
+      "before": null,
+      "after": "52dca827a4bf00ff8740db5f21350b0da74599ed444705f2a1ea2b5042d30a09"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab_stylized/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab_stylized_FurnitureFinishSet.asset",
+      "before": null,
+      "after": "2c8617f720a353aed489265fb39223eccfccae76fa5fc3e567f7e718613e90fa"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab_stylized/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab_stylized_FurnitureFinishSet.asset.meta",
+      "before": null,
+      "after": "541d970eb852ba636c233d8e80a49adc117ce0f71568ce9de759385f15613a3a"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7_stylized/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7_stylized_FurnitureFinishSet.asset",
+      "before": null,
+      "after": "dfa5f824483dd90c2c5b3a3725ef2a7c080719bd783bb23920cfb950f1817986"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7_stylized/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7_stylized_FurnitureFinishSet.asset.meta",
+      "before": null,
+      "after": "39d1146721fb0b282154059f0c5826e697fcc94ebe9b046f9c74651360f4208b"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_stylized/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_stylized_FurnitureFinishSet.asset",
+      "before": null,
+      "after": "a8916e0a8dedb7429c93d26d3ae1f21a0ad2ccd02f634412e297834898011229"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_stylized/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_stylized_FurnitureFinishSet.asset.meta",
+      "before": null,
+      "after": "fafde244100cb38a296d83e0a3adf3e57a7b814bd1f0040c0aa11c20f8d4dde6"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_table_0c5c5d0e53554e3582f99ad3dde5a18a_stylized/bb_table_0c5c5d0e53554e3582f99ad3dde5a18a_stylized_FurnitureFinishSet.asset",
+      "before": null,
+      "after": "9d2f177804f2d6b5ddc9464fdaae71543c854e9972b86039c259d2d54d6fc8c5"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_table_0c5c5d0e53554e3582f99ad3dde5a18a_stylized/bb_table_0c5c5d0e53554e3582f99ad3dde5a18a_stylized_FurnitureFinishSet.asset.meta",
+      "before": null,
+      "after": "e496e20275f503e4c6ea925946d1f617a87707fb2f2fbaba1374a0db507ea572"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_table_40b9adf572e4445b8d85ade6c8cbbd84_stylized/bb_table_40b9adf572e4445b8d85ade6c8cbbd84_stylized_FurnitureFinishSet.asset",
+      "before": null,
+      "after": "c2bdf7681b6bcfb11e39e6076a605e833c426658b06cd43944e3a20c55cd7b37"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_table_40b9adf572e4445b8d85ade6c8cbbd84_stylized/bb_table_40b9adf572e4445b8d85ade6c8cbbd84_stylized_FurnitureFinishSet.asset.meta",
+      "before": null,
+      "after": "9a9ef008e7fdd976b565209ab01d5d8ea9a467d1d1c614c9310a74ac5303e0ec"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_table_b90c47bde3e949918ec76a13dc17c61c_stylized/bb_table_b90c47bde3e949918ec76a13dc17c61c_stylized_FurnitureFinishSet.asset",
+      "before": null,
+      "after": "816be6710a4b744a83e6af0380c29a3504ebdea70d2fb4d820b58dac73b495c7"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Published/bb_table_b90c47bde3e949918ec76a13dc17c61c_stylized/bb_table_b90c47bde3e949918ec76a13dc17c61c_stylized_FurnitureFinishSet.asset.meta",
+      "before": null,
+      "after": "c31ca24c75faf1026bb48a3280c4a68db711ed226152f7686d6888fea007e6c2"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Stylized/ceramic_terracotta.mat",
+      "before": null,
+      "after": "c0fcd63b10752173a6765445f9942ac56c441c55277b290634e4247a2afba534"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Stylized/ceramic_terracotta.mat.meta",
+      "before": null,
+      "after": "b3ef620c09818b50855f0577603e1565edca4e1b7eedb2917f9777d2de021cd3"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Stylized/metal_silver.mat",
+      "before": null,
+      "after": "bbbc779900be659e49c817b7e1b8a8886b0ec84348ea4199e46070441cd9dfbc"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Stylized/metal_silver.mat.meta",
+      "before": null,
+      "after": "557e5ab7d31db07398a1c56c6c4264e2d491fb9783b107599ba430db8ea8d40a"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Stylized/paint_blue.mat",
+      "before": null,
+      "after": "ea176b292074bfb233910b04b34b570ffba7d854c71c0e53911ad071fcf679d2"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Stylized/paint_blue.mat.meta",
+      "before": null,
+      "after": "3650b3dfad834d6d20fc447fc27593e0d16aff645f7ad3c39758f4f9647339b7"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Stylized/paint_charcoal.mat",
+      "before": null,
+      "after": "5cb561585ff45d20d8000848c0fdf1b3cb2dc46d025c91b544df4e14f7cab171"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Stylized/paint_charcoal.mat.meta",
+      "before": null,
+      "after": "29a2ec8f444f685edae80f928941ddd68aec893c822def9433120affde458bd5"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Stylized/paint_cream.mat",
+      "before": null,
+      "after": "0f9134bf2abd097af768059cb15055b04f8ad5040c4e88282228f8ab18228fe0"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Stylized/paint_cream.mat.meta",
+      "before": null,
+      "after": "251d4ff414bf310c65eab13e3b6f3fd28f2aff98431ed79b3cebbf4d43e95d41"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Stylized/paint_olive.mat",
+      "before": null,
+      "after": "1e81ed7f6b9d32ea7eea85984690c1c6400ecd08c9e6bdd98c79d722339dd967"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Stylized/paint_olive.mat.meta",
+      "before": null,
+      "after": "92995757ce31b4cf21b82435957e1705cf983906e1831305b466d86810f99442"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barcounter_a790cc592bd44915a934db197178564d_stylized.meta",
+      "before": null,
+      "after": "865ab3aebfa7d157c9da656a944369c96c80d68cacb8f5d1d906f8b4c07f2556"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e_stylized.meta",
+      "before": null,
+      "after": "00390f2b2013fa29df59c7b3f964536f612c1c9f2c027aa31950389610912a1a"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barstool_631e22da6e70449ca5655ab45e72a5ee_stylized.meta",
+      "before": null,
+      "after": "0f7eb688dfb5d33ff0d236e12ab99b7e6931dbca7bc7a237c44f631a0067bcad"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b_stylized.meta",
+      "before": null,
+      "after": "b2bef7a5b74e500e706f43421e140e7c95cec34aae425b89a5f1d45f367fac47"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4_stylized.meta",
+      "before": null,
+      "after": "ab846a5ca43722001bd080e05a988461c43c11045bd316765992f516af58b386"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_658f416fd62b42909fccec951f0d9dfa_stylized.meta",
+      "before": null,
+      "after": "3088844567fe02cc3873e4823e2ebe8fce19baea2045460b1bc97cfa32819fc4"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_beddc1e77da84ec69e941731af8bb7a4_stylized.meta",
+      "before": null,
+      "after": "cf8026b6632266777333af1d33e9967b3249ba2a10d073fbd060b6a28beb930d"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_stylized.meta",
+      "before": null,
+      "after": "b447e1c5b9201433e987880a9cd965fc8cf8ac55bb4ff74c033a1b14a31e3e4d"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab_stylized.meta",
+      "before": null,
+      "after": "9e816b3d3799f9881744d9b7da5015decbb60be23a6a1fa0c7dd6d61490fda8f"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7_stylized.meta",
+      "before": null,
+      "after": "c9079a5677df509d9ae31d6dfe159115af08313aa62758d97d575dec2795836c"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_stylized.meta",
+      "before": null,
+      "after": "a279832d2d4a6520cd2055c6310876f1342a01cb0ac5736c0e696298970c46f8"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_table_0c5c5d0e53554e3582f99ad3dde5a18a_stylized.meta",
+      "before": null,
+      "after": "2502554a2d13ac2e239001664471d4638e6859b972bddd2c02819bf68b07367f"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_table_40b9adf572e4445b8d85ade6c8cbbd84_stylized.meta",
+      "before": null,
+      "after": "4b388524f457a6307d8ed2c4f748caf7467dc9676f83e2e210c254a6e420cc64"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_table_b90c47bde3e949918ec76a13dc17c61c_stylized.meta",
+      "before": null,
+      "after": "3b349d96223b34afd2b74c62cff89def3cd32a5ccb4bf8de1087cfe819dd8319"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/factory_test_plant_stylized.meta",
+      "before": null,
+      "after": "bee54ea8064b4ca6d0ca5a6875dcc1b8ac2ef59501e4df9c9b9850e962327cf3"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/table_basic_4_stylized.meta",
+      "before": null,
+      "after": "02aa6c94fc60022ce3b8b68293ba224d18a606b6ec1632538e2fa309f878be4f"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/table_basic_stylized.meta",
+      "before": null,
+      "after": "dad5e8bc039194eb0db88a7559696de5ad3d43ffe4baf62fa1b38c51659b1362"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barcounter_a790cc592bd44915a934db197178564d_stylized/original.png",
+      "before": null,
+      "after": "c2042399220f3da9f229e980bf7b75990176e41f2e0930b764baee98592ad6da"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barcounter_a790cc592bd44915a934db197178564d_stylized/original.png.meta",
+      "before": null,
+      "after": "883c642461e7bf56f81133a6af3c06fd388d8e8f94459c432e89ffe2989cf739"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barcounter_a790cc592bd44915a934db197178564d_stylized/styled_v1.png",
+      "before": null,
+      "after": "bab9b863db731597e44957018edba099d8110483c0d3e55e755ef92a850a8b3a"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barcounter_a790cc592bd44915a934db197178564d_stylized/styled_v1.png.meta",
+      "before": null,
+      "after": "f5445483c260108ec7632795c8aacba3ea9a0e64ca93dd037a841d021b2d56e5"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e_stylized/original.png",
+      "before": null,
+      "after": "eba839c4ff4967ff9160d6146c6bc52ab546c68198fb86d74a9b2dc63e4f2618"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e_stylized/original.png.meta",
+      "before": null,
+      "after": "3745d8219c9f44f0052f9c0c54751404c858e20a13c06ec107e80ebbfcd12226"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e_stylized/styled_v1.png",
+      "before": null,
+      "after": "56a62a23675a2d25b9da713fff8a8f54037721911e4c9a92c0a48f3b8c4809c5"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e_stylized/styled_v1.png.meta",
+      "before": null,
+      "after": "056c8b9044d9155d7fb31274ef2590302820e7cc6bbe8a165a6d3a1386af86c7"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barstool_631e22da6e70449ca5655ab45e72a5ee_stylized/original.png",
+      "before": null,
+      "after": "38015fa71bf4aac68bf807f25e79624f854c111553ea7aef4e0fe95f4080c274"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barstool_631e22da6e70449ca5655ab45e72a5ee_stylized/original.png.meta",
+      "before": null,
+      "after": "92521305b3fb7be88e04e67883cbb8ba10edb7ff9c27f5d9bab97bbaec10c376"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barstool_631e22da6e70449ca5655ab45e72a5ee_stylized/styled_v1.png",
+      "before": null,
+      "after": "6060d6b8cc77c32445e274a0b5a28c96ba0ffb489e79995082f10c91dd4a427e"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barstool_631e22da6e70449ca5655ab45e72a5ee_stylized/styled_v1.png.meta",
+      "before": null,
+      "after": "421e742d372edb33dfb694de7652b000ea9aaa6651126a37cbf86aaef07e2a9c"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b_stylized/original.png",
+      "before": null,
+      "after": "29bdbcb8566888251e92fa55e7d936913d9528a03f6e06f03f46441795aef44d"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b_stylized/original.png.meta",
+      "before": null,
+      "after": "99fa661fcaac764d92585204b99807ef70d28eb83f5c9dd99433926b851d3ff2"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b_stylized/styled_v1.png",
+      "before": null,
+      "after": "64b9558206e7707401ffbc04c644d50d6ee34b189a8174487519c21cf5bb1913"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b_stylized/styled_v1.png.meta",
+      "before": null,
+      "after": "699262fa8f1f62eef193be47873b46ff1e75f32977dd7ea80111e38cf1cf9dfc"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4_stylized/original.png",
+      "before": null,
+      "after": "2aa4df4970d10047434031d8a4d66044e9be01a01868c49af4b26826fe9f8a3c"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4_stylized/original.png.meta",
+      "before": null,
+      "after": "603e4286d7af4ba809ef4edbc5a24cefa68a213f824f93eb9e9c1ddc19bdc1a7"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4_stylized/styled_v1.png",
+      "before": null,
+      "after": "5fcbc30218d19bf6f9f5c8e9476706e2c722f747a1038d6f2c0b3556c413aa9a"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4_stylized/styled_v1.png.meta",
+      "before": null,
+      "after": "6839294dd50c7ed5b0bd366cf23f8bbd3e7ef7fa97afbf47d59050945b29e33c"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_658f416fd62b42909fccec951f0d9dfa_stylized/original.png",
+      "before": null,
+      "after": "366226ea16bdbcb8b495f4fba17f336150e4e0dcd95a7662d0e02da071b3d5a3"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_658f416fd62b42909fccec951f0d9dfa_stylized/original.png.meta",
+      "before": null,
+      "after": "7843589cf34b5212f5dac38dfe41243c32d49ce9adb28f8201ce264684b94589"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_658f416fd62b42909fccec951f0d9dfa_stylized/styled_v1.png",
+      "before": null,
+      "after": "ec51354ef8ee5917d5f51974d5b97b1a9a51ddd8231d94e19fdafe53858b3518"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_658f416fd62b42909fccec951f0d9dfa_stylized/styled_v1.png.meta",
+      "before": null,
+      "after": "7901abac0fb840004c178b12e1d1fed610432901316c152952e5732fe8b9c815"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_beddc1e77da84ec69e941731af8bb7a4_stylized/original.png",
+      "before": null,
+      "after": "1c0b88e3df61a2198a8682b60ca49e745fa1f384a089d93a19ca6d241020b0ed"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_beddc1e77da84ec69e941731af8bb7a4_stylized/original.png.meta",
+      "before": null,
+      "after": "c13ff1d15e5c92bd74d6a747ff5a2b67eae853d044f5dd1ad4e57277e0355998"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_beddc1e77da84ec69e941731af8bb7a4_stylized/styled_v1.png",
+      "before": null,
+      "after": "79860775cad12719876a01d6596284801bd546fab0c36e7b0f960e8ed839077d"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_beddc1e77da84ec69e941731af8bb7a4_stylized/styled_v1.png.meta",
+      "before": null,
+      "after": "79c9b65df78f3ada8dbad1b9a84b9a40d3836b42fee96a676e4a2f24853a41f7"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_stylized/original.png",
+      "before": null,
+      "after": "debae419dec4a1f6e561dd0a68860719256233c040596816adaa052e8c750b33"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_stylized/original.png.meta",
+      "before": null,
+      "after": "785db28d143b996c2d547be296f297c0cc9411bbc31e872eba6aa29f75e9962f"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_stylized/styled_v1.png",
+      "before": null,
+      "after": "a27c91f6bf0f0ee46264e7315d67be13d335369c1f623a057b10335a16a04aa3"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_stylized/styled_v1.png.meta",
+      "before": null,
+      "after": "bd8ca2017483ba1c0fbee60bae663aa2d73d228f7ea49eea1a7c54b731097e21"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab_stylized/original.png",
+      "before": null,
+      "after": "ffce23acc47eb60bd0ac22d23a15b2fa707cb9c1717784d8597199710df50faf"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab_stylized/original.png.meta",
+      "before": null,
+      "after": "69888552a2ff6b8e41cfe5dec3ec1cf9af412ab407818e7730ddcde8877f387c"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab_stylized/styled_v1.png",
+      "before": null,
+      "after": "8df1da8e04d8a398d9bdca1afe6272f4896e1a66b8f463ba4a1f87dc7dd7d4d4"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab_stylized/styled_v1.png.meta",
+      "before": null,
+      "after": "0b76b83e77abf3e6370bec28e57fe5afcde2738a4a870e2712b2b0fb1c3cac31"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7_stylized/original.png",
+      "before": null,
+      "after": "f29cf0d52302e1869433da6779f9fd62aec0ddb0c7b4309efcc581eddd1fe45c"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7_stylized/original.png.meta",
+      "before": null,
+      "after": "850cb0bbc4acdbb36b0642e8b43bf8c909d0065f66214615c0978e26fc534f28"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7_stylized/styled_v1.png",
+      "before": null,
+      "after": "ed69eb8fa9831ebaf9d5358d32e7edd07f67630b0f6fb010b73af2ee1e364519"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7_stylized/styled_v1.png.meta",
+      "before": null,
+      "after": "4abadce6a94146277da207f6aa36ab1b098ad9bd3d82408dd2a63a0f6d415959"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_stylized/original.png",
+      "before": null,
+      "after": "51e2653cc88f040e7b12c0984afc34e5ed6cee6ba282eba81d9467036b3b7ce2"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_stylized/original.png.meta",
+      "before": null,
+      "after": "e778f51b94d04e2aaf4cae43b71ac2813d8ba02ed1ba8389aa809bbb2ed4e016"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_stylized/styled_v1.png",
+      "before": null,
+      "after": "be2ecae8ca25854af2fbbbf8db8e612bb44108406410370af727dabe7f2b57c0"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_stylized/styled_v1.png.meta",
+      "before": null,
+      "after": "463b7af7276abbf55d40fec7c8f7037726fa77dc9e01228d27fef8b190ef2031"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_table_0c5c5d0e53554e3582f99ad3dde5a18a_stylized/styled_v1.png",
+      "before": null,
+      "after": "434ac6e5e6cb345fed89b3cfb35afe787d49dfa53d6aff4c36244d7b10464c4e"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_table_0c5c5d0e53554e3582f99ad3dde5a18a_stylized/styled_v1.png.meta",
+      "before": null,
+      "after": "0357aa7dbbb7585654b19c28236fffd8afd962ca76581d7fdefddabb55b6159f"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_table_40b9adf572e4445b8d85ade6c8cbbd84_stylized/original.png",
+      "before": null,
+      "after": "ee2a563890fbb41ec95692563d4901ef1ef7ad168ca4750cff3fa574dbf5accb"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_table_40b9adf572e4445b8d85ade6c8cbbd84_stylized/original.png.meta",
+      "before": null,
+      "after": "2e9edfbafd91a190a659ba67671c85dccc88e18d80f103e906e2c387d440941e"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_table_40b9adf572e4445b8d85ade6c8cbbd84_stylized/styled_v1.png",
+      "before": null,
+      "after": "e28a55b807e31aea3780dc56ebb8b51d5436e2a75dc89eaad4775c71e9faedee"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_table_40b9adf572e4445b8d85ade6c8cbbd84_stylized/styled_v1.png.meta",
+      "before": null,
+      "after": "adc9bd91eedc60e55bae4be60af14f681c8a96966e701d22e2bac51ceceea91c"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_table_b90c47bde3e949918ec76a13dc17c61c_stylized/original.png",
+      "before": null,
+      "after": "eb2619d355cf3274f66f4def93cc3afc048b59d4c3c05475811e3e485b9589b2"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_table_b90c47bde3e949918ec76a13dc17c61c_stylized/original.png.meta",
+      "before": null,
+      "after": "7287b949711315def44ea09241fe01266ce0ef665a699a995440944fe21464cb"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_table_b90c47bde3e949918ec76a13dc17c61c_stylized/styled_v1.png",
+      "before": null,
+      "after": "3a060b4e86f621dc178b25b7f731d1ccf483224fecbf1f3a3313728772cbdb3a"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/bb_table_b90c47bde3e949918ec76a13dc17c61c_stylized/styled_v1.png.meta",
+      "before": null,
+      "after": "948d4d5f7321b44df30224d6b80b9b65faa172bfc3c329ac223117cfcc394145"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/factory_test_plant_stylized/original.png",
+      "before": null,
+      "after": "01508c586ecfecff04bc5a403942e902cd8e6ffe524afb906aa6ff0139a3b5ba"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/factory_test_plant_stylized/original.png.meta",
+      "before": null,
+      "after": "37ed688a3c81d7fbdd3b11ac50d2907e6910f4fa61784bda51c6747cd3aa2f28"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/factory_test_plant_stylized/styled_v1.png",
+      "before": null,
+      "after": "e3bd1d60132f1fbdbfd8318682856d0737ae200005349789746a75ec786283e2"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/factory_test_plant_stylized/styled_v1.png.meta",
+      "before": null,
+      "after": "57460377d0b47a09baafa9adfef1b05e6eb6cd92fd76b83f277f2417a9c91d70"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/table_basic_4_stylized/original.png",
+      "before": null,
+      "after": "b29203e77880531a61c2e954217e07c2dd0a1db44033a62c667bfa6480f9390e"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/table_basic_4_stylized/original.png.meta",
+      "before": null,
+      "after": "a266b0f1497e761fc628b97881a1e918366c924e1af417133b67d8cefaedd0d2"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/table_basic_4_stylized/styled_v1.png",
+      "before": null,
+      "after": "92fdb649f4f75e346c5e89c2571d379293b11e63ed893fa3b4210e154ab92168"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/table_basic_4_stylized/styled_v1.png.meta",
+      "before": null,
+      "after": "180e1bf8e333a52b2b0047cc6333100c57ca1125325c0e6a23315ec7ec587cef"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/table_basic_stylized/original.png",
+      "before": null,
+      "after": "b29203e77880531a61c2e954217e07c2dd0a1db44033a62c667bfa6480f9390e"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/table_basic_stylized/original.png.meta",
+      "before": null,
+      "after": "faa0eaae46354447721d64823618e9e99b368b9e4ffa7b08a94c4ea977ef53a9"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/table_basic_stylized/styled_v1.png",
+      "before": null,
+      "after": "92fdb649f4f75e346c5e89c2571d379293b11e63ed893fa3b4210e154ab92168"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes/Thumbnails/table_basic_stylized/styled_v1.png.meta",
+      "before": null,
+      "after": "281f48f60d1f75ed6453076ee069092d42ba42bc929c95d0d8b99f0dc75d2c6e"
+    },
+    {
+      "path": "Assets/Scenes/Prototype_Restaurant.unity",
+      "before": "b2da5377968ae40d72a9edbbc9c3614c99fa39b9f0e23c7a9a6a442e78c0b869",
+      "after": "3b179159d1ebe399becab01720abcbbc973a1c70f561cf7d1a80bcfa13a045d6"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Tables/TableStateView.cs",
+      "before": "c02163e4024dbd4a0d2b89be76fdc99c64401736afa55384351c51d053463e48",
+      "after": "cf89aa2af39258c95818f88545b0e649b6d9ef4bb05647861d6a6defc1f63e49"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/UI/BistroBuilderGalleryVivaCapture.cs",
+      "before": "cb597d5f66504987cc5935e00dc626e823d51cf0c950bdfe2054ebd8af6404fb",
+      "after": "636df1513026953e490f9d59893ebd35f9db6a5e4446b58049d87d92268e767b"
+    },
+    {
+      "path": "Assets/_Recovery/0.unity",
+      "before": "6b5098bc6687bc5fa0338d803bb868076aa0a44a956bb320eeaacd379694f1be",
+      "after": "2439a33966425dac19123feadaaf93613c34d8e5e055d4928689dcf002bf494b"
+    },
+    {
+      "path": "Assets/Data/FurnitureFinishes.meta",
+      "before": null,
+      "after": "fe08b699056e5d4c517e1e251fd55f12b8c2a9d58381e43488b61139cd0eb01c"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/SAVIC/Templates.meta",
+      "before": null,
+      "after": "33a9274a5e31c4a5b28d33e69e18690ff70c2d9509313c0c5d3fc20150e9e33e"
+    },
+    {
+      "path": "Assets/Generated/FurnitureFinishes.meta",
+      "before": null,
+      "after": "9cdafede4a8879b3deaba1764b7c9cd2890414dd332f2fd3c5621ab44dbf3471"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barcounter_a790cc592bd44915a934db197178564d/PlaceableItem_bb_barcounter_a790cc592bd44915a934db197178564d.asset",
+      "before": "db45dc0996f283396c72bfaf71d1a9f793db710a91a78513c834638ed2cd1cf8",
+      "after": "d922c41182583dea5a747274b8fa7be59648a88ead5dbf0a340454f409d18eed"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e/PlaceableItem_bb_barstool_0b450ebc99e34230b7e4fa28cef62f5e.asset",
+      "before": "515dde21902446d43d81718f6bdc0069e640fe3dd05a51a3ebac813a9d51d7e5",
+      "after": "09d9279653affe9c2a63432c2636aa4213c0fe4eb39c121e05548cfa6b1d2e86"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barstool_631e22da6e70449ca5655ab45e72a5ee/PlaceableItem_bb_barstool_631e22da6e70449ca5655ab45e72a5ee.asset",
+      "before": "cc7c2d3390b9b2d2cac076ed2fe804fc578608b5bfe6fb92a0d043aba6b26e40",
+      "after": "5bc0c46f95cb6448ef6341d692240c03c1a5f32359ef32980f1154751ffbb48f"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_barstool_bab4d97bded34d2f9e716a4cee34f24b/PlaceableItem_bb_barstool_bab4d97bded34d2f9e716a4cee34f24b.asset",
+      "before": "cf62dd758ff78dba6ea750f838b203160ed3546849031059f348f7bfe8dcc48a",
+      "after": "57b88fc3fa780fbe9606edba3989cb4f44bb373781d1d0cb779c061110c14e63"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Chairs/bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4/PlaceableItem_bb_chair_34c8bcd0a2c24c05970ecf15c1b710a4.asset",
+      "before": "9c338cdc16d8281049713ebb7f3cbb6cffedb05219ec2832b8300c8a6eff6c6a",
+      "after": "2f52375dd600ff6a83463268e7a1143bfeda248585c189293d6a4d909bea3656"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Chairs/bb_chair_658f416fd62b42909fccec951f0d9dfa/PlaceableItem_bb_chair_658f416fd62b42909fccec951f0d9dfa.asset",
+      "before": "8c68dd9b4e5e1b9e088df4d05848259d5fbf78fcdae696a23153905b2485f5f0",
+      "after": "8313ec2b11112a94e77d34ea2910df5efec22f37c6064de7ed3da954d08684d4"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Chairs/bb_chair_beddc1e77da84ec69e941731af8bb7a4/PlaceableItem_bb_chair_beddc1e77da84ec69e941731af8bb7a4.asset",
+      "before": "4875395205c18dc3ad16fd1c1afe97107c6adad803a4011c241bf89b830ca71e",
+      "after": "bc4a50701f183cc0cb59a7b5c69d3b81db9de2a5a9bb058c4d008e56e5ef93be"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Chairs/bb_chair_e6bcf31ac7a446f185751377a3b7ea9d/PlaceableItem_bb_chair_e6bcf31ac7a446f185751377a3b7ea9d.asset",
+      "before": "4c075d1be20fe7695a3b7391281caed614ed95819ab1a081497a0b5db65ceb94",
+      "after": "a138ab093e80bfd4cbd3f939a2a00a76450e196d94aa48cdc8cbece74c9d7d02"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab/PlaceableItem_bb_floorlamp_cb63bf50dd1a4e7db5d1d5b02a2d62ab.asset",
+      "before": "83fb33be3e87f829f83392ab47658e11d2896f3abf4c1b7353320a2d56ce85fe",
+      "after": "4bfec877859f182f9fe8358ee4e8c534f4ca01e32e08f955f4ff39fe5df1739f"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7/PlaceableItem_bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7.asset",
+      "before": "c3b01a2db3032a57fe2999b351a917533423590fcb05346dd4b792477eb7c0b1",
+      "after": "bf97149ca0b91d67c469ae92b22d28d9b6b91cdb048ff84548b284bd1965bd73"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad/PlaceableItem_bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad.asset",
+      "before": "6b8ed29ac225816e12190aa343c8bd1d6ddeb05705179cba0c47842b3e3acca1",
+      "after": "f6bc2a9ccb7ca3eb3d5fce6958e0d73cd5a4a0c12e97faee113974f6041f9537"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Tables/bb_table_0c5c5d0e53554e3582f99ad3dde5a18a/PlaceableItem_bb_table_0c5c5d0e53554e3582f99ad3dde5a18a.asset",
+      "before": "ac7378e60074890c10f95175768bbf6978bb78d10205ba054f79c2f8a57daf06",
+      "after": "47cae00f90e5fa6f24097b1cb4f12247444caf97245fdea4b161c26e51b1fe55"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Tables/bb_table_40b9adf572e4445b8d85ade6c8cbbd84/PlaceableItem_bb_table_40b9adf572e4445b8d85ade6c8cbbd84.asset",
+      "before": "fb42e4dc852c160e6d037795b1c93cfa1fc389f361278b99de237cf5d4a5354f",
+      "after": "7f77d3065dd90669992b86d275bf2f48a537bfdbafd26bb42b418f023a1ffea5"
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/SAVIC/Published/Tables/bb_table_b90c47bde3e949918ec76a13dc17c61c/PlaceableItem_bb_table_b90c47bde3e949918ec76a13dc17c61c.asset",
+      "before": "b317b7e5a9be3efc25a8b0daa4a79ee57ecf3f3719177599d49c025f1390c538",
+      "after": "ad3af67b1f47ad5f22f1909d4dd1e6bc6113a22c2f306255f65d5a195ac19126"
+    },
+    {
+      "path": "SAVIC/Manifests/0b450ebc99e34230b7e4fa28cef62f5e.json",
+      "before": "e7ce99aa08055e2ff7e644bcf6de49c0b74a37409430bd88734eb95845b52506",
+      "after": "cb43c3b912a20576e80fc0835b06f18746a66fca3909ec069b746cf7ba544bc6"
+    },
+    {
+      "path": "SAVIC/Manifests/0c5c5d0e53554e3582f99ad3dde5a18a.json",
+      "before": "061cf99373d1cb6d5bfca119e20db5072f38e6d508148d3ae0dc15641f4951d7",
+      "after": "7f9faf2710e6de8c38b7f60ee382157cf41f907b20b6ac5081cfbfd497dff7b8"
+    },
+    {
+      "path": "SAVIC/Manifests/34c8bcd0a2c24c05970ecf15c1b710a4.json",
+      "before": "7712c996c08278192be96d5805a1734ed16fac301ab501540984c871bede765c",
+      "after": "89ee4bd2cdc8cce99ffff38591cb416a949df4adbe3c222c906c41ae959e8be0"
+    },
+    {
+      "path": "SAVIC/Manifests/40b9adf572e4445b8d85ade6c8cbbd84.json",
+      "before": "7a8f196c174112c778cc43612282961ae6b8d9699dd9015760f6ffa9b9e18e5f",
+      "after": "5e5fd99dd06b2512c9dd308b4cc5c80ab3d73aa3fd53c099bb26f74a5222afb9"
+    },
+    {
+      "path": "SAVIC/Manifests/631e22da6e70449ca5655ab45e72a5ee.json",
+      "before": "34f3b93078bc92fc3b1af64197ab35223797a5574c2dccd657b376fdf007cfab",
+      "after": "1d168a3fab0e49e04732e905843ae81b7fe8d704da08903b69830ad759ead9fa"
+    },
+    {
+      "path": "SAVIC/Manifests/658f416fd62b42909fccec951f0d9dfa.json",
+      "before": "baccd89cdaabbe73029d709a7fce75b41e6d0e4f430e9983c8e19a9ac09a6a58",
+      "after": "c4104de878981275f84c3583ba4b44d7f71dfe0b3c3040dcce6392818c960067"
+    },
+    {
+      "path": "SAVIC/Manifests/8a5c37cab8eb4366ab675afa66af65ad.json",
+      "before": "08d1130a925b6f8329c62661d6b4d1592a88b544cbb653a5c176b781451a43ac",
+      "after": "8e48ddc132726cf0f8aa334bf97c8e367cd567f2badb83480627775d038414f0"
+    },
+    {
+      "path": "SAVIC/Manifests/a790cc592bd44915a934db197178564d.json",
+      "before": "c31d09edced994671ab7c1dd086dcdf739d8db94902014c1b8ff15916ce79092",
+      "after": "f73e8357535fa7d1e95d84a0a01115737af8fc94679fd3604b71b69efdbbfe8e"
+    },
+    {
+      "path": "SAVIC/Manifests/b90c47bde3e949918ec76a13dc17c61c.json",
+      "before": "483f6c08d9e27c6b195ec673722735f87c94b7f488a8e7485c6827114e9e4fca",
+      "after": "7ea3979fec04f4b29dd2c9490657e4583ecfe84e2c94d9e9df77c51790b8aa92"
+    },
+    {
+      "path": "SAVIC/Manifests/bab4d97bded34d2f9e716a4cee34f24b.json",
+      "before": "957410bfa15b8920710dbc088b342b52d439b6165001a441bb49afd33b130be8",
+      "after": "0e55d99f68e4f215fab31aa53edb4ad439cd7da88a15512b0562168679ded8dc"
+    },
+    {
+      "path": "SAVIC/Manifests/beddc1e77da84ec69e941731af8bb7a4.json",
+      "before": "a80b461f246c5ede1830313e7cb4cf3802b94d58689d491b885c89831c452928",
+      "after": "06b3ca95e24edea30eaf93f3f8f04eeb87a08230858f4b11dcd41c823d0852be"
+    },
+    {
+      "path": "SAVIC/Manifests/cb63bf50dd1a4e7db5d1d5b02a2d62ab.json",
+      "before": "7e71b822127f9e995d0d27beea9c8b10db3b22ef16b8c01fda413341a6dc69b7",
+      "after": "089c445e433019518e4f2e940a0871931e4876edabce71c590ffb5e8c6fc233c"
+    },
+    {
+      "path": "SAVIC/Manifests/e6bcf31ac7a446f185751377a3b7ea9d.json",
+      "before": "aa288119fe1d04b2f3953fec11b5a4447c07290913a9ce0229476f93b20d51cc",
+      "after": "14759399a4e3b9771137744a2047580c8cfd14edaf9b0022befbfab87f173380"
+    },
+    {
+      "path": "SAVIC/Manifests/f6a9de165fed4865abe5f5348b9265b7.json",
+      "before": "f3c5353fa32425fc3a34498fc3b189c1302ac6ee166d955505e9b9217d5b7914",
+      "after": "f702d36aa964b3a28cfc725e50cdd780ce0383adcf39f2ef0130903e431e6f2f"
+    },
+    {
+      "path": "Assets/Data/Restaurant/EditMode/EditableDefinitions/EditableObjectDefinition_FactoryTestPlant.asset",
+      "before": "d5f225da0a16a2bca1783d723ecc2151d88d2f5e2e8ac15445fa412d440d311c",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Data/Restaurant/EditMode/EditableDefinitions/EditableObjectDefinition_FactoryTestPlant.asset.meta",
+      "before": "cfe850dedafb2ac50e02ad769ccc23214f454ed305ed17c42018443bfe60a1be",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Data/Restaurant/EditMode/PlaceableItems/PlaceableItemDefinition_FactoryTestPlant.asset",
+      "before": "b22ec05157fa1fc653654d8e38f92e7b7966f7d1d080ac5d936c9063c8c329ad",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Data/Restaurant/EditMode/PlaceableItems/PlaceableItemDefinition_FactoryTestPlant.asset.meta",
+      "before": "3c06112841c4d6138048829518107e9d1759817be5b4863355c1971aad35c2f0",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Data/Restaurant/EditMode/PlaceableItems/PlaceableItemDefinition_TableBasic.asset",
+      "before": "6475aea32100d429fb600edb3a0279f20ca7e23c545bd55a490fdb19e5e198bc",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Data/Restaurant/EditMode/PlaceableItems/PlaceableItemDefinition_TableBasic.asset.meta",
+      "before": "d98053c18cd50f364d7272b695a46ca17ee4dd6b0a09fc16a999beb8108be1ff",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Data/Restaurant/EditMode/PlaceableItems/PlaceableItemDefinition_TableBasic4.asset",
+      "before": "1ad1473742d8eadd2c3fc1c9f656f32159da0976a019e25cb82ec1cff0efae32",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Data/Restaurant/EditMode/PlaceableItems/PlaceableItemDefinition_TableBasic4.asset.meta",
+      "before": "9b349c675c30f8f3d908fb2b583b4a55ed1906be2a202ccf3d8a321721745e80",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Data/Restaurant/ProceduralLayout/Profiles/BBPLFSAssetProfile_table_basic.asset",
+      "before": "d62014f18d7b9a3952bbd591f43f4feea83cd2d17e120f3023cb79ccdc620b51",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Data/Restaurant/ProceduralLayout/Profiles/BBPLFSAssetProfile_table_basic.asset.meta",
+      "before": "5ed4c155b1545231994c9ba9067a5b99c5e771df85e8f100804c7dac383419b0",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Data/Restaurant/ProceduralLayout/Profiles/BBPLFSAssetProfile_table_basic_4.asset",
+      "before": "1af5edf025eb7ded2d17a23cc3bc16b843b4a006a62879cae2a7d452216e00da",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Data/Restaurant/ProceduralLayout/Profiles/BBPLFSAssetProfile_table_basic_4.asset.meta",
+      "before": "0fd67ffa97a1d25d14c1d2bfa757bb211cf64c05cd1774fed10305d21f0ae79b",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/factory_test_plant.png",
+      "before": "5d60bced12ffc56e467560be6b512562d979ffdc0cb1d366226a99543f90eb7f",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/factory_test_plant.png.meta",
+      "before": "b388ace83784b1170d0259ba5e6ee82f2af5db695ca67cf53304c105ffc636d2",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/table_basic.png",
+      "before": "d18abb6c295e87a8595050d118f17edd718ac906d7a44337054461339012abea",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/table_basic.png.meta",
+      "before": "0171df548d0b3738e14563a62413d0eff4aa1be15799a87ca9fc2d63b2f28a77",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/table_basic_4.png",
+      "before": "d18abb6c295e87a8595050d118f17edd718ac906d7a44337054461339012abea",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Generated/BistroBuilder/CatalogIcons/table_basic_4.png.meta",
+      "before": "4be62d725cbab36ce48b1baefece4a8440d3326560b9f35558dbcd3cdc0f89ac",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Prefabs/Restaurant/Furniture/Table_Basic.prefab",
+      "before": "bf74fa5f32aee6aa938b16bb3142c5a51ca4c6be1a30d6aa1119c18877bdb508",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Prefabs/Restaurant/Furniture/Table_Basic.prefab.meta",
+      "before": "05478fca1284de4fcdc15e81a3dde96b0acb3abcb29aad27bce91f2aa1b02f42",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Prefabs/Restaurant/Furniture/Table_Basic_4.prefab",
+      "before": "dd86aa4b3bcf81374fbd17f589af713a18fc685cc558f6170faefb400298495a",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Prefabs/Restaurant/Furniture/Table_Basic_4.prefab.meta",
+      "before": "01bd75705c1b44091cae1bb6041be4c6e9a7a63d30d076b653d55e990bfe0534",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Prefabs/Restaurant/Generated/Decoration/FactoryTestPlant.prefab",
+      "before": "2fa46ebe3157acb363ec4b72f8301d1e1d072f8662e5512f3728b6656da0d293",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "Assets/Prefabs/Restaurant/Generated/Decoration/FactoryTestPlant.prefab.meta",
+      "before": "06426b11d4c2f4e19604ea82e21a6e2df995bce9be211b13f351cea6379bc500",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "SAVIC/Manifests/9c5b53a53cdc8259e3a00b460f8dadc6.json",
+      "before": "736ad22224374ae309a1048578fbfa2dda06c93deeb2314e0338dc9ce9a8e917",
+      "after": null,
+      "deleted": true
+    },
+    {
+      "path": "SAVIC/Manifests/ef891010fd8d658a3f4637ac7f42c191.json",
+      "before": "8fa403a75540a71171c9f70081d81ef33b6e66dac75353c7e38d242c2a7f3e07",
+      "after": null,
+      "deleted": true
+    }
+  ],
+  "build": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_StyledAssets_20261014"
+}

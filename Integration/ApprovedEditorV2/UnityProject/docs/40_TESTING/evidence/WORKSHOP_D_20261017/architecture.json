@@ -1,0 +1,302 @@
+{
+    "documentId": "c162d71496a44be3bddc95c84481f062",
+    "schemaVersion": 1,
+    "revision": 1,
+    "walls": [
+        {
+            "wallId": {
+                "value": "ed07cb95d64a45fbaace600513f5f870"
+            },
+            "buildPlaneId": "default",
+            "axisStart": {
+                "x": -5.5,
+                "y": 3.5
+            },
+            "axisEnd": {
+                "x": -2.9000000953674318,
+                "y": 3.5
+            },
+            "baseElevation": 0.0,
+            "height": 2.5,
+            "thickness": 0.11999999731779099,
+            "wallDefinitionId": "wall.default",
+            "sideAFinishId": "",
+            "sideBFinishId": ""
+        },
+        {
+            "wallId": {
+                "value": "097d686d00be4b62b23088f34424a516"
+            },
+            "buildPlaneId": "default",
+            "axisStart": {
+                "x": -2.9000000953674318,
+                "y": 3.5
+            },
+            "axisEnd": {
+                "x": -2.9000000953674318,
+                "y": 6.099999904632568
+            },
+            "baseElevation": 0.0,
+            "height": 2.5,
+            "thickness": 0.11999999731779099,
+            "wallDefinitionId": "wall.default",
+            "sideAFinishId": "",
+            "sideBFinishId": ""
+        },
+        {
+            "wallId": {
+                "value": "dc1216372d9b43d29d11013dc97ae71a"
+            },
+            "buildPlaneId": "default",
+            "axisStart": {
+                "x": -2.9000000953674318,
+                "y": 6.099999904632568
+            },
+            "axisEnd": {
+                "x": -5.5,
+                "y": 6.099999904632568
+            },
+            "baseElevation": 0.0,
+            "height": 2.5,
+            "thickness": 0.11999999731779099,
+            "wallDefinitionId": "wall.default",
+            "sideAFinishId": "",
+            "sideBFinishId": ""
+        },
+        {
+            "wallId": {
+                "value": "56fda88c09e440f08051990efa9ee98c"
+            },
+            "buildPlaneId": "default",
+            "axisStart": {
+                "x": -5.5,
+                "y": 6.099999904632568
+            },
+            "axisEnd": {
+                "x": -5.5,
+                "y": 3.5
+            },
+            "baseElevation": 0.0,
+            "height": 2.5,
+            "thickness": 0.11999999731779099,
+            "wallDefinitionId": "wall.default",
+            "sideAFinishId": "",
+            "sideBFinishId": ""
+        }
+    ],
+    "openings": [
+        {
+            "openingId": {
+                "value": "d5ab4a02776e4e73859014861c255073"
+            },
+            "hostWallId": {
+                "value": "097d686d00be4b62b23088f34424a516"
+            },
+            "axisPosition01": 0.5000185966491699,
+            "width": 1.2000000476837159,
+            "bottomElevation": 1.0,
+            "height": 1.2000000476837159,
+            "openingType": "window",
+            "fillDefinitionId": "window",
+            "flipped": false
+        },
+        {
+            "openingId": {
+                "value": "44346b4a406146359c4d52caba3d9841"
+            },
+            "hostWallId": {
+                "value": "ed07cb95d64a45fbaace600513f5f870"
+            },
+            "axisPosition01": 0.4999949634075165,
+            "width": 0.8999999761581421,
+            "bottomElevation": 0.0,
+            "height": 2.0999999046325685,
+            "openingType": "door",
+            "fillDefinitionId": "door",
+            "flipped": true
+        }
+    ],
+    "rooms": [
+        {
+            "roomId": {
+                "value": "6737059bad8c412b84344eef5ef2629f"
+            },
+            "buildPlaneId": "default",
+            "identityAnchor": {
+                "x": -4.199999809265137,
+                "y": 4.799999713897705
+            },
+            "createdRevision": 1
+        },
+        {
+            "roomId": {
+                "value": "6737059bad8c412b84344eef5ef2629f"
+            },
+            "buildPlaneId": "default",
+            "identityAnchor": {
+                "x": -4.199999809265137,
+                "y": 4.799999713897705
+            },
+            "createdRevision": 1
+        }
+    ],
+    "surfaces": [
+        {
+            "surfacePatchId": {
+                "value": "floor_finish_6737059bad8c412b84344eef5ef2629f"
+            },
+            "buildPlaneId": "default",
+            "surfaceRole": "floor",
+            "finishDefinitionId": "finish.floor.mosaic",
+            "fallbackBoundary": [
+                {
+                    "x": -2.9000000953674318,
+                    "y": 3.5
+                },
+                {
+                    "x": -2.9000000953674318,
+                    "y": 6.099999904632568
+                },
+                {
+                    "x": -5.5,
+                    "y": 6.099999904632568
+                },
+                {
+                    "x": -5.5,
+                    "y": 3.5
+                }
+            ]
+        },
+        {
+            "surfacePatchId": {
+                "value": "wall_finish_6737059bad8c412b84344eef5ef2629f"
+            },
+            "buildPlaneId": "default",
+            "surfaceRole": "wall",
+            "finishDefinitionId": "finish.wall.tile",
+            "fallbackBoundary": [
+                {
+                    "x": -2.9000000953674318,
+                    "y": 3.5
+                },
+                {
+                    "x": -2.9000000953674318,
+                    "y": 6.099999904632568
+                },
+                {
+                    "x": -5.5,
+                    "y": 6.099999904632568
+                },
+                {
+                    "x": -5.5,
+                    "y": 3.5
+                }
+            ]
+        },
+        {
+            "surfacePatchId": {
+                "value": "ceiling_finish_6737059bad8c412b84344eef5ef2629f"
+            },
+            "buildPlaneId": "default",
+            "surfaceRole": "ceiling",
+            "finishDefinitionId": "finish.ceiling.olive",
+            "fallbackBoundary": [
+                {
+                    "x": -2.9000000953674318,
+                    "y": 3.5
+                },
+                {
+                    "x": -2.9000000953674318,
+                    "y": 6.099999904632568
+                },
+                {
+                    "x": -5.5,
+                    "y": 6.099999904632568
+                },
+                {
+                    "x": -5.5,
+                    "y": 3.5
+                }
+            ]
+        },
+        {
+            "surfacePatchId": {
+                "value": "skirting_finish_6737059bad8c412b84344eef5ef2629f"
+            },
+            "buildPlaneId": "default",
+            "surfaceRole": "skirting",
+            "finishDefinitionId": "finish.skirting.graphite",
+            "fallbackBoundary": [
+                {
+                    "x": -2.9000000953674318,
+                    "y": 3.5
+                },
+                {
+                    "x": -2.9000000953674318,
+                    "y": 6.099999904632568
+                },
+                {
+                    "x": -5.5,
+                    "y": 6.099999904632568
+                },
+                {
+                    "x": -5.5,
+                    "y": 3.5
+                }
+            ]
+        },
+        {
+            "surfacePatchId": {
+                "value": "exterior_finish_premises"
+            },
+            "buildPlaneId": "default",
+            "surfaceRole": "exterior",
+            "finishDefinitionId": "finish.exterior.slate",
+            "fallbackBoundary": [
+                {
+                    "x": -10.0,
+                    "y": -10.0
+                },
+                {
+                    "x": 10.0,
+                    "y": -10.0
+                },
+                {
+                    "x": 10.0,
+                    "y": 10.0
+                },
+                {
+                    "x": -10.0,
+                    "y": 10.0
+                }
+            ]
+        }
+    ],
+    "zones": [
+        {
+            "zoneId": {
+                "value": "f34ac98dc3bb427d98e7ba15127fc9d3"
+            },
+            "zoneDefinitionId": "zone.dining",
+            "roomIds": [],
+            "explicitRegion": [
+                {
+                    "x": -5.5,
+                    "y": 3.5
+                },
+                {
+                    "x": -2.9000000953674318,
+                    "y": 3.5
+                },
+                {
+                    "x": -2.9000000953674318,
+                    "y": 6.099999904632568
+                },
+                {
+                    "x": -5.5,
+                    "y": 6.099999904632568
+                }
+            ]
+        }
+    ]
+}

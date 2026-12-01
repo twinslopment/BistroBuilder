@@ -1,0 +1,102 @@
+{
+  "utc": "2026-10-16T12:35:18.0745239Z",
+  "build": "EditorV2_RoomK5_20261016",
+  "nativeChecks": 682,
+  "roomPlayModeChecks": 48,
+  "tablePlayModeChecks": 504,
+  "galleryChecks": 607,
+  "barSeatBinding": "PASS",
+  "resolution": "1920x1080",
+  "sources": [
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderEditorV2SelectionEnvelope.cs",
+      "sha256": "8A87FE99EDF33763E114C30A6C79BEBBC08F545B16E1642C28DCA25207319FE1"
+    },
+    {
+      "path": "Assets/Resources/BistroBuilder/UI/SelectionEnvelopeK5.shader",
+      "sha256": "8C21A048E423C7C0BACF0C3EBB92F86FD96ACA532CEC6D7A4524CE7F4FD2C954"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderEditorV2RuntimeBootstrap.cs",
+      "sha256": "19564F0A6E9CBFAB0A9CFDEC0F2F98EF084C49BE3B46CC90288860A746AE7E03"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderResizeSurplusView.cs",
+      "sha256": "489F082AC5D4FAD49A941AA8099CBB6CE9744F162B9008AF82E434D83C615596"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/UI/BistroBuilderUiSceneSelectionVisual.cs",
+      "sha256": "2647DC361ABB990D03F621E30E5AC6E50E4AC247D93C196171F11D7D9B368107"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Block18/BistroBuilderPremisesShellSettings.cs",
+      "sha256": "6521EEF73DFC5810672B8B48E71165E7CFB7EB58645AFCEB1BFAFC408F8920D8"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/Block18/BistroBuilderArchitectureRuntimeMaterializer.cs",
+      "sha256": "9E8A8FEDBCFF0FA2F0B5D3A4E029B8506951C90F80C66FC1904D4B48AF4C649C"
+    },
+    {
+      "path": "Assets/Scripts/Application/Restaurant/EditMode/RestaurantPlaceableRegistry.cs",
+      "sha256": "7FE51D7C2FC2A3901F4BBD8C6516B21CCAEE75459D5AB178BAA078D886846C9C"
+    },
+    {
+      "path": "Assets/Scripts/Application/Restaurant/Placement/RestaurantPlacementValidationService.cs",
+      "sha256": "EC4FC560C742A26EDB5EC8CDA947D042CAAD923CAABBED0742BE146BDC6AB9C5"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderRoomK5Acceptance.cs",
+      "sha256": "6C20CA3CD9B4C562D369133DBEE9879800ACCE84DD6A53D2F3A360DD9840E9BA"
+    },
+    {
+      "path": "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderResizeEQaDriver.cs",
+      "sha256": "422C3C07CB11EBE36F34580A66B90BA21479100B57F4DE119CBE4254C0FAE543"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/EditMode/BistroBuilderRoomK5Installer.cs",
+      "sha256": "BE1F696AD93EBAE8E0B918B889410EB85D75A159EDD671747F3000B9E75DBD1C"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/EditMode/BistroBuilderRoomK5Smoke.cs",
+      "sha256": "6682D4B7EACFE3E3DCB04D900427E01CF68A58C241039A0DFC548AEC77B5D473"
+    },
+    {
+      "path": "Assets/Editor/BistroBuilder/Build/BistroBuilderResizeEBuild.cs",
+      "sha256": "41C82B8F00BA5F9561D48E617C4EA5A71BAEEBE5044347F0E587FAE09A2484EB"
+    },
+    {
+      "path": "Assets/Prefabs/Restaurant/RoomKit/ArcticCurveFourSeats.prefab",
+      "sha256": "BF881B897C73103F662A68BEB2C70CD0C3A53E94281902A42D4018443C1712C0"
+    },
+    {
+      "path": "Assets/Data/Restaurant/EditMode/PlaceableItems/RoomKit_ArcticCurveFourSeats.asset",
+      "sha256": "D51CBDBE3B49A3B0060FF1A478087FF521CBB3D8B76216143F07E54D32754CB5"
+    },
+    {
+      "path": "Assets/Data/Restaurant/EditMode/Catalog/RestaurantPlaceableCatalog_Main.asset",
+      "sha256": "14773D3A5CEFE060247F8FB683BE83905E651C95F51E983CC850AE3241C4793D"
+    },
+    {
+      "path": "Assets/Resources/BistroBuilder/Construction/Materials/PremisesWarmIvory.mat",
+      "sha256": "1E85FCB1FAE9DD98026ED33BD031968726D8D217F2993C8975C6B5BEF12BDA5F"
+    },
+    {
+      "path": "Assets/Resources/BistroBuilder/Spatial/Contracts/BB_SpatialContract_Seat_Bar_Stool.asset",
+      "sha256": "0BC8BD1CBBC38CE5E22CC9EB5D4D15F68437E0071F043D1F75B9C2622D67A65E"
+    },
+    {
+      "path": "Assets/Scenes/Prototype_Restaurant.unity",
+      "sha256": "6A30BAE258C21D638D09C972051584B52514A359E55B700DADD7D3D22B556CF4"
+    }
+  ],
+  "binaries": [
+    {
+      "path": "BistroBuilder_EditorV2_ResizeE.exe",
+      "sha256": "70ED4BAFFC5BF8CBA6116A39811A9C0D2AADFBBACF3836EA822592EC6484A1CA"
+    },
+    {
+      "path": "BistroBuilder_EditorV2_ResizeE_Data/Managed/Assembly-CSharp.dll",
+      "sha256": "7D0D76A70E74D4478BE6829CD393722FFCCB3CFB9FE0D481E556A86D37A0757A"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f57d025fdf828e042bdd5497a58c8c98, type: 3}
+  m_Name: bb_chair_master_002_inspector_FurnitureFinishSet
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishPublishedSet
+  furnitureId: bb_chair_master_002_inspector
+  sourceAsset: {fileID: 2116654739463520042, guid: c29e755e080b87f4db1d7dd9127a287e, type: 3}
+  defaultVariantId: original
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: 59da42d25ba26484ca5de0844692bbcf, type: 3}
+    bindings:
+    - rendererPath: OperationalMotionRoot/Visual/BB_Chair_Master_002_ROOT/BB_Chair_Master_002_01_mesh_node_01_mesh_node
+      materialIndex: 0
+      material: {fileID: -8290715529280571112, guid: 06caadac0059dc849972258cb6575c8d, type: 3}
+    - rendererPath: OperationalMotionRoot/Visual/BB_Chair_Master_002_ROOT/BB_Chair_Master_002_01_mesh_node_01_mesh_node
+      materialIndex: 1
+      material: {fileID: -8057680849268679961, guid: 06caadac0059dc849972258cb6575c8d, type: 3}
+  - id: warm
+    displayName: "C\xE1lido"
+    thumbnail: {fileID: 2800000, guid: 22d502497b3dec44597f57656dc40e04, type: 3}
+    bindings:
+    - rendererPath: OperationalMotionRoot/Visual/BB_Chair_Master_002_ROOT/BB_Chair_Master_002_01_mesh_node_01_mesh_node
+      materialIndex: 0
+      material: {fileID: 2100000, guid: 5ff30ffe47b515e488aee6a055c1fb60, type: 2}
+    - rendererPath: OperationalMotionRoot/Visual/BB_Chair_Master_002_ROOT/BB_Chair_Master_002_01_mesh_node_01_mesh_node
+      materialIndex: 1
+      material: {fileID: 2100000, guid: 12e7962a58f8e8044aa4779f314b1c93, type: 2}
+  - id: graphite
+    displayName: Grafito
+    thumbnail: {fileID: 2800000, guid: 3f357c49215416845b8dcc26eea22f97, type: 3}
+    bindings:
+    - rendererPath: OperationalMotionRoot/Visual/BB_Chair_Master_002_ROOT/BB_Chair_Master_002_01_mesh_node_01_mesh_node
+      materialIndex: 0
+      material: {fileID: 2100000, guid: f89f843a8c103b34b8b47f8699bcbc16, type: 2}
+    - rendererPath: OperationalMotionRoot/Visual/BB_Chair_Master_002_ROOT/BB_Chair_Master_002_01_mesh_node_01_mesh_node
+      materialIndex: 1
+      material: {fileID: 2100000, guid: 37f5b2c311bc72444a4e6d83e1f89fbb, type: 2}
+  - id: olive
+    displayName: Oliva
+    thumbnail: {fileID: 2800000, guid: 2d0f7041debe97045b8b5319d51f4cc8, type: 3}
+    bindings:
+    - rendererPath: OperationalMotionRoot/Visual/BB_Chair_Master_002_ROOT/BB_Chair_Master_002_01_mesh_node_01_mesh_node
+      materialIndex: 0
+      material: {fileID: 2100000, guid: 6fa54632840d5c14ca590a47015dbd6c, type: 2}
+    - rendererPath: OperationalMotionRoot/Visual/BB_Chair_Master_002_ROOT/BB_Chair_Master_002_01_mesh_node_01_mesh_node
+      materialIndex: 1
+      material: {fileID: 2100000, guid: c11e7a7d39ae22f4a8107d95f247093b, type: 2}

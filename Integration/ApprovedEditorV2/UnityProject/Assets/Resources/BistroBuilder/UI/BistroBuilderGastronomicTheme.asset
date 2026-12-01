@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 746389a4c87e01a4bb00f8d76bf5c772, type: 3}
+  m_Name: BistroBuilderGastronomicTheme
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderUiTheme
+  titleFont: {fileID: 0}
+  bodyFont: {fileID: 0}
+  legacyTitleFont: {fileID: 12800000, guid: 64d5610c04a94af1876066814ae69919, type: 3}
+  legacyBodyFont: {fileID: 12800000, guid: 68343faccb5812d40ba9e19ebd1ddc3d, type: 3}
+  background: {r: 0.14509804, g: 0.13725491, b: 0.12941177, a: 1}
+  surface1: {r: 0.25098041, g: 0.23137255, b: 0.21176471, a: 1}
+  surface2: {r: 0.28627452, g: 0.26666668, b: 0.24313726, a: 1}
+  surfaceElevated: {r: 0.3137255, g: 0.2901961, b: 0.2627451, a: 1}
+  textPrimary: {r: 0.96078432, g: 0.93725491, b: 0.90196079, a: 1}
+  textSecondary: {r: 0.78431374, g: 0.74901962, b: 0.7019608, a: 1}
+  textMuted: {r: 0.66274512, g: 0.627451, b: 0.58431375, a: 1}
+  primary: {r: 0.6901961, g: 0.55686277, b: 0.3882353, a: 1}
+  warmAccent: {r: 0.6901961, g: 0.55686277, b: 0.3882353, a: 1}
+  success: {r: 0.64313725, g: 0.73333335, b: 0.57254905, a: 1}
+  attention: {r: 0.827451, g: 0.6666667, b: 0.40392157, a: 1}
+  critical: {r: 0.90196079, g: 0.57647061, b: 0.52156866, a: 1}
+  info: {r: 0.61960787, g: 0.74117649, b: 0.78431374, a: 1}
+  overlay: {r: 0.04, g: 0.035, b: 0.03, a: 0.28}
+  lightSurface: {r: 0.9137255, g: 0.88235295, b: 0.8392157, a: 1}
+  creamSurface: {r: 0.96078432, g: 0.93725491, b: 0.90196079, a: 1}
+  textOnLight: {r: 0.16078432, g: 0.14901961, b: 0.13333334, a: 1}
+  secondaryTextOnLight: {r: 0.38431373, g: 0.34901962, b: 0.30980393, a: 1}
+  successOnLight: {r: 0.21176471, g: 0.3137255, b: 0.16470589, a: 1}
+  attentionOnLight: {r: 0.45882353, g: 0.31764707, b: 0.11372549, a: 1}
+  criticalOnLight: {r: 0.56862748, g: 0.21176471, b: 0.17647059, a: 1}
+  infoOnLight: {r: 0.22352941, g: 0.32549021, b: 0.38431373, a: 1}
+  titleSize: 34
+  headingSize: 26
+  bodySize: 20
+  captionSize: 18
+  kpiSize: 32

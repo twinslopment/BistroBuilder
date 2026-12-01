@@ -1,0 +1,17 @@
+[OK] Catálogo canónico válido: 
+[OK] Crítico del día anterior accesible en Today
+[OK] Prioridad crítica en Today
+[OK] Agrupación conserva ambos destinos en Today
+[OK] Crítico del día anterior accesible en Incidents
+[OK] Prioridad crítica en Incidents
+[OK] Agrupación conserva ambos destinos en Incidents
+[OK] Crítico del día anterior accesible en Opportunities
+[OK] Prioridad crítica en Opportunities
+[OK] Agrupación conserva ambos destinos en Opportunities
+[OK] Crítico del día anterior accesible en Reservations
+[OK] Prioridad crítica en Reservations
+[OK] Agrupación conserva ambos destinos en Reservations
+[OK] Proyección no muta el feed
+[OK] Resolver retira la fijación fuera del filtro
+[OK] Reservas conserva su filtro
+[OK] Vacío sin eventos fabricados

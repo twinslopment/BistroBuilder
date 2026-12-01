@@ -1,0 +1,136 @@
+[OK] Existe una única área dining_main.
+[OK] La sala expone al menos 10 mesas: 10.
+[OK] La sala expone al menos 28 sillas: 28.
+[OK] Hay al menos 4 Waiter operativos reales: 4.
+[OK] Todos los TableId son únicos.
+[OK] Capacidad total de comedor >= 28 clientes: 28.
+[OK] Todos los WaiterId son únicos.
+[OK] Existe mesa real con identidad válida 1001.
+[OK] Ornate Wooden Pedesta — muestra 1 está dentro de dining_main.
+[OK] Ornate Wooden Pedesta — muestra 1 genera exactamente 2 plazas.
+[OK] Existe una silla real exclusiva para Mesa 1001 · plaza 0.
+[OK] Mesa 1001 · plaza 0 coincide físicamente con su plaza canónica.
+[OK] Mesa 1001 · plaza 0 está dentro de dining_main.
+[OK] Existe una silla real exclusiva para Mesa 1001 · plaza 1.
+[OK] Mesa 1001 · plaza 1 coincide físicamente con su plaza canónica.
+[OK] Mesa 1001 · plaza 1 está dentro de dining_main.
+[OK] Existe mesa real con identidad válida 1002.
+[OK] Realistic Contemporar — muestra 2 está dentro de dining_main.
+[OK] Realistic Contemporar — muestra 2 genera exactamente 4 plazas.
+[OK] Existe una silla real exclusiva para Mesa 1002 · plaza 0.
+[OK] Mesa 1002 · plaza 0 coincide físicamente con su plaza canónica.
+[OK] Mesa 1002 · plaza 0 está dentro de dining_main.
+[OK] Existe una silla real exclusiva para Mesa 1002 · plaza 1.
+[OK] Mesa 1002 · plaza 1 coincide físicamente con su plaza canónica.
+[OK] Mesa 1002 · plaza 1 está dentro de dining_main.
+[OK] Existe una silla real exclusiva para Mesa 1002 · plaza 2.
+[OK] Mesa 1002 · plaza 2 coincide físicamente con su plaza canónica.
+[OK] Mesa 1002 · plaza 2 está dentro de dining_main.
+[OK] Existe una silla real exclusiva para Mesa 1002 · plaza 3.
+[OK] Mesa 1002 · plaza 3 coincide físicamente con su plaza canónica.
+[OK] Mesa 1002 · plaza 3 está dentro de dining_main.
+[OK] Existe mesa real con identidad válida 1004.
+[OK] Wooden Bistro Table — muestra 4 está dentro de dining_main.
+[OK] Wooden Bistro Table — muestra 4 genera exactamente 2 plazas.
+[OK] Existe una silla real exclusiva para Mesa 1004 · plaza 0.
+[OK] Mesa 1004 · plaza 0 coincide físicamente con su plaza canónica.
+[OK] Mesa 1004 · plaza 0 está dentro de dining_main.
+[OK] Existe una silla real exclusiva para Mesa 1004 · plaza 1.
+[OK] Mesa 1004 · plaza 1 coincide físicamente con su plaza canónica.
+[OK] Mesa 1004 · plaza 1 está dentro de dining_main.
+[OK] Existe mesa real con identidad válida 1005.
+[OK] Realistic Contemporar — muestra 5 está dentro de dining_main.
+[OK] Realistic Contemporar — muestra 5 genera exactamente 4 plazas.
+[OK] Existe una silla real exclusiva para Mesa 1005 · plaza 0.
+[OK] Mesa 1005 · plaza 0 coincide físicamente con su plaza canónica.
+[OK] Mesa 1005 · plaza 0 está dentro de dining_main.
+[OK] Existe una silla real exclusiva para Mesa 1005 · plaza 1.
+[OK] Mesa 1005 · plaza 1 coincide físicamente con su plaza canónica.
+[OK] Mesa 1005 · plaza 1 está dentro de dining_main.
+[OK] Existe una silla real exclusiva para Mesa 1005 · plaza 2.
+[OK] Mesa 1005 · plaza 2 coincide físicamente con su plaza canónica.
+[OK] Mesa 1005 · plaza 2 está dentro de dining_main.
+[OK] Existe una silla real exclusiva para Mesa 1005 · plaza 3.
+[OK] Mesa 1005 · plaza 3 coincide físicamente con su plaza canónica.
+[OK] Mesa 1005 · plaza 3 está dentro de dining_main.
+[OK] Existe mesa real con identidad válida 1006.
+[OK] Realistic Contemporar — muestra 6 está dentro de dining_main.
+[OK] Realistic Contemporar — muestra 6 genera exactamente 4 plazas.
+[OK] Existe una silla real exclusiva para Mesa 1006 · plaza 0.
+[OK] Mesa 1006 · plaza 0 coincide físicamente con su plaza canónica.
+[OK] Mesa 1006 · plaza 0 está dentro de dining_main.
+[OK] Existe una silla real exclusiva para Mesa 1006 · plaza 1.
+[OK] Mesa 1006 · plaza 1 coincide físicamente con su plaza canónica.
+[OK] Mesa 1006 · plaza 1 está dentro de dining_main.
+[OK] Existe una silla real exclusiva para Mesa 1006 · plaza 2.
+[OK] Mesa 1006 · plaza 2 coincide físicamente con su plaza canónica.
+[OK] Mesa 1006 · plaza 2 está dentro de dining_main.
+[OK] Existe una silla real exclusiva para Mesa 1006 · plaza 3.
+[OK] Mesa 1006 · plaza 3 coincide físicamente con su plaza canónica.
+[OK] Mesa 1006 · plaza 3 está dentro de dining_main.
+[OK] Existe mesa real con identidad válida 1009.
+[OK] Realistic Contemporar — muestra 9 está dentro de dining_main.
+[OK] Realistic Contemporar — muestra 9 genera exactamente 4 plazas.
+[OK] Existe una silla real exclusiva para Mesa 1009 · plaza 0.
+[OK] Mesa 1009 · plaza 0 coincide físicamente con su plaza canónica.
+[OK] Mesa 1009 · plaza 0 está dentro de dining_main.
+[OK] Existe una silla real exclusiva para Mesa 1009 · plaza 1.
+[OK] Mesa 1009 · plaza 1 coincide físicamente con su plaza canónica.
+[OK] Mesa 1009 · plaza 1 está dentro de dining_main.
+[OK] Existe una silla real exclusiva para Mesa 1009 · plaza 2.
+[OK] Mesa 1009 · plaza 2 coincide físicamente con su plaza canónica.
+[OK] Mesa 1009 · plaza 2 está dentro de dining_main.
+[OK] Existe una silla real exclusiva para Mesa 1009 · plaza 3.
+[OK] Mesa 1009 · plaza 3 coincide físicamente con su plaza canónica.
+[OK] Mesa 1009 · plaza 3 está dentro de dining_main.
+[OK] Existe mesa real con identidad válida 1003.
+[OK] Ornate Wooden Pedesta — muestra 3 está dentro de dining_main.
+[OK] Ornate Wooden Pedesta — muestra 3 genera exactamente 2 plazas.
+[OK] Existe una silla real exclusiva para Mesa 1003 · plaza 0.
+[OK] Mesa 1003 · plaza 0 coincide físicamente con su plaza canónica.
+[OK] Mesa 1003 · plaza 0 está dentro de dining_main.
+[OK] Existe una silla real exclusiva para Mesa 1003 · plaza 1.
+[OK] Mesa 1003 · plaza 1 coincide físicamente con su plaza canónica.
+[OK] Mesa 1003 · plaza 1 está dentro de dining_main.
+[OK] Existe mesa real con identidad válida 1007.
+[OK] Ornate Wooden Pedesta — muestra 7 está dentro de dining_main.
+[OK] Ornate Wooden Pedesta — muestra 7 genera exactamente 2 plazas.
+[OK] Existe una silla real exclusiva para Mesa 1007 · plaza 0.
+[OK] Mesa 1007 · plaza 0 coincide físicamente con su plaza canónica.
+[OK] Mesa 1007 · plaza 0 está dentro de dining_main.
+[OK] Existe una silla real exclusiva para Mesa 1007 · plaza 1.
+[OK] Mesa 1007 · plaza 1 coincide físicamente con su plaza canónica.
+[OK] Mesa 1007 · plaza 1 está dentro de dining_main.
+[OK] Existe mesa real con identidad válida 1008.
+[OK] Wooden Bistro Table — muestra 8 está dentro de dining_main.
+[OK] Wooden Bistro Table — muestra 8 genera exactamente 2 plazas.
+[OK] Existe una silla real exclusiva para Mesa 1008 · plaza 0.
+[OK] Mesa 1008 · plaza 0 coincide físicamente con su plaza canónica.
+[OK] Mesa 1008 · plaza 0 está dentro de dining_main.
+[OK] Existe una silla real exclusiva para Mesa 1008 · plaza 1.
+[OK] Mesa 1008 · plaza 1 coincide físicamente con su plaza canónica.
+[OK] Mesa 1008 · plaza 1 está dentro de dining_main.
+[OK] Existe mesa real con identidad válida 1010.
+[OK] Wooden Bistro Table — muestra 10 está dentro de dining_main.
+[OK] Wooden Bistro Table — muestra 10 genera exactamente 2 plazas.
+[OK] Existe una silla real exclusiva para Mesa 1010 · plaza 0.
+[OK] Mesa 1010 · plaza 0 coincide físicamente con su plaza canónica.
+[OK] Mesa 1010 · plaza 0 está dentro de dining_main.
+[OK] Existe una silla real exclusiva para Mesa 1010 · plaza 1.
+[OK] Mesa 1010 · plaza 1 coincide físicamente con su plaza canónica.
+[OK] Mesa 1010 · plaza 1 está dentro de dining_main.
+[OK] La definición de mesa de 4 plazas es canónica y válida.
+[OK] SaveGame resuelve el modelo real de la mesa 1001.
+[OK] SaveGame resuelve el modelo real de la mesa 1002.
+[OK] SaveGame resuelve el modelo real de la mesa 1004.
+[OK] SaveGame resuelve el modelo real de la mesa 1005.
+[OK] SaveGame resuelve el modelo real de la mesa 1006.
+[OK] SaveGame resuelve el modelo real de la mesa 1009.
+[OK] SaveGame resuelve el modelo real de la mesa 1003.
+[OK] SaveGame resuelve el modelo real de la mesa 1007.
+[OK] SaveGame resuelve el modelo real de la mesa 1008.
+[OK] SaveGame resuelve el modelo real de la mesa 1010.
+[OK] SaveGame conserva todas las definiciones de mesas publicadas.
+[OK] Placement global limpio: 0/0 válidos; overlap=0, clearance=0, constraints=0.
+[OK] Seating Foundation permanece sin errores estructurales.
+Resultado: 135 OK / 0 avisos / 0 errores.

@@ -1,0 +1,21 @@
+=== BISTRO BUILDER — 7A / FUNDACIÓN MARKETING ===
+[OK] Catálogo semilla contiene 35 campañas.
+[OK] Las 35 definiciones superan el contrato universal.
+[OK] Cada una de las 7 familias contiene exactamente 5 campañas.
+[OK] Todos los CampaignId son estables y únicos.
+[OK] El seed cubre campañas sin objetivo, por DishId y por MenuId.
+[OK] Promociones incluyen contrapartidas económicas de ticket medio.
+[OK] Campañas intensas pueden elevar presión operativa.
+[OK] Finanzas 3F acepta subcategorías expense.marketing.*.
+[OK] marketing.state vacío es válido.
+[OK] El motor crea una instancia activa sin depender de escena.
+[OK] Alta incrementa revisión y calcula fin exclusivo.
+[OK] No se apila la misma campaña activa sobre el mismo objetivo.
+[OK] Una campaña de plato rechaza un DishId vacío.
+[OK] Objetivos de carta se guardan como identidad lógica.
+[OK] Efectos de campañas activas se agregan de forma determinista.
+[OK] TargetDemand no contamina otros DishId/MenuId.
+[OK] Campañas vencidas se podan por día sin tocar otros sistemas.
+[OK] DeepClone aísla el estado persistible.
+[OK] Estado persistible de Marketing no contiene UnityEngine.Object.
+Resultado: 19 OK / 0 fallos.

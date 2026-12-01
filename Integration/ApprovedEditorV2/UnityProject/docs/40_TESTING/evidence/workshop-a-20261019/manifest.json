@@ -1,0 +1,86 @@
+[
+  {
+    "sha256": "494176549A0B03C16648B5A7E12675FA8DED781D0BF3DBC4728CF53D773BE7D0",
+    "path": "Assets/Resources/BistroBuilder/Construction/WorkshopD/SurfaceLibrary.asset"
+  },
+  {
+    "sha256": "F7094DCF1C7DCD606BCA4469E830E7D130AF8D456DC55538AB14ED837F3D1580",
+    "path": "Assets/Resources/BistroBuilder/Finance/BB_EditMode_PlaytestTariffs.asset"
+  },
+  {
+    "sha256": "6A30BAE258C21D638D09C972051584B52514A359E55B700DADD7D3D22B556CF4",
+    "path": "Assets/Scenes/Prototype_Restaurant.unity"
+  },
+  {
+    "sha256": "936F9F1ECEFA108147EC6CFA502AABE8C12ABAB7A357DAB801A9A6D977C6803E",
+    "path": "Assets\\Editor\\BistroBuilder\\Build\\BistroBuilderWorkshopABuild.cs"
+  },
+  {
+    "sha256": "15B329A9D10533A7E3DFB4C2C03980ABAA1F65996A39C2B37F7810CE6127CA4B",
+    "path": "Assets\\Editor\\BistroBuilder\\EditMode\\BistroBuilderWorkshopAArtworkAuthoring.cs"
+  },
+  {
+    "sha256": "A3D5F82E0A9F4626AE8E5AC5944B075AA0574C63DC52FA845703DC7E77A56888",
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopA\\Approved.png"
+  },
+  {
+    "sha256": "446F15B949B876BC746D1ABD9B07AB6A4260F3375EE080AA6597493281C3C9D3",
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopA\\Approved.png.meta"
+  },
+  {
+    "sha256": "379FC26D54F105DA8F2FE5E63DDC9C42E0E00271EB6692CB2FE142B1AAAE0779",
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopA\\Artwork.asset"
+  },
+  {
+    "sha256": "30B7338C7A0B91630F274D735A05DF2857A5EFDC1A5998A471E779E6D39B53C6",
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopA\\Artwork.asset.meta"
+  },
+  {
+    "sha256": "F616664331AF9740C300D91C423C9DC3CC0772AF7C3C42F82DB5F3DCB5CADE95",
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopA\\BackgroundMask.png"
+  },
+  {
+    "sha256": "3F7CC92101551351FB82268B800E5B47A7354494D73DEA0BA42FA17D64CBF181",
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopA\\BackgroundMask.png.meta"
+  },
+  {
+    "sha256": "287FB7ABC2987F1C85EB4B4211E0AB0B9E300FFFB098C0404E0A9DB956BDE45E",
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopA\\BackgroundRamps.png"
+  },
+  {
+    "sha256": "7970884B09CBC52CF7375D14E1C790F0AAE44A2A8277B3F20376717384CC7974",
+    "path": "Assets\\Resources\\BistroBuilder\\Construction\\WorkshopA\\BackgroundRamps.png.meta"
+  },
+  {
+    "sha256": "013D1B9AC69B15C7CCE2216B1E649891A2178E8294B3AD4CF61FD09E708D082A",
+    "path": "Assets\\Resources\\BistroBuilder\\UI\\WorkshopA.shader"
+  },
+  {
+    "sha256": "C672D632BCD1F529F6C1E48FE03FB7281F892399E94CA97BD7525FC122DEE661",
+    "path": "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\Catalog\\BistroBuilderWorkshopAArtwork.cs"
+  },
+  {
+    "sha256": "2AAB71CD4C9FF2EFA1E310B6D0B909F44E1F4E2B919972F02EDC1DA660CA9DFC",
+    "path": "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\Catalog\\BistroBuilderWorkshopATile.cs"
+  },
+  {
+    "sha256": "20892B3F4048D09D4BEFCD89ADE9C76B43D450AB2B8E2011754E98F6E85A3665",
+    "path": "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\Catalog\\BistroBuilderWorkshopUI.cs"
+  },
+  {
+    "sha256": "954244FDE028478D86DE56421323C7EC6602AC7C9ADF21F71C0CEFF612CACA70",
+    "path": "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\Catalog\\RestaurantArchitectureCatalogPanel.Workshop.cs"
+  },
+  {
+    "sha256": "66D030C34BFD43C548F2118A65C2F5F600366A75E4EDDF5B0939FC7715AA6BCD",
+    "path": "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\EditorV2\\BistroBuilderWorkshopAPreview.cs"
+  },
+  {
+    "sha256": "9EF68C149867E970E4333150481B089DFCEA0BA501AE1D3D6F984B6055ED76AC",
+    "path": "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\EditorV2\\BistroBuilderWorkshopDQA.cs"
+  },
+  {
+    "sha256": "70ED4BAFFC5BF8CBA6116A39811A9C0D2AADFBBACF3836EA822592EC6484A1CA",
+    "path": "Builds/Windows/EditorV2_WorkshopA_20261019/BistroBuilder_EditorV2.exe"
+  }
+]

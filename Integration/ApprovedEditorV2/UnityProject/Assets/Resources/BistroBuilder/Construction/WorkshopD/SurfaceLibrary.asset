@@ -1,0 +1,204 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cc9564809f33d343bcb20ed500cfe85, type: 3}
+  m_Name: SurfaceLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderSurfaceLibrary
+  finishes:
+  - id: finish.floor.default
+    label: "Caliza c\xE1lida"
+    description: Piedra de textura mineral y tono natural, con juntas discretas.
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: 0fd04bcbffeba754ebc9033dc3d617bd, type: 2}
+    swatch: {fileID: 21300000, guid: fcc981c275b85db479c58018a6135ca6, type: 3}
+  - id: finish.floor.oak
+    label: Roble natural
+    description: "Madera de veta c\xE1lida y acabado satinado, con una escala constante
+      en el restaurante."
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: a8dfaa07e05028b42a1ff3a866580a3a, type: 2}
+    swatch: {fileID: 21300000, guid: 90cd7d5980d07f94296d04826e295593, type: 3}
+  - id: finish.floor.walnut
+    label: Nogal
+    description: "Madera de veta c\xE1lida y acabado satinado, con una escala constante
+      en el restaurante."
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: 4969dd1f97b22b848b7f67e81442f108, type: 2}
+    swatch: {fileID: 21300000, guid: 02a7d9e77899ec04d9f5370458f93215, type: 3}
+  - id: finish.floor.mosaic
+    label: "Mosaico bistr\xF3"
+    description: "Mosaico bistr\xF3 de tonos marfil y carb\xF3n, con juntas y dibujo
+      geom\xE9trico."
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: 3ff07311ee1d4344d9483cfb93f9c482, type: 2}
+    swatch: {fileID: 21300000, guid: 0b5802aaa1ecf0547a53273816bedeaf, type: 3}
+  - id: finish.floor.pearlstone
+    label: Caliza perla
+    description: "Gran formato 60\xD760 en caliza gris perla, con vetas finas
+      y juntas discretas."
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: 6707762f0dfb4587b57782d08fbaa02c, type: 2}
+    swatch: {fileID: 21300000, guid: f9e42e7851964fa49644100d5d97d682, type: 3}
+  - id: finish.floor.oak_whitewashed
+    label: "Roble encalado"
+    description: "Tabl\xF3n ancho de roble claro con el poro relleno en blanco y veta en catedral."
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: 269bb5dce6f3491ba2af29990936085d, type: 2}
+    swatch: {fileID: 21300000, guid: 4a7b4f48210c465098aab2f9f723d74b, type: 3}
+  - id: finish.floor.oak_fluted
+    label: "Roble estriado"
+    description: "Roble claro con estr\xEDas finas a lo largo de la tabla y veta tranquila."
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: 312f99c34e6c480b9cad3e76721d51b3, type: 2}
+    swatch: {fileID: 21300000, guid: d5379ee3c5d14cfeb72fd488a1b2089c, type: 3}
+  - id: finish.floor.oak_strips
+    label: "List\xF3n de roble"
+    description: "Listones estrechos de ancho variable en roble claro, con junta clara."
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: 4d20bcb38ff44cc39b56c89d44f56063, type: 2}
+    swatch: {fileID: 21300000, guid: 17e6f4db6843468581ba5767b073de17, type: 3}
+  - id: finish.floor.oak_grooved
+    label: "Roble con junta"
+    description: "Tablas de 10 cm con junta profunda y redondeada; roble con nudos."
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: 2fdf77b8ff034ae59333b2fa8454d7c1, type: 2}
+    swatch: {fileID: 21300000, guid: 233b8558948a474c94a90e33f9a7b1ee, type: 3}
+  - id: finish.floor.oak_rustic
+    label: "Roble r\xFAstico"
+    description: "Tabl\xF3n encalado con nudos marcados y veta irregular."
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: b789c211df124f0496a2f46a8b8ee363, type: 2}
+    swatch: {fileID: 21300000, guid: 971470892eb048db90904313ad0970f2, type: 3}
+  - id: finish.wall.default
+    label: "Enlucido c\xE1lido"
+    description: Acabado mate de textura fina y tono uniforme.
+    roles:
+    - wall
+    material: {fileID: 2100000, guid: 75d034b91cd7fb540ba64c673c9871c0, type: 2}
+    swatch: {fileID: 21300000, guid: 41c5f43ffe192db4bace2799931f54ab, type: 3}
+  - id: finish.wall.olive
+    label: Oliva suave
+    description: Acabado mate de textura fina y tono uniforme.
+    roles:
+    - wall
+    material: {fileID: 2100000, guid: 664322b59f6301c41a2920a32d94779a, type: 2}
+    swatch: {fileID: 21300000, guid: 27d6b83505727b9479119cd4d827af5a, type: 3}
+  - id: finish.wall.walnut
+    label: Madera nogal
+    description: "Madera de veta c\xE1lida y acabado satinado, con una escala constante
+      en el restaurante."
+    roles:
+    - wall
+    material: {fileID: 2100000, guid: ea5aa84c9ad07ae4e8e791df2107ef89, type: 2}
+    swatch: {fileID: 21300000, guid: 6039fa0fb4f46a94190e265f75798c49, type: 3}
+  - id: finish.wall.tile
+    label: "Cer\xE1mica marfil"
+    description: "Cer\xE1mica marfil de brillo suave y juntas finas."
+    roles:
+    - wall
+    material: {fileID: 2100000, guid: 76aecc3a0068ad84eb648abe16c82332, type: 2}
+    swatch: {fileID: 21300000, guid: c86c5be946ab3d14dac5fe09a6b11888, type: 3}
+  - id: finish.ceiling.ivory
+    label: Marfil
+    description: Acabado mate de textura fina y tono uniforme.
+    roles:
+    - ceiling
+    material: {fileID: 2100000, guid: e9dcb62e8341eeb408505af12e2170b1, type: 2}
+    swatch: {fileID: 21300000, guid: 0db7aff1740fc394e908893a904c2add, type: 3}
+  - id: finish.ceiling.white
+    label: Blanco mate
+    description: Acabado mate de textura fina y tono uniforme.
+    roles:
+    - ceiling
+    material: {fileID: 2100000, guid: 462c13f645e2ca8499fad045aab2d2ee, type: 2}
+    swatch: {fileID: 21300000, guid: 65b89dcfba820404c880777b0c38c617, type: 3}
+  - id: finish.ceiling.cream
+    label: Crema
+    description: Acabado mate de textura fina y tono uniforme.
+    roles:
+    - ceiling
+    material: {fileID: 2100000, guid: c34e74c3a4a481f42b464108762a327f, type: 2}
+    swatch: {fileID: 21300000, guid: 97bf67c034d757541ab038e8556e491e, type: 3}
+  - id: finish.ceiling.olive
+    label: Oliva claro
+    description: Acabado mate de textura fina y tono uniforme.
+    roles:
+    - ceiling
+    material: {fileID: 2100000, guid: fbca980873fc07c4f8f9cb23baedd868, type: 2}
+    swatch: {fileID: 21300000, guid: 7b80add31654383479bcd8fac4831b8d, type: 3}
+  - id: finish.skirting.oak
+    label: Roble
+    description: "Madera de veta c\xE1lida y acabado satinado, con una escala constante
+      en el restaurante."
+    roles:
+    - skirting
+    material: {fileID: 2100000, guid: 24998a5e75ab16549a851428398fdcc3, type: 2}
+    swatch: {fileID: 21300000, guid: 3aa273be17ba666429733ff56455f333, type: 3}
+  - id: finish.skirting.walnut
+    label: Nogal
+    description: "Madera de veta c\xE1lida y acabado satinado, con una escala constante
+      en el restaurante."
+    roles:
+    - skirting
+    material: {fileID: 2100000, guid: bf0649886ee924e4c8bd9d1c81cf81f5, type: 2}
+    swatch: {fileID: 21300000, guid: 1d214d47a0ec37b4c92361a3949359b2, type: 3}
+  - id: finish.skirting.ivory
+    label: Marfil
+    description: Acabado mate de textura fina y tono uniforme.
+    roles:
+    - skirting
+    material: {fileID: 2100000, guid: 3c07fd5ad6b72df4bae1dab2475e20fa, type: 2}
+    swatch: {fileID: 21300000, guid: 34ee1c224da1e354a82d17f3cf51ee61, type: 3}
+  - id: finish.skirting.graphite
+    label: Grafito
+    description: Acabado mate de textura fina y tono uniforme.
+    roles:
+    - skirting
+    material: {fileID: 2100000, guid: 48eabb13e89b3164fa65eac034266b0a, type: 2}
+    swatch: {fileID: 21300000, guid: 1cde4c3381c1da248a9dd5660edeb886, type: 3}
+  - id: finish.exterior.stone
+    label: Piedra clara
+    description: Piedra de textura mineral y tono natural, con juntas discretas.
+    roles:
+    - exterior
+    material: {fileID: 2100000, guid: ab906cabb1d87e845a64452febd1eaa5, type: 2}
+    swatch: {fileID: 21300000, guid: 7a4da1e0d7c5ee346b18e981f823ccf3, type: 3}
+  - id: finish.exterior.brick
+    label: Terracota
+    description: "Terracota de tono c\xE1lido y juntas de mortero claras."
+    roles:
+    - exterior
+    material: {fileID: 2100000, guid: 65a5ba76429880742a0231634a8579e0, type: 2}
+    swatch: {fileID: 21300000, guid: 15fb42e95746f334eae1fc36e8714f6b, type: 3}
+  - id: finish.exterior.plaster
+    label: "Estuco c\xE1lido"
+    description: Acabado mate de textura fina y tono uniforme.
+    roles:
+    - exterior
+    material: {fileID: 2100000, guid: 065f213e2f797dd4f9d6f61b105e41ab, type: 2}
+    swatch: {fileID: 21300000, guid: ffc818c6b87bcc640bf0a4ded211f199, type: 3}
+  - id: finish.exterior.slate
+    label: Pizarra
+    description: Piedra de textura mineral y tono natural, con juntas discretas.
+    roles:
+    - exterior
+    material: {fileID: 2100000, guid: bf126ffab11bd054390c4e1913f9ec11, type: 2}
+    swatch: {fileID: 21300000, guid: 75e52f6a89b1510488e797db1a020e5a, type: 3}

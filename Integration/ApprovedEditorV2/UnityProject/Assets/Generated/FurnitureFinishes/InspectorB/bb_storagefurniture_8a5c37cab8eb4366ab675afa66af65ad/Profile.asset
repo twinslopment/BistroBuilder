@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: Profile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_inspector
+  displayName: Realistic freestanding contemporary storage cabinet
+  sourceAsset: {fileID: 6994065519333292126, guid: 0f7310542954f8747a3df160e866d727, type: 3}
+  defaultVariantId: original
+  zones:
+  - id: surface_0
+    displayName: Acabado general
+    family: 1
+    compatibleFamilies: 01000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Visual/SourceModel
+      materialIndex: 0
+    allowedFinishIds:
+    - bistro_stylized_wood_dark
+    - bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_surface_0_warm
+    - bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_surface_0_graphite
+    - bb_storagefurniture_8a5c37cab8eb4366ab675afa66af65ad_surface_0_olive
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: d4a5e265f13eb8a4bb371fe6a9c9f01f, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 3eb5ed84ca0530d47a3cbfc1c70dcfe5, type: 2}
+  - id: warm
+    displayName: "C\xE1lido"
+    thumbnail: {fileID: 2800000, guid: 86f802c1d3a0d4f439f497f9f36b4c0a, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 067bb3f8107cfcf48b6d75461846fd95, type: 2}
+  - id: graphite
+    displayName: Grafito
+    thumbnail: {fileID: 2800000, guid: 427073bc1bcdec84bbdcf38418573666, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: df847d4ac5cf9764bab72d8b883def77, type: 2}
+  - id: olive
+    displayName: Oliva
+    thumbnail: {fileID: 2800000, guid: ce62ffe960ce6d4409348df93d656f09, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 521e7ab66ff799749a42ebcfcc897a52, type: 2}
+  availableFinishes:
+  - {fileID: 11400000, guid: 3eb5ed84ca0530d47a3cbfc1c70dcfe5, type: 2}
+  - {fileID: 11400000, guid: 067bb3f8107cfcf48b6d75461846fd95, type: 2}
+  - {fileID: 11400000, guid: df847d4ac5cf9764bab72d8b883def77, type: 2}
+  - {fileID: 11400000, guid: 521e7ab66ff799749a42ebcfcc897a52, type: 2}
+  photographyContext: Dining

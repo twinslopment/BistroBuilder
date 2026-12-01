@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03676899ed839945b85f2e453586ea7, type: 3}
+  m_Name: PlaceableItemDefinition_SillaBistroRobleCalido
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
+  itemId: chair_bistro_01_oak_warm
+  displayName: "Silla bistr\xF3 \u2014 Roble c\xE1lido"
+  category: 1
+  placementScope: 0
+  description: "Silla bistr\xF3 de madera con acabado roble c\xE1lido."
+  catalogIcon: {fileID: 21300000, guid: 5b7b6aa99be288547b506e37b1fef6d6, type: 3}
+  inspectorPreview: {fileID: 21300000, guid: 5b7b6aa99be288547b506e37b1fef6d6, type: 3}
+  dimensionsCentimeters: {x: 0, y: 0, z: 0}
+  finishProfile: {fileID: 11400000, guid: 1cf68795381548249811722bdb40e6b4, type: 2}
+  inspectorRules: 0
+  snapProfile: {fileID: 0}
+  prefab: {fileID: 3422515423445033095, guid: 1e766ba5428cb78429312542aed1674e, type: 3}
+  editableDefinition: {fileID: 11400000, guid: c0bd7dadb2c837d4b9f845a0a33f95e0, type: 2}
+  purchasePrice: 38
+  disposalMode: 0
+  resaleBasisPoints: 5000
+  removalCost: 0
+  demolitionBasisPoints: 1500
+  catalogSubcategory: 

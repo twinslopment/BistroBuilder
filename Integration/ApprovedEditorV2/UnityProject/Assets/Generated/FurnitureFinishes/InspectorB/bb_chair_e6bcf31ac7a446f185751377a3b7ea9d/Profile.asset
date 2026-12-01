@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: Profile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_inspector
+  displayName: Modern Black Dining C
+  sourceAsset: {fileID: 6073960105816231876, guid: 53ac1bccc6f89764bbd8104fdbef5616, type: 3}
+  defaultVariantId: original
+  zones:
+  - id: surface_0
+    displayName: Acabado general
+    family: 7
+    compatibleFamilies: 07000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: OperationalMotionRoot/Visual/SourceModel
+      materialIndex: 0
+    allowedFinishIds:
+    - bistro_stylized_paint_charcoal
+    - bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_surface_0_warm
+    - bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_surface_0_graphite
+    - bb_chair_e6bcf31ac7a446f185751377a3b7ea9d_surface_0_olive
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: 784ebd0a1402bee48bc437cb0fdd329c, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 39039399afe903b4e947aeceea985060, type: 2}
+  - id: warm
+    displayName: "C\xE1lido"
+    thumbnail: {fileID: 2800000, guid: 7f500de62f55f1f46baedd5b1c7dca70, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: c26acb547d1b90144a135ec6bc325a4e, type: 2}
+  - id: graphite
+    displayName: Grafito
+    thumbnail: {fileID: 2800000, guid: a10fb71dd32ca7e47bc0ffd884b97180, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 11d7a18aa52309642bbcefe1b2511f05, type: 2}
+  - id: olive
+    displayName: Oliva
+    thumbnail: {fileID: 2800000, guid: b40b66ed5f9ef524c84ee1baf42e124f, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 3e6adf1e7f1fadd4695b71e00826222c, type: 2}
+  availableFinishes:
+  - {fileID: 11400000, guid: 39039399afe903b4e947aeceea985060, type: 2}
+  - {fileID: 11400000, guid: c26acb547d1b90144a135ec6bc325a4e, type: 2}
+  - {fileID: 11400000, guid: 11d7a18aa52309642bbcefe1b2511f05, type: 2}
+  - {fileID: 11400000, guid: 3e6adf1e7f1fadd4695b71e00826222c, type: 2}
+  photographyContext: Dining

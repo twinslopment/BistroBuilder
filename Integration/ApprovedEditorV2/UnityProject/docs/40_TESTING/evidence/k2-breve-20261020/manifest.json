@@ -1,0 +1,129 @@
+{
+  "revision": 10,
+  "visual_status": "PENDIENTE DE REVISION DEL CREADOR",
+  "assembly_sha256": "B407AF17A8A0592DAB3D3DE25C20335159E47D2511ED2755C7C70DBDC18EC2A7",
+  "native_run": "C:\\Users\\mruperez\\.codex\\worktrees\\editor-v2-galeria-fiel\\BistroBuilder\\Builds\\Windows\\EditorV2_K2_Breve_20261020\\CinematicReview\\20261020-094445_K",
+  "sources": {
+    "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\EditorV2\\BistroBuilderConstructionEffects.Clearance.cs": "5631ef3b921aa91fbaa0b6ef5321b06b5202de52e9a949adc728692da965ca03",
+    "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\EditorV2\\BistroBuilderConstructionEffects.cs": "70d8515be68821b4f5b9dc2c8a7de25cdc34309813eb25784c0f368bde030f7a",
+    "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\EditorV2\\BistroBuilderConstructionEffects.Floating.cs": "9796cf1b68c5b7d0153ee3856f4d3c66ff68c941016974fa7f037e6ec21a8d4c",
+    "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\EditorV2\\BistroBuilderConstructionEffects.Fold.cs": "9459a48a413ff93a97077efbdc9aff1af2acdc2ea1526f3b3ea248d3ebcd0914",
+    "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\EditorV2\\BistroBuilderConstructionEffects.Laminar.cs": "89ca96650faf362cb6c6ddbcb6cffb06b8e8c3394924153161388cef56e2daaf",
+    "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\EditorV2\\BistroBuilderConstructionEffects.LaminarAudio.cs": "a2c530ee71865fc1b8c2814ac46959a120b7d02bb1094b601c1926062cfbba66",
+    "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\EditorV2\\BistroBuilderConstructionEffects.Light.cs": "543a48b8597c108f13e34ac692620b8c7987a1aa614d19db2c3811068b331f04",
+    "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\EditorV2\\BistroBuilderConstructionEffects.Mould.cs": "d17b9f199439de8f712e741d4622317321d599a5a56f8f5455e2ab21043356ef",
+    "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\EditorV2\\BistroBuilderConstructionEffects.Rendering.cs": "0d8c4d2eae60744695edb7f79c5bbdd1f1e642313d519684015ea964f6e46153",
+    "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\EditorV2\\BistroBuilderConstructionEffects.Selector.cs": "ee1e697ce007d554100dfe146d22637cf1533cb821590ff316213871b4a9d092",
+    "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\EditorV2\\BistroBuilderConstructionEffects.Strata.cs": "97a07bae9151d8a60f6b2bd479d4b88ecc95f9150dbecb0618252c67686f48bb",
+    "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\EditorV2\\BistroBuilderConstructionEffects.Zipper.cs": "8b31bec6ec5570412079f338a59b0eb3d0df24911e349dcdf238376995ba34cb",
+    "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\EditorV2\\BistroBuilderConstructionEffectsCinematicQA.cs": "786da9b51d92c01866f1408c1dc7d509428e35e6a9ec2ceb8f2384a6b8368f18",
+    "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\EditorV2\\BistroBuilderConstructionEffectsConfiguration.cs": "3dff73e5444a5e2e772f83cdf633360c695e92a4f3332f3e9f17c484bab8a337",
+    "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\EditorV2\\BistroBuilderConstructionEffectsQA.cs": "48a133681e1539ff99cdb4e0c0fda2ccf79e5a37e83fef3efb8c04892a5017b2",
+    "Assets\\Scripts\\Presentation\\Restaurant\\EditMode\\EditorV2\\BistroBuilderConstructionEffectsReferenceQA.cs": "22636bbcacc0c234101751ced31f60e06cd77ab2d4b201eb4f44fbf38faf163f",
+    "Assets/Scripts/Presentation/Restaurant/EditMode/EditorV2/BistroBuilderConstructionK2Preview.cs": "38cff19d0f30f0b489d5e608228e7984a7e8244d8892f3a187a0c7ddfd61a656",
+    "Assets/Resources/BistroBuilder/Construction/CinematicEffects.asset": "7932deb7f09ad5bc742f7b76b399f9a422c239489eae7972e26a9f2d5fa06b3c",
+    "Assets/Editor/BistroBuilder/Build/BistroBuilderConstructionEffectsBuild.cs": "0b18ebc5141638ff03f2f7ddac70219f501cc22468365a8122fce19bce5bfa71"
+  },
+  "artifacts": [
+    {
+      "file": "K_muro_1_trazar.png",
+      "sha256": "52a5b4dccb4c443574f75c322673ce032535bc9098404755b3aaf0574dadc85d",
+      "revision": 10
+    },
+    {
+      "file": "K_muro_2_transformar.png",
+      "sha256": "7dc843f60b199dcf65c8e6e8a90e8d4125ec34b2ed22d6f463422da7dd98e667",
+      "revision": 10
+    },
+    {
+      "file": "K_muro_2_transformar_4K.png",
+      "sha256": "2f0277e94081e40be18a3d4b72a6e77da8cddd8ef4f3e3e2bbcd37d6c31dd361",
+      "revision": 10
+    },
+    {
+      "file": "K_muro_3_final_real.png",
+      "sha256": "62d9b249ebd77610c693758f195aced292846c51d52747e2f901e1239df08e40",
+      "revision": 10
+    },
+    {
+      "file": "K_habitacion_1_trazar.png",
+      "sha256": "b990a13fbfcb863f3f678d23e8d7b115ac99617f1bcd4916ac1a9ca88be1ff45",
+      "revision": 10
+    },
+    {
+      "file": "K_habitacion_2_transformar.png",
+      "sha256": "cbf03b9df36804244703b28bff7f0681d9774d5ffbb0656f5e6b972a1d800ecb",
+      "revision": 10
+    },
+    {
+      "file": "K_habitacion_2_transformar_4K.png",
+      "sha256": "eff394e25c7ee8b6b2f521d5b672d3f153b38e2a185b08865d97f6b1fd21e143",
+      "revision": 10
+    },
+    {
+      "file": "K_habitacion_3_final_real.png",
+      "sha256": "885881cb25eb894934e69a8d907d2747a3b98323fd1791efc68dfdb85015f55f",
+      "revision": 10
+    }
+  ],
+  "timings": {
+    "K_muro/Baseline": {
+      "frame_median_ms": 34.5955,
+      "frame_p95_ms": 44.0309,
+      "effect_cpu_median_ms": 0.0,
+      "effect_cpu_p95_ms": 0.0,
+      "effect_gc_max_bytes": 0.0
+    },
+    "K_muro/Optimized": {
+      "frame_median_ms": 37.20585,
+      "frame_p95_ms": 47.404,
+      "effect_cpu_median_ms": 1.24285,
+      "effect_cpu_p95_ms": 4.2467,
+      "effect_gc_max_bytes": 0.0
+    },
+    "K_muro/Ultra": {
+      "frame_median_ms": 36.5148,
+      "frame_p95_ms": 46.7392,
+      "effect_cpu_median_ms": 2.0028,
+      "effect_cpu_p95_ms": 6.0044,
+      "effect_gc_max_bytes": 0.0
+    },
+    "K_habitacion/Baseline": {
+      "frame_median_ms": 28.0123,
+      "frame_p95_ms": 32.2457,
+      "effect_cpu_median_ms": 0.0,
+      "effect_cpu_p95_ms": 0.0,
+      "effect_gc_max_bytes": 0.0
+    },
+    "K_habitacion/Optimized": {
+      "frame_median_ms": 28.287399999999998,
+      "frame_p95_ms": 31.9495,
+      "effect_cpu_median_ms": 1.07965,
+      "effect_cpu_p95_ms": 4.576,
+      "effect_gc_max_bytes": 0.0
+    },
+    "K_habitacion/Ultra": {
+      "frame_median_ms": 27.652,
+      "frame_p95_ms": 32.2693,
+      "effect_cpu_median_ms": 1.22165,
+      "effect_cpu_p95_ms": 2.715,
+      "effect_gc_max_bytes": 0.0
+    }
+  },
+  "phase_timings": {
+    "K_muro": {
+      "NORMAL_DURATION_SECONDS": "0.3988",
+      "CONFIRM_SECONDS": "0.050",
+      "SEAL_SECONDS": "0.120",
+      "CAPTURE_PREVIEW_FRAMES": "3",
+      "CAPTURE_FINAL_FRAMES": "6"
+    },
+    "K_habitacion": {
+      "NORMAL_DURATION_SECONDS": "0.7575",
+      "CONFIRM_SECONDS": "0.050",
+      "SEAL_SECONDS": "0.120",
+      "CAPTURE_PREVIEW_FRAMES": "3",
+      "CAPTURE_FINAL_FRAMES": "6"
+    }
+  }
+}

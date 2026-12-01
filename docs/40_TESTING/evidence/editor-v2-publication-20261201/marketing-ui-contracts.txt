@@ -1,0 +1,20 @@
+=== BISTRO BUILDER — MARKETING / UI JUGABLE AUTOTEST ===
+Resultado: 18 OK / 0 fallos.
+[OK] El motor puede crear una campaña válida para la UI.
+[OK] Cancelar retira la campaña sin mutar el snapshot origen.
+[OK] Cancelar una instancia inexistente se rechaza.
+[OK] Una campaña vencida no puede cancelarse como activa.
+[OK] Presentation resume los efectos de campaña con magnitudes legibles.
+[OK] Fachada, pantalla y fila pertenecen a Presentation Unity.
+[OK] Los modelos de UI son DTO de lectura y no Unity Objects autoritativos.
+[OK] La pantalla depende de la fachada y no de autoridades de dominio.
+[OK] La fachada no referencia SaveGameService ni FinanceService directamente.
+[OK] Contrato público disponible: TryBuildSnapshot.
+[OK] Contrato público disponible: TryStartCampaign.
+[OK] Contrato público disponible: TryCancelCampaign.
+[OK] Contrato público disponible: Show.
+[OK] Contrato público disponible: Refresh.
+[OK] Contrato público disponible: StartSelectedCampaign.
+[OK] Contrato público disponible: CancelSelectedActive.
+[OK] El autotest GuestRelations permanece verde.
+[OK] El autotest OperationalPressure permanece verde.

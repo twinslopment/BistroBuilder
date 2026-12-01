@@ -1,0 +1,5 @@
+{
+    "source": "Immutable supplied PNGs and catalogued UI silhouettes",
+    "reconstruction": "4x area integration, Lanczos3 in premultiplied alpha, restrained opaque-interior contrast",
+    "rendering": "Exact 44/48 physical pixel variants, uncompressed RGBA, point sampling, no mipmaps; rotating needle uses an isolated alpha texture and trilinear mipmaps"
+}
