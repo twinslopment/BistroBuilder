@@ -51,7 +51,7 @@ El constructor existente regenera el prefab del barrio para el Player y cambia s
 
 Se conserva el código, los recursos y los GUID de la instantánea completa. El script `Tools/EditorV2/VerifySnapshot.py` verifica sus 8.704 entradas después de restaurar los archivos de autoría. La evidencia está en `evidence/editor-v2-publication-20261201`.
 
-Destino de publicación: `origin/integration/editor-v2-approved`. La publicación se registra cuando la referencia remota coincide con el commit local. No se modifica MASTER ni se añaden commits de Editor V2 a `feature/dish-images-catalog`.
+Publicación confirmada: `origin/integration/editor-v2-approved`, captura `76105d79feefa8d6dbf877938657439925346dbb`. La referencia remota coincidió con ese commit tras el push; los nueve objetos LFS ya estaban subidos. El cierre documental posterior conserva las mismas fuentes de Unity. No se modifica MASTER ni se añaden commits de Editor V2 a `feature/dish-images-catalog`. Véase `evidence/editor-v2-publication-20261201/publication.json`.
 
 ![Inicio Ivory en la copia independiente](evidence/editor-v2-publication-20261201/inicio-1920.png)
 

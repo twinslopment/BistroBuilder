@@ -56,8 +56,14 @@ queda identificado como `BuildApprovedPreview.Legacy.ps1`, únicamente históric
 5. Corregido el filtro de copia tras un primer fallo de compilación; recuperados 67 archivos originales de carpetas Build/Library internas. C# compila correctamente.
 6. Build verificada: 0 errores, 1 aviso; 865 contratos de sistemas, 10 de clima y 27 comprobaciones nativas desde Ivory correctos.
 7. Conservados el prefab editable y ProjectSettings tras la generación del Player. El wrapper protege esas dos fuentes en futuras builds.
-8. Preparado el commit; la confirmación de publicación se registra tras verificar la referencia remota.
+8. Publicadas las fuentes y verificada la referencia remota: `76105d79feefa8d6dbf877938657439925346dbb`. Los nueve objetos LFS también están subidos.
+9. Actualizados las instrucciones y el lanzador del checkout anterior para dirigir el trabajo a la carpeta nueva. El cierre documental posterior no cambia las fuentes de Unity.
 
 La publicación y las verificaciones ejecutadas se detallan en
 `docs/40_TESTING/EDITOR_V2_PUBLICATION_20261201.md`. Los PASS anteriores siguen
 siendo históricos; no se atribuyen automáticamente a esta nueva copia.
+
+
+## Publicación confirmada
+
+[Rama vigente en GitHub](https://github.com/twinslopment/BistroBuilder/tree/integration/editor-v2-approved). Commit de la captura completa: `76105d79feefa8d6dbf877938657439925346dbb`. El registro `../40_TESTING/evidence/editor-v2-publication-20261201/publication.json` conserva la comprobación de la referencia remota.

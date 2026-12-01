@@ -133,11 +133,17 @@ queda identificado como `BuildApprovedPreview.Legacy.ps1`, únicamente históric
 5. Corregido el filtro de copia tras un primer fallo de compilación; recuperados 67 archivos originales de carpetas Build/Library internas. C# compila correctamente.
 6. Build verificada: 0 errores, 1 aviso; 865 contratos de sistemas, 10 de clima y 27 comprobaciones nativas desde Ivory correctos.
 7. Conservados el prefab editable y ProjectSettings tras la generación del Player. El wrapper protege esas dos fuentes en futuras builds.
-8. Preparado el commit; la confirmación de publicación se registra tras verificar la referencia remota.
+8. Publicadas las fuentes y verificada la referencia remota: `76105d79feefa8d6dbf877938657439925346dbb`. Los nueve objetos LFS también están subidos.
+9. Actualizados las instrucciones y el lanzador del checkout anterior para dirigir el trabajo a la carpeta nueva. El cierre documental posterior no cambia las fuentes de Unity.
 
 La publicación y las verificaciones ejecutadas se detallan en
 `docs/40_TESTING/EDITOR_V2_PUBLICATION_20261201.md`. Los PASS anteriores siguen
 siendo históricos; no se atribuyen automáticamente a esta nueva copia.
+
+
+## Publicación confirmada
+
+[Rama vigente en GitHub](https://github.com/twinslopment/BistroBuilder/tree/integration/editor-v2-approved). Commit de la captura completa: `76105d79feefa8d6dbf877938657439925346dbb`. El registro `../40_TESTING/evidence/editor-v2-publication-20261201/publication.json` conserva la comprobación de la referencia remota.
 
 ---
 
@@ -198,7 +204,7 @@ El constructor existente regenera el prefab del barrio para el Player y cambia s
 
 Se conserva el código, los recursos y los GUID de la instantánea completa. El script `Tools/EditorV2/VerifySnapshot.py` verifica sus 8.704 entradas después de restaurar los archivos de autoría. La evidencia está en `evidence/editor-v2-publication-20261201`.
 
-Destino de publicación: `origin/integration/editor-v2-approved`. La publicación se registra cuando la referencia remota coincide con el commit local. No se modifica MASTER ni se añaden commits de Editor V2 a `feature/dish-images-catalog`.
+Publicación confirmada: `origin/integration/editor-v2-approved`, captura `76105d79feefa8d6dbf877938657439925346dbb`. La referencia remota coincidió con ese commit tras el push; los nueve objetos LFS ya estaban subidos. El cierre documental posterior conserva las mismas fuentes de Unity. No se modifica MASTER ni se añaden commits de Editor V2 a `feature/dish-images-catalog`. Véase `evidence/editor-v2-publication-20261201/publication.json`.
 
 ![Inicio Ivory en la copia independiente](evidence/editor-v2-publication-20261201/inicio-1920.png)
 
@@ -32132,8 +32138,9 @@ En Unity Hub, añade **`Integration/ApprovedEditorV2/UnityProject`**. No añadas
 raíz del repositorio como si fuera otro proyecto Unity.
 
 ```powershell
-git clone --branch integration/editor-v2-approved https://github.com/twinslopment/BistroBuilder.git BistroBuilder-EditorV2
-cd BistroBuilder-EditorV2
+git -c core.longpaths=true clone --branch integration/editor-v2-approved https://github.com/twinslopment/BistroBuilder.git BB_EditorV2
+cd BB_EditorV2
+git config core.longpaths true
 git lfs install
 git lfs pull
 ```

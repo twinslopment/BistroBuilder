@@ -13,8 +13,9 @@ En Unity Hub, añade **`Integration/ApprovedEditorV2/UnityProject`**. No añadas
 raíz del repositorio como si fuera otro proyecto Unity.
 
 ```powershell
-git clone --branch integration/editor-v2-approved https://github.com/twinslopment/BistroBuilder.git BistroBuilder-EditorV2
-cd BistroBuilder-EditorV2
+git -c core.longpaths=true clone --branch integration/editor-v2-approved https://github.com/twinslopment/BistroBuilder.git BB_EditorV2
+cd BB_EditorV2
+git config core.longpaths true
 git lfs install
 git lfs pull
 ```

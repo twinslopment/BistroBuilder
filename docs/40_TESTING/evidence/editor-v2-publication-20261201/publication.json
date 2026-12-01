@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-01",
+  "branch": "integration/editor-v2-approved",
+  "url": "https://github.com/twinslopment/BistroBuilder/tree/integration/editor-v2-approved",
+  "verified_source_commit": "76105d79feefa8d6dbf877938657439925346dbb",
+  "remote_source_commit_at_publication": "76105d79feefa8d6dbf877938657439925346dbb",
+  "lfs_objects_uploaded": 9,
+  "approved_snapshot_files": 8704,
+  "normal_ivory_startup_checks": 27,
+  "systems_contracts_passed": 865,
+  "climate_checks_passed": 10,
+  "original_checkout_branch_preserved": "feature/dish-images-catalog",
+  "subsequent_documentation_commits_do_not_change_unity_sources": true
+}
