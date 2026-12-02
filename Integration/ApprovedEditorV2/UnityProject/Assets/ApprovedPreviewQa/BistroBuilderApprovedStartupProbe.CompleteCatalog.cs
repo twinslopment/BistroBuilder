@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public sealed partial class BistroBuilderApprovedStartupProbe
 {
@@ -46,10 +47,125 @@ public sealed partial class BistroBuilderApprovedStartupProbe
         yield return new WaitForSecondsRealtime(.3f);
         var supplierView = FindFirstObjectByType<BistroBuilderProveedoresView>();
         if (!ManagementCheck(supplierView && supplierView.IsOpen, "Proveedores opens from the normal game bar")) yield break;
+        if (!ManagementCheck(required.All(id => ingredients.TryGetIngredient(id, out var item) &&
+            item.displayImage != null && item.displayImage.texture.width == 512 && item.displayImage.texture.height == 512) &&
+            ingredients.Ingredients.Count(item => item.displayImage != null) == 84,
+            "All 83 recipe ingredients have 512px sprites and 84 commercial records have photos")) yield break;
+
+        var logos = suppliers.Suppliers.Where(s => s.isActive).Select(s => s.logo).ToArray();
+        if (!ManagementCheck(logos.Length == 30 && logos.Distinct().Count() == 30 &&
+            logos.All(logo => logo != null && logo.texture.width == 256 && logo.texture.height == 256),
+            "All 30 suppliers resolve their own logo in the Windows player")) yield break;
+        yield return Capture("proveedores-con-logos.png");
+        if (finished) yield break;
+
         supplierView.ShowIngredient(vinegar);
         yield return new WaitForSecondsRealtime(.3f);
+        var vinegarCards = supplierView.GetComponentsInChildren<Button>()
+            .Count(button => button.name.StartsWith("Oferta ", StringComparison.Ordinal));
+        var expressOffer = supplierView.GetComponentsInChildren<Button>()
+            .FirstOrDefault(button => button.name.StartsWith("Oferta offer_supplier_hosteleria_express_", StringComparison.Ordinal));
+        if (!ManagementCheck(vinegarCards == 2 && expressOffer != null &&
+            ManagementButton(supplierView, "Más ofertas") == null &&
+            supplierView.GetComponentsInChildren<TMP_Text>().Any(label => label.name == "Selección de catálogo" && label.text == "Vinagre de vino"),
+            "The two supplier cards share one ingredient heading and hide unused pagination")) yield break;
+        bool CheckOfferLogo(string supplierId)
+        {
+            var row = supplierView.GetComponentsInChildren<Button>().FirstOrDefault(button =>
+                button.name.StartsWith("Oferta offer_" + supplierId + "_", StringComparison.Ordinal));
+            var logo = row?.GetComponentsInChildren<Image>().FirstOrDefault(image => image.name == "Marca del proveedor");
+            var name = row?.GetComponentsInChildren<TMP_Text>().FirstOrDefault(label => label.name == "Nombre de la oferta");
+            return logo != null && name != null && suppliers.TryGetSupplier(supplierId, out var supplier) &&
+                name.text == supplier.displayName && logo.sprite == supplier.logo &&
+                logo.rectTransform.anchoredPosition.x + logo.rectTransform.rect.width < name.rectTransform.anchoredPosition.x;
+        }
+        if (!ManagementCheck(CheckOfferLogo("supplier_mercado_central") && CheckOfferLogo("supplier_hosteleria_express"),
+            "The two offer cards place the right supplier logo beside each name")) yield break;
+        if (!ManagementPress(supplierView, expressOffer.name)) yield break;
+        yield return new WaitForSecondsRealtime(.25f);
+        if (!ManagementCheck(supplierView.SelectedOfferId.StartsWith("offer_supplier_hosteleria_express_", StringComparison.Ordinal) &&
+            supplierView.GetComponentsInChildren<TMP_Text>().Any(label => label.name == "Proveedor" && label.text == "Hostelería Express"),
+            "Selecting a supplier card updates the product details")) yield break;
+
+        ManagementInput(supplierView, "Buscar producto o formato").text = "Hostelería Express";
+        yield return new WaitForSecondsRealtime(.25f);
+        if (!ManagementCheck(supplierView.GetComponentsInChildren<Button>()
+            .Count(button => button.name.StartsWith("Oferta ", StringComparison.Ordinal)) == 1,
+            "The offer list still searches by supplier")) yield break;
+        ManagementInput(supplierView, "Buscar producto o formato").text = "ZZZ sin coincidencias";
+        yield return new WaitForSecondsRealtime(.25f);
+        if (!ManagementCheck(supplierView.GetComponentsInChildren<TMP_Text>()
+            .Any(label => label.name == "Estado vacío" && label.text == "No hay ofertas con estos filtros"),
+            "An unmatched search displays a clear empty state")) yield break;
+        supplierView.ShowIngredient(vinegar);
+        yield return new WaitForSecondsRealtime(.3f);
+        var photo = supplierView.GetComponentsInChildren<Image>().FirstOrDefault(image => image.name == "Foto del ingrediente");
+        var purchaseButton = ManagementButton(supplierView, "Añadir al borrador");
+        if (!ManagementCheck(photo != null && ingredients.TryGetIngredient(vinegar, out var vinegarVisual) &&
+            photo.sprite == vinegarVisual.displayImage && purchaseButton != null && purchaseButton.IsInteractable() &&
+            photo.rectTransform.rect.width >= purchaseButton.GetComponent<RectTransform>().rect.width * .55f,
+            "The main card shows the large ingredient image alongside an available purchase action")) yield break;
         yield return Capture("vinagre-catalogo.png");
-        if (finished) yield break;
+        if (finished || !ManagementPress(supplierView, "Ampliar foto del ingrediente")) yield break;
+        yield return new WaitForSecondsRealtime(.2f);
+        var zoom = supplierView.GetComponentsInChildren<Image>().FirstOrDefault(image => image.name == "Foto ampliada del ingrediente");
+        if (!ManagementCheck(supplierView.HasModal && zoom != null && zoom.sprite == photo.sprite &&
+            zoom.rectTransform.rect.width >= photo.rectTransform.rect.width * 2f,
+            "Clicking the photo opens a full preview of the same sprite")) yield break;
+        yield return Capture("vinagre-foto-ampliada.png");
+        if (finished || !ManagementPress(supplierView, "Cerrar diálogo") ||
+            !ManagementPress(supplierView, "Condiciones del producto")) yield break;
+        yield return new WaitForSecondsRealtime(.2f);
+        if (!ManagementCheck(supplierView.HasModal && supplierView.GetComponentsInChildren<TMP_Text>()
+            .Any(label => label.text == "Condiciones de compra"), "Commercial terms remain available from the redesigned card")) yield break;
+        if (!ManagementPress(supplierView, "Cerrar diálogo")) yield break;
+
+        report.phase = "previewing a newly pictured ingredient and buying from the redesigned card";
+        const string oliveOil = "ingredient_aceite_oliva";
+        supplierView.ShowIngredient(oliveOil);
+        yield return new WaitForSecondsRealtime(.3f);
+        var oilPhoto = supplierView.GetComponentsInChildren<Image>().FirstOrDefault(image => image.name == "Foto del ingrediente");
+        if (!ManagementCheck(oilPhoto != null && ingredients.TryGetIngredient(oliveOil, out var oilVisual) &&
+            oilPhoto.sprite == oilVisual.displayImage, "Changing the selected ingredient changes the main photograph")) yield break;
+        var format = supplierView.GetComponentsInChildren<TMP_Text>().FirstOrDefault(label => label.name == "Formato de compra");
+        if (!ManagementCheck(format != null && !format.isTextTruncated,
+            "The complete oil package size fits next to the photo")) yield break;
+        string firstOilOffer = supplierView.SelectedOfferId;
+        if (!ManagementPress(supplierView, "Más ofertas")) yield break;
+        yield return new WaitForSecondsRealtime(.25f);
+        if (!ManagementCheck(supplierView.SelectedOfferId != firstOilOffer &&
+            supplierView.GetComponentsInChildren<TMP_Text>().Any(label => label.name == "Página de ofertas" && label.text.StartsWith("Página 2 de ", StringComparison.Ordinal)),
+            "A multi-page result selects the first visible card when paging forward") ||
+            !ManagementPress(supplierView, "Ofertas anteriores")) yield break;
+        yield return new WaitForSecondsRealtime(.25f);
+        if (!ManagementCheck(supplierView.SelectedOfferId == firstOilOffer,
+            "Paging back restores the first offer and its product details")) yield break;
+        if (!ManagementPress(supplierView, "Comparar precio ingrediente")) yield break;
+        yield return new WaitForSecondsRealtime(.2f);
+        if (!ManagementCheck(supplierView.HasModal, "The redesigned card still opens the ingredient comparison") ||
+            !ManagementPress(supplierView, "Cerrar diálogo")) yield break;
+        yield return new WaitForSecondsRealtime(.2f);
+        yield return Capture("aceite-catalogo.png");
+        if (finished || !ManagementPress(supplierView, "Todos los proveedores")) yield break;
+        yield return new WaitForSecondsRealtime(.25f);
+        var catalogCards = supplierView.GetComponentsInChildren<Button>()
+            .Where(button => button.name.StartsWith("Oferta ", StringComparison.Ordinal)).ToArray();
+        if (!ManagementCheck(catalogCards.Length == 3 && catalogCards.All(card =>
+            card.GetComponentsInChildren<Image>().Any(image => image.name == "Marca del proveedor" && image.sprite != null) &&
+            card.GetComponentsInChildren<TMP_Text>().Any(label => label.name == "Proveedor de la oferta" && !label.isTextTruncated)),
+            "The full catalog shows a logo and a readable supplier name in each visible offer")) yield break;
+        supplierView.ShowIngredient(vinegar);
+        yield return new WaitForSecondsRealtime(.3f);
+        if (!ManagementPress(supplierView, "Aumentar paquetes")) yield break;
+        yield return new WaitForSecondsRealtime(.2f);
+        if (!ManagementPress(supplierView, "Añadir al borrador")) yield break;
+        yield return new WaitForSecondsRealtime(.25f);
+        string uiDraft = supplierView.SelectedOrderId;
+        if (!ManagementCheck(purchase.TryGetOrder(uiDraft, out var created) && created.IsEditable &&
+            created.draftLines.Any(line => line.supplierOfferId == supplierView.SelectedOfferId && line.packageCount == 2),
+            "The enlarged card adds the selected two packages to a real purchase draft")) yield break;
+        if (!purchase.TryCancelOrder(uiDraft, "QA de la nueva ficha", out _, out var cancelError))
+        { Finish(false, cancelError); yield break; }
         supplierView.Close();
 
         string error = string.Empty;

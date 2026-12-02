@@ -105,37 +105,254 @@ public sealed class BistroBuilderProveedoresView : BistroBuilderManagementView
     }
     private void DrawCatalog()
     {
-        if(supplierId=="")supplierId=suppliers.Suppliers.FirstOrDefault(s=>s!=null&&s.isActive&&progression.IsSupplierUnlocked(s.SupplierId))?.SupplierId??"";
-        var rows=Offers();if(!rows.Any(o=>o.offer.SupplierOfferId==offerId)){offerId=rows.FirstOrDefault()?.offer.SupplierOfferId??"";quantity=Math.Max(1,rows.FirstOrDefault()?.offer.minimumPackageCount??1);}
-        var sheet=Tray(body,ingredientId!=""?"Ofertas del ingrediente":allCatalog?"Todas las ofertas":SupplierName(supplierId),260,82,632,442,"inventory");Input(sheet,"Buscar producto o formato",query,12,12,358,s=>{query=s;catalogPage=0;Invalidate();});
-        var ss=suppliers.Suppliers.Where(s=>s!=null&&s.isActive).ToList();Dropdown(sheet,"Proveedor del catálogo",new[]{"Todos los proveedores"}.Concat(ss.Select(s=>s.displayName)).ToArray(),allCatalog?0:Math.Max(0,ss.FindIndex(s=>s.SupplierId==supplierId))+1,381,12,235,i=>{allCatalog=i==0;if(i>0)supplierId=ss[i-1].SupplierId;ingredientId="";offerId="";catalogPage=0;Invalidate();});
-        TableHeader(sheet,new[]{"Producto / formato","Precio","Disponibilidad"},new float[]{0,335,460},56,628);
-        catalogPage=Math.Max(0,rows.FindIndex(r=>r.offer.SupplierOfferId==offerId)/3);var visible=rows.Skip(catalogPage*3).Take(3).ToList();
-        var list=Scroll(sheet,"Ofertas comerciales",2,88,625,263,Math.Max(263,visible.Count*79));
-        for(int i=0;i<visible.Count;i++){var o=visible[i];var b=Button(list,"Oferta "+o.offer.SupplierOfferId,"",0,i*79,617,78,()=>{offerId=o.offer.SupplierOfferId;quantity=Math.Max(1,o.offer.minimumPackageCount);Invalidate();},offerId==o.offer.SupplierOfferId?ButtonStyle.SelectedPaper:ButtonStyle.Paper);
-        Label(b,"Ingrediente",o.ingredient.displayNameSnapshot,14,5,315,30,21,Ink,bold:true);Label(b,"Formato",Package(o.offer.ingredientId,o.package.netQuantityMicrounits)+" · "+o.supplier.displayName,14,39,315,26,15,GoldInk);
-        Label(b,"Precio",Money(o.quote.effectivePriceCents),346,2,114,34,21,Ink,bold:true);Label(b,"Promoción",o.quote.hasActivePromotion?"−"+(o.quote.discountBasisPoints/100m).ToString("0.#")+" %":"Por paquete",346,39,113,26,14,GoldInk);
-        Para(b,"Disponibilidad",progression.IsSupplierUnlocked(o.supplier.SupplierId)?BistroBuilderSupplierPlayerUiFormat.Availability(o.quote.availability):"Bloqueado",472,12,133,55,17,GoldInk);}
-        if(rows.Count==0)Para(list,"Sin ofertas","No hay ofertas publicadas con estos filtros.",24,45,575,95,24,Ink);
-        Label(sheet,"Contador",rows.Count+" ofertas · página "+(catalogPage+1),14,359,180,30,15,GoldInk);
-        Button(sheet,"Ofertas anteriores","‹",207,357,37,31,()=>{offerId=rows[(catalogPage-1)*3].offer.SupplierOfferId;quantity=Math.Max(1,rows[(catalogPage-1)*3].offer.minimumPackageCount);Invalidate();},ButtonStyle.Paper,catalogPage>0);
-        Button(sheet,"Más ofertas","›",253,357,37,31,()=>{offerId=rows[(catalogPage+1)*3].offer.SupplierOfferId;quantity=Math.Max(1,rows[(catalogPage+1)*3].offer.minimumPackageCount);Invalidate();},ButtonStyle.Paper,(catalogPage+1)*3<rows.Count);
-        Button(sheet,"Todos los proveedores","Todos los proveedores",399,355,217,34,()=>{supplierId="";ingredientId="";query="";CompareAllCatalog();},ButtonStyle.Paper,textSize:16);
-        var detail=Tray(body,"Ficha del producto",906,82,354,442,"inventory");var current=rows.FirstOrDefault(o=>o.offer.SupplierOfferId==offerId);if(current==null)return;
-        var content=Scroll(detail,"Detalle de la oferta",2,3,347,247,580);
-        if(current.ingredient.displayImage!=null){var photo=Place(content,"Foto del ingrediente",18,12,75,75).gameObject.AddComponent<Image>();photo.sprite=current.ingredient.displayImage;photo.preserveAspect=true;photo.raycastTarget=false;}else Icon(content,"inventory",30,22,48,GoldInk);
-        Para(content,"Ingrediente",current.ingredient.displayNameSnapshot,106,12,218,74,26,Ink,true);
-        Para(content,"Formato",Package(current.offer.ingredientId,current.package.netQuantityMicrounits)+"\n"+current.supplier.displayName,20,103,305,67,20,Ink);
-        Label(content,"Precio",Money(current.quote.effectivePriceCents),20,180,305,45,32,Ink);
-        Para(content,"Precio normalizado",PricePerCookingUnit(current.quote.effectivePriceCents,current.offer.ingredientId,current.package.netQuantityMicrounits),20,235,305,54,19);
-        Para(content,"Condiciones","Mínimo "+current.offer.minimumPackageCount+" paquetes · incremento "+current.offer.orderIncrement+"\n"+Terms(current.supplier)+"\nDisponibilidad: "+BistroBuilderSupplierPlayerUiFormat.Availability(current.quote.availability),20,304,305,205,19,Ink);
-        if(current.quote.hasActivePromotion)Para(content,"Promoción","Promoción hasta el día "+(current.quote.promotionEndGameDayExclusive-1)+"\n"+current.quote.reasonText,20,515,305,65,18);
-        Button(detail,"Reducir paquetes","−",15,261,40,32,()=>{quantity=Math.Max(Math.Max(1,current.offer.minimumPackageCount),quantity-Math.Max(1,current.offer.orderIncrement));Invalidate();},ButtonStyle.Paper);
-        Label(detail,"Paquetes",quantity+" paquetes",63,261,135,32,19,Ink,TMPro.TextAlignmentOptions.Center);
-        Button(detail,"Aumentar paquetes","+",204,261,40,32,()=>{int min=Math.Max(1,current.offer.minimumPackageCount),step=Math.Max(1,current.offer.orderIncrement);quantity=Math.Min(min+(9999-min)/step*step,quantity+step);Invalidate();},ButtonStyle.Paper);
-        Button(detail,"Editar paquetes","Editar",255,261,81,32,()=>EditPackCount(current),ButtonStyle.Paper,textSize:16);
-        Button(detail,"Añadir al borrador","Añadir al borrador →",15,307,321,35,()=>AddOffer(current),ButtonStyle.Gold,current.quote.availableForNewOrders&&progression.IsSupplierUnlocked(current.supplier.SupplierId));
-        Button(detail,"Comparar precio ingrediente","Comparar este ingrediente",15,350,321,35,()=>CompareIngredient(current),ButtonStyle.Paper,textSize:17);
+        const int offersPerPage = 3;
+        if (supplierId == "")
+            supplierId = suppliers.Suppliers.FirstOrDefault(s => s != null && s.isActive &&
+                progression.IsSupplierUnlocked(s.SupplierId))?.SupplierId ?? "";
+
+        var rows = Offers();
+        int selected = rows.FindIndex(row => row.offer.SupplierOfferId == offerId);
+        if (selected < 0 && rows.Count > 0)
+        {
+            SelectCatalogOffer(rows[0]);
+            selected = 0;
+        }
+        else if (rows.Count == 0)
+        {
+            offerId = "";
+            quantity = 1;
+        }
+
+        bool singleIngredient = ingredientId != "";
+        var sheet = Tray(body, singleIngredient ? "Ofertas del ingrediente" : "Catálogo de ofertas", 260, 82, 632, 442, "inventory");
+        Input(sheet, "Buscar producto o formato", query, 14, 12, 333, text => { query = text; catalogPage = 0; Invalidate(); });
+        var suppliersForFilter = suppliers.Suppliers.Where(s => s != null && s.isActive).ToList();
+        string[] supplierOptions = new[] { "Todos los proveedores" }.Concat(suppliersForFilter.Select(s => s.displayName)).ToArray();
+        int filter = allCatalog || singleIngredient ? 0 : suppliersForFilter.FindIndex(s => s.SupplierId == supplierId) + 1;
+        Dropdown(sheet, "Proveedor del catálogo", supplierOptions, filter, 360, 12, 256, index =>
+        {
+            allCatalog = index == 0;
+            if (index > 0) supplierId = suppliersForFilter[index - 1].SupplierId;
+            ingredientId = "";
+            offerId = "";
+            catalogPage = 0;
+            Invalidate();
+        });
+
+        string subject = allCatalog ? "Todos los productos" : SupplierName(supplierId);
+        if (singleIngredient && ingredients.TryGetIngredient(ingredientId, out var ingredient))
+            subject = ingredient.displayNameSnapshot;
+        Label(sheet, "Selección de catálogo", subject, 14, 53, 420, 36, 24, Ink, bold: true);
+        string count = rows.Count == 1 ? "1 oferta" : $"{rows.Count} ofertas";
+        Label(sheet, "Contador", count, 457, 54, 158, 34, 16, GoldInk, TextAlignmentOptions.MidlineRight);
+        Box(sheet, "Separador de ofertas", 14, 92, 602, 1, 0, Brass, Brass);
+
+        catalogPage = Math.Max(0, selected / offersPerPage);
+        int pageCount = (rows.Count + offersPerPage - 1) / offersPerPage;
+        var list = Place(sheet, "Ofertas comerciales", 14, 103, 602, 244);
+        if (rows.Count == 0)
+        {
+            var empty = Box(list, "Sin ofertas", 0, 0, 602, 117, 8, Cream, Paper, Brass);
+            Icon(empty, "search", 17, 18, 24, GoldInk);
+            Label(empty, "Estado vacío", "No hay ofertas con estos filtros", 55, 11, 523, 36, 22, Ink, bold: true);
+            Para(empty, "Ayuda", "Prueba otra búsqueda o cambia el proveedor.", 55, 52, 518, 37, 17);
+        }
+        else
+        {
+            float height = rows.Count <= 2 ? 104 : 73;
+            int first = catalogPage * offersPerPage;
+            int last = Math.Min(first + offersPerPage, rows.Count);
+            for (int i = first; i < last; i++)
+                DrawCatalogOffer(list, rows[i], singleIngredient, (i - first) * (height + 9), height);
+        }
+
+        if (pageCount > 1)
+        {
+            Button(sheet, "Ofertas anteriores", "‹", 14, 353, 35, 33,
+                () => SelectCatalogOffer(rows[(catalogPage - 1) * offersPerPage]), ButtonStyle.Paper, catalogPage > 0, 21);
+            Label(sheet, "Página de ofertas", $"Página {catalogPage + 1} de {pageCount}", 54, 353, 112, 33, 15, Ink, TextAlignmentOptions.Center);
+            Button(sheet, "Más ofertas", "›", 171, 353, 35, 33,
+                () => SelectCatalogOffer(rows[(catalogPage + 1) * offersPerPage]), ButtonStyle.Paper, catalogPage + 1 < pageCount, 21);
+        }
+
+        if (singleIngredient || !allCatalog)
+            Button(sheet, "Todos los proveedores", "Ver catálogo completo →", 395, 353, 221, 33,
+                () => { supplierId = ""; query = ""; CompareAllCatalog(); }, ButtonStyle.Paper, textSize: 16);
+
+        var detail = Tray(body, "Ficha del producto", 906, 82, 354, 442, "inventory");
+        if (selected < 0)
+        {
+            Para(detail, "Sin selección", "Elige una oferta para ver su ficha.", 16, 15, 320, 72, 20, Ink);
+            return;
+        }
+        DrawProductCard(detail, rows[selected]);
+    }
+
+    private void SelectCatalogOffer(OfferRow row)
+    {
+        offerId = row.offer.SupplierOfferId;
+        quantity = Math.Max(1, row.offer.minimumPackageCount);
+        Invalidate();
+    }
+
+    private void DrawCatalogOffer(RectTransform list, OfferRow row, bool singleIngredient, float y, float height)
+    {
+        bool selected = row.offer.SupplierOfferId == offerId;
+        var shadow = new Color(.26f, .17f, .10f, .12f);
+        Box(list, "Sombra de la oferta", 1, y + 3, 600, height, 7, shadow, shadow);
+        var card = Button(list, "Oferta " + row.offer.SupplierOfferId, "", 0, y, 602, height,
+            () => SelectCatalogOffer(row), selected ? ButtonStyle.SelectedPaper : ButtonStyle.Paper);
+
+        const float logoSize = 36;
+        const float textX = 64;
+        const float textWidth = 257;
+        float top = (height - 57) / 2;
+        float nameTop = singleIngredient ? top : (height - 67) / 2;
+        Logo(card, row.supplier, 17, (height - logoSize) / 2, logoSize);
+        string supplier = row.supplier.displayName;
+        string pack = Package(row.offer.ingredientId, row.package.netQuantityMicrounits);
+        var name = Label(card, "Nombre de la oferta", singleIngredient ? supplier : row.ingredient.displayNameSnapshot,
+            textX, nameTop, textWidth, 29, 22, Ink, bold: true);
+        name.enableAutoSizing = true;
+        name.fontSizeMin = 17 * unit;
+        name.fontSizeMax = 22 * unit;
+        if (!singleIngredient)
+        {
+            var supplierName = Label(card, "Proveedor de la oferta", supplier, textX, nameTop + 29, textWidth, 20, 16, Ink);
+            supplierName.enableAutoSizing = true;
+            supplierName.fontSizeMin = 13 * unit;
+            supplierName.fontSizeMax = 16 * unit;
+        }
+        float formatTop = singleIngredient ? top + 32 : nameTop + 48;
+        var format = Label(card, "Formato de la oferta", pack,
+            textX, formatTop, textWidth, singleIngredient ? 24 : 19, singleIngredient ? 16 : 14, GoldInk);
+        format.enableAutoSizing = true;
+        format.fontSizeMin = 13 * unit;
+        format.fontSizeMax = (singleIngredient ? 16 : 14) * unit;
+
+        Box(card, "Separador de precio", 332, 12, 1, height - 24, 0, Brass, Brass);
+        Label(card, "Precio de la oferta", Money(row.quote.effectivePriceCents), 347, top, 111, 32, 24, Ink, bold: true);
+        string priceNote = row.quote.hasActivePromotion
+            ? "−" + (row.quote.discountBasisPoints / 100m).ToString("0.#", Spanish) + " %"
+            : "Por paquete";
+        Label(card, "Tipo de precio", priceNote, 347, top + 33, 111, 23, 15, GoldInk);
+
+        bool unlocked = progression.IsSupplierUnlocked(row.supplier.SupplierId);
+        string status = CatalogAvailability(row.quote.availability, unlocked);
+        Pill(card, status, 469, (height - 24) / 2, 102, unlocked && row.quote.availability == BistroBuilderSupplierOfferAvailability.Disponible);
+        Label(card, "Abrir ficha", "›", 578, (height - 28) / 2, 17, 28, 22, selected ? Ink : GoldInk, TextAlignmentOptions.Center);
+    }
+
+    private static string CatalogAvailability(BistroBuilderSupplierOfferAvailability availability, bool unlocked)
+    {
+        if (!unlocked) return "Bloqueado";
+        return availability switch
+        {
+            BistroBuilderSupplierOfferAvailability.StockLimitado => "Stock limitado",
+            BistroBuilderSupplierOfferAvailability.TemporalmenteAgotado => "Agotado",
+            _ => "Disponible"
+        };
+    }
+
+    private void DrawProductCard(RectTransform detail, OfferRow current)
+    {
+        const float photoSize = 190;
+        const float detailsX = 217;
+        const float detailsWidth = 120;
+        var ingredient = current.ingredient;
+        var offer = current.offer;
+        var quote = current.quote;
+        var title = Label(detail, "Ingrediente", ingredient.displayNameSnapshot, 15, 7, 322, 43, 26, Ink, bold: true);
+        title.textWrappingMode = TextWrappingModes.Normal;
+
+        var sprite = ingredient.displayImage;
+        if (sprite != null)
+        {
+            var shadow = new Color(.26f, .17f, .10f, .14f);
+            Box(detail, "Sombra de la fotografía", 16, 61, photoSize, photoSize, 7, shadow, shadow);
+            var tile = Button(detail, "Ampliar foto del ingrediente", "", 14, 57, photoSize, photoSize,
+                () => ShowIngredientPhoto(ingredient), ButtonStyle.Paper);
+            PlaceIngredientPhoto(tile, "Foto del ingrediente", sprite, 3, 3, photoSize - 6);
+            var badge = Box(tile, "Ampliación", photoSize - 88, photoSize - 35, 81, 28, 6, Stone, Coal, Edge);
+            Icon(badge, "search", 7, 6, 16, Ivory);
+            Label(badge, "Etiqueta", "Ver foto", 27, 0, 49, 28, 14, Ivory);
+        }
+        else
+        {
+            var tile = Box(detail, "Sin fotografía", 14, 57, photoSize, photoSize, 7, Paper, Cream, Brass);
+            Icon(tile, "inventory", 69, 53, 52, GoldInk);
+            Label(tile, "Marcador", "Sin fotografía", 10, 112, photoSize - 20, 32, 16, GoldInk, TextAlignmentOptions.Center);
+        }
+
+        var price = Box(detail, "Importe por paquete", detailsX, 57, detailsWidth, 67, 8, Cream, Paper, Brass);
+        Label(price, "Precio", Money(quote.effectivePriceCents), 8, 2, 104, 35, 24, Ink, bold: true);
+        Para(price, "Precio normalizado", PricePerCookingUnit(quote.effectivePriceCents, offer.ingredientId,
+            current.package.netQuantityMicrounits), 8, 36, 104, 28, 14);
+        var format = Label(detail, "Formato de compra", Package(offer.ingredientId, current.package.netQuantityMicrounits),
+            detailsX, 127, detailsWidth, 25, 16, Ink, bold: true);
+        format.enableAutoSizing = true;
+        format.fontSizeMin = 12 * unit;
+        format.fontSizeMax = 16 * unit;
+        Para(detail, "Proveedor", current.supplier.displayName, detailsX, 152, detailsWidth, 37, 15, Ink);
+
+        bool unlocked = progression.IsSupplierUnlocked(current.supplier.SupplierId);
+        string status = CatalogAvailability(quote.availability, unlocked);
+        Pill(detail, status, detailsX, 191, detailsWidth, unlocked && quote.availability == BistroBuilderSupplierOfferAvailability.Disponible);
+        Button(detail, "Condiciones del producto", "Condiciones", detailsX, 221, detailsWidth, 26,
+            () => ShowProductConditions(current, status), ButtonStyle.Paper, textSize: 15);
+
+        Box(detail, "Separador de compra", 14, 255, 323, 1, 0, Brass, Brass);
+        Button(detail, "Reducir paquetes", "−", 15, 266, 40, 32,
+            () => { quantity = Math.Max(Math.Max(1, offer.minimumPackageCount), quantity - Math.Max(1, offer.orderIncrement)); Invalidate(); },
+            ButtonStyle.Paper);
+        Label(detail, "Paquetes", quantity == 1 ? "1 paquete" : $"{quantity} paquetes", 63, 266, 135, 32, 19, Ink, TextAlignmentOptions.Center);
+        Button(detail, "Aumentar paquetes", "+", 204, 266, 40, 32, () =>
+        {
+            int min = Math.Max(1, offer.minimumPackageCount);
+            int step = Math.Max(1, offer.orderIncrement);
+            quantity = Math.Min(min + (9999 - min) / step * step, quantity + step);
+            Invalidate();
+        }, ButtonStyle.Paper);
+        Button(detail, "Editar paquetes", "Editar", 255, 266, 81, 32, () => EditPackCount(current), ButtonStyle.Paper, textSize: 16);
+        Button(detail, "Añadir al borrador", "Añadir al borrador →", 15, 307, 321, 35,
+            () => AddOffer(current), ButtonStyle.Gold, quote.availableForNewOrders && unlocked);
+        Button(detail, "Comparar precio ingrediente", "Comparar este ingrediente", 15, 350, 321, 35,
+            () => CompareIngredient(current), ButtonStyle.Paper, textSize: 17);
+    }
+
+    private void PlaceIngredientPhoto(RectTransform parent, string name, Sprite sprite, float x, float y, float side)
+    {
+        var photo = Place(parent, name, x, y, side, side).gameObject.AddComponent<Image>();
+        photo.sprite = sprite;
+        photo.preserveAspect = true;
+        photo.raycastTarget = false;
+    }
+
+    private void ShowIngredientPhoto(BistroBuilderIngredientAuthoringRecord ingredient)
+    {
+        var card = Dialog(ingredient.displayNameSnapshot, 490, 512);
+        var frame = Box(card, "Marco de fotografía", 17, 52, 456, 448, 8, Cream, Paper, Brass);
+        PlaceIngredientPhoto(frame, "Foto ampliada del ingrediente", ingredient.displayImage, 7, 3, 442);
+    }
+
+    private void ShowProductConditions(OfferRow current, string status)
+    {
+        var offer = current.offer;
+        var quote = current.quote;
+        var card = Dialog("Condiciones de compra", 744, quote.hasActivePromotion ? 407 : 350);
+        Para(card, "Ingrediente", current.ingredient.displayNameSnapshot, 20, 52, 704, 40, 24, Ink, true);
+        var purchase = Box(card, "Condiciones del paquete", 18, 102, 347, 226, 9, Cream, Paper, Brass);
+        Label(purchase, "Cabecera", "Formato y disponibilidad", 14, 7, 319, 34, 20, Ink, bold: true);
+        string pack = Package(offer.ingredientId, current.package.netQuantityMicrounits);
+        Para(purchase, "Compra", $"{pack}\n{Money(quote.effectivePriceCents)} por paquete\n" +
+            $"Mínimo {offer.minimumPackageCount} · incremento {offer.orderIncrement}\nDisponibilidad {status}",
+            14, 42, 319, 143, 18, Ink);
+        var supplier = Box(card, "Información del proveedor", 378, 102, 348, 226, 9, Cream, Paper, Brass);
+        Para(supplier, "Proveedor", current.supplier.displayName, 14, 7, 320, 42, 20, Ink, true);
+        Para(supplier, "Condiciones", Terms(current.supplier), 14, 50, 320, 161, 17, Ink);
+        if (quote.hasActivePromotion)
+            Para(card, "Promoción", $"Promoción hasta el día {quote.promotionEndGameDayExclusive - 1} · {quote.reasonText}",
+                20, 336, 704, 56, 16, GoldInk);
     }
     private void CompareAllCatalog(){allCatalog=true;ingredientId="";section=1;catalogPage=0;Invalidate();}
     private void EditPackCount(OfferRow o)

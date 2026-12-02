@@ -21,7 +21,7 @@ MonoBehaviour:
     shortName: Mercado Central
     description: Proveedor generalista equilibrado para el abastecimiento habitual
       del restaurante.
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: fabce974f2d559e8954e4e09a8656c59, type: 3}
     primaryBrandColor: {r: 0.17, g: 0.31, b: 0.23, a: 1}
     secondaryBrandColor: {r: 0.82, g: 0.7, b: 0.44, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -1269,7 +1269,7 @@ MonoBehaviour:
     shortName: Distribuciones Norte
     description: "Mayorista de cat\xE1logo amplio, formatos grandes y coste unitario
       competitivo."
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: 4b219c211dff585e80bfd492afd0d06e, type: 3}
     primaryBrandColor: {r: 0.09, g: 0.2, b: 0.35, a: 1}
     secondaryBrandColor: {r: 0.35, g: 0.62, b: 0.79, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -1652,7 +1652,7 @@ MonoBehaviour:
     shortName: SSSS
     description: "Proveedor de respuesta r\xE1pida para necesidades urgentes y reposiciones
       de \xFAltima hora."
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: 6ed6e3b40bae5a20879c8f2ccc317da1, type: 3}
     primaryBrandColor: {r: 0.7, g: 0.2, b: 0.08, a: 1}
     secondaryBrandColor: {r: 0.95, g: 0.57, b: 0.16, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -2899,7 +2899,7 @@ MonoBehaviour:
     displayName: Huerta Clara
     shortName: Huerta Clara
     description: "Especialista regional en frutas y verduras frescas para hosteler\xEDa."
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: 0020538a07885b1f9b2e66fa3d420026, type: 3}
     primaryBrandColor: {r: 0.25, g: 0.47, b: 0.18, a: 1}
     secondaryBrandColor: {r: 0.84, g: 0.76, b: 0.43, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3044,7 +3044,7 @@ MonoBehaviour:
     shortName: Carnes Selectas
     description: Proveedor profesional especializado en carnes y preparado para futuras
       gamas de calidad y origen.
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: e10245ab05615902844bd6fc2b9bae89, type: 3}
     primaryBrandColor: {r: 0.43, g: 0.1, b: 0.1, a: 1}
     secondaryBrandColor: {r: 0.76, g: 0.48, b: 0.35, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3206,7 +3206,7 @@ MonoBehaviour:
     shortName: Costa Fresca
     description: "Especialista en pescado y marisco con disponibilidad y tarifas
       algo m\xE1s din\xE1micas."
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: 767e7d860cc15f46b1a9127cea0bb5e8, type: 3}
     primaryBrandColor: {r: 0.06, g: 0.31, b: 0.43, a: 1}
     secondaryBrandColor: {r: 0.31, g: 0.68, b: 0.72, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3367,7 +3367,7 @@ MonoBehaviour:
     displayName: Carnes del Prado
     shortName: Carnes del Prado
     description: Carnes y elaborados en bandejas para la compra semanal.
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: 3194928fdbc257a393cf3cf340f6594c, type: 3}
     primaryBrandColor: {r: 0.35, g: 0.17, b: 0.16, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3469,7 +3469,7 @@ MonoBehaviour:
     displayName: Cortes de la Dehesa
     shortName: Cortes de la Dehesa
     description: "Especialista en formatos peque\xF1os de gama alta."
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: 9b2dd4eedea8525d9778c8d65b38a8ca, type: 3}
     primaryBrandColor: {r: 0.35, g: 0.17, b: 0.16, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3571,7 +3571,7 @@ MonoBehaviour:
     displayName: Obrador del Roble
     shortName: Obrador del Roble
     description: "Elaborados c\xE1rnicos en cajas para cocinas con volumen."
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: 95c789c745c95c759e14f38fdb69217b, type: 3}
     primaryBrandColor: {r: 0.35, g: 0.17, b: 0.16, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3673,7 +3673,7 @@ MonoBehaviour:
     displayName: Carnes Sierra Brava
     shortName: Carnes Sierra Brava
     description: Lotes grandes de carne con reparto regional planificado.
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: c42394040c805c6cb70caf345a2646b5, type: 3}
     primaryBrandColor: {r: 0.35, g: 0.17, b: 0.16, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3775,7 +3775,7 @@ MonoBehaviour:
     displayName: Despensa del Carnicero
     shortName: Despensa del Carnicero
     description: "Reposici\xF3n r\xE1pida de carnes para servicios con poco margen."
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: c74fff86a85558aca69b3152977082e9, type: 3}
     primaryBrandColor: {r: 0.35, g: 0.17, b: 0.16, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3877,7 +3877,7 @@ MonoBehaviour:
     displayName: "C\xE1rnicos Valdeencina"
     shortName: "C\xE1rnicos Valdeencina"
     description: Cajas profesionales con tarifas estables y pedidos agrupados.
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: 9e615ac632015f52a8c78ee57deb6f6e, type: 3}
     primaryBrandColor: {r: 0.35, g: 0.17, b: 0.16, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3979,7 +3979,7 @@ MonoBehaviour:
     displayName: "Lonja Bah\xEDa Azul"
     shortName: "Lonja Bah\xEDa Azul"
     description: "Pescado en cajas peque\xF1as para una compra frecuente."
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: e4e0f653f115569b912dc265b9042122, type: 3}
     primaryBrandColor: {r: 0.14, g: 0.29, b: 0.38, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -4053,7 +4053,7 @@ MonoBehaviour:
     displayName: Pescados Marea Clara
     shortName: Pescados Marea Clara
     description: "Reposici\xF3n r\xE1pida de pescado con formatos manejables."
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: d5daaab143b050abb86cf2adc5c9a979, type: 3}
     primaryBrandColor: {r: 0.14, g: 0.29, b: 0.38, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -4127,7 +4127,7 @@ MonoBehaviour:
     displayName: Mar de Poniente
     shortName: Mar de Poniente
     description: Cajas grandes de pescado para pedidos planificados.
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: 63c637b9e5945637b0fbab2af817c8be, type: 3}
     primaryBrandColor: {r: 0.14, g: 0.29, b: 0.38, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -4201,7 +4201,7 @@ MonoBehaviour:
     displayName: Lonja Faro Blanco
     shortName: Lonja Faro Blanco
     description: Pescado para servicio premium con reparto frecuente.
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: c5929b5be3d053e08006c733e1aaf033, type: 3}
     primaryBrandColor: {r: 0.14, g: 0.29, b: 0.38, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -4276,7 +4276,7 @@ MonoBehaviour:
     shortName: Pescados Cabo del Alba
     description: "Pescado en formatos peque\xF1os y grandes para cocinas con demanda
       variable."
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: 04738fc4c4215db580b806e5ac389a03, type: 3}
     primaryBrandColor: {r: 0.14, g: 0.29, b: 0.38, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -4364,7 +4364,7 @@ MonoBehaviour:
     displayName: "Atl\xE1ntico Despensa Marina"
     shortName: "Atl\xE1ntico Despensa Marina"
     description: Formatos profesionales con menor coste unitario y pedidos agrupados.
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: ddefb5bf8d0c591e91be5e3dc5c1b679, type: 3}
     primaryBrandColor: {r: 0.14, g: 0.29, b: 0.38, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -4452,7 +4452,7 @@ MonoBehaviour:
     displayName: "Huerta del R\xEDo"
     shortName: "Huerta del R\xEDo"
     description: "Hortalizas en envases peque\xF1os para reposici\xF3n habitual."
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: 3e7e31d621205035bdc7a04906543638, type: 3}
     primaryBrandColor: {r: 0.2, g: 0.33, b: 0.18, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -4568,7 +4568,7 @@ MonoBehaviour:
     displayName: Verde de la Vega
     shortName: Verde de la Vega
     description: "Productor de hortalizas con ruta de entrega r\xE1pida."
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: b7683ae666b65cafa5d44759b9833373, type: 3}
     primaryBrandColor: {r: 0.2, g: 0.33, b: 0.18, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -4684,7 +4684,7 @@ MonoBehaviour:
     displayName: Vivero Campo Claro
     shortName: Vivero Campo Claro
     description: Hortalizas en cajas grandes para compras agrupadas.
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: d2f13d373a585861b08666dc7eed561a, type: 3}
     primaryBrandColor: {r: 0.2, g: 0.33, b: 0.18, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -4800,7 +4800,7 @@ MonoBehaviour:
     displayName: Huertos de Valdavia
     shortName: Huertos de Valdavia
     description: Hortalizas con formato flexible y reparto programado.
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: 41cef56895d5575d8a73e8b8114eb29c, type: 3}
     primaryBrandColor: {r: 0.2, g: 0.33, b: 0.18, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -4916,7 +4916,7 @@ MonoBehaviour:
     displayName: La Cesta del Surco
     shortName: La Cesta del Surco
     description: "Surtido de huerta en partidas peque\xF1as de gama alta."
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: ae24f6898b5f56ca8c3e3f9283fdfef2, type: 3}
     primaryBrandColor: {r: 0.2, g: 0.33, b: 0.18, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -5032,7 +5032,7 @@ MonoBehaviour:
     displayName: Cooperativa Vega Alta
     shortName: Cooperativa Vega Alta
     description: Formatos grandes de huerta con coste unitario reducido.
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: 0a98d44fd6fe57ffba277ec20508b8ff, type: 3}
     primaryBrandColor: {r: 0.2, g: 0.33, b: 0.18, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -5148,7 +5148,7 @@ MonoBehaviour:
     displayName: Almacenes Puerta Ancha
     shortName: Almacenes Puerta Ancha
     description: Mayorista de despensa y bebidas para pedidos agrupados.
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: fe26c2e348425c0498ac0e82250bd92b, type: 3}
     primaryBrandColor: {r: 0.32, g: 0.26, b: 0.15, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -5404,7 +5404,7 @@ MonoBehaviour:
     displayName: Distribuciones Gran Ruta
     shortName: Distribuciones Gran Ruta
     description: "Distribuci\xF3n nacional de surtido amplio en formatos grandes."
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: 4a589c91dcc95ae28921de085f6c3c83, type: 3}
     primaryBrandColor: {r: 0.32, g: 0.26, b: 0.15, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -5772,7 +5772,7 @@ MonoBehaviour:
     displayName: Suministros Caldero
     shortName: Suministros Caldero
     description: "Cajas de b\xE1sicos para compras semanales de hosteler\xEDa."
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: 6dbea1ef862d5a51be2a84a9588b0761, type: 3}
     primaryBrandColor: {r: 0.32, g: 0.26, b: 0.15, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -6028,7 +6028,7 @@ MonoBehaviour:
     displayName: Mayorista Plaza de Abastos
     shortName: Mayorista Plaza de Abastos
     description: Surtido mixto de frescos y despensa con pedidos de volumen.
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: 32a95e3bf5705215a0d998003e1e605a, type: 3}
     primaryBrandColor: {r: 0.32, g: 0.26, b: 0.15, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -6396,7 +6396,7 @@ MonoBehaviour:
     displayName: Red Comercial Meseta
     shortName: Red Comercial Meseta
     description: Surtido nacional de gran volumen y reparto planificado.
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: 40509aeb7818506596797320ca183037, type: 3}
     primaryBrandColor: {r: 0.32, g: 0.26, b: 0.15, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}
@@ -6653,7 +6653,7 @@ MonoBehaviour:
     shortName: Central de Compras Arboleda
     description: "Cat\xE1logo amplio con formatos grandes y porte reducido para pedidos
       consolidados."
-    logo: {fileID: 0}
+    logo: {fileID: 21300000, guid: 5600a74f54c256efaa39424a0d189020, type: 3}
     primaryBrandColor: {r: 0.32, g: 0.26, b: 0.15, a: 1}
     secondaryBrandColor: {r: 0.9, g: 0.84, b: 0.64, a: 1}
     textContrastColor: {r: 1, g: 1, b: 1, a: 1}

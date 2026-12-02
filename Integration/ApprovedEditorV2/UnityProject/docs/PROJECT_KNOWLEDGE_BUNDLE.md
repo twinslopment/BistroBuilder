@@ -2527,6 +2527,10 @@ El catálogo jugable reúne 30 proveedores con 371 ofertas base. La ampliación 
 
 Mercado Central y Hostelería Express cubren desde el día 1 los 83 ingredientes que usan las 57 recetas. El vinagre de vino del gazpacho andaluz usa un paquete de ocho unidades de cocina. El formato conserva los identificadores de las dos ofertas existentes, por lo que sigue sirviendo para las cotizaciones guardadas.
 
+En Catálogo, las tarjetas separan proveedor, formato, precio y disponibilidad. Las tarjetas y el directorio muestran el logotipo propio de cada uno de los 30 proveedores. Al consultar un ingrediente, su nombre aparece una vez sobre las ofertas. La paginación se muestra cuando hay más de tres ofertas.
+
+En Catálogo, la ficha muestra una fotografía ampliable, precio por paquete, coste por unidad y disponibilidad. La cantidad y la compra permanecen visibles. El botón Condiciones abre el detalle comercial. Las 84 referencias de producto incluidas en la build tienen miniatura.
+
 ## Economía (3)
 `BistroBuilderFinanceService` / `finance.runtime` es la única autoridad monetaria. Caja, ledger, ventas, costes, gastos, nóminas, resultados, históricos y financiación convergen en esa autoridad; otros dominios proyectan hechos económicos sin wallets paralelos.
 

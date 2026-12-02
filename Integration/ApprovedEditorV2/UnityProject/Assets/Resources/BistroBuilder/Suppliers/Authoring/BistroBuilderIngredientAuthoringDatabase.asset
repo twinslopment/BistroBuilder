@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderIngredientAuthoringDatabase
   schemaId: ingredient.authoring
   schemaVersion: 2
-  contentRevision: 14
+  contentRevision: 16
   ingredients:
   - ingredientId: ingredient_aceite_oliva
     displayNameSnapshot: Aceite de oliva
     canonicalUnitSnapshot: Milliliter
     categorySnapshot: Condiment
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 6676a8d8e4ab52e892e52538816ba308, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_aceite_oliva_bottle_1l
       displayName: Botella 1 L
@@ -46,7 +46,7 @@ MonoBehaviour:
     displayNameSnapshot: Aceitunas verdes
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 76edb3e616f05293a638eed5661a45ce, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_aceitunas_alinadas_tray_1kg
       displayName: Bandeja 1 kg
@@ -98,7 +98,7 @@ MonoBehaviour:
     displayNameSnapshot: Ajo
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: f51cdf0720245415891c894d5085fa58, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_ajo_mesh_1kg
       displayName: Malla 1 kg
@@ -124,7 +124,7 @@ MonoBehaviour:
     displayNameSnapshot: "Az\xFAcar"
     canonicalUnitSnapshot: Gram
     categorySnapshot: DryGoods
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: b9f962bb59fa5f0f9a731abbcea037c2, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_azucar_pack_1kg
       displayName: Paquete 1 kg
@@ -150,7 +150,7 @@ MonoBehaviour:
     displayNameSnapshot: Botella de agua mineral
     canonicalUnitSnapshot: Unit
     categorySnapshot: Beverage
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 0484481872845facab191c626a631334, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_botella_agua_mineral_pack_6u
       displayName: Pack 6 uds.
@@ -176,7 +176,7 @@ MonoBehaviour:
     displayNameSnapshot: Cebolla
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: ef910b6d2f8a58a4bf5fa2811d9f8b83, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_cebolla_mesh_5kg
       displayName: Malla 5 kg
@@ -202,7 +202,7 @@ MonoBehaviour:
     displayNameSnapshot: Chorizo
     canonicalUnitSnapshot: Gram
     categorySnapshot: Meat
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: f75ec4428f925bfdbc9cb8fe5bf951da, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_chorizo_tray_2kg
       displayName: Bandeja 2 kg
@@ -228,7 +228,7 @@ MonoBehaviour:
     displayNameSnapshot: Fabes
     canonicalUnitSnapshot: Gram
     categorySnapshot: DryGoods
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 41277c0de85d59d2b82ae65737c94e44, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_fabes_pack_1kg
       displayName: Paquete 1 kg
@@ -254,7 +254,7 @@ MonoBehaviour:
     displayNameSnapshot: Galleta
     canonicalUnitSnapshot: Gram
     categorySnapshot: DryGoods
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 265930298b185233be62ba8bccda8cae, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_galleta_box_1kg
       displayName: Caja 1 kg
@@ -280,7 +280,7 @@ MonoBehaviour:
     displayNameSnapshot: Huevo
     canonicalUnitSnapshot: Unit
     categorySnapshot: DairyAndEggs
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 3d16b437585e592c82d4f6e64ae21b24, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_huevo_box_12u
       displayName: Caja 12 uds.
@@ -306,7 +306,7 @@ MonoBehaviour:
     displayNameSnapshot: "Lim\xF3n"
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 60d7df97e6a356e1811da74c6adc2711, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_limon_mesh_2kg
       displayName: Malla 2 kg
@@ -332,7 +332,7 @@ MonoBehaviour:
     displayNameSnapshot: Mantequilla
     canonicalUnitSnapshot: Gram
     categorySnapshot: DairyAndEggs
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: c86edd7327ff542a9ce6d19ecc43a098, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_mantequilla_block_1kg
       displayName: Bloque 1 kg
@@ -358,7 +358,7 @@ MonoBehaviour:
     displayNameSnapshot: Merluza
     canonicalUnitSnapshot: Gram
     categorySnapshot: FishAndSeafood
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: da4e9d69642d5ef6b655c9ee235d0bdb, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_merluza_box_3kg
       displayName: Caja 3 kg
@@ -384,7 +384,7 @@ MonoBehaviour:
     displayNameSnapshot: Morcilla
     canonicalUnitSnapshot: Gram
     categorySnapshot: Meat
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 64b4f737dcac515da1385c6fad1abd08, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_morcilla_tray_2kg
       displayName: Bandeja 2 kg
@@ -410,7 +410,7 @@ MonoBehaviour:
     displayNameSnapshot: Nata
     canonicalUnitSnapshot: Milliliter
     categorySnapshot: DairyAndEggs
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 85fecc7957a35c3cbb79cf619bb753b6, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_nata_bottle_1l
       displayName: Botella 1 L
@@ -436,7 +436,7 @@ MonoBehaviour:
     displayNameSnapshot: Panceta
     canonicalUnitSnapshot: Gram
     categorySnapshot: Meat
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 5b672a6adb2f55909b4a5beeb7a31447, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_panceta_tray_2kg
       displayName: Bandeja 2 kg
@@ -462,7 +462,7 @@ MonoBehaviour:
     displayNameSnapshot: Patata
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 9f4bb7631aa55193841117c79ead5b39, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_patata_box_3kg
       displayName: Caja 3 kg
@@ -488,7 +488,7 @@ MonoBehaviour:
     displayNameSnapshot: Queso crema
     canonicalUnitSnapshot: Gram
     categorySnapshot: DairyAndEggs
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 04c8897189cf547db5ac1e4e47eff18a, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_queso_crema_pack_1kg
       displayName: Paquete 1 kg
@@ -514,7 +514,7 @@ MonoBehaviour:
     displayNameSnapshot: Refresco en lata
     canonicalUnitSnapshot: Unit
     categorySnapshot: Beverage
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: c8f037584c445e6aa606d1347b728ce0, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_refresco_lata_pack_6u
       displayName: Pack 6 uds.
@@ -540,7 +540,7 @@ MonoBehaviour:
     displayNameSnapshot: Sal
     canonicalUnitSnapshot: Gram
     categorySnapshot: Condiment
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 25f48e5f19a05efdae7e93b9d332e4ea, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_sal_jar_500g
       displayName: Bote 500 g
@@ -566,7 +566,7 @@ MonoBehaviour:
     displayNameSnapshot: Vino de la casa
     canonicalUnitSnapshot: Milliliter
     categorySnapshot: Beverage
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 2a8cc37483f152e19718cf0a4c0258b3, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_vino_casa_bottle_1l
       displayName: Botella 1 L
@@ -592,7 +592,7 @@ MonoBehaviour:
     displayNameSnapshot: Arroz bomba
     canonicalUnitSnapshot: Gram
     categorySnapshot: DryGoods
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 3d3a66d5ed065d54abbc4d50a6189791, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_arroz_bomba_pack_8ud
       displayName: Paquete de 8 ud.
@@ -618,7 +618,7 @@ MonoBehaviour:
     displayNameSnapshot: "Azafr\xE1n"
     canonicalUnitSnapshot: Gram
     categorySnapshot: Condiment
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 81ddc76cdc9956388e676a8bb41bba18, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_azafran_pack_8ud
       displayName: Paquete de 8 ud.
@@ -644,7 +644,7 @@ MonoBehaviour:
     displayNameSnapshot: Bacalao
     canonicalUnitSnapshot: Gram
     categorySnapshot: FishAndSeafood
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: c6fbf4ed5db15a479049e5250ee5bd8b, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_bacalao_pack_8ud
       displayName: Paquete de 8 ud.
@@ -670,7 +670,7 @@ MonoBehaviour:
     displayNameSnapshot: Conejo
     canonicalUnitSnapshot: Gram
     categorySnapshot: Meat
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: c7273ea3ceb55bdeb61b6d4c422abb13, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_conejo_pack_8ud
       displayName: Paquete de 8 ud.
@@ -696,7 +696,7 @@ MonoBehaviour:
     displayNameSnapshot: "Garrof\xF3n"
     canonicalUnitSnapshot: Gram
     categorySnapshot: DryGoods
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 87b360a8ff2a5afc9ccd8d4db924ec4c, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_garrofon_pack_8ud
       displayName: Paquete de 8 ud.
@@ -722,7 +722,7 @@ MonoBehaviour:
     displayNameSnapshot: "Jam\xF3n serrano"
     canonicalUnitSnapshot: Gram
     categorySnapshot: Meat
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 6862134131775896bc71915a4b559f72, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_jamon_serrano_pack_8ud
       displayName: Paquete de 8 ud.
@@ -748,7 +748,7 @@ MonoBehaviour:
     displayNameSnapshot: "Jud\xEDa verde"
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: e6e3cf597a1e5fc0bbcfbe2e1734e382, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_judia_verde_pack_8ud
       displayName: Paquete de 8 ud.
@@ -774,7 +774,7 @@ MonoBehaviour:
     displayNameSnapshot: Pan
     canonicalUnitSnapshot: Gram
     categorySnapshot: DryGoods
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: ecd225dab93e5e59a3520b3c733cd5e1, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_pan_pack_8ud
       displayName: Paquete de 8 ud.
@@ -800,7 +800,7 @@ MonoBehaviour:
     displayNameSnapshot: Pollo
     canonicalUnitSnapshot: Gram
     categorySnapshot: Meat
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: f0e4be57987555438285aac34277a7a5, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_pollo_pack_8ud
       displayName: Paquete de 8 ud.
@@ -826,7 +826,7 @@ MonoBehaviour:
     displayNameSnapshot: Tomate
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 303b1e8e1d1a5098912e6b82da4e5d77, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_tomate_pack_8ud
       displayName: Paquete de 8 ud.
@@ -852,7 +852,7 @@ MonoBehaviour:
     displayNameSnapshot: Gamba
     canonicalUnitSnapshot: Gram
     categorySnapshot: FishAndSeafood
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: e6a634f06fd753b48977b138934371c9, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_gamba_pack_8ud
       displayName: Paquete de 8 ud.
@@ -878,7 +878,7 @@ MonoBehaviour:
     displayNameSnapshot: Arroz redondo
     canonicalUnitSnapshot: Gram
     categorySnapshot: DryGoods
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: e6ec87e2fbe0508e964772fca851d892, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_arroz_redondo_pack_8ud
       displayName: Paquete de 8 ud.
@@ -904,7 +904,7 @@ MonoBehaviour:
     displayNameSnapshot: Canela
     canonicalUnitSnapshot: Gram
     categorySnapshot: Condiment
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: d0cd75f6cf9a513da34b1e59d0c055fe, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_canela_pack_8ud
       displayName: Paquete de 8 ud.
@@ -930,7 +930,7 @@ MonoBehaviour:
     displayNameSnapshot: "Fideos para fideu\xE1"
     canonicalUnitSnapshot: Gram
     categorySnapshot: DryGoods
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 96020602c794564094e79e8abc44cbef, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_fideo_fideua_pack_8ud
       displayName: Paquete de 8 ud.
@@ -956,7 +956,7 @@ MonoBehaviour:
     displayNameSnapshot: Harina de trigo
     canonicalUnitSnapshot: Gram
     categorySnapshot: DryGoods
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 38454b7b1eae5760b8b3f556656e347d, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_harina_trigo_pack_8ud
       displayName: Paquete de 8 ud.
@@ -982,7 +982,7 @@ MonoBehaviour:
     displayNameSnapshot: Langostino
     canonicalUnitSnapshot: Gram
     categorySnapshot: FishAndSeafood
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: c3066a3e415a5cfdb30843c113ba750e, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_langostino_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1008,7 +1008,7 @@ MonoBehaviour:
     displayNameSnapshot: Leche entera
     canonicalUnitSnapshot: Milliliter
     categorySnapshot: DairyAndEggs
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: fd4d2b9085be53b89dd96ce19b21099b, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_leche_entera_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1034,7 +1034,7 @@ MonoBehaviour:
     displayNameSnapshot: Pan rallado
     canonicalUnitSnapshot: Gram
     categorySnapshot: DryGoods
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 3f9ffb378df35f7fb889823e6e6d93d0, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_pan_rallado_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1060,7 +1060,7 @@ MonoBehaviour:
     displayNameSnapshot: Rape
     canonicalUnitSnapshot: Gram
     categorySnapshot: FishAndSeafood
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 21561b20156b5f4fbf302e653cee84a5, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_rape_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1086,7 +1086,7 @@ MonoBehaviour:
     displayNameSnapshot: Sepia
     canonicalUnitSnapshot: Gram
     categorySnapshot: FishAndSeafood
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 3947dc9b1b8c529d882de627b43e9395, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_sepia_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1112,7 +1112,7 @@ MonoBehaviour:
     displayNameSnapshot: Tinta de calamar
     canonicalUnitSnapshot: Unit
     categorySnapshot: FishAndSeafood
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: a082d76b4a5153d2bc0cb11b565d6b84, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_tinta_calamar_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1138,7 +1138,7 @@ MonoBehaviour:
     displayNameSnapshot: Calamar
     canonicalUnitSnapshot: Gram
     categorySnapshot: FishAndSeafood
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: c1cfb50e7f0b5216b08c5799de5c8b31, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_calamar_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1164,7 +1164,7 @@ MonoBehaviour:
     displayNameSnapshot: Perejil
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 510824e323025d1ca0210d00d8ba2a1b, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_perejil_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1190,7 +1190,7 @@ MonoBehaviour:
     displayNameSnapshot: Vino blanco para cocinar
     canonicalUnitSnapshot: Milliliter
     categorySnapshot: Condiment
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: fa3e6488fcc25f72b06c251c1ec69d08, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_vino_blanco_cocina_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1216,7 +1216,7 @@ MonoBehaviour:
     displayNameSnapshot: Boquerones
     canonicalUnitSnapshot: Gram
     categorySnapshot: FishAndSeafood
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 4f976391debd50a08bc27208658f9512, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_boquerones_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1242,7 +1242,7 @@ MonoBehaviour:
     displayNameSnapshot: Vinagre de vino
     canonicalUnitSnapshot: Milliliter
     categorySnapshot: Condiment
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: d233de2a13655d32a7ee6bb8ee230631, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_vinagre_vino_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1261,7 +1261,7 @@ MonoBehaviour:
     displayNameSnapshot: Vinagre de vino blanco
     canonicalUnitSnapshot: Milliliter
     categorySnapshot: Condiment
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 55fab6a5fb96527c9385c66b1d1069c6, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_vinagre_vino_blanco_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1287,7 +1287,7 @@ MonoBehaviour:
     displayNameSnapshot: Queso manchego
     canonicalUnitSnapshot: Gram
     categorySnapshot: DairyAndEggs
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 2f5117e0b7895fa78293d61b6541ef69, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_queso_manchego_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1313,7 +1313,7 @@ MonoBehaviour:
     displayNameSnapshot: Carne picada mixta
     canonicalUnitSnapshot: Gram
     categorySnapshot: Meat
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 3570abd5d5705e539ee9081464c94413, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_carne_picada_mixta_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1339,7 +1339,7 @@ MonoBehaviour:
     displayNameSnapshot: Almeja
     canonicalUnitSnapshot: Gram
     categorySnapshot: FishAndSeafood
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 5ce92a09ca065215a6c74a9df3ed0777, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_almeja_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1365,7 +1365,7 @@ MonoBehaviour:
     displayNameSnapshot: Secreto de cerdo
     canonicalUnitSnapshot: Gram
     categorySnapshot: Meat
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: bde1d43e0a7d5e33aa4704073ebd8f5b, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_secreto_cerdo_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1391,7 +1391,7 @@ MonoBehaviour:
     displayNameSnapshot: "Harina fina de ma\xEDz"
     canonicalUnitSnapshot: Gram
     categorySnapshot: DryGoods
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 53350142ae1b5cf08b295108a6687b05, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_maicena_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1417,7 +1417,7 @@ MonoBehaviour:
     displayNameSnapshot: "Champi\xF1\xF3n"
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: a0c18a66861a51109d305acdc18d41d3, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_champinon_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1443,7 +1443,7 @@ MonoBehaviour:
     displayNameSnapshot: Anchoas
     canonicalUnitSnapshot: Gram
     categorySnapshot: FishAndSeafood
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 145ba3a30b60503a86fe1cc65589f17f, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_anchoas_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1469,7 +1469,7 @@ MonoBehaviour:
     displayNameSnapshot: "At\xFAn"
     canonicalUnitSnapshot: Gram
     categorySnapshot: FishAndSeafood
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 28622aeeaedb5af58a6621f9702fb9d7, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_atun_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1495,7 +1495,7 @@ MonoBehaviour:
     displayNameSnapshot: Berza
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 160d4eb48d43537293ef9cfa71bebf66, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_berza_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1521,7 +1521,7 @@ MonoBehaviour:
     displayNameSnapshot: Bonito
     canonicalUnitSnapshot: Gram
     categorySnapshot: FishAndSeafood
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: bb788737a060518a8597926d73cbf9c2, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_bonito_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1547,7 +1547,7 @@ MonoBehaviour:
     displayNameSnapshot: "Caz\xF3n"
     canonicalUnitSnapshot: Gram
     categorySnapshot: FishAndSeafood
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: b5ed147318035a7d9d9f42a1ad871a51, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_cazon_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1573,7 +1573,7 @@ MonoBehaviour:
     displayNameSnapshot: Chistorra
     canonicalUnitSnapshot: Gram
     categorySnapshot: Meat
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: b1487af6b1a9560f9aadbca7af198040, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_chistorra_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1599,7 +1599,7 @@ MonoBehaviour:
     displayNameSnapshot: "Chorizo ib\xE9rico"
     canonicalUnitSnapshot: Gram
     categorySnapshot: Meat
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 0a93c42187a258c2975f80de28def7cd, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_chorizo_iberico_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1625,7 +1625,7 @@ MonoBehaviour:
     displayNameSnapshot: "Esp\xE1rrago"
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: df67c1bfd98257d4aadbf4b6ddb2d3f5, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_esparrago_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1651,7 +1651,7 @@ MonoBehaviour:
     displayNameSnapshot: Fideo fino para sopa
     canonicalUnitSnapshot: Gram
     categorySnapshot: DryGoods
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 569b5f7de11158739d16f2f03113d846, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_fideo_sopa_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1677,7 +1677,7 @@ MonoBehaviour:
     displayNameSnapshot: Fresa
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 258098ccaa985af1a871d9c7dc623d6c, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_fresa_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1703,7 +1703,7 @@ MonoBehaviour:
     displayNameSnapshot: Garbanzos
     canonicalUnitSnapshot: Gram
     categorySnapshot: DryGoods
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 1a426589a57a53b3bdd9f41cf81e6008, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_garbanzos_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1729,7 +1729,7 @@ MonoBehaviour:
     displayNameSnapshot: Guisante
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: d87bcdff80fe56648ae61300e2282bac, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_guisante_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1755,7 +1755,7 @@ MonoBehaviour:
     displayNameSnapshot: "Jam\xF3n ib\xE9rico"
     canonicalUnitSnapshot: Gram
     categorySnapshot: Meat
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: a8e67f98b61d5e8b8d43415243ef5448, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_jamon_iberico_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1781,7 +1781,7 @@ MonoBehaviour:
     displayNameSnapshot: Lentejas
     canonicalUnitSnapshot: Gram
     categorySnapshot: DryGoods
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: f6e1820d1205507198e92e6b94b942a6, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_lentejas_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1807,7 +1807,7 @@ MonoBehaviour:
     displayNameSnapshot: "Mejill\xF3n"
     canonicalUnitSnapshot: Gram
     categorySnapshot: FishAndSeafood
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: b495433454125a4ab52d168b087069e4, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_mejillon_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1833,7 +1833,7 @@ MonoBehaviour:
     displayNameSnapshot: "Pan de barra del d\xEDa"
     canonicalUnitSnapshot: Gram
     categorySnapshot: DryGoods
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: e618ad6639f3510388907d56a90921f2, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_pan_barra_dia_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1859,7 +1859,7 @@ MonoBehaviour:
     displayNameSnapshot: Pepino
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 399ab5569d19583aaac8e42c46cefe77, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_pepino_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1885,7 +1885,7 @@ MonoBehaviour:
     displayNameSnapshot: "Piment\xF3n dulce"
     canonicalUnitSnapshot: Gram
     categorySnapshot: Condiment
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: d7df3ca4ed7e585f8fdba4f5a80daae8, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_pimenton_dulce_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1911,7 +1911,7 @@ MonoBehaviour:
     displayNameSnapshot: "Piment\xF3n picante"
     canonicalUnitSnapshot: Gram
     categorySnapshot: Condiment
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: cc2f6eb2452559669e8b3e988d6c1277, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_pimenton_picante_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1937,7 +1937,7 @@ MonoBehaviour:
     displayNameSnapshot: "Pimiento de Padr\xF3n"
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: acfee763f3425e4d855f9b187e3be9d9, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_pimiento_padron_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1963,7 +1963,7 @@ MonoBehaviour:
     displayNameSnapshot: Pimiento rojo
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 9f34baa9ea5d5ef1a3ec46ed69267e94, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_pimiento_rojo_pack_8ud
       displayName: Paquete de 8 ud.
@@ -1989,7 +1989,7 @@ MonoBehaviour:
     displayNameSnapshot: Pimiento verde
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: ec87a35bc13e51e996ce699d8c60699c, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_pimiento_verde_pack_8ud
       displayName: Paquete de 8 ud.
@@ -2015,7 +2015,7 @@ MonoBehaviour:
     displayNameSnapshot: Pulpo
     canonicalUnitSnapshot: Gram
     categorySnapshot: FishAndSeafood
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 6932ae44a20652e8b06b7f3d941378c2, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_pulpo_pack_8ud
       displayName: Paquete de 8 ud.
@@ -2041,7 +2041,7 @@ MonoBehaviour:
     displayNameSnapshot: Queso azul
     canonicalUnitSnapshot: Gram
     categorySnapshot: DairyAndEggs
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: e2a6bd666ccb51f1a035435d17c1a053, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_queso_azul_pack_8ud
       displayName: Paquete de 8 ud.
@@ -2067,7 +2067,7 @@ MonoBehaviour:
     displayNameSnapshot: Repollo
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 49dbd4bf7f815bb7b1b00d3557737944, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_repollo_pack_8ud
       displayName: Paquete de 8 ud.
@@ -2093,7 +2093,7 @@ MonoBehaviour:
     displayNameSnapshot: Sal gruesa
     canonicalUnitSnapshot: Gram
     categorySnapshot: Condiment
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: ed565de842635cbb91bc7d8c5949712b, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_sal_gruesa_pack_8ud
       displayName: Paquete de 8 ud.
@@ -2119,7 +2119,7 @@ MonoBehaviour:
     displayNameSnapshot: "Salchich\xF3n ib\xE9rico"
     canonicalUnitSnapshot: Gram
     categorySnapshot: Meat
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 71bcd6e737185a508b32a7b5d85e0e62, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_salchichon_iberico_pack_8ud
       displayName: Paquete de 8 ud.
@@ -2145,7 +2145,7 @@ MonoBehaviour:
     displayNameSnapshot: Ternera para guisar
     canonicalUnitSnapshot: Gram
     categorySnapshot: Meat
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: a4e4ed88e0d950a3984ba6e7d3578004, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_ternera_guisar_pack_8ud
       displayName: Paquete de 8 ud.
@@ -2171,7 +2171,7 @@ MonoBehaviour:
     displayNameSnapshot: "Zamburi\xF1a"
     canonicalUnitSnapshot: Gram
     categorySnapshot: FishAndSeafood
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: b41314acc44f5a83a50007481191e058, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_zamburina_pack_8ud
       displayName: Paquete de 8 ud.
@@ -2197,7 +2197,7 @@ MonoBehaviour:
     displayNameSnapshot: Zanahoria
     canonicalUnitSnapshot: Gram
     categorySnapshot: Produce
-    displayImage: {fileID: 0}
+    displayImage: {fileID: 21300000, guid: 7a5bcafddbcd58e5b0eb81bfd0ab7649, type: 3}
     commercialPackages:
     - packageFormatId: package_ingredient_zanahoria_pack_8ud
       displayName: Paquete de 8 ud.
