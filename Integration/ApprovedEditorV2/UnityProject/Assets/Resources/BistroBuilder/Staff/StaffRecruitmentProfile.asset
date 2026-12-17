@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderStaffRecruitmentProfile
   schemaId: staff.recruitment.profile
   schemaVersion: 1
-  candidateCount: 5
+  candidateCount: 7
   deterministicSalt: 4100201
   minimumSalaryCentsPerService: 6800
   maximumSalaryCentsPerService: 11800
@@ -24,6 +24,7 @@ MonoBehaviour:
   maximumSkill: 72
   enabledRoleIds:
   - waiter
+  - cook
   firstNames:
   - Lucía
   - Marta

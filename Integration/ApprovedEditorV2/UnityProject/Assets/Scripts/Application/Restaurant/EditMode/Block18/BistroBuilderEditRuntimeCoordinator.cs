@@ -193,6 +193,13 @@ public sealed class BistroBuilderEditRuntimeCoordinator : MonoBehaviour
             return false;
         }
 
+        var wallFixtures = FindFirstObjectByType<BistroBuilderRoomUsePlacementRule>();
+        if (wallFixtures != null && !wallFixtures.ValidateWallFixturesInDraft(out error))
+        {
+            session.RejectPreparedCommit();
+            return false;
+        }
+
         BistroBuilderEditEconomicProposal proposal = BistroBuilderEditEconomicProposalBuilder.Build(session);
         if (proposal.lines.Count > 0 && economyGateway == null)
         {

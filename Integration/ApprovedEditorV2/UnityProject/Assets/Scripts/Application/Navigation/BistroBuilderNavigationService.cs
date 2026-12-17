@@ -125,6 +125,7 @@ public sealed partial class BistroBuilderNavigationService : MonoBehaviour
                 staticShapes.Add(shape);
             }
         }
+        IndexNavigationObstacles();
         dynamicEnvelopes.RemoveAll(item => item == null);
         RebuildRuntimeNavMesh();
         BumpRevision();
@@ -169,6 +170,21 @@ public sealed partial class BistroBuilderNavigationService : MonoBehaviour
         out float lengthMeters,
         out BistroBuilderNavigationRouteKind routeKind)
     {
+        return TryBuildRouteCore(requesterId, agent, origin, destination, mobilityRadius, points,
+            out lengthMeters, out routeKind, null);
+    }
+
+    private bool TryBuildRouteCore(
+        string requesterId,
+        BistroBuilderNavigationAgentMask agent,
+        Vector3 origin,
+        Vector3 destination,
+        float mobilityRadius,
+        List<Vector3> points,
+        out float lengthMeters,
+        out BistroBuilderNavigationRouteKind routeKind,
+        NavigationTripRuntime pending)
+    {
         long __perf = BistroBuilderPerfProbe.Begin();
         try
         {
@@ -178,7 +194,10 @@ public sealed partial class BistroBuilderNavigationService : MonoBehaviour
         points.Clear();
         float radius = Mathf.Max(0.05f, mobilityRadius);
 
-        if (TryBuildNavMeshRoute(
+        if (pending?.dock != null && !pending.dock.Matches(origin, destination, radius, agent, Revision))
+            pending.dock = null;
+        bool resume = pending?.dock != null;
+        if (!resume && TryBuildNavMeshRoute(
                 requesterId, agent, origin, destination, radius, points,
                 out float navLength, out _))
         {
@@ -187,8 +206,9 @@ public sealed partial class BistroBuilderNavigationService : MonoBehaviour
             return true;
         }
 
+        isolatedGoal = false;
         scratchGridRoute.Clear();
-        if (TryBuildGridRoute(
+        if (!resume && TryBuildGridRoute(
                 requesterId, agent, origin, destination, radius, scratchGridRoute,
                 out float gridLength, out _))
         {
@@ -201,12 +221,13 @@ public sealed partial class BistroBuilderNavigationService : MonoBehaviour
 
         if (TryBuildOperationalDockRoute(
                 requesterId, agent, origin, destination, radius, points,
-                out lengthMeters))
+                out lengthMeters, pending))
         {
             routeKind = BistroBuilderNavigationRouteKind.OperationalDock;
             return true;
         }
 
+        if (pending?.dock != null) return false;
         if (areas.Count == 0 && staticShapes.Count == 0)
         {
             points.Add(destination);
@@ -238,10 +259,22 @@ public sealed partial class BistroBuilderNavigationService : MonoBehaviour
         float mobilityRadius,
         out BistroBuilderNavigationRoute route)
     {
+        return TryBuildRouteDetailedCore(requesterId, agent, origin, destination, mobilityRadius, out route, null);
+    }
+
+    private bool TryBuildRouteDetailedCore(
+        string requesterId,
+        BistroBuilderNavigationAgentMask agent,
+        Vector3 origin,
+        Vector3 destination,
+        float mobilityRadius,
+        out BistroBuilderNavigationRoute route,
+        NavigationTripRuntime pending)
+    {
         route = new BistroBuilderNavigationRoute { navigationRevision = Revision };
-        if (!TryBuildRoute(
+        if (!TryBuildRouteCore(
                 requesterId, agent, origin, destination, mobilityRadius, route.points,
-                out float meters, out BistroBuilderNavigationRouteKind kind))
+                out float meters, out BistroBuilderNavigationRouteKind kind, pending))
             return false;
         route.kind = kind;
         route.lengthMeters = meters;
@@ -305,6 +338,15 @@ public sealed partial class BistroBuilderNavigationService : MonoBehaviour
         ReleaseDestination(ownerId);
         LeaveAllServiceQueues(ownerId);
         if (!string.IsNullOrWhiteSpace(ownerId)) { seatedOccupants.Remove(ownerId); seatedBodies.Remove(ownerId); }
+    }
+
+    internal bool IsFreeWaiterStart(Vector3 point, float radius)
+    {
+        // A spawn is not an interaction endpoint. Keep static obstacles and zone rules.
+        Vector3 outside = point + Vector3.right * (interactionEndpointTolerance + 1f);
+        return IsStandPointFree(null, point, radius) &&
+            IsPointTraversable(point, radius, BistroBuilderNavigationAgentMask.Waiter,
+                "waiter:spawn", outside, outside, false);
     }
 
     public bool CanAdvance(
@@ -531,6 +573,59 @@ public sealed partial class BistroBuilderNavigationService : MonoBehaviour
         finally { BistroBuilderPerfProbe.End("Navegacion: malla NavMesh", __perf); }
     }
 
+    // Scratch for this service's synchronous searches only. Each new destination
+    // invalidates all samples, including endpoint exceptions and live traffic.
+    private readonly GridHeap gridOpen = new GridHeap();
+    private readonly List<Vector3> gridPath = new List<Vector3>(64);
+    private static readonly int[] gridDx = { -1, 0, 1, -1, 1, -1, 0, 1 };
+    private static readonly int[] gridDz = { -1, -1, -1, 0, 0, 1, 1, 1 };
+    private GridCell[] gridCells = Array.Empty<GridCell>();
+    private int gridStamp;
+
+    private struct GridCell
+    {
+        public int sampled, visited, reverse;
+        public float cost, penalty;
+        public GridRecord record;
+    }
+
+    // Before exhausting a large room for an isolated target (up to 80 docking
+    // trials), test a small component backwards. Use FORWARD segment sampling
+    // even here. Reaching the scratch limit is inconclusive, never a rejection.
+    private readonly int[] reverseFrontier = new int[48];
+    private bool isolatedGoal;
+    private bool MayReachGoal(int start, int goal, int width, int height, float minX, float minZ,
+        Vector3 origin, Vector3 destination, float radius, BistroBuilderNavigationAgentMask agent, string requester)
+    {
+        int count = 1;
+        reverseFrontier[0] = goal;
+        gridCells[goal].reverse = gridStamp;
+        for (int i = 0; i < count; i++)
+        {
+            int x = reverseFrontier[i] % width, z = reverseFrontier[i] / width;
+            Vector3 to = CellWorld(x, z, minX, minZ, origin.y);
+            for (int d = 0; d < 8; d++)
+            {
+                int px = x + gridDx[d], pz = z + gridDz[d];
+                if (px < 0 || pz < 0 || px >= width || pz >= height) continue;
+                int key = pz * width + px;
+                if (key == start || gridCells[key].visited == gridStamp) return true;
+                if (gridCells[key].reverse == gridStamp) continue;
+                Vector3 from = CellWorld(px, pz, minX, minZ, origin.y);
+                if (!IsPointStructurallyTraversableForRoute(from, radius, agent, origin, destination))
+                {
+                    gridCells[key].reverse = gridStamp;
+                    continue;
+                }
+                if (!SegmentAllowedForNavMesh(from, to, radius, agent, requester, origin, destination)) continue;
+                gridCells[key].reverse = gridStamp;
+                reverseFrontier[count++] = key;
+                if (count == reverseFrontier.Length) return true;
+            }
+        }
+        return false;
+    }
+
     private bool TryBuildGridRoute(
         string requesterId,
         BistroBuilderNavigationAgentMask agent,
@@ -562,7 +657,7 @@ public sealed partial class BistroBuilderNavigationService : MonoBehaviour
         GetSearchBounds(origin, destination,
             out float minX, out float minZ, out int width, out int height);
         if (width <= 0 || height <= 0 ||
-            width * height > maximumExpandedGridNodes * 4)
+            (long)width * height > maximumExpandedGridNodes * 4L)
             return false;
 
         int sx = Mathf.Clamp(Mathf.RoundToInt((origin.x - minX) / gridCellSize), 0, width - 1);
@@ -572,8 +667,14 @@ public sealed partial class BistroBuilderNavigationService : MonoBehaviour
         int startKey = sz * width + sx;
         int goalKey = gz * width + gx;
 
-        var records = new Dictionary<int, GridRecord>(8192);
-        var heap = new GridHeap();
+        if (gridCells.Length < width * height || gridStamp == int.MaxValue)
+        {
+            gridCells = new GridCell[width * height];
+            gridStamp = 0;
+        }
+        gridStamp++;
+        var heap = gridOpen;
+        heap.Clear();
         GridRecord startRecord = new GridRecord
         {
             key = startKey,
@@ -583,25 +684,19 @@ public sealed partial class BistroBuilderNavigationService : MonoBehaviour
             f = Heuristic(sx, sz, gx, gz),
             parent = -1
         };
-        records[startKey] = startRecord;
+        gridCells[startKey].record = startRecord;
+        gridCells[startKey].visited = gridStamp;
         heap.Push(startRecord);
 
-        int[] dx = { -1, 0, 1, -1, 1, -1, 0, 1 };
-        int[] dz = { -1, -1, -1, 0, 0, 1, 1, 1 };
-        // Cache expensive cell checks within this exact A* query.
-        // The goal exemption and segment collision tests remain unchanged.
-        var traversableCells = new Dictionary<int, bool>(512);
         int expanded = 0;
         bool found = false;
 
         while (heap.Count > 0 && expanded < maximumExpandedGridNodes)
         {
             GridRecord current = heap.Pop();
-            if (!records.TryGetValue(current.key, out GridRecord authoritative) ||
-                authoritative.closed || current.g > authoritative.g + 0.0001f)
-                continue;
+            ref GridRecord authoritative = ref gridCells[current.key].record;
+            if (authoritative.closed || current.g > authoritative.g + 0.0001f) continue;
             authoritative.closed = true;
-            records[current.key] = authoritative;
             expanded++;
             if (current.key == goalKey)
             {
@@ -609,38 +704,39 @@ public sealed partial class BistroBuilderNavigationService : MonoBehaviour
                 break;
             }
 
-            Vector3 currentWorld = CellWorld(
-                current.x, current.z, minX, minZ, origin.y);
+            // After finding a disconnected endpoint, probe nearby alternatives
+            // from their own endpoint before repeating the forward expansion.
+            // No connectivity verdict is shared between different destinations.
+            if (expanded == (isolatedGoal ? 1 : 48) && !MayReachGoal(startKey, goalKey, width, height,
+                    minX, minZ, origin, destination, radius, agent, requesterId))
+            {
+                isolatedGoal = true;
+                return false;
+            }
+            Vector3 currentWorld = CellWorld(current.x, current.z, minX, minZ, origin.y);
             for (int n = 0; n < 8; n++)
             {
-                int nx = current.x + dx[n];
-                int nz = current.z + dz[n];
+                int nx = current.x + gridDx[n];
+                int nz = current.z + gridDz[n];
                 if (nx < 0 || nz < 0 || nx >= width || nz >= height) continue;
                 int key = nz * width + nx;
-                if (records.TryGetValue(key, out GridRecord existing) &&
-                    existing.closed) continue;
-
+                ref GridCell cell = ref gridCells[key];
+                bool known = cell.visited == gridStamp;
+                if (known && cell.record.closed) continue;
                 Vector3 world = CellWorld(nx, nz, minX, minZ, origin.y);
-                bool isGoal = key == goalKey;
-                if (!isGoal)
+                if (cell.sampled != gridStamp)
                 {
-                    if (!traversableCells.TryGetValue(key, out bool traversable))
-                    {
-                        traversable = IsPointStructurallyTraversableForRoute(
-                            world, radius, agent, origin, destination);
-                        traversableCells[key] = traversable;
-                    }
-                    if (!traversable) continue;
+                    cell.sampled = gridStamp;
+                    bool allowed = key == goalKey || IsPointStructurallyTraversableForRoute(
+                        world, radius, agent, origin, destination);
+                    cell.cost = allowed ? TraversalCostAt(world, agent) : 0f;
+                    if (allowed) cell.penalty = CongestionAt(world, requesterId) * congestionWeight;
                 }
-                if (!SegmentAllowedForNavMesh(currentWorld, world, radius,
-                        agent, requesterId, origin, destination))
-                    continue;
-
-                float step = (dx[n] == 0 || dz[n] == 0) ? 1f : 1.4142135f;
-                float newG = current.g + step * TraversalCostAt(world, agent) +
-                    CongestionAt(world, requesterId) * congestionWeight;
-                if (!records.TryGetValue(key, out existing) ||
-                    newG + 0.0001f < existing.g)
+                if (cell.cost == 0f) continue;
+                float step = gridDx[n] == 0 || gridDz[n] == 0 ? 1f : 1.4142135f;
+                float newG = current.g + step * cell.cost + cell.penalty;
+                if ((!known || newG + .0001f < cell.record.g) &&
+                    SegmentAllowedForNavMesh(currentWorld, world, radius, agent, requesterId, origin, destination))
                 {
                     GridRecord next = new GridRecord
                     {
@@ -651,19 +747,21 @@ public sealed partial class BistroBuilderNavigationService : MonoBehaviour
                         f = newG + Heuristic(nx, nz, gx, gz),
                         parent = current.key
                     };
-                    records[key] = next;
+                    cell.record = next;
+                    cell.visited = gridStamp;
                     heap.Push(next);
                 }
             }
         }
 
-        if (!found || !records.ContainsKey(goalKey)) return false;
-        var reverse = new List<Vector3>(64);
+        if (!found) return false;
+        var reverse = gridPath;
+        reverse.Clear();
         int cursor = goalKey;
         int guard = 0;
         while (cursor != startKey && guard++ < maximumExpandedGridNodes)
         {
-            GridRecord record = records[cursor];
+            GridRecord record = gridCells[cursor].record;
             reverse.Add(CellWorld(record.x, record.z, minX, minZ, origin.y));
             cursor = record.parent;
             if (cursor < 0) return false;
@@ -792,7 +890,6 @@ public sealed partial class BistroBuilderNavigationService : MonoBehaviour
         BistroBuilderNavigationAgentMask agent)
     {
         bool insideAny = false;
-        bool allowed = false;
         for (int i = 0; i < areas.Count; i++)
         {
             RestaurantArea area = areas[i];
@@ -802,11 +899,11 @@ public sealed partial class BistroBuilderNavigationService : MonoBehaviour
             if (!inside) continue;
             insideAny = true;
             BistroBuilderNavigationAccessZone zone = FindZone(area);
-            if (zone == null || zone.Allows(agent)) allowed = true;
+            if (zone == null || zone.Allows(agent)) return true;
         }
         if (!insideAny && (agent & BistroBuilderNavigationAgentMask.Delivery) != 0)
             return true;
-        return insideAny && allowed;
+        return false;
     }
 
     private static bool IsNearAreaBoundary(
@@ -936,7 +1033,55 @@ public sealed partial class BistroBuilderNavigationService : MonoBehaviour
         int dz = Mathf.Abs(gz - z);
         int diagonal = Mathf.Min(dx, dz);
         int straight = Mathf.Max(dx, dz) - diagonal;
-        return (diagonal * 1.4142135f + straight) * gridCellSize;
+        // g is measured in steps, with unit minimum cost, not metres.
+        return diagonal * 1.4142135f + straight;
+    }
+
+    // Spatial broad phase only. The original oriented footprint test remains
+    // authoritative for every candidate, including rotated chairs and tables.
+    private const float IndexedClearance = 1f;
+    private readonly Dictionary<Vector2Int, List<int>> obstacleBins = new();
+    private static int ObstacleBin(float value) => Mathf.FloorToInt(value * .5f);
+
+    private void IndexNavigationObstacles()
+    {
+        obstacleBins.Clear();
+        for (int i = 0; i < staticShapes.Count; ++i)
+        {
+            var shape = staticShapes[i];
+            Vector3 r = shape.RightAxis, f = shape.ForwardAxis;
+            float determinant = Mathf.Abs(r.x * f.z - r.z * f.x);
+            // Bound the intersection of both projection slabs, even for
+            // skewed axes. Fall back to the full list for degenerate data.
+            if (r.y != 0f || f.y != 0f || determinant < .01f) { obstacleBins.Clear(); return; }
+            float w = shape.HalfWidth + IndexedClearance, d = shape.HalfDepth + IndexedClearance;
+            float x = (w * Mathf.Abs(f.z) + d * Mathf.Abs(r.z)) / determinant + .001f;
+            float z = (w * Mathf.Abs(f.x) + d * Mathf.Abs(r.x)) / determinant + .001f;
+            if (x > 64 || z > 64) { obstacleBins.Clear(); return; }
+            for (int bx = ObstacleBin(shape.Center.x - x); bx <= ObstacleBin(shape.Center.x + x); bx++)
+            for (int bz = ObstacleBin(shape.Center.z - z); bz <= ObstacleBin(shape.Center.z + z); bz++)
+            {
+                var key = new Vector2Int(bx, bz);
+                if (!obstacleBins.TryGetValue(key, out var bin))
+                    obstacleBins.Add(key, bin = new List<int>(8));
+                bin.Add(i);
+            }
+        }
+    }
+
+    private bool OverlapsObstacle(Vector3 point, float clearance)
+    {
+        if (obstacleBins.Count == 0 || clearance > IndexedClearance)
+        {
+            for (int i = 0; i < staticShapes.Count; ++i)
+                if (PointInsideShape(point, staticShapes[i], clearance)) return true;
+            return false;
+        }
+        var key = new Vector2Int(ObstacleBin(point.x), ObstacleBin(point.z));
+        if (obstacleBins.TryGetValue(key, out var bin))
+            for (int i = 0; i < bin.Count; ++i)
+                if (PointInsideShape(point, staticShapes[bin[i]], clearance)) return true;
+        return false;
     }
 
     private static bool PointInsideShape(
@@ -1023,6 +1168,7 @@ public sealed partial class BistroBuilderNavigationService : MonoBehaviour
     {
         private readonly List<GridRecord> items = new List<GridRecord>(1024);
         public int Count => items.Count;
+        public void Clear() => items.Clear();
 
         public void Push(GridRecord item)
         {

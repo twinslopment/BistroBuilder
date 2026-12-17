@@ -338,7 +338,10 @@ public sealed class BistroBuilderStaffRecruitmentService : MonoBehaviour
             return false;
         }
 
-        marketState = candidate.DeepClone();
+        if (!BistroBuilderStaffRecruitmentEngine.TryExpandLegacyMarket(
+                candidate, recruitmentProfile, staffService.RoleCatalog, out var expanded, out error))
+            return false;
+        marketState = expanded.DeepClone();
         CandidateMarketChanged?.Invoke(marketState.revision);
         error = string.Empty;
         return true;

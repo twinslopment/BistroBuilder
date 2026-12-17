@@ -6,7 +6,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(CanvasRenderer))]
 public sealed class BistroBuilderOpeningActionIcon : MaskableGraphic
 {
-    public enum Shape { BackArrow, ServiceBell }
+    public enum Shape { BackArrow, ServiceBell, Cutlery }
     [SerializeField] private Shape shape;
     public void Configure(Shape value) { shape = value; raycastTarget = false; SetVerticesDirty(); }
     private static readonly Color32 Rim = new Color32(103, 63, 21, 255);
@@ -15,8 +15,21 @@ public sealed class BistroBuilderOpeningActionIcon : MaskableGraphic
     protected override void OnPopulateMesh(VertexHelper mesh)
     {
         mesh.Clear();
-        if (shape == Shape.BackArrow) Arrow(mesh); else Bell(mesh);
+        if (shape == Shape.BackArrow) Arrow(mesh);
+        else if (shape == Shape.ServiceBell) Bell(mesh);
+        else Cutlery(mesh);
     }
+    private void Cutlery(VertexHelper mesh)
+    {
+        var ink = new Color32(52, 35, 23, 255);
+        Quad(mesh, .29f, .08f, .36f, .56f, ink);
+        Quad(mesh, .16f, .49f, .49f, .57f, ink);
+        for (int i = 0; i < 3; i++)
+            Quad(mesh, .16f + .13f * i, .55f, .23f + .13f * i, .92f, ink);
+        Polygon(mesh, new[] { new Vector2(.66f,.10f), new Vector2(.75f,.10f), new Vector2(.75f,.92f),
+            new Vector2(.68f,.89f), new Vector2(.60f,.76f), new Vector2(.59f,.48f), new Vector2(.66f,.48f) }, ink);
+    }
+
     private void Arrow(VertexHelper mesh)
     {
         var outer = new[] { new Vector2(.07f,.50f), new Vector2(.44f,.90f), new Vector2(.44f,.68f),

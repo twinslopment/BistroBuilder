@@ -90,6 +90,11 @@ public sealed partial class BistroBuilderApprovedStartupProbe
         var hired = after.employees.SingleOrDefault(e => before.employees.All(old => old.employeeId != e.employeeId));
         if (hired == null) { Finish(false, "The new employee did not receive a unique identity"); yield break; }
 
+        if (candidate.roleId == "cook")
+        {
+            if (!Press("Filtro Todos")) yield break;
+            yield return new WaitForSecondsRealtime(.2f);
+        }
         if (!Press("Renovar mercado")) yield break;
         yield return new WaitForEndOfFrame();
         if (!Press("Confirmar")) yield break;

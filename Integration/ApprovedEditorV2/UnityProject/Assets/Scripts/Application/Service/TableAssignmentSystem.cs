@@ -626,14 +626,6 @@ public sealed class TableAssignmentSystem :
 
             if (bestTable == null)
             {
-                Debug.Log(
-                    "No hay una mesa adecuada disponible para " +
-                    "el grupo " +
-                    customerGroup.GroupId +
-                    ".",
-                    this
-                );
-
                 groupIndex++;
                 continue;
             }

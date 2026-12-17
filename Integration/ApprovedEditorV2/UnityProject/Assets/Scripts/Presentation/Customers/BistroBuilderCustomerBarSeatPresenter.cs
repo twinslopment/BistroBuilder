@@ -71,7 +71,7 @@ public sealed class BistroBuilderCustomerBarSeatPresenter : MonoBehaviour
         if (animationService != null)
         {
             animationService.ExecutionFinished += HandleFinished;
-            animationService.RefreshRegistry();
+            animationService.RegisterRuntimeActor(actor);
         }
     }
 

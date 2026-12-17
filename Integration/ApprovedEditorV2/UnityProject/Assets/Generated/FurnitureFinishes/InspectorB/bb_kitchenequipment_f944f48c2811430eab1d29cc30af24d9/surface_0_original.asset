@@ -15,7 +15,7 @@ MonoBehaviour:
   finishId: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9_surface_0_original
   displayName: Original
   family: 10
-  material: {fileID: 3263931781923126087, guid: ce6cd26cf6a1b334eacfd2b7571fc9c6, type: 3}
+  material: {fileID: 2100000, guid: 0b9b66ef147c3564cbab271126cc6ed8, type: 2}
   providedChannels: 0
   tags:
   - InspectorB

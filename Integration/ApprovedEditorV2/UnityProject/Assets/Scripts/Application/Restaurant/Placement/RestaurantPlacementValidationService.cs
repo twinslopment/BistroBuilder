@@ -322,7 +322,7 @@ public sealed class RestaurantPlacementValidationService :
             float.PositiveInfinity;
 
         EvaluateFootprintConflicts(
-            candidateShape,
+            candidateFootprint, candidateShape,
             ref nearestPhysicalFootprint,
             ref nearestPhysicalObstacle,
             ref nearestClearanceFootprint,
@@ -634,6 +634,7 @@ public sealed class RestaurantPlacementValidationService :
     /// Evalúa conflictos con otras huellas colocables.
     /// </summary>
     private void EvaluateFootprintConflicts(
+        RestaurantPlacementFootprint candidateFootprint,
         RestaurantPlacementShape candidateShape,
         ref RestaurantPlacementFootprint
             nearestPhysicalFootprint,
@@ -669,6 +670,9 @@ public sealed class RestaurantPlacementValidationService :
                         otherShape
                     );
 
+            if (conflict != RestaurantPlacementConflictType.None &&
+                BistroBuilderDisplayMount.SeparateLevels(candidateFootprint, candidateShape, otherFootprint, otherShape))
+                continue;
             conflict = RefinePhysicalConflict(otherFootprint, otherShape, conflict);
             RegisterNearestConflict(
                 conflict,

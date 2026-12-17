@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9c0e2eeae284ef38acbdc727e24354d, type: 3}
+  m_Name: RoomAreaCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderRoomAreaCatalog
+  kitchen: {fileID: 11400000, guid: a44e0d2f7bdf61547b646af526b04736, type: 2}
+  bathroom: {fileID: 11400000, guid: e1a6c719547a4818a07c5e3b8fc6dad9, type: 2}

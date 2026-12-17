@@ -11,17 +11,26 @@ public static class BistroBuilderWallGeometryBuilder
         { this.x0 = x0; this.x1 = x1; this.y0 = y0; this.y1 = y1; }
     }
 
-    public static Mesh Build(BistroBuilderWallRecord wall, IReadOnlyList<BistroBuilderOpeningRecord> hostedOpenings, IReadOnlyList<BistroBuilderWallRecord> neighbours = null)
+    public static Mesh Build(BistroBuilderWallRecord wall, IReadOnlyList<BistroBuilderOpeningRecord> hostedOpenings, IReadOnlyList<BistroBuilderWallRecord> neighbours = null,
+        IReadOnlyList<BistroBuilderWallRecord> premises = null, float coat = 0f,
+        IReadOnlyList<BistroBuilderOpeningRecord> premisesOpenings = null)
     {
         if (wall == null) throw new ArgumentNullException(nameof(wall));
         float length = wall.Length;
         float height = Mathf.Max(0.001f, wall.height);
-        float thickness = Mathf.Max(0.001f, wall.thickness);
+        float thickness = Mathf.Max(0.001f, wall.thickness) + coat * 2f;
         var openings = CollectOpenings(wall, hostedOpenings, length, height);
         var xBreaks = new List<float> { 0f, length };
         for (int i = 0; i < openings.Count; i++)
         { xBreaks.Add(openings[i].x0); xBreaks.Add(openings[i].x1); }
         SortUnique(xBreaks);
+
+        var start = BistroBuilderWallEndFillet.Resolve(wall, hostedOpenings, premises, premisesOpenings, true, coat);
+        var end = BistroBuilderWallEndFillet.Resolve(wall, hostedOpenings, premises, premisesOpenings, false, coat);
+        var verticalCuts = new List<float>(4);
+        if (start != null) { verticalCuts.Add(start.Bottom); verticalCuts.Add(start.Top); }
+        if (end != null) { verticalCuts.Add(end.Bottom); verticalCuts.Add(end.Top); }
+        SortUnique(verticalCuts);
 
         var vertices = new List<Vector3>(96);
         var normals = new List<Vector3>(96);
@@ -31,13 +40,15 @@ public static class BistroBuilderWallGeometryBuilder
         {
             float x0 = xBreaks[i], x1 = xBreaks[i + 1];
             if (x1 - x0 <= 0.00001f) continue;
-            AddSolidVerticalIntervals(x0, x1, height, thickness, openings, vertices, normals, uv, triangles);
+            AddSolidVerticalIntervals(x0, x1, height, thickness, openings, verticalCuts, vertices, normals, uv, triangles);
         }
-        BistroBuilderWallJoins.Apply(wall, neighbours, vertices);
+        BistroBuilderWallJoins.Apply(wall, neighbours, premises, vertices, coat);
+        bool rounded = start != null || end != null;
+        if (rounded) BistroBuilderWallEndFillet.Apply(start, end, vertices, normals, uv, triangles);
         var mesh = new Mesh { name = "BB_WallMesh_" + wall.wallId.Value };
         if (vertices.Count > 65535) mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
         mesh.SetVertices(vertices); mesh.SetNormals(normals); mesh.SetUVs(0, uv); mesh.SetTriangles(triangles, 0, true);
-        if (neighbours != null) mesh.RecalculateNormals();
+        if (!rounded && (neighbours != null || premises != null)) mesh.RecalculateNormals();
         mesh.RecalculateBounds(); return mesh;
     }
 
@@ -65,7 +76,7 @@ public static class BistroBuilderWallGeometryBuilder
             if (Mathf.Abs(values[i] - values[i - 1]) <= 0.00001f) values.RemoveAt(i);
     }
     private static void AddSolidVerticalIntervals(float x0, float x1, float height, float thickness,
-        List<OpeningRect> openings, List<Vector3> vertices, List<Vector3> normals,
+        List<OpeningRect> openings, List<float> verticalCuts, List<Vector3> vertices, List<Vector3> normals,
         List<Vector2> uv, List<int> triangles)
     {
         float mid = (x0 + x1) * 0.5f;
@@ -81,11 +92,22 @@ public static class BistroBuilderWallGeometryBuilder
             float start = Mathf.Clamp(blocked[i].x, 0f, height);
             float end = Mathf.Clamp(blocked[i].y, 0f, height);
             if (start > cursor + 0.00001f)
-                AddBox(x0, x1, cursor, start, thickness, vertices, normals, uv, triangles);
+                Solid(cursor, start);
             cursor = Mathf.Max(cursor, end);
         }
         if (cursor < height - 0.00001f)
-            AddBox(x0, x1, cursor, height, thickness, vertices, normals, uv, triangles);
+            Solid(cursor, height);
+
+        void Solid(float low, float high)
+        {
+            foreach (float y in verticalCuts)
+            {
+                if (y <= low + .00001f || y >= high - .00001f) continue;
+                AddBox(x0, x1, low, y, thickness, vertices, normals, uv, triangles);
+                low = y;
+            }
+            AddBox(x0, x1, low, high, thickness, vertices, normals, uv, triangles);
+        }
     }
 
     private static void AddBox(float x0, float x1, float y0, float y1, float thickness,

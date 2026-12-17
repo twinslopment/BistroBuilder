@@ -32,12 +32,13 @@ public sealed partial class BistroBuilderConstructionEffects
     }
     public sealed partial class Pool
     {
-        readonly List<MeshRenderer> renderers=new List<MeshRenderer>(160);readonly MaterialPropertyBlock properties=new MaterialPropertyBlock();
+        readonly List<MeshRenderer> renderers=new List<MeshRenderer>(160);MaterialPropertyBlock properties;
         Transform root;Material lit,metal,glass,guide;Mesh cube,sphere;Vector3 origin;Quaternion rotation;float wallLength=1;int used;bool canonicalHandoff;GlowBatch glow;SolidBatch solids;
         public int Used=>used+(solids==null?0:solids.Count);public int GlowCount=>glow!=null?glow.Count:0;public float Face{get;private set;}=1;
         static readonly int TintId=Shader.PropertyToID("_Tint"),DimensionsId=Shader.PropertyToID("_Dimensions"),ParametersId=Shader.PropertyToID("_Parameters");
         public void Init(Transform parent,Material solid,Material brass,Material shell,Material ghost,Material luminous,Mesh boxMesh,Mesh sphereMesh,string name)
         {
+            properties=new MaterialPropertyBlock();
             root=new GameObject(name).transform;root.SetParent(parent,false);lit=solid;metal=brass;glass=shell;guide=ghost;cube=boxMesh;sphere=sphereMesh;glow=new GlowBatch(root,luminous);solids=new SolidBatch(root,lit);
         }
         public void Warm(int count){for(int i=0;i<count;i++)Part(Vector3.zero,Quaternion.identity,Vector3.one,Color.white,1,cube,new Vector4(1,-5,1,0));Clear();}

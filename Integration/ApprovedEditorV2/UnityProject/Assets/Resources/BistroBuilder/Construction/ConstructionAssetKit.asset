@@ -23,3 +23,24 @@ MonoBehaviour:
   - {fileID: 7628152649625046396, guid: 55b0bb69995530e46822b56b9385292b, type: 3}
   - {fileID: 8998242277823643212, guid: a250bf6e830a3614b81cbba9c8721b70, type: 3}
   - {fileID: 713648938733528280, guid: 59b4ac747fa0b694db43f86281964aa7, type: 3}
+  openingAssets:
+  - definitionId: bb_door_adf546b1878c496295ac73dc3373f52b
+    bathroomCatalogName: Puerta de cabina
+    openingType: door
+    prefab: {fileID: 4881095646771436694, guid: 16e48aba4ac09234a8c16e951557e28f, type: 3}
+    nominalSizeMeters: {x: 0.6295, y: 1.85, z: 0.072}
+  - definitionId: bb_door_83475a97cba448bba21837b47624e056
+    bathroomCatalogName: Puerta sin rótulo
+    openingType: door
+    prefab: {fileID: 2057917266874145018, guid: daca196be1fc18a43beda514504298c6, type: 3}
+    nominalSizeMeters: {x: 0.825, y: 2.03, z: 0.14792304}
+  - definitionId: bb_door_1d8615e06df94470ada37b145cdb8605
+    bathroomCatalogName: Puerta Hombres
+    openingType: door
+    prefab: {fileID: 105522592475066500, guid: 1d7e5ebe7cb4ad848be0c67e1866a6a1, type: 3}
+    nominalSizeMeters: {x: 0.825, y: 2.03, z: 0.14792302}
+  - definitionId: bb_door_425642d101254da58bce5c4b2cc5eb5f
+    bathroomCatalogName: Puerta Mujeres
+    openingType: door
+    prefab: {fileID: 4177974142186597363, guid: 1a2c29374f5002c4ba29fe9759e635d1, type: 3}
+    nominalSizeMeters: {x: 0.825, y: 2.03, z: 0.14792302}

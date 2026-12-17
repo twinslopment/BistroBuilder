@@ -1070,7 +1070,7 @@ public sealed class BistroBuilderCanonicalOrderIntegrationService :
         return expected.SetEquals(actual);
     }
 
-    private bool EnsureReady(out string error)
+    internal bool EnsureReady(out string error)
     {
         if (initialized &&
             canonicalOrderService != null)

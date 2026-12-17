@@ -14,12 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
   itemId: bb_kitchenequipment_f944f48c2811430eab1d29cc30af24d9
   displayName: Wine Cooler Cabinet 0922115804
-  category: 4
+  category: 0
+  allowedRoomUses: 9
   placementScope: 0
-  description: Equipamiento para la cocina de tu restaurante.
+  description: "Botellero para el salón o la zona de barra."
   catalogIcon: {fileID: 21300000, guid: a8cb20b32a8d5c340ad6bc68eecbff1f, type: 3}
   inspectorPreview: {fileID: 21300000, guid: a8cb20b32a8d5c340ad6bc68eecbff1f, type: 3}
   dimensionsCentimeters: {x: 87.298, y: 190.3046, z: 88.4986}
+  originalAppearance: 1
   finishProfile: {fileID: 11400000, guid: 57be7cead84b7f243b844728e13f253a, type: 2}
   inspectorRules: 3
   snapProfile: {fileID: 0}
@@ -30,4 +32,4 @@ MonoBehaviour:
   resaleBasisPoints: 5000
   removalCost: 0
   demolitionBasisPoints: 1500
-  catalogSubcategory: 
+  catalogSubcategory: storage

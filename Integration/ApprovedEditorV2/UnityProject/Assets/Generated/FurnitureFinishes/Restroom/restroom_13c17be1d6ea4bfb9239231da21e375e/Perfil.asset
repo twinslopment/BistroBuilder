@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: Perfil
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: restroom_13c17be1d6ea4bfb9239231da21e375e
+  displayName: "Frontal de cabina de ba\xF1o"
+  sourceAsset: {fileID: 5311450299863444270, guid: 3880f6a403da8ad42af190892f43ee48, type: 3}
+  defaultVariantId: original
+  zones:
+  - id: tableros
+    displayName: "Tableros fen\xF3licos"
+    family: 7
+    compatibleFamilies: 07000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-0e89aed1f37dd155812b837a89df6d18_f92e57b2b7d04422a64b906f377dbb83
+      materialIndex: 0
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-43610d8c6f61a813b70c7a9bc540045b_f92e57b2b7d04422a64b906f377dbb83
+      materialIndex: 0
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-6ebd32546143bfe4bcd81390aa4ce531_f92e57b2b7d04422a64b906f377dbb83
+      materialIndex: 0
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-73579de0f29ccc7718f35d12931d7c90_f92e57b2b7d04422a64b906f377dbb83
+      materialIndex: 0
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-81e80edffe2d91138bfd9676b2ac3ec4_f92e57b2b7d04422a64b906f377dbb83
+      materialIndex: 0
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-e0768c402bfc101555ad3e1e0d6557b6_f92e57b2b7d04422a64b906f377dbb83
+      materialIndex: 0
+    allowedFinishIds:
+    - restroom_13c17be1d6ea4bfb9239231da21e375e_tableros_original
+    - restroom_13c17be1d6ea4bfb9239231da21e375e_tableros_marfil
+    - restroom_13c17be1d6ea4bfb9239231da21e375e_tableros_oliva
+    - restroom_13c17be1d6ea4bfb9239231da21e375e_tableros_pizarra
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: c517693f6f1e3f249b0b46978684501f, type: 3}
+    bindings:
+    - zoneId: tableros
+      finish: {fileID: 11400000, guid: dd9e0caac42c11048ab2e539d38a94b7, type: 2}
+  - id: marfil
+    displayName: Marfil
+    thumbnail: {fileID: 2800000, guid: 103542121fe80b84c87de4931fa2c4b1, type: 3}
+    bindings:
+    - zoneId: tableros
+      finish: {fileID: 11400000, guid: f72bb90d56ee5154a84dc452e38b0984, type: 2}
+  - id: oliva
+    displayName: Verde oliva
+    thumbnail: {fileID: 2800000, guid: 538668727bd99e24a9d43f0343b2d269, type: 3}
+    bindings:
+    - zoneId: tableros
+      finish: {fileID: 11400000, guid: 4928b6156ca45854580bd28b9dce92d9, type: 2}
+  - id: pizarra
+    displayName: Azul pizarra
+    thumbnail: {fileID: 2800000, guid: 22792f2481b5bb846aa3b10c7df1b726, type: 3}
+    bindings:
+    - zoneId: tableros
+      finish: {fileID: 11400000, guid: 6354b3bd053687c45ba9f7b450965c11, type: 2}
+  availableFinishes:
+  - {fileID: 11400000, guid: dd9e0caac42c11048ab2e539d38a94b7, type: 2}
+  - {fileID: 11400000, guid: f72bb90d56ee5154a84dc452e38b0984, type: 2}
+  - {fileID: 11400000, guid: 4928b6156ca45854580bd28b9dce92d9, type: 2}
+  - {fileID: 11400000, guid: 6354b3bd053687c45ba9f7b450965c11, type: 2}
+  photographyContext: Dining

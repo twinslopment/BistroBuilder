@@ -101,7 +101,9 @@ public sealed partial class BistroBuilderOpcionesView : MonoBehaviour
         Label(body, "Estado del tiempo", ClockState, 862, 24, 241, 29, 15, Ivory, TextAlignmentOptions.MidlineRight);
         Button(body, "OptionsClose", "Continuar · Esc", 1114, 24, 145, 29, owner.Close, textSize: 15, enabled: !owner.IsBusy);
         switch (owner.Page) { case -1: DrawPause(); break; case 0: DrawGame(); break; case 1: DrawAudio(); break; case 2: DrawVideo(); break; case 3: DrawGameplay(); break; case 4: DrawMotion(false); break; case 5: DrawControls(); break; case 6: DrawMotion(true); break; case 7: DrawLanguage(); break; case 8: DrawCredits(); break; }
-        Label(body, "Estado", feedback, 265, 535, 987, 24, 14, Ivory);
+        Label(body, "Estado", feedback, 265, 535, 730, 24, 14, Ivory);
+        Button(body, "Salir del juego", "Salir del juego", 1042, 525, 217, 35,
+            owner.ConfirmExit, ButtonStyle.Danger, enabled: !owner.IsBusy, textSize: 17);
     }
     void Sidebar()
     {
@@ -109,7 +111,10 @@ public sealed partial class BistroBuilderOpcionesView : MonoBehaviour
         var graphite = new Color32(49, 43, 35, 255);
         var rail = Box(body, "Lateral", 0, 0, 240, railHeight, 0, graphite, graphite);
         Box(rail, "Separador", 239, 0, 1, railHeight, 0, Edge, Edge);
-        if (titleArt != null) Art(rail, "Opciones", titleArt, new Rect(0, 0, 1, 1), 21, 8, 217, 67);
+        if (titleArt != null && BistroBuilderInterfaceLanguage.Selected == 0)
+            Art(rail, "Opciones", titleArt, new Rect(0, 0, 1, 1), 21, 8, 217, 67);
+        else
+            Label(rail, "Opciones", "Opciones", 21, 8, 208, 67, 33, Ivory, overrideFont: BistroBuilderTypography.Title);
         float artTop = firstRow + (Categories.Length - 1) * rowStep + rowHeight + 12;
         float artHeight = railHeight - artTop;
         if (decoration != null && artHeight >= 40)
@@ -155,7 +160,7 @@ public sealed partial class BistroBuilderOpcionesView : MonoBehaviour
     {
         var p = Tray("Tu restaurante", 260, 71, 545, 276, "opt-save");
         Icon(p, "econ-overview", 22, 23, 44, GoldInk); Label(p, "Restaurante", owner.Restaurant, 92, 14, 428, 42, 28, Ink, overrideFont: BistroBuilderTypography.Title);
-        Label(p, "Día", "Día " + owner.Day, 93, 57, 420, 26, 16, GoldInk);
+        Label(p, "Día", string.Format(BistroBuilderInterfaceLanguage.Text("Día {0}"), owner.Day), 93, 57, 420, 26, 16, GoldInk);
         Button(p, "Guardar partida", "Guardar partida", 21, 95, 245, 43, () => owner.RequestSlots(true), ButtonStyle.Gold, owner.Saves != null);
         Button(p, "Cargar partida", "Cargar partida", 277, 95, 245, 43, () => owner.RequestSlots(false), ButtonStyle.Paper, owner.Saves != null);
         Line(p, 152, 543);
@@ -168,12 +173,9 @@ public sealed partial class BistroBuilderOpcionesView : MonoBehaviour
         Note(a, "Se suspende al abrir Opciones, durante la apertura o si ya se está guardando o cargando.", 66, 438, 71);
         Para(a, "Independencia", "Ranura 999 · independiente de las manuales.\nEl intervalo es real; no se mide por días.", 21, 143, 394, 52, 16);
         if (owner.Slots.Any(s => s.SlotIndex == 999)) { var b = Button(a, "Ver autoguardado", "Ver autoguardado →", 20, 203, 181, 27, () => owner.RequestSlots(false, true), ButtonStyle.Rail, textSize: 16); b.GetComponentInChildren<TMP_Text>().color = GoldInk; }
-        var d = Tray("Continuar o salir", 260, 362, 1000, 131, "opt-access");
-        Label(d, "Menú de pausa", "Menú de pausa", 20, 13, 251, 29, 21, Ink, bold: true);
-        Label(d, "Ayuda", "Continuar, cargar, opciones y salir.", 20, 44, 342, 26, 15, GoldInk);
-        Button(d, "Abrir menú de pausa", "Abrir menú de pausa", 368, 21, 191, 36, () => owner.ShowPage(-1), ButtonStyle.Paper, textSize: 16);
-        var exit = Button(d, "Salir del juego", "Salir del juego", 578, 12, 397, 28, owner.ConfirmExit, ButtonStyle.Rail, textSize: 17); exit.GetComponentInChildren<TMP_Text>().color = new Color32(147, 78, 46, 255);
-        Label(d, "Confirmación de salida", "Se pedirá confirmación. Los cambios sin guardar se perderán.", 589, 47, 387, 24, 13, GoldInk);
+        var d = Tray("Menú de pausa", 260, 362, 545, 105, "opt-access");
+        Button(d, "Abrir menú de pausa", "Abrir menú de pausa", 20, 12, 504, 35,
+            () => owner.ShowPage(-1), ButtonStyle.Paper, textSize: 16);
     }
     void DrawAudio()
     {
@@ -188,7 +190,7 @@ public sealed partial class BistroBuilderOpcionesView : MonoBehaviour
         slider.targetGraphic = handle.GetComponent<BistroBuilderPersonalSurface>(); slider.handleRect = handle; slider.minValue = 0; slider.maxValue = 1;
         handle.pivot=new Vector2(.5f,.5f); handle.anchoredPosition=Vector2.zero; handle.sizeDelta=new Vector2(23*sx,-5*sy);
         slider.SetValueWithoutNotify(owner.Volume); sliderRect.gameObject.AddComponent<BistroBuilderOptionsFocusOutline>();
-        slider.onValueChanged.AddListener(v => { owner.SetVolume(v); value.text = Mathf.RoundToInt(v * 100) + " %"; status.text = v == 0 ? "En silencio" : "Volumen activo"; });
+        slider.onValueChanged.AddListener(v => { owner.SetVolume(v); value.text = Mathf.RoundToInt(v * 100) + " %"; status.text = BistroBuilderInterfaceLanguage.Text(v == 0 ? "En silencio" : "Volumen activo"); });
         Label(p, "Silencio", "Silencio · 0 %", 23, 222, 290, 24, 14, GoldInk); Label(p, "Máximo", "100 %", 434, 222, 188, 24, 14, GoldInk, TextAlignmentOptions.MidlineRight);
         Line(p, 259, 648); Para(p, "Teclado", "Arrastra el deslizador o selecciónalo con Tab y usa las flechas.", 21, 275, 606, 42, 16);
         var a = Tray("Un control, todo el sonido", 925, 71, 335, 265, "opt-audio"); Para(a, "Alcance", "Un volumen maestro para el sonido del juego.\n\nAl 0 % queda en silencio; súbelo de nuevo para escucharlo.", 21, 20, 291, 130, 19, Ink); Note(a, "El dispositivo y el volumen de Windows se gestionan en el sistema operativo.", 157, 333, 62);
@@ -223,10 +225,10 @@ public sealed partial class BistroBuilderOpcionesView : MonoBehaviour
     {
         var p = Tray(accessibility ? "Comodidad visual" : "Movimiento de la interfaz", 260, 71, 650, 249, accessibility ? "opt-access" : "opt-interface");
         Label(p, "Movimiento", "Movimiento reducido", 21, 15, 436, 31, 21, Ink, bold: true); Para(p, "Alcance", "Reduce los movimientos y cambios de escala decorativos de botones e iconos.", 21, 50, 430, 43, 16); Switch(p, "ReducedMotion", BistroBuilderOptionsScreen.ReducedMotion, 478, 28, 146);
-        Note(p, "Es el mismo ajuste en " + (accessibility ? "Interfaz" : "Accesibilidad") + ". Cambiarlo aquí actualiza ambas categorías.", 108, 648, 58);
+        Note(p, "Este ajuste se comparte entre Interfaz y Accesibilidad.", 108, 648, 58);
         Label(p, "Permanencia", "La selección, el foco y los avisos siguen siendo visibles sin animación.", 21, 174, 606, 27, 16, GoldInk);
         var scale = Tray("Texto de las barras", 260, 337, 650, 162, "opt-interface");
-        Label(scale,"Alcance","Tamaño del texto de V21 y E5.5",21,14,606,29,19,Ink);
+        Label(scale,"Alcance","Tamaño del texto de las barras",21,14,606,29,19,Ink);
         for(int i=0;i<3;i++){int percent=new[]{100,125,150}[i];Button(scale,"BarTextScale"+percent,percent+" %",21+i*106,56,99,36,()=>owner.SetBarTextScale(percent),Mathf.Abs(BistroBuilderHudAppearance.TextScale-percent/100f)<.001f?ButtonStyle.Gold:ButtonStyle.Dark,textSize:17);}
         var a = Tray(accessibility ? "Información visible" : "El mismo sistema visual", 925, 71, 335, 305, "opt-interface");
         Para(a, "Estados", "Los estados combinan texto, iconos y contraste. El movimiento no es la única señal.", 21, 18, 291, 69, 19);
@@ -249,17 +251,36 @@ public sealed partial class BistroBuilderOpcionesView : MonoBehaviour
     }
     void DrawLanguage()
     {
-        var p = Tray("Idioma del juego", 260, 71, 650, 275, "opt-language"); Icon(p, "opt-language", 24, 26, 60, GoldInk);
-        Label(p, "Español", "Español", 111, 20, 499, 51, 35, Ink, overrideFont: BistroBuilderTypography.Title); Pill(p, "Activo", 111, 80, 92, true);
-        Note(p, "Es el idioma disponible en esta versión.", 137, 648, 52); Label(p, "Idioma", "Los textos y las indicaciones del juego se presentan en español.", 21, 199, 606, 27, 17, GoldInk);
-        var a = Tray("Una experiencia coherente", 925, 71, 335, 215, "opt-interface"); Para(a, "Alcance", "El idioma es independiente del estado del restaurante.\n\nEsta categoría informa del idioma disponible. No requiere cambios ni confirmaciones.", 21, 19, 291, 146, 19);
+        var p = Tray("Idioma de la interfaz", 260, 71, 650, 388, "opt-language");
+        Para(p, "Elección", "Elige el idioma de la interfaz del juego.", 21, 13, 606, 34, 18);
+        string[] names = { "Español", "English", "Français", "Deutsch" };
+        string[] codes = { "ES", "EN", "FR", "DE" };
+        int current = BistroBuilderInterfaceLanguage.Selected;
+        for (int i = 0; i < names.Length; i++)
+        {
+            int index = i;
+            bool selected = i == current;
+            var button = Button(p, "OptionsLanguage" + i, "", 21, 54 + i * 58, 606, 49,
+                () => owner.SetLanguage(index), selected ? ButtonStyle.SelectedPaper : ButtonStyle.Paper);
+            var mark = Box(button, "Código", 11, 8, 43, 33, 5, selected ? GoldTop : Cream, Paper, Brass);
+            Label(mark, "Código", codes[i], 0, 0, 43, 33, 15, GoldInk, TextAlignmentOptions.Center, true);
+            Label(button, "Idioma", names[i], 69, 0, 318, 49, 23, Ink, overrideFont: BistroBuilderTypography.Title);
+            if (selected) Label(button, "Activo", "Idioma activo", 389, 0, 167, 49, 17, Green,
+                TextAlignmentOptions.MidlineRight, true);
+            Label(button, "Marca", selected ? "✓" : "›", 561, 0, 32, 49, 20,
+                selected ? Green : GoldInk, TextAlignmentOptions.Center);
+        }
+        Label(p, "Preferencia", "Se guarda para este equipo.", 21, 293, 606, 27, 16, GoldInk);
+        var scope = Tray("Textos del juego", 925, 71, 335, 214, "opt-interface");
+        Para(scope, "Alcance", "Inicio, modo Edición, catálogo y pantallas de gestión.\n\nTus nombres y partidas conservan su contenido.",
+            21, 18, 291, 136, 18);
     }
     void DrawCredits()
     {
         var p = Tray("Bistro Builder", 260, 71, 650, 443, "opt-legal"); var scroll = Scroll(p, "Créditos y licencias", 2, 2, 644, 393, 589);
         Label(scroll, "Nombre", "Bistro Builder", 21, 10, 600, 49, 31, Ink, overrideFont: BistroBuilderTypography.Title);
         Label(scroll, "Descripción", "Diseña, gestiona y haz crecer tu restaurante.", 21, 65, 600, 29, 19, GoldInk);
-        Label(scroll, "Versión instalada", "Versión " + Application.version, 21, 102, 600, 28, 16, GoldInk);
+        Label(scroll, "Versión instalada", string.Format(BistroBuilderInterfaceLanguage.Text("Versión {0}"), Application.version), 21, 102, 600, 28, 16, GoldInk);
         string[] titles = { "Unity", "Roboto Condensed", "Inter", "Fraunces", "Lucide / Feather", "Iconos de Opciones" };
         string[] captions = { "Motor del videojuego", "The Roboto Project Authors · OFL 1.1", "The Inter Project Authors · OFL 1.1", "The Fraunces Project Authors · OFL 1.1", "Iconografía base · ISC / MIT", "Trazos locales para Bistro Builder" };
         for (int i = 0; i < titles.Length; i++) { int index = i; float y = 151 + i * 70; Label(scroll, "Recurso", titles[i], 21, y, 400, 29, 21, Ink, bold: true); Label(scroll, "Atribución", captions[i], 21, y + 29, 400, 27, 15, GoldInk); if (i > 0 && i < 5) Button(scroll, "Licencia " + i, "Ver licencia", 475, y + 13, 141, 32, () => ShowLicense(index), ButtonStyle.Paper, textSize: 16); Line(scroll, y + 64, 644); }
@@ -269,7 +290,7 @@ public sealed partial class BistroBuilderOpcionesView : MonoBehaviour
     {
         var p = Tray("Tu restaurante, a tu manera", 260, 71, 545, 381, "econ-overview"); Label(p, "Restaurante", owner.Restaurant, 21, 16, 499, 49, 29, Ink, overrideFont: BistroBuilderTypography.Title);
         Button(p, "Continuar jugando", "Continuar jugando", 21, 89, 499, 43, owner.Close, ButtonStyle.Gold); Button(p, "Cargar desde pausa", "Cargar partida", 21, 147, 499, 43, () => owner.RequestSlots(false), ButtonStyle.Paper);
-        Button(p, "Opciones desde pausa", "Opciones", 21, 205, 499, 43, () => owner.ShowPage(0), ButtonStyle.Paper); Button(p, "Salir desde pausa", "Salir del juego", 21, 263, 499, 43, owner.ConfirmExit, ButtonStyle.Paper);
+        Button(p, "Opciones desde pausa", "Opciones", 21, 205, 499, 43, () => owner.ShowPage(0), ButtonStyle.Paper);
         var a = Tray("Volver a tu partida", 820, 71, 440, 218, "opt-game"); Para(a, "Pausa", "Continúa cuando quieras. Este menú se muestra dentro de Opciones y conserva la partida actual.\n\nLa salida siempre requiere confirmación.", 21, 20, 396, 150, 21);
     }
     public void ShowSlotLoading() { var p = Dialog("Consultar partidas", 700, 240); Para(p, "Buscando", "Consultando partidas guardadas…", 24, 70, 652, 64, 24, Ink); }
@@ -282,7 +303,7 @@ public sealed partial class BistroBuilderOpcionesView : MonoBehaviour
         for (int i = 0; i < slots.Count; i++)
         {
             var slot = slots[i]; var r = Box(scroll, "Ranura " + slot.SlotIndex, 2, i * 92, 735, 84, 7, slot.SlotIndex == 999 ? new Color32(232, 231, 212, 255) : Cream, Paper, Brass);
-            Label(r, "Nombre", slot.SlotDisplayName, 15, 8, 526, 30, 23, Ink, bold: true); Label(r, "Fecha", (slot.SlotIndex == 999 ? "Autoguardado · " : "") + "Ranura " + slot.SlotIndex + " · " + Date(slot.CreatedUtc), 15, 44, 526, 28, 17, GoldInk);
+            Label(r, "Nombre de guardado", slot.SlotDisplayName, 15, 8, 526, 30, 23, Ink, bold: true); Label(r, "Fecha", (slot.SlotIndex == 999 ? "Autoguardado · " : "") + string.Format(BistroBuilderInterfaceLanguage.Text("Ranura {0}"), slot.SlotIndex) + " · " + Date(slot.CreatedUtc), 15, 44, 526, 28, 17, GoldInk);
             Button(r, (save ? "Sobrescribir " : "Cargar ") + slot.SlotIndex, save ? "Sobrescribir" : "Cargar", 558, 24, 158, 36, () => owner.RequestExisting(slot, save), save ? ButtonStyle.Paper : ButtonStyle.Gold);
         }
         if (save) { int free = owner.FirstFreeSlot(); Button(card, "Crear nuevo guardado", "Crear nuevo guardado", 23, 379, 343, 36, () => owner.RequestNewSave(free), ButtonStyle.Gold, free > 0); }
@@ -292,7 +313,7 @@ public sealed partial class BistroBuilderOpcionesView : MonoBehaviour
     public void ShowConfirmation(BistroBuilderSaveSlotSummary slot, bool save, Action accept)
     {
         var p = Dialog(save ? "¿Sobrescribir esta partida?" : "¿Cargar esta partida?", 730, 335);
-        Label(p, "Partida", slot.SlotDisplayName, 24, 63, 680, 43, 28, Ink, bold: true); Label(p, "Identificación", "Ranura " + slot.SlotIndex + " · " + Date(slot.CreatedUtc), 24, 109, 680, 31, 19, GoldInk);
+        Label(p, "Partida", slot.SlotDisplayName, 24, 63, 680, 43, 28, Ink, bold: true); Label(p, "Identificación", string.Format(BistroBuilderInterfaceLanguage.Text("Ranura {0}"), slot.SlotIndex) + " · " + Date(slot.CreatedUtc), 24, 109, 680, 31, 19, GoldInk);
         Para(p, "Advertencia", save ? "El guardado de esta ranura será reemplazado por el estado actual del restaurante." : "Los cambios sin guardar de la partida actual se perderán.", 24, 165, 680, 81, 22, new Color32(143, 84, 47, 255));
         Button(p, "Volver confirmación", "Volver", 342, 278, 142, 36, () => owner.RequestSlots(save), ButtonStyle.Paper);
         Button(p, "Confirmar partida", save ? "Sobrescribir ranura " + slot.SlotIndex : "Cargar partida", 497, 278, 208, 36, accept, save ? ButtonStyle.Danger : ButtonStyle.Gold);
@@ -320,7 +341,7 @@ public sealed partial class BistroBuilderOpcionesView : MonoBehaviour
     public void ShowResult(BistroBuilderSaveOperationResult result)
     {
         var p = Dialog(result.Succeeded ? result.OperationKind == BistroBuilderSaveOperationKind.Load ? "Partida cargada" : "Partida guardada" : "La operación no ha terminado", 700, 290);
-        Label(p, "Ranura", "Ranura " + result.SlotIndex, 25, 64, 650, 41, 28, Ink, bold: true);
+        Label(p, "Ranura", string.Format(BistroBuilderInterfaceLanguage.Text("Ranura {0}"), result.SlotIndex), 25, 64, 650, 41, 28, Ink, bold: true);
         Para(p, "Resultado", result.Message, 25, 119, 650, 83, 21);
         if (result.Succeeded && result.OperationKind == BistroBuilderSaveOperationKind.Load) Button(p, "Continuar tras carga", "Continuar jugando", 419, 230, 256, 36, owner.Close, ButtonStyle.Gold);
         else Button(p, "Aceptar resultado", "Entendido", 479, 230, 196, 36, RequestDismiss, ButtonStyle.Gold);
@@ -330,10 +351,22 @@ public sealed partial class BistroBuilderOpcionesView : MonoBehaviour
         var p = Dialog("No se pudo completar la solicitud", 700, 295); Para(p, "Error", message, 25, 67, 650, 128, 23, new Color32(143, 84, 47, 255));
         Button(p, "Volver del error", "Volver", 497, 235, 177, 36, RequestDismiss, ButtonStyle.Paper);
     }
-    public void ShowExit(Action accept)
+    public void ShowExit(bool sinceLastSave, Action accept)
     {
-        var p = Dialog("¿Salir del juego?", 700, 277); Para(p, "Advertencia", "Los cambios desde el último guardado se perderán.\n\nContinúa con tu restaurante o confirma la salida.", 25, 66, 650, 119, 23, GoldInk);
-        Button(p, "Seguir jugando", "Seguir jugando", 260, 219, 198, 36, RequestDismiss, ButtonStyle.Gold); Button(p, "Confirmar salida", "Salir del juego", 473, 219, 202, 36, accept, ButtonStyle.Danger);
+        var p = Dialog("¿Quieres realmente salir del juego?", 750, sinceLastSave ? 305 : 216);
+        if (sinceLastSave)
+        {
+            Para(p, "Recordatorio", "Guarda tu partida antes de salir si quieres conservar los últimos avances.",
+                25, 68, 700, 50, 23, Ink, true);
+            Para(p, "Advertencia", "Si sales sin guardar, perderás los avances desde el último guardado.",
+                25, 135, 700, 63, 21, GoldInk);
+            Button(p, "Guardar antes de salir", "Guardar partida", 25, 245, 220, 37,
+                () => owner.RequestSlots(true), ButtonStyle.Gold, owner.Saves != null);
+        }
+        float y = sinceLastSave ? 245 : 151;
+        Button(p, "Seguir jugando", "Seguir jugando", 258, y, 222, 37, RequestDismiss, ButtonStyle.Paper);
+        Button(p, "Confirmar salida", sinceLastSave ? "Salir sin guardar" : "Salir del juego", 495, y, 230, 37,
+            accept, ButtonStyle.Danger);
     }
     void ShowLicense(int index)
     {
@@ -348,5 +381,5 @@ public sealed partial class BistroBuilderOpcionesView : MonoBehaviour
         Button(p, "Volver a Créditos", "Volver a Créditos", 581, 436, 244, 34, RequestDismiss, ButtonStyle.Paper);
     }
     void RequestDismiss() { if (owner.IsBusy) return; owner.CancelUiRequest(); DismissModal(); Invalidate(); }
-    public static string Date(string value) => DateTime.TryParse(value, out var parsed) ? parsed.ToLocalTime().ToString("dd/MM/yyyy HH:mm", Spanish) : "Fecha no disponible";
+    public static string Date(string value) => DateTime.TryParse(value, out var parsed) ? parsed.ToLocalTime().ToString("g", BistroBuilderInterfaceLanguage.Culture) : BistroBuilderInterfaceLanguage.Text("Fecha no disponible");
 }

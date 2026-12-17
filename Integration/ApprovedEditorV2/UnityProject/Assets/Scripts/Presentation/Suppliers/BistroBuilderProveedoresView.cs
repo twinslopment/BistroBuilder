@@ -53,7 +53,7 @@ public sealed class BistroBuilderProveedoresView : BistroBuilderManagementView
         orders.CopyOrders(orderRows);
         if(section==0)DrawSuppliers();else if(section==1)DrawCatalog();else if(section==2)DrawSmart();else DrawOrders();
     }
-    private List<BistroBuilderSupplierAuthoringRecord> SupplierRows()=>suppliers.Suppliers.Where(s=>s!=null&&s.isActive&&(s.displayName+" "+Human(s.catalogFlags.ToString())).IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0&&(access==0||(access==1?progression.IsSupplierUnlocked(s.SupplierId):!progression.IsSupplierUnlocked(s.SupplierId)))).OrderBy(s=>sort==1?s.defaultLeadTimeGameHours:sort==2?-s.reliabilityValue:0).ThenBy(s=>s.displayName).ToList();
+    private List<BistroBuilderSupplierAuthoringRecord> SupplierRows()=>suppliers.Suppliers.Where(s=>s!=null&&s.isActive&&BistroBuilderInterfaceLanguage.Matches(query,s.displayName,Human(s.catalogFlags.ToString()))&&(access==0||(access==1?progression.IsSupplierUnlocked(s.SupplierId):!progression.IsSupplierUnlocked(s.SupplierId)))).OrderBy(s=>sort==1?s.defaultLeadTimeGameHours:sort==2?-s.reliabilityValue:0).ThenBy(s=>s.displayName).ToList();
     private BistroBuilderSupplierAuthoringRecord Supplier(string id)=>suppliers.TryGetSupplier(id,out var s)?s:null;
     private string SupplierName(string id)=>Supplier(id)?.displayName??id;
     private string AccessReason(string id){progression.TryGetSupplierAccess(id,out var a);return a==null?"Acceso sin resolver":a.isUnlocked?"Disponible":a.summary+"\n"+string.Join("\n",a.conditions.Where(c=>c!=null).Select(c=>c.reasonText));}
@@ -82,7 +82,7 @@ public sealed class BistroBuilderProveedoresView : BistroBuilderManagementView
     private static string PricePerCookingUnit(long cents,string id,long micro)
     {
         decimal units=BistroBuilderCookingUnits.FromCanonicalMicro(id,micro);
-        return units>0?(cents/100m/units).ToString("0.00",CultureInfo.GetCultureInfo("es-ES"))+" € por unidad":"—";
+        return units>0?(cents/100m/units).ToString("0.00",BistroBuilderInterfaceLanguage.Culture)+" € por unidad":"—";
     }
     private static string Human(string value)=>BistroBuilderSupplierPlayerUiFormat.HumanizeFlagsText(value);
     private string Overstock(string ingredientId,long microunits)=>BistroBuilderCookingUnits.Format(BistroBuilderCookingUnits.FromCanonicalMicro(ingredientId,microunits));
@@ -99,7 +99,7 @@ public sealed class BistroBuilderProveedoresView : BistroBuilderManagementView
         {if(o==null||!o.isActive||BistroBuilderCookingUnits.IsPrepared(o.ingredientId)||(!allSuppliers&&ingredientId!=""&&o.ingredientId!=ingredientId)||!ingredients.TryGetIngredient(o.ingredientId,out var ing)||ing==null||!ing.isActive)continue;
         var pack=ing.commercialPackages?.FirstOrDefault(p=>p!=null&&p.isActive&&p.PackageFormatId==o.packageFormatId);
         if(pack==null||!commercial.TryGetCommercialQuote(o.SupplierOfferId,out var q)||q==null)continue;
-        if(!allSuppliers&&(ing.displayNameSnapshot+" "+s.displayName+" "+pack.displayName).IndexOf(query,StringComparison.OrdinalIgnoreCase)<0)continue;
+        if(!allSuppliers&&!BistroBuilderInterfaceLanguage.Matches(query,ing.displayNameSnapshot,s.displayName,pack.displayName))continue;
         result.Add(new(){supplier=s,offer=o,ingredient=ing,package=pack,quote=q});}}
         return result.OrderBy(o=>o.ingredient.displayNameSnapshot).ThenBy(o=>o.quote.effectivePriceCents).ThenBy(o=>o.offer.SupplierOfferId).ToList();
     }

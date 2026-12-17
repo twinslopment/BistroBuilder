@@ -8,9 +8,10 @@ externa ni el Assets de dish-images. Conserva el prefab de autoría y ProjectSet
 ./Tools/UIVisualMigration/BuildApprovedPreview.ps1 -NeighborhoodQa
 ```
 
-Se genera `Builds/BistroBuilder_TilosClima_20261130`. `-RunQa` ofrece el recorrido
+Se genera `Builds/BistroBuilder_EditorV2_Efectos_20261201`. `-RunQa` ofrece el recorrido
 general y `-NeighborhoodQa` el recorrido utilizado en esta publicación. Ambos
-parten de Ivory por sus controles reales. `-VerifyOnly` comprueba la estructura y
+parten de Ivory por sus controles reales.
+`-EditorEffectsQa` verifica K2, el selector, la previsualización al colocar y K5. `-VerifyOnly` comprueba la estructura y
 el SHA aprobado sin abrir Unity. `-UnityPath` selecciona Unity 6000.3.19f1.
 
 `BuildApprovedPreview.Legacy.ps1` y los scripts Stage conservan la historia de la

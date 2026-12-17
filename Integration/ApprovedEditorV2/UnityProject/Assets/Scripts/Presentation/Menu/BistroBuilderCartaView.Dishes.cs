@@ -16,8 +16,7 @@ public sealed partial class BistroBuilderCartaView
         {Label(body,"Error",error,266,16,975,60,20,Ivory);return;}
         var valid=dishes.Where(d=>d.HasValidRecipe).ToArray();
         var filtered=valid.Where(d=>(category.Length==0||d.CategoryId==category)&&
-            (query.Length==0||d.DisplayName.IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0||
-                d.DishId.IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0)&&
+            BistroBuilderInterfaceLanguage.Matches(query,d.DisplayName,d.DishId)&&
             (statusFilter==0||statusFilter==1&&d.Included||statusFilter==2&&!d.Included||
                 statusFilter==3&&d.Included&&d.IsOrderable||statusFilter==4&&d.Included&&!d.IsOrderable)).ToList();
         switch(sorting)

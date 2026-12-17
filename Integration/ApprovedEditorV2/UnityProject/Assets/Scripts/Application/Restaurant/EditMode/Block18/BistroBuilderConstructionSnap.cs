@@ -51,7 +51,8 @@ namespace BistroBuilder.ConstructionAuthoring
 
         public SnapResult Resolve(ArchitectureQueryCache cache, Vector2 cursor, SnapSettings settings,
             Vector2? anchor = null, string plane = "default", BistroBuilderEditId excludedWall = default,
-            Vector2? excludedPoint = null)
+            Vector2? excludedPoint = null, IReadOnlyList<BistroBuilderWallRecord> premises = null,
+            bool lockWallAxis = false)
         {
             if (cache == null || settings == null || !settings.IsValid || !ConstructionGeometry.Finite(cursor) ||
                 anchor.HasValue && !ConstructionGeometry.Finite(anchor.Value) ||
@@ -92,12 +93,33 @@ namespace BistroBuilder.ConstructionAuthoring
                     if (matching >= 2 && interior)
                         Add(SnapKind.Intersection, default, vertex.vertexId, vertex.position, cursor, max, settings);
                 }
-            if (anchor.HasValue && settings.AxisEnabled)
+            bool boundaryInReach = false;
+            if (premises != null)
+            {
+                Vector2 reference = cursor;
+                Vector2? axisAnchor = lockWallAxis ? anchor : null;
+                if (axisAnchor.HasValue)
+                {
+                    Vector2 delta = cursor - axisAnchor.Value;
+                    reference = Mathf.Abs(delta.x) >= Mathf.Abs(delta.y)
+                        ? new Vector2(cursor.x, axisAnchor.Value.y)
+                        : new Vector2(axisAnchor.Value.x, cursor.y);
+                }
+                foreach (var wall in premises)
+                {
+                    if (wall.buildPlaneId != plane ||
+                        !TryBoundaryPoint(wall, reference, axisAnchor, out Vector2 point)) continue;
+                    Add(SnapKind.Wall, wall.wallId, 0, point, reference, max, settings);
+                    boundaryInReach |= Vector2.Distance(point, reference) <= settings.CaptureDistance;
+                }
+            }
+            // Near the premises, a geometric attachment takes precedence over grid and guide snaps.
+            if (!boundaryInReach && anchor.HasValue && settings.AxisEnabled)
             {
                 Add(SnapKind.Horizontal, default, 0, new Vector2(cursor.x, anchor.Value.y), cursor, max, settings);
                 Add(SnapKind.Vertical, default, 0, new Vector2(anchor.Value.x, cursor.y), cursor, max, settings);
             }
-            if (settings.GridEnabled)
+            if (!boundaryInReach && settings.GridEnabled)
             {
                 Vector2 relative = (cursor - settings.GridOrigin) / settings.GridSize;
                 Vector2 grid = settings.GridOrigin + new Vector2((float)Math.Round(relative.x, MidpointRounding.AwayFromZero),
@@ -116,6 +138,25 @@ namespace BistroBuilder.ConstructionAuthoring
                 best = retained;
             captured = best;
             return best.IsSnapped ? best : new SnapResult(SnapKind.None, default, 0, cursor, 0f, 0f);
+        }
+
+        private static bool TryBoundaryPoint(BistroBuilderWallRecord wall, Vector2 cursor, Vector2? anchor, out Vector2 point)
+        {
+            point = ConstructionGeometry.Project(cursor, wall.axisStart, wall.axisEnd, out _);
+            if (!anchor.HasValue) return true;
+
+            Vector2 delta = cursor - anchor.Value;
+            bool horizontal = Mathf.Abs(delta.x) >= Mathf.Abs(delta.y);
+            float origin = horizontal ? wall.axisStart.y : wall.axisStart.x;
+            float target = horizontal ? anchor.Value.y : anchor.Value.x;
+            Vector2 axis = wall.axisEnd - wall.axisStart;
+            float span = horizontal ? axis.y : axis.x;
+            if (Mathf.Abs(span) <= ConstructionGeometry.Tolerance)
+                return Mathf.Abs(target - origin) <= ConstructionGeometry.Tolerance;
+            float t = (target - origin) / span;
+            if (t < 0f || t > 1f) return false;
+            point = wall.axisStart + t * axis;
+            return true;
         }
 
         private static bool NearExcluded(Vector2 point, Vector2? excluded) =>

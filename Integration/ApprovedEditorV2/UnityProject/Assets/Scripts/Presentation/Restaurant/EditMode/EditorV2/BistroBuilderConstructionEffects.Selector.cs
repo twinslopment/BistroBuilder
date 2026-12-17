@@ -12,11 +12,30 @@ public sealed partial class BistroBuilderConstructionEffects
     RectTransform dock; TMP_Text effectTitle,effectHint;Button toggle,qualityChoice,slowChoice;readonly List<Button> choices=new List<Button>();
     RestaurantArchitectureCatalogPanel workshop;RestaurantEditModeService editing;
     BistroBuilderCameraNavigationState savedCamera;bool hasSavedCamera;
+    bool selectorOpen = System.Environment.GetCommandLineArgs().Any(a => a == "-bb-construction-effects" ||
+        a == "-bb-construction-effects-qa" || a == "-bb-effects-cinematic-qa" ||
+        a == "-bb-effects-reference-qa" || a == "-bb-effects-k2-preview");
+    bool wasInWorkshop;
+
+    public void ToggleSelector()
+    {
+        selectorOpen = !selectorOpen;
+        RefreshVisibility();
+    }
     void BuildSelector()
     {
-        workshop=FindFirstObjectByType<RestaurantArchitectureCatalogPanel>();editing=FindFirstObjectByType<RestaurantEditModeService>();
-        var canvas=FindFirstObjectByType<RestaurantPlaceableCatalogPanel>()?.GetComponentInParent<Canvas>();if(canvas==null)return;
-        dock=Node("BB_ConstructionEffectsSelector",canvas.transform);dock.gameObject.AddComponent<BistroBuilderEditChromeSurface>();Surface(dock);
+        workshop = FindFirstObjectByType<RestaurantArchitectureCatalogPanel>(FindObjectsInactive.Include);
+        editing = FindFirstObjectByType<RestaurantEditModeService>();
+        var catalog = workshop != null ? workshop.GetComponent<RestaurantPlaceableCatalogPanel>() : null;
+        var canvas = catalog != null ? catalog.GetComponentInParent<Canvas>(true) : null;
+        if (canvas == null) return;
+
+        dock = Node("BB_ConstructionEffectsSelector", canvas.rootCanvas.transform);
+        dock.gameObject.SetActive(false);
+        dock.gameObject.AddComponent<BistroBuilderEditChromeSurface>();
+        dock.gameObject.AddComponent<BistroBuilderUiThemeScope>();
+        BistroBuilderEditorEditorialView.Layer(dock, 216);
+        Surface(dock);
         dock.anchorMin=dock.anchorMax=dock.pivot=new Vector2(1,1);dock.anchoredPosition=new Vector2(-18,-94);dock.sizeDelta=new Vector2(316,330);
         var title=Text("Title",dock,"EFECTOS DE CONSTRUCCIÓN",13,true);At(title.rectTransform,13,9,270,23);title.characterSpacing=1.4f;
         for(int i=0;i<Styles.Length;i++){int index=i;var b=Button("Effect_"+Styles[i].Code,dock,(i==4?"K2":Styles[i].Code)+" · "+Short(i),()=>Select(index));At((RectTransform)b.transform,12+(i%3)*99,37+(i/3)*34,94,30);choices.Add(b);}
@@ -34,17 +53,45 @@ public sealed partial class BistroBuilderConstructionEffects
     static string Short(int index)=>new[]{"Luz","Flotante","Pliegue","Estratos","Láminas","Molde"}[index];
     void RefreshSelector()
     {
-        for(int i=0;i<choices.Count;i++)State(choices[i],EffectsEnabled&&i==SelectedIndex);
+        for (int i = 0; i < choices.Count; i++)
+            SetSelectorState(choices[i], EffectsEnabled && i == SelectedIndex);
         if(effectTitle!=null)effectTitle.text=(SelectedIndex==4?"K2":Styles[SelectedIndex].Code)+" · "+Styles[SelectedIndex].Name;
         if(effectHint!=null)effectHint.text=Styles[SelectedIndex].Hint;
-        if(toggle!=null){toggle.GetComponentInChildren<TMP_Text>().text=EffectsEnabled?"Activado":"Desactivado";State(toggle,EffectsEnabled);}
-        if(slowChoice!=null){slowChoice.GetComponentInChildren<TMP_Text>().text=PlaybackRate<1?"Velocidad · Lenta (×0,35)":"Velocidad · Normal";State(slowChoice,PlaybackRate<1);}
-        if(qualityChoice!=null)qualityChoice.GetComponentInChildren<TMP_Text>().text=Quality==BistroBuilderConstructionEffectsQuality.Ultra?"Calidad · Ultra":"Calidad · Optimizada";
+        if (toggle != null)
+        {
+            var label = SetSelectorState(toggle, EffectsEnabled);
+            label.text = EffectsEnabled ? "Activado" : "Desactivado";
+        }
+        if (slowChoice != null)
+        {
+            bool slow = PlaybackRate < 1;
+            var label = SetSelectorState(slowChoice, slow);
+            label.text = slow ? "Velocidad · Lenta (×0,35)" : "Velocidad · Normal";
+        }
+        if(qualityChoice!=null)qualityChoice.GetComponentInChildren<TMP_Text>(true).text=Quality==BistroBuilderConstructionEffectsQuality.Ultra?"Calidad · Ultra":"Calidad · Optimizada";
+    }
+
+    static TMP_Text SetSelectorState(Button button, bool selected)
+    {
+        State(button, selected);
+        var label = button.GetComponentInChildren<TMP_Text>(true);
+        label.color = selected ? BistroBuilderEditorEditorialArt.Paper : BistroBuilderEditorEditorialArt.Ink;
+        label.font = selected ? BistroBuilderEditorEditorialArt.Strong : BistroBuilderEditorEditorialArt.Body;
+        return label;
     }
     void RefreshVisibility()
     {
-        bool visible=tool!=null&&tool.isActiveAndEnabled&&editing!=null&&editing.IsEditModeActive&&workshop!=null&&workshop.IsVisible&&!workshop.IsSurfaces;
-        if(dock!=null&&dock.gameObject.activeSelf!=visible){dock.gameObject.SetActive(visible);if(!visible)StopAll();}
+        if (dock == null && tool != null && Ready && tool.Mode != BistroBuilderConstructionRuntimeMode.Furniture)
+            BuildSelector();
+
+        bool inWorkshop = tool != null && tool.isActiveAndEnabled && editing != null &&
+            editing.IsEditModeActive && workshop != null && workshop.IsVisible && !workshop.IsSurfaces;
+        if (wasInWorkshop && !inWorkshop) StopAll();
+        wasInWorkshop = inWorkshop;
+
+        var panelGroup = inWorkshop ? workshop.PanelRoot.GetComponent<CanvasGroup>() : null;
+        bool visible = inWorkshop && selectorOpen && (panelGroup == null || panelGroup.alpha > 0);
+        if (dock != null && dock.gameObject.activeSelf != visible) dock.gameObject.SetActive(visible);
     }
     public void Replay(bool room)
     {

@@ -40,6 +40,8 @@ public static partial class BistroBuilderConstructionAuthoringSelfTest
             Case("rectangle variation and room ID regression", RectangleVariationRegression),
             Case("bounded allocations during pointer motion", PreviewAllocationBudget),
 
+            Case("assigned rooms follow the canonical enclosure and history", AssignedRooms),
+            Case("room dimensions, footprints and published permissions", RoomUseMinimumAndPermissions),
             Case("rectangle one Undo, stable rooms and zones", RectangleHistory),
             Case("wall confirmation and preview isolation", WallGesture),
             Case("rectangle reuses existing wall with atomic history", SharedRectangle),

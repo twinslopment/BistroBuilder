@@ -121,6 +121,7 @@ public sealed class BistroBuilderInventoryPlanningService : MonoBehaviour
 
     private void OnEnable()
     {
+        lastMutationFrame = -1;
         CacheDependenciesIfNeeded();
         Subscribe();
     }
@@ -909,28 +910,32 @@ public sealed class BistroBuilderInventoryPlanningService : MonoBehaviour
         }
     }
 
-    private void HandleInventoryChanged(
-        BistroBuilderInventoryStockSnapshot ignoredSnapshot
-    )
-    {
-        TryRecalculateAll(out _);
-    }
+    private int lastMutationFrame = -1;
+    private long lastStockRevision;
 
-    private void HandleLotChanged(
-        BistroBuilderInventoryLotSnapshot ignoredSnapshot
-    )
-    {
-        TryRecalculateAll(out _);
-    }
+    private void HandleInventoryChanged(BistroBuilderInventoryStockSnapshot stock) => OnStockMutation();
+    private void HandleLotChanged(BistroBuilderInventoryLotSnapshot lot) => OnStockMutation();
+    private void HandleTransactionRecorded(BistroBuilderInventoryTransactionSnapshot tx) => OnStockMutation();
 
-    private void HandleTransactionRecorded(
-        BistroBuilderInventoryTransactionSnapshot ignoredSnapshot
-    )
+    private void OnStockMutation()
     {
-        // StockChanged ya cubre cantidad, pero TransactionRecorded es la
-        // señal que hace explícita la actualización de la previsión por
-        // consumo incluso si un futuro movimiento no alterase disponibilidad.
-        TryRecalculateAll(out _);
+        // CommitMutations updates all lots, balances and ledger rows before
+        // notifying per lot, transaction and ingredient. One successful pass
+        // already includes all of them. Policy/calendar events remain direct.
+        if (inventoryService == null || !Application.isPlaying ||
+            BistroBuilderActiveServiceRuntimeLoadScope.IsRestoring)
+        {
+            lastMutationFrame = -1;
+            TryRecalculateAll(out _);
+            return;
+        }
+        long revision = inventoryService.RuntimeRevision;
+        if (initialized && lastMutationFrame == Time.frameCount && lastStockRevision == revision) return;
+        if (!rebuilding && TryRecalculateAll(out _) && inventoryService.RuntimeRevision == revision)
+        {
+            lastMutationFrame = Time.frameCount;
+            lastStockRevision = revision;
+        }
     }
 
     private void HandleCalendarChanged()

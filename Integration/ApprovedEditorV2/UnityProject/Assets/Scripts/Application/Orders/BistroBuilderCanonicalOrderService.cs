@@ -1855,6 +1855,18 @@ public sealed class BistroBuilderCanonicalOrderService : MonoBehaviour
         );
     }
 
+    // Hot read for the kitchen. Never expose the mutable source or retain
+    // a copy across cancellations, replacements, loads or state transitions.
+    internal bool TryReadLineState(string orderId, string lineId, out BistroBuilderCanonicalOrderLineState state)
+    {
+        state = default;
+        if (!EnsureInitialized(out _) ||
+            !byOrderId.TryGetValue(BistroBuilderOrderIdUtility.Normalize(orderId), out var order) ||
+            !order.TryGetLine(lineId, out var line) || line == null) return false;
+        state = line.State;
+        return true;
+    }
+
     public bool TryGetOrderSnapshot(
         string orderId,
         out BistroBuilderCanonicalOrder snapshot

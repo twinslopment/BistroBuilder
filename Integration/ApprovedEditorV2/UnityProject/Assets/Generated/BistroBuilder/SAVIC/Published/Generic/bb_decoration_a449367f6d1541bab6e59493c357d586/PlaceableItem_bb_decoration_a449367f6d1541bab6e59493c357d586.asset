@@ -15,11 +15,13 @@ MonoBehaviour:
   itemId: bb_decoration_a449367f6d1541bab6e59493c357d586
   displayName: Black Framed Floor Mi 0922102652
   category: 3
+  allowedRoomUses: 13
   placementScope: 0
   description: "Decoraci\xF3n para tu restaurante."
   catalogIcon: {fileID: 21300000, guid: 39327e24b6699164abfc379b1c7b76b3, type: 3}
   inspectorPreview: {fileID: 21300000, guid: 39327e24b6699164abfc379b1c7b76b3, type: 3}
   dimensionsCentimeters: {x: 79.6354, y: 190.3, z: 5.1269}
+  originalAppearance: 2
   finishProfile: {fileID: 11400000, guid: 4f1605b743309c442ba95744e8f63e52, type: 2}
   inspectorRules: 3
   snapProfile: {fileID: 0}

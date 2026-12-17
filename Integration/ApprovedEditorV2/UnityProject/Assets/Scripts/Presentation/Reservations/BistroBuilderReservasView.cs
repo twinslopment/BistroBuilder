@@ -47,7 +47,7 @@ public sealed class BistroBuilderReservasView : BistroBuilderManagementView
         for(int i=0;i<rows.Count;i++)
         {var r=rows[i];var b=Button(list,"Reserva "+r.reservationId,"",0,i*75,636,74,()=>{SelectReservation(r.reservationId,out _);},selected==r.reservationId?ButtonStyle.SelectedPaper:ButtonStyle.Paper);
         Label(b,"Hora",TimeOfDay(r.arrivalMinute),12,9,79,31,22,GoldInk);Label(b,"Duración",r.durationMinutes+" min",12,43,79,24,15,GoldInk);
-        Label(b,"Nombre",r.guestName,106,8,260,32,21,Ink,bold:true);Label(b,"Comensales",r.partySize+" comensales",106,42,260,26,17,GoldInk);
+        BistroBuilderLocalizedView.Preserve(Label(b,"Nombre",r.guestName,106,8,260,32,21,Ink,bold:true));Label(b,"Comensales",r.partySize+" comensales",106,42,260,26,17,GoldInk);
         Label(b,"Mesa",r.tableId>0?r.tableId.ToString("00"):"Sin mesa",381,0,74,74,19,GoldInk);
         Pill(b,States[(int)r.status],463,25,159,r.status==BistroBuilderReservationStatus.Arrived||r.status==BistroBuilderReservationStatus.Seated);}
         if(rows.Count==0){Para(list,"Sin reservas",query==""&&statusFilter==0&&timeFilter==0?"La agenda está libre para este día.":"No hay reservas con estos filtros.",30,45,580,70,27,Ink);Para(list,"Crear","Crea una reserva y comprobaremos la disponibilidad de tus mesas.",30,133,580,80,20);}
@@ -69,7 +69,10 @@ public sealed class BistroBuilderReservasView : BistroBuilderManagementView
         var detail=Tray(body,"Ficha de la reserva",927,82,333,442,"rules");var r=snapshot.rows.FirstOrDefault(x=>x.reservationId==selected);
         if(r==null){Para(detail,"Selecciona","Cada mesa tiene su momento",22,35,287,85,29,Ink);Para(detail,"Agenda","Selecciona una reserva para consultar su ficha o crea la primera.",22,143,287,100,22);Button(detail,"Crear primera reserva","+ Nueva reserva",17,350,296,35,BeginNew,ButtonStyle.Gold);return;}
         var content=Scroll(detail,"Ficha de la reserva",2,2,326,300,510);
-        Label(content,"Identidad",ShortId(r.reservationId),18,13,290,26,14,GoldInk);Para(content,"Nombre",r.guestName,18,49,290,74,29,Ink);
+        Label(content,"Identidad",ShortId(r.reservationId),18,13,290,26,14,GoldInk);
+        var guestName = Label(content,"Nombre",r.guestName,18,49,290,74,29,Ink);
+        guestName.textWrappingMode = TextWrappingModes.Normal;
+        BistroBuilderLocalizedView.Preserve(guestName);
         Label(content,"Llegada","Llegada prevista",18,137,290,27,16,GoldInk);Label(content,"Hora",TimeOfDay(r.arrivalMinute),18,171,290,57,43,Ink,overrideFont:BistroBuilderTypography.Title);
         Para(content,"Comensales",r.partySize+" comensales · "+r.durationMinutes+" min\nHasta "+TimeOfDay(r.arrivalMinute+r.durationMinutes)+" · "+States[(int)r.status],18,237,290,68,19);
         var registry=Find<RestaurantTableRegistry>();registry.TryGetTableById(r.tableId,out var table);

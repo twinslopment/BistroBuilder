@@ -318,31 +318,12 @@ namespace BistroBuilder.UI.Iconography
                 return legacyTexts[i].rectTransform;
             }
 
-            // Evita una dependencia nueva: TMP ya existe en el proyecto, pero aquí
-            // se consulta por reflexión para que el puente siga desacoplado.
-            var components = button.GetComponentsInChildren<Component>(true);
-            for (var i = 0; i < components.Length; i++)
+            foreach (var text in button.GetComponentsInChildren<TMPro.TextMeshProUGUI>(true))
             {
-                var component = components[i];
-                if (component == null)
-                    continue;
-
-                var type = component.GetType();
-                if (!string.Equals(type.Name, "TextMeshProUGUI", StringComparison.Ordinal))
-                    continue;
-
-                var property = type.GetProperty("text");
-                if (property == null || property.PropertyType != typeof(string))
-                    continue;
-
-                var value = property.GetValue(component) as string;
-                if (string.IsNullOrWhiteSpace(value))
-                    continue;
-
-                label = value;
-                return component.transform as RectTransform;
+                if (text == null || string.IsNullOrWhiteSpace(text.text)) continue;
+                label = text.text;
+                return text.rectTransform;
             }
-
             return null;
         }
 
@@ -419,13 +400,27 @@ namespace BistroBuilder.UI.Iconography
             nextScan = 0f;
         }
 
+        private Button[] pending;
+        private int cursor;
         private void Update()
         {
-            if (Time.unscaledTime < nextScan)
-                return;
-
-            BBIconographyRuntime.DecorateAll();
-            nextScan = Time.unscaledTime + RescanSeconds;
+            if (pending == null || cursor >= pending.Length)
+            {
+                if (!BistroBuilderUiReadability.BeginSweep(nextScan)) return;
+                // Keep DecorateAll for explicit full refreshes. The live pass only
+                // needs buttons in open panels, not every Transform in the city.
+                pending = FindObjectsByType<Button>(FindObjectsSortMode.None);
+                cursor = 0;
+                nextScan = Time.unscaledTime + RescanSeconds;
+            }
+            int end = Mathf.Min(cursor + 12, pending.Length);
+            for (; cursor < end; cursor++)
+            {
+                var button = pending[cursor];
+                if (button != null && button.gameObject.activeInHierarchy &&
+                    button.GetComponentInParent<Canvas>() != null)
+                    BBIconographyRuntime.TryDecorate(button);
+            }
         }
     }
 }

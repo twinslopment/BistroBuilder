@@ -256,6 +256,8 @@ public sealed class RestaurantAreaRegistry : MonoBehaviour
             return false;
         }
 
+        if (roomAreaSource != null && areaId.StartsWith("built_room_", StringComparison.Ordinal))
+            roomAreaSource.RefreshRoomAreas();
         return areasById.TryGetValue(
             areaId,
             out area
@@ -273,8 +275,12 @@ public sealed class RestaurantAreaRegistry : MonoBehaviour
                registeredAreas.Contains(area);
     }
 
+    private BistroBuilderRoomUsePlacementRule roomAreaSource;
+
+    public void SetRoomAreaSource(BistroBuilderRoomUsePlacementRule source) => roomAreaSource = source;
+
     /// <summary>
-    /// Localiza la primera área que contiene una posición.
+    /// Consult authored enclosed rooms first, then the original scene areas.
     /// </summary>
     public bool TryFindAreaContainingPosition(
         Vector3 worldPosition,
@@ -282,6 +288,8 @@ public sealed class RestaurantAreaRegistry : MonoBehaviour
         bool operationalOnly = true
     )
     {
+        if (roomAreaSource != null && roomAreaSource.TryResolveRoomArea(worldPosition, operationalOnly, out area))
+            return true;
         foreach (RestaurantArea candidate
                  in registeredAreas)
         {
@@ -327,6 +335,7 @@ public sealed class RestaurantAreaRegistry : MonoBehaviour
             );
         }
 
+        if (roomAreaSource != null) roomAreaSource.RefreshRoomAreas();
         results.Clear();
 
         if (definition == null)
@@ -367,6 +376,7 @@ public sealed class RestaurantAreaRegistry : MonoBehaviour
             );
         }
 
+        if (roomAreaSource != null) roomAreaSource.RefreshRoomAreas();
         results.Clear();
 
         if (capability == null)

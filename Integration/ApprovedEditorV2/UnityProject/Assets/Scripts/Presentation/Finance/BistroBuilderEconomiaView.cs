@@ -59,7 +59,8 @@ public sealed partial class BistroBuilderEconomiaView : MonoBehaviour
     private void LateUpdate()
     {
         if(!IsOpen)return;
-        if(Keyboard.current?.escapeKey.wasPressedThisFrame==true){if(modal!=null)DismissModal();else close();return;}
+        if (BistroBuilderManagementDropdown.HasOpenList && Keyboard.current?.escapeKey.wasPressedThisFrame != true) return;
+        if(Keyboard.current?.escapeKey.wasPressedThisFrame==true){if(BistroBuilderManagementDropdown.TryConsumeEscape())return;if(modal!=null)DismissModal();else close();return;}
         var root=(RectTransform)transform;float scale=Mathf.Max(.01f,canvas.scaleFactor);
         root.anchorMin=Vector2.zero;root.anchorMax=Vector2.one;root.offsetMin=new Vector2(0,BistroBuilderHudAppearance.FooterHeight/scale);root.offsetMax=new Vector2(0,-BistroBuilderHudAppearance.HeaderHeight/scale);
         var next=root.rect.size;if((next-size).sqrMagnitude>.25f){size=next;dirty=true;}
@@ -93,7 +94,7 @@ public sealed partial class BistroBuilderEconomiaView : MonoBehaviour
     {
         var rail=Box(body,"Lateral",0,0,240,564,0,new Color32(48,43,35,255),new Color32(57,48,36,255));
         Box(rail,"Separador",239,0,1,564,0,Edge,Edge);
-        if(titleArt!=null)Art(rail,"Economía",titleArt,new Rect(0,0,1,1),21,8,218,67);
+        if (titleArt != null && BistroBuilderInterfaceLanguage.Selected == 0)Art(rail,"Economía",titleArt,new Rect(0,0,1,1),21,8,218,67);
         else Label(rail,"Economía","Economía",23,10,214,64,38,Ivory,overrideFont:BistroBuilderTypography.Title);
         if(decoration!=null){Art(rail,"Planta y luz",decoration,new Rect(0,0,92f/489,101f/241),0,327,239,237).color=new Color(.94f,.93f,.92f,1);var c=new Color32(53,46,36,255);Box(rail,"Degradado",0,327,239,57,0,c,new Color(c.r/255f,c.g/255f,c.b/255f,0));}
         string[] names={"Resumen","Resultados","Caja","Históricos","Financiación"};
@@ -167,7 +168,7 @@ public sealed partial class BistroBuilderEconomiaView : MonoBehaviour
     private List<BistroBuilderFinanceMovementView> Filtered()
     {
         if(data==null)return new();int min=window==0?1:Math.Max(1,data.dayIndex-(new[]{0,1,7,30,90})[window]+1);
-        return data.recentMovements.Where(m=>m!=null&&m.dayIndex>=min&&(cashDay==0||m.dayIndex==cashDay)&&(direction==0||(direction==1?m.kind==BistroBuilderFinanceTransactionKind.Credit:m.kind==BistroBuilderFinanceTransactionKind.Debit))&&(group==0||(int)m.group==group-1)&&((m.displayLabel+" "+m.description+" "+GroupName(m.group)).IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0)).ToList();
+        return data.recentMovements.Where(m=>m!=null&&m.dayIndex>=min&&(cashDay==0||m.dayIndex==cashDay)&&(direction==0||(direction==1?m.kind==BistroBuilderFinanceTransactionKind.Credit:m.kind==BistroBuilderFinanceTransactionKind.Debit))&&(group==0||(int)m.group==group-1)&&BistroBuilderInterfaceLanguage.Matches(query,m.displayLabel,m.description,GroupName(m.group))).ToList();
     }
     private static string GroupName(BistroBuilderFinanceMovementGroup g)=>(new[]{"Ventas","Proveedores","Gastos operativos","Nóminas","Marketing","Inversiones","Financiación","Reventa de activos","Otros"})[(int)g];
     private void Cash()

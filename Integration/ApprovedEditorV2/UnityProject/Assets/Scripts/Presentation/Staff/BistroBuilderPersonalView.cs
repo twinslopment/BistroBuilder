@@ -167,15 +167,18 @@ public sealed partial class BistroBuilderPersonalView : MonoBehaviour
         Box(rail, "Separador", 239, 0, 1, 564, 0, Edge, new Color(Edge.r, Edge.g, Edge.b, .35f));
         if (decoration != null)
         {
-            Art(rail, "Rótulo Personal", decoration, new Rect(0, 1 - 36f / 241, 92f / 489, 36f / 241),
-                0, 0, 239, 84);
+            if (BistroBuilderInterfaceLanguage.Selected == 0)
+                Art(rail, "Rótulo Personal", decoration, new Rect(0, 1 - 36f / 241, 92f / 489, 36f / 241),
+                    0, 0, 239, 84);
             Art(rail, "Planta y luz", decoration, new Rect(0, 0, 92f / 489, 101f / 241),
                 0, 327, 239, 237).color = new Color(.94f, .93f, .92f, 1);
             Color blend = Color.Lerp(railTop, railBottom, 327f / 564);
             Box(rail, "Degradado de la decoración", 0, 327, 239, 57, 0, blend,
                 new Color(blend.r, blend.g, blend.b, 0));
         }
-        else Label(rail, "Rótulo Personal", "Personal", 22, 13, 210, 54, 34, Ivory);
+        if (decoration == null || BistroBuilderInterfaceLanguage.Selected != 0)
+            Label(rail, "Rótulo Personal", "Personal", 22, 13, 210, 54, 34, Ivory,
+                overrideFont: BistroBuilderTypography.Title);
         SidebarButton(rail, "Plantilla", "people", Tab.Staff, 108);
         SidebarButton(rail, "Candidatos", "candidate", Tab.Candidates, 175);
         SidebarButton(rail, "Horarios", "calendar", Tab.Schedule, 242);
@@ -290,7 +293,7 @@ public sealed partial class BistroBuilderPersonalView : MonoBehaviour
     private static bool IsCook(string role) => string.Equals(role, "cook", StringComparison.Ordinal);
     private static string Role(string role, string display) =>
         IsCook(role) ? "Cocinero/a" : role == "waiter" ? "Camarero/a" : display;
-    private static string Money(long cents) => (cents / 100m).ToString("0.##", Spanish) + " €";
+    private static string Money(long cents) => (cents / 100m).ToString("0.##", BistroBuilderInterfaceLanguage.Culture) + " €";
     private static int Ability(BistroBuilderEmployeeSkillSet s) =>
         (s.speed + s.attentiveness + s.organization + s.hospitality) / 4;
     private static string Profile(BistroBuilderStaffCandidateProfile profile) => profile switch

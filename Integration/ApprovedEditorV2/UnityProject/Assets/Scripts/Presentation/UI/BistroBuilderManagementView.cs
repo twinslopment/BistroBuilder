@@ -77,7 +77,8 @@ public abstract partial class BistroBuilderManagementView : MonoBehaviour
     protected virtual void LateUpdate()
     {
         if(!IsOpen)return;
-        if(Keyboard.current?.escapeKey.wasPressedThisFrame==true){if(HasModal)DismissModal();else RequestClose();return;}
+        if (BistroBuilderManagementDropdown.HasOpenList && Keyboard.current?.escapeKey.wasPressedThisFrame != true) return;
+        if(Keyboard.current?.escapeKey.wasPressedThisFrame==true){if(BistroBuilderManagementDropdown.TryConsumeEscape())return;if(HasModal)DismissModal();else RequestClose();return;}
         float scale=Mathf.Max(.01f,canvas.scaleFactor);var root=(RectTransform)transform;
         root.anchorMin=Vector2.zero;root.anchorMax=Vector2.one;
         root.offsetMin=new(0,BistroBuilderHudAppearance.FooterHeight/scale);root.offsetMax=new(0,-BistroBuilderHudAppearance.HeaderHeight/scale);
@@ -103,8 +104,18 @@ public abstract partial class BistroBuilderManagementView : MonoBehaviour
     {
         var rail=Box(body,"Lateral",0,0,240,564,0,new Color32(48,43,35,255),new Color32(57,48,36,255));
         Box(rail,"Separador",239,0,1,564,0,Edge,Edge);
-        if(titleArt!=null)Art(rail,module,titleArt,new Rect(0,0,1,1),16,6,218,67);
-        else Label(rail,module,module,20,9,218,65,36,Ivory,overrideFont:BistroBuilderTypography.Title);
+        if (titleArt != null && BistroBuilderInterfaceLanguage.Selected == 0)Art(rail,module,titleArt,new Rect(0,0,1,1),16,6,218,67);
+        else
+        {
+            var title = Label(rail,module,module,20,9,218,65,36,Ivory,overrideFont:BistroBuilderTypography.Title);
+            if (BistroBuilderInterfaceLanguage.Selected != 0)
+            {
+                title.enableAutoSizing = true;
+                title.fontSizeMin = title.fontSize * .7f;
+                title.fontSizeMax = title.fontSize;
+                title.textWrappingMode = TextWrappingModes.NoWrap;
+            }
+        }
         if(decoration!=null){Art(rail,"Planta y luz",decoration,new Rect(0,0,92f/489,101f/241),0,327,239,237);
         var c=new Color32(53,46,36,255);Box(rail,"Degradado",0,327,239,57,0,c,new Color(c.r/255f,c.g/255f,c.b/255f,0));}
         for(int i=0;i<labels.Length;i++){int n=i;var b=Button(rail,labels[i],"",10,93+i*55,228,47,()=>Navigate(()=>change(n)),i==active?ButtonStyle.Selected:ButtonStyle.Rail);

@@ -5,6 +5,8 @@ using A=BistroBuilderEditorEditorialArt;
 
 public sealed partial class RestaurantArchitectureCatalogPanel
 {
+    private Button editorialEffectsButton;
+
     public void ApplyEditorialReference(bool visible)
     {
         if(!IsVisible)return;var parent=left.parent as RectTransform;if(parent==null)return;
@@ -16,6 +18,13 @@ public sealed partial class RestaurantArchitectureCatalogPanel
         var brand=left.Find("Brand");if(brand!=null)brand.gameObject.SetActive(false);var close=left.Find("Close");if(close!=null)close.gameObject.SetActive(false);
         A.Place(title.rectTransform,22/fit,21/fit,420,65/fit);title.fontSize=50/fit;title.color=A.Ink;
         if(left.Find("EditorialWorkshopSubtitle")==null){var subtitle=A.Text(left,"EditorialWorkshopSubtitle","CONSTRUCCIÓN Y ACABADOS",22/fit,91/fit,425,25,9.5f/fit);subtitle.characterSpacing=25;}
+        var effects = tool != null ? tool.ConstructionEffects : null;
+        if (editorialEffectsButton == null && effects != null && effects.Ready)
+            editorialEffectsButton = A.Button(left, "EditorialConstructionEffects", "Efectos",
+                355 / fit, 91 / fit, 97 / fit, 30 / fit, effects.ToggleSelector);
+        if (editorialEffectsButton != null)
+            editorialEffectsButton.gameObject.SetActive(visible && !IsSurfaces);
+
         var host=scroll.transform as RectTransform;host.offsetMax=new Vector2(-18,-136/fit);host.offsetMin=new Vector2(18,89);
         foreach(var label in left.GetComponentsInChildren<TMP_Text>())if(label!=title){label.color=A.Ink;label.font=A.Body;}
         foreach(var button in toolButtons)

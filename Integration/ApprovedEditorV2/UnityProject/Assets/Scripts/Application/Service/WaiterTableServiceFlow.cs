@@ -158,6 +158,12 @@ public sealed class WaiterTableServiceFlow : MonoBehaviour
             yield break;
         }
 
+        if (RecoverIfCancelledOnCreation(order))
+        {
+            activeServiceRoutine = null;
+            yield break;
+        }
+
         bool sentToKitchen =
             order.TrySetState(OrderState.SentToKitchen);
 
@@ -203,6 +209,15 @@ public sealed class WaiterTableServiceFlow : MonoBehaviour
         waiter.ClearAssignment();
 
         activeServiceRoutine = null;
+    }
+
+    // Inventory can cancel synchronously inside OrderCreated if another
+    // table reserved the last portion. Never dispatch or cancel that order again.
+    private static bool RecoverIfCancelledOnCreation(RestaurantOrder order)
+    {
+        if (order.CurrentState != OrderState.Cancelled) return false;
+        RecoverFailedOrderTaking(order.Table, order.CustomerGroup, order.AssignedWaiter);
+        return true;
     }
 
     /// <summary>

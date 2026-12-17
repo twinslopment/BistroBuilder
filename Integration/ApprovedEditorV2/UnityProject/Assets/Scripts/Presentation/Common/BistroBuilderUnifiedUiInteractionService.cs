@@ -137,7 +137,7 @@ public sealed class BistroBuilderUnifiedUiInteractionService : MonoBehaviour
     {
         if (!Application.isPlaying) return;
 
-        if (Time.unscaledTime >= nextScanTime)
+        if (BistroBuilderUiReadability.BeginSweep(nextScanTime))
         {
             RunImmediateScanForTests();
         }
@@ -216,8 +216,8 @@ public sealed class BistroBuilderUnifiedUiInteractionService : MonoBehaviour
                 globalAccessButtons.Add(button);
             }
 
-            if (IsInsideKnownModule(button.transform) &&
-                ScrollSelectorControlNames.Contains(button.name))
+            if (ScrollSelectorControlNames.Contains(button.name) &&
+                IsInsideKnownModule(button.transform))
             {
                 BistroBuilderScrollableSelectorTrigger trigger =
                     button.GetComponent<BistroBuilderScrollableSelectorTrigger>();
@@ -670,7 +670,7 @@ public sealed class BistroBuilderUnifiedUiInteractionService : MonoBehaviour
         Transform current = target;
         while (current != null && current != canvas.transform)
         {
-            if (KnownModalRootNames.Contains(current.name)) return true;
+            if (current is RectTransform rect && modalRoots.Contains(rect)) return true;
             current = current.parent;
         }
         return false;

@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f57d025fdf828e042bdd5497a58c8c98, type: 3}
+  m_Name: bb_dining_cubobasura_FurnitureFinishSet
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishPublishedSet
+  furnitureId: bb_dining_cubobasura
+  sourceAsset: {fileID: 2614577602982763979, guid: e80497e1059696b449095fff74093b4d, type: 3}
+  defaultVariantId: original
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: 0e9238a9ea2fdb847a223530e03c8f92, type: 3}
+    bindings:
+    - rendererPath: Product
+      materialIndex: 1
+      material: {fileID: 2100000, guid: fa011d69fb68ab445ac1b97de2fdb9ce, type: 2}
+    - rendererPath: Product
+      materialIndex: 2
+      material: {fileID: 2100000, guid: fa011d69fb68ab445ac1b97de2fdb9ce, type: 2}
+  - id: petrol
+    displayName: "Azul petr\xF3leo"
+    thumbnail: {fileID: 2800000, guid: 8fc7aaed9e0264440816f925ced96609, type: 3}
+    bindings:
+    - rendererPath: Product
+      materialIndex: 1
+      material: {fileID: 2100000, guid: 42317d4c97163574e8918ff3aef67c91, type: 2}
+    - rendererPath: Product
+      materialIndex: 2
+      material: {fileID: 2100000, guid: 42317d4c97163574e8918ff3aef67c91, type: 2}
+  - id: terracotta
+    displayName: Terracota
+    thumbnail: {fileID: 2800000, guid: 834d8fb0b59a1d24586543bcd319d1dc, type: 3}
+    bindings:
+    - rendererPath: Product
+      materialIndex: 1
+      material: {fileID: 2100000, guid: fccdcfb78932f0547b058c9872a3d0c1, type: 2}
+    - rendererPath: Product
+      materialIndex: 2
+      material: {fileID: 2100000, guid: fccdcfb78932f0547b058c9872a3d0c1, type: 2}
+  - id: sage
+    displayName: Verde salvia
+    thumbnail: {fileID: 2800000, guid: 01dff65c8f13a8e44b30bf885c60ebd5, type: 3}
+    bindings:
+    - rendererPath: Product
+      materialIndex: 1
+      material: {fileID: 2100000, guid: 1eea477efd692d3428a1ba5702a8a2c9, type: 2}
+    - rendererPath: Product
+      materialIndex: 2
+      material: {fileID: 2100000, guid: 1eea477efd692d3428a1ba5702a8a2c9, type: 2}

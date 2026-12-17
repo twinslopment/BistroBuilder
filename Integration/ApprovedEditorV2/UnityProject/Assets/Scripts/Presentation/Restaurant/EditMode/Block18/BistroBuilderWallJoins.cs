@@ -4,19 +4,77 @@ using UnityEngine;
 /// <summary>Visual/collider end cuts derived from neighbouring canonical walls; never changes wall IDs or opening positions.</summary>
 public static class BistroBuilderWallJoins
 {
-    public static void Apply(BistroBuilderWallRecord wall,IReadOnlyList<BistroBuilderWallRecord> neighbours,List<Vector3> vertices)
+    public static void Apply(BistroBuilderWallRecord wall, IReadOnlyList<BistroBuilderWallRecord> neighbours,
+        IReadOnlyList<BistroBuilderWallRecord> premises, List<Vector3> vertices, float coat = 0f)
     {
-        if(neighbours==null)return;
-        Cut(wall,neighbours,true,out float startSlope,out float startOffset);
-        Cut(wall,neighbours,false,out float endSlope,out float endOffset);
-        for(int i=0;i<vertices.Count;i++)
+        if (neighbours == null && premises == null) return;
+        bool clipStart = Resolve(true, out float startSlope, out float startOffset);
+        bool clipEnd = Resolve(false, out float endSlope, out float endOffset);
+        float length = wall.Length;
+        for (int i = 0; i < vertices.Count; i++)
         {
-            var p=vertices[i];
-            if(Mathf.Abs(p.x)<.00001f)p.x+=startOffset+startSlope*p.z;
-            else if(Mathf.Abs(p.x-wall.Length)<.00001f)p.x+=endOffset+endSlope*p.z;
-            vertices[i]=p;
+            Vector3 point = vertices[i];
+            float startEdge = startOffset + startSlope * point.z;
+            float endEdge = length + endOffset + endSlope * point.z;
+            // Keep opening reveals inside the cut when an aperture starts very close to the facade.
+            if (Mathf.Abs(point.x) < .00001f || (clipStart && point.x < startEdge)) point.x = startEdge;
+            else if (Mathf.Abs(point.x - length) < .00001f || (clipEnd && point.x > endEdge)) point.x = endEdge;
+            vertices[i] = point;
+        }
+
+        bool Resolve(bool start, out float slope, out float offset)
+        {
+            if (TryGetPremisesCut(wall, premises, start, coat, out _, out slope, out offset)) return true;
+            if (neighbours != null) Cut(wall, neighbours, start, out slope, out offset);
+            if (slope == 0f && offset == 0f) offset = start ? -coat : coat;
+            return false;
         }
     }
+    internal static bool TryGetPremisesCut(BistroBuilderWallRecord wall,
+        IReadOnlyList<BistroBuilderWallRecord> premises, bool start, float coat,
+        out BistroBuilderWallRecord hostWall, out float slope, out float offset)
+    {
+        const float tolerance = .005f;
+        hostWall = null;
+        slope = offset = 0f;
+        if (premises == null) return false;
+
+        Vector2 endpoint = start ? wall.axisStart : wall.axisEnd;
+        Vector2 direction = (wall.axisEnd - wall.axisStart).normalized;
+        Vector2 crossSection = new Vector2(-direction.y, direction.x);
+        foreach (var host in premises)
+        {
+            if (host.wallId == wall.wallId || host.buildPlaneId != wall.buildPlaneId ||
+                Mathf.Min(host.baseElevation + host.height, wall.baseElevation + wall.height) -
+                Mathf.Max(host.baseElevation, wall.baseElevation) <= tolerance) continue;
+
+            Vector2 tangent = (host.axisEnd - host.axisStart).normalized;
+            Vector2 towardWall = endpoint - host.axisStart;
+            float along = Vector2.Dot(towardWall, tangent);
+            if (along < -tolerance || along > host.Length + tolerance) continue;
+
+            Vector2 normal = new Vector2(-tangent.y, tangent.x);
+            float fromAxis = Vector2.Dot(towardWall, normal);
+            float approach = Vector2.Dot(direction, normal);
+            if (Mathf.Abs(fromAxis) > tolerance || Mathf.Abs(approach) <= tolerance) continue;
+
+            // Intersect both sides of the partition with the visible plane of the host.
+            // The wall axis stays continuous for the room topology and SaveGame.
+            float half = host.thickness * .5f + coat;
+            float face = Mathf.Sign(start ? approach : -approach) * half;
+            float faceOffset = (face - fromAxis) / approach;
+            float faceSlope = -Vector2.Dot(crossSection, normal) / approach;
+            if (Mathf.Abs(faceOffset) + Mathf.Abs(faceSlope) * (wall.thickness * .5f + coat) >= wall.Length * .49f)
+                continue;
+
+            hostWall = host;
+            offset = faceOffset;
+            slope = faceSlope;
+            return true;
+        }
+        return false;
+    }
+
     static void Cut(BistroBuilderWallRecord wall,IReadOnlyList<BistroBuilderWallRecord> walls,bool start,out float slope,out float offset)
     {
         slope=offset=0;var point=start?wall.axisStart:wall.axisEnd;

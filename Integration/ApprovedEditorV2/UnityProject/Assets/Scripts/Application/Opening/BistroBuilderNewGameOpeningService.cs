@@ -162,8 +162,9 @@ public sealed partial class BistroBuilderNewGameOpeningService : MonoBehaviour
         SetLegacyTestGeometryPresence(true);
         SetWaiterScenePresence(true);
         SetPremisesFloorVisual(true);
+        if (!TryRemoveStarterBar(out error)) return false;
         if (editDocumentService != null &&
-            !editDocumentService.ReplaceCommittedForLoad(new BistroBuilderEditDocument(), out error))
+            !editDocumentService.ReplaceCommittedForLoad(CreateInitialEditDocument(), out error))
             return false;
         if (premisesProfile == BistroBuilderStartingPremisesProfile.Empty &&
             !TryPrepareEmptyPremises(out error))
@@ -673,6 +674,58 @@ public sealed partial class BistroBuilderNewGameOpeningService : MonoBehaviour
         }
     }
 
+    private bool TryRemoveStarterBar(out string error)
+    {
+        error = string.Empty;
+        if (placeableRegistry == null) return true;
+        var starterBar = placeableRegistry.RegisteredPlaceables.Where(item => item != null &&
+            item.gameObject.scene == gameObject.scene &&
+            item.transform.parent?.name == "RoomKit_InstalledFurniture")
+            .OrderBy(item => item.GetComponent<BistroBuilderBarPlaceableBinding>() != null)
+            .ToArray();
+        if (starterBar.Length == 0) return true;
+        if (placeableLifecycleService == null)
+        {
+            error = "No está disponible el sistema de mobiliario para retirar la barra inicial.";
+            return false;
+        }
+        foreach (var item in starterBar)
+        {
+            if (!placeableLifecycleService.TryDeactivateInstance(item, out _, out var deactivation))
+            { error = deactivation.Message; return false; }
+            if (!placeableLifecycleService.TryPermanentlyDestroyInstance(item, out var destruction))
+            { error = destruction.Message; return false; }
+        }
+        Physics.SyncTransforms();
+        return true;
+    }
+
+    private BistroBuilderEditDocument CreateInitialEditDocument()
+    {
+        var document = new BistroBuilderEditDocument();
+        var boundary = new List<BistroBuilderWallRecord>(4);
+        if (!BistroBuilderPremisesBoundaryRuntimeProvider.TryResolve(gameObject.scene, boundary))
+            return document;
+
+        AddFinish("floor", "finish.floor.limestone_oat");
+        AddFinish("wall", "finish.wall.sage_panels");
+        return document;
+
+        void AddFinish(string role, string finishId)
+        {
+            var surface = new BistroBuilderSurfaceFinishPatchRecord
+            {
+                surfacePatchId = new BistroBuilderEditId(role + "_finish_premises"),
+                buildPlaneId = boundary[0].buildPlaneId,
+                surfaceRole = role,
+                finishDefinitionId = finishId
+            };
+            foreach (var edge in boundary)
+                surface.fallbackBoundary.Add(edge.axisStart);
+            document.surfaces.Add(surface);
+        }
+    }
+
     private static void SetPremisesFloorVisual(bool visible)
     {
         GameObject[] all = UnityEngine.Object.FindObjectsByType<GameObject>(FindObjectsInactive.Include, FindObjectsSortMode.None);
@@ -699,8 +752,11 @@ public sealed partial class BistroBuilderNewGameOpeningService : MonoBehaviour
         for (int i = 0; i < document.zones.Count; i++)
         {
             BistroBuilderFunctionalZoneRecord zone = document.zones[i];
-            if (zone != null && (string.Equals(zone.zoneDefinitionId, zoneDefinitionId, StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(zone.zoneDefinitionId, "zone." + zoneDefinitionId, StringComparison.OrdinalIgnoreCase)))
+            if (zone == null) continue;
+            if (zone.bindToRoom && !document.rooms.Exists(room => zone.roomIds.Contains(room.roomId))) continue;
+            if (string.Equals(zone.zoneDefinitionId, zoneDefinitionId, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(zone.zoneDefinitionId, "zone." + zoneDefinitionId, StringComparison.OrdinalIgnoreCase) ||
+                zoneDefinitionId == "bathroom" && BistroBuilderRoomUses.IsBathroom(BistroBuilderRoomUses.FromZone(zone.zoneDefinitionId)))
                 return true;
         }
         return false;

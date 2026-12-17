@@ -37569,7 +37569,7 @@ MonoBehaviour:
   - {fileID: 3654365058779282996}
   - {fileID: 2227834916888413360}
   daylightSkybox: {fileID: -5496318003614372223, guid: 18fe4a452964b9e4da0d62e917c5fa4e, type: 2}
-  daylightReflection: {fileID: 8900000, guid: 3b9a8e179f887c34e8653e86bf756668, type: 3}
+  daylightReflection: {fileID: 8900000, guid: 5f339a72ae82468383ff8dd6be8e19a5, type: 3}
 --- !u!114 &6835069357067492693
 MonoBehaviour:
   m_ObjectHideFlags: 0

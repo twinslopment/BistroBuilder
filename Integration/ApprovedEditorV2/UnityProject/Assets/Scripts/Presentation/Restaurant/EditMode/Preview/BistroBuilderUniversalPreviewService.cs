@@ -144,10 +144,13 @@ public sealed class BistroBuilderUniversalPreviewService : MonoBehaviour
 
         Vector3 candidatePosition = member.transform.position;
         Quaternion candidateRotation = member.transform.rotation;
+        var item = member.GetComponent<RestaurantPlaceableObject>()?.ItemDefinition;
+        bool wallMounted = item != null && item.RequiresBathroomWall;
+        bool snapped = validation.IsValid && (snapResult.IsSnapped || wallMounted);
         BistroBuilderPreviewValidity validity = validation.IsValid
             ? BistroBuilderPreviewValidity.Valid
             : BistroBuilderPreviewValidity.Invalid;
-        BistroBuilderPreviewPhase phase = snapResult.IsSnapped
+        BistroBuilderPreviewPhase phase = snapped
             ? BistroBuilderPreviewPhase.Snapped
             : (validation.IsValid
                 ? BistroBuilderPreviewPhase.Ready
@@ -164,17 +167,24 @@ public sealed class BistroBuilderUniversalPreviewService : MonoBehaviour
         current.CandidatePosition = candidatePosition;
         current.CandidateRotation = candidateRotation;
         current.RelatedObject = snapResult.RelatedObject;
-        current.HasSnapPoint = snapResult.IsSnapped;
-        current.SnapPoint = snapResult.IsSnapped
+        current.HasSnapPoint = snapped;
+        current.SnapPoint = snapped && !wallMounted
             ? snapResult.RootPosition
             : candidatePosition;
 
-        if (member.TryGetComponent(out RestaurantPlacementFootprint footprint))
+        if (wallMounted)
+        {
+            current.SnapPoint = AddWallFixtureSegments(item, candidatePosition, candidateRotation,
+                current.MutableCandidateSegments);
+            if (showOriginalGhost)
+                AddWallFixtureSegments(item, originalPosition, originalRotation, current.MutableGhostSegments);
+        }
+        else if (member.TryGetComponent(out RestaurantPlacementFootprint footprint))
         {
             AddShapeSegments(
                 footprint.BuildShapeAtPose(candidatePosition, candidateRotation),
                 current.MutableCandidateSegments,
-                0.018f);
+                0.035f);
 
             if (showOriginalGhost)
             {
@@ -275,6 +285,22 @@ public sealed class BistroBuilderUniversalPreviewService : MonoBehaviour
         AddSegment(destination, b, c);
         AddSegment(destination, c, d);
         AddSegment(destination, d, a);
+    }
+
+    private static Vector3 AddWallFixtureSegments(RestaurantPlaceableItemDefinition item, Vector3 position,
+        Quaternion rotation, List<Vector3> destination)
+    {
+        const float margin = 0.025f;
+        // The fixture root is on the wall at floor height. The outline follows the published mounting face.
+        Vector3 bottom = position + Vector3.up * (item.WallMountBottomMeters - margin) +
+            rotation * Vector3.forward * (item.DepthCentimeters * 0.01f + margin);
+        Vector3 halfWidth = rotation * Vector3.right * (item.WidthCentimeters * 0.005f + margin);
+        Vector3 height = Vector3.up * (item.HeightCentimeters * 0.01f + 2f * margin);
+        AddSegment(destination, bottom - halfWidth, bottom + halfWidth);
+        AddSegment(destination, bottom + halfWidth, bottom + halfWidth + height);
+        AddSegment(destination, bottom + halfWidth + height, bottom - halfWidth + height);
+        AddSegment(destination, bottom - halfWidth + height, bottom - halfWidth);
+        return bottom;
     }
 
     private static UnityEngine.Object ResolveConflictObject(

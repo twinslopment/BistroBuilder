@@ -70,6 +70,7 @@ public sealed class BistroBuilderDishAvailabilityService : MonoBehaviour
 
     private void OnEnable()
     {
+        readFrame = stockEventFrame = -1;
         CacheDependenciesIfNeeded();
         Subscribe();
 
@@ -261,6 +262,7 @@ public sealed class BistroBuilderDishAvailabilityService : MonoBehaviour
     /// </summary>
     public bool ValidateRuntimeReadiness(out string error)
     {
+        readFrame = -1;
         error = string.Empty;
 
         if (!ValidateConfiguration(out error))
@@ -282,11 +284,41 @@ public sealed class BistroBuilderDishAvailabilityService : MonoBehaviour
         return true;
     }
 
+    private int readFrame = -1;
+    private (int menu, int dishes, int recipes, long stock, BistroBuilderMealServiceAvailability meal) readVersion;
+
+    internal bool EnsureReadyForRead(out string error)
+    {
+        if (!Application.isPlaying || BistroBuilderActiveServiceRuntimeLoadScope.IsRestoring ||
+            inventoryService == null || !inventoryService.IsInitialized || menuService == null ||
+            recipeCatalogService == null || recipeCatalogService.DishCatalogService == null || orderIntegration == null)
+            return ValidateRuntimeReadiness(out error);
+
+        var version = (menuService.Revision, recipeCatalogService.DishCatalogService.Revision,
+            recipeCatalogService.Revision, inventoryService.RuntimeRevision, orderIntegration.CurrentMealService);
+        if (readFrame != Time.frameCount || !readVersion.Equals(version))
+        {
+            // Stock mutations do not change the recipe graph. On the first
+            // read or a new menu/catalogue validate everything, otherwise
+            // still check the new balances, allocations and lots.
+            if (readFrame < 0 || version.Item1 != readVersion.menu || version.Item2 != readVersion.dishes ||
+                version.Item3 != readVersion.recipes || version.Item5 != readVersion.meal)
+            {
+                if (!ValidateRuntimeReadiness(out error)) return false;
+            }
+            else if (!inventoryService.ValidateRuntimeState(out error)) return false;
+            readFrame = Time.frameCount;
+            readVersion = version;
+        }
+        error = string.Empty;
+        return true;
+    }
+
     public bool RecalculateAll(out string error)
     {
         error = string.Empty;
 
-        if (!ValidateRuntimeReadiness(out error))
+        if (!EnsureReadyForRead(out error))
         {
             initialized = false;
             return false;
@@ -364,7 +396,7 @@ public sealed class BistroBuilderDishAvailabilityService : MonoBehaviour
             return false;
         }
 
-        if (!ValidateRuntimeReadiness(out error))
+        if (!EnsureReadyForRead(out error))
         {
             return false;
         }
@@ -408,7 +440,7 @@ public sealed class BistroBuilderDishAvailabilityService : MonoBehaviour
             return false;
         }
 
-        if (!ValidateRuntimeReadiness(out error))
+        if (!EnsureReadyForRead(out error))
         {
             return false;
         }
@@ -447,7 +479,7 @@ public sealed class BistroBuilderDishAvailabilityService : MonoBehaviour
             return false;
         }
 
-        if (!ValidateRuntimeReadiness(out error))
+        if (!EnsureReadyForRead(out error))
         {
             return false;
         }
@@ -890,18 +922,30 @@ public sealed class BistroBuilderDishAvailabilityService : MonoBehaviour
                    right.LimitingIngredientRequiredCanonicalMilliUnits;
     }
 
-    private void HandleInventoryChanged(
-        BistroBuilderInventoryStockSnapshot changedStock
-    )
-    {
-        RecalculateAll(out string ignoredError);
-    }
+    private int stockEventFrame = -1;
+    private long stockEventRevision;
 
-    private void HandleReservationChanged(
-        BistroBuilderInventoryReservationSnapshot changedReservation
-    )
+    private void HandleInventoryChanged(BistroBuilderInventoryStockSnapshot changedStock) => RefreshStock();
+    private void HandleReservationChanged(BistroBuilderInventoryReservationSnapshot changedReservation) => RefreshStock();
+
+    private void RefreshStock()
     {
-        RecalculateAll(out string ignoredError);
+        // CommitMutations publishes one event per ingredient, then a
+        // reservation. All balances have already been applied before the first
+        // callback. Re-entrant commits and loads must never reuse stale data.
+        if (inventoryService == null || BistroBuilderActiveServiceRuntimeLoadScope.IsRestoring)
+        {
+            stockEventFrame = -1;
+            RecalculateAll(out _);
+            return;
+        }
+        long revision = inventoryService.RuntimeRevision;
+        if (initialized && stockEventFrame == Time.frameCount && stockEventRevision == revision) return;
+        if (RecalculateAll(out _) && revision == inventoryService.RuntimeRevision)
+        {
+            stockEventRevision = revision;
+            stockEventFrame = Time.frameCount;
+        }
     }
 
     private void HandleMenuChanged(
@@ -1019,6 +1063,7 @@ public sealed class BistroBuilderDishAvailabilityService : MonoBehaviour
 
     private void OnValidate()
     {
+        readFrame = stockEventFrame = -1;
         lowStockPortionThreshold = Mathf.Max(1, lowStockPortionThreshold);
         CacheDependenciesIfNeeded();
     }

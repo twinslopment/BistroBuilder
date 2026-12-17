@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03676899ed839945b85f2e453586ea7, type: 3}
+  m_Name: Item
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
+  itemId: bb_bathroom_e55c12bd996d4f3eb7189f743b64345e
+  displayName: "Espejo de ba\xF1o"
+  category: 3
+  placementScope: 1
+  description: "Accesorio mural. Col\xF3calo junto a la pared. Altura inferior 110
+    cm."
+  catalogIcon: {fileID: 21300000, guid: 60a5e70d80c34a340a3bfa3c1469c079, type: 3}
+  inspectorPreview: {fileID: 21300000, guid: 60a5e70d80c34a340a3bfa3c1469c079, type: 3}
+  dimensionsCentimeters: {x: 70.00001, y: 90, z: 3}
+  finishProfile: {fileID: 0}
+  inspectorRules: 0
+  snapProfile: {fileID: 0}
+  prefab: {fileID: 1206532734207852017, guid: a64c209a8922c9b41b584368abbb48b3, type: 3}
+  editableDefinition: {fileID: 11400000, guid: b4fcf92bcee485342b8aa1ce6ae0bde2, type: 2}
+  purchasePrice: 85
+  disposalMode: 0
+  resaleBasisPoints: 5000
+  removalCost: 0
+  demolitionBasisPoints: 1500
+  catalogSubcategory: bathroom
+  wallMountBottomMeters: 1.10
+  allowedRoomUses: 4

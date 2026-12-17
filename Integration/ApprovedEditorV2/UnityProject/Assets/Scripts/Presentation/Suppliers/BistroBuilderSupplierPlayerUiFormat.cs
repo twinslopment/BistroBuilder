@@ -9,7 +9,7 @@ public static class BistroBuilderSupplierPlayerUiFormat
 
     public static string Money(long cents)
     {
-        return (Math.Max(0L, cents) / 100m).ToString("N2", Es) + " €";
+        return (Math.Max(0L, cents) / 100m).ToString("N2", BistroBuilderInterfaceLanguage.Culture) + " €";
     }
 
     public static string NormalizedPrice(
@@ -45,7 +45,7 @@ public static class BistroBuilderSupplierPlayerUiFormat
         }
 
         if (normalized < 0m || normalized > 1000000000m) return "—";
-        return normalized.ToString("N2", Es) + " " + suffix;
+        return normalized.ToString("N2", BistroBuilderInterfaceLanguage.Culture) + " " + suffix;
     }
 
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using BistroBuilder.FurnitureFinishes;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -398,7 +399,8 @@ public sealed class RestaurantStructureSaveSectionProvider :
                 return false;
             }
 
-            if (record.finishConfiguration != null && !record.finishConfiguration.Validate(definition.FinishProfile, out error))
+            if (!definition.HasFixedOriginalAppearance && HasSavedFinish(record.finishConfiguration) &&
+                !record.finishConfiguration.Validate(definition.FinishProfile, out error))
                 return false;
 
             if (!record.worldPosition.IsFinite() ||
@@ -711,10 +713,11 @@ public sealed class RestaurantStructureSaveSectionProvider :
             placeable.transform.localScale = scale;
             if (definition.FinishProfile != null)
             {
-                var binding = placeable.GetComponent<BistroBuilder.FurnitureFinishes.FurnitureFinishRuntimeBinding>();
-                if (binding == null) binding = placeable.gameObject.AddComponent<BistroBuilder.FurnitureFinishes.FurnitureFinishRuntimeBinding>();
-                if (!binding.ApplyConfiguration(definition.FinishProfile, record.finishConfiguration ??
-                    BistroBuilder.FurnitureFinishes.FurnitureFinishConfiguration.Default(definition.FinishProfile), out string finishError))
+                var binding = placeable.GetComponent<FurnitureFinishRuntimeBinding>();
+                if (binding == null) binding = placeable.gameObject.AddComponent<FurnitureFinishRuntimeBinding>();
+                var finish = !definition.HasFixedOriginalAppearance && HasSavedFinish(record.finishConfiguration)
+                    ? record.finishConfiguration : FurnitureFinishConfiguration.Default(definition.FinishProfile);
+                if (!binding.ApplyConfiguration(definition.FinishProfile, finish, out string finishError))
                 { DestroyUnregisteredInstance(placeable); context.Fail(finishError); yield break; }
             }
             BistroBuilderTableParametricGeometry.Refresh(placeable.gameObject);
@@ -764,8 +767,11 @@ public sealed class RestaurantStructureSaveSectionProvider :
 
             Physics.SyncTransforms();
 
-            RestaurantPlacementValidationResult placementResult =
-                validationService.ValidateCurrentPlacement(member);
+            var wallFixtures = placeable.ItemDefinition != null && placeable.ItemDefinition.RequiresBathroomWall
+                ? FindFirstObjectByType<BistroBuilderRoomUsePlacementRule>() : null;
+            RestaurantPlacementValidationResult placementResult = wallFixtures != null
+                ? wallFixtures.ValidateRestoredWallFixture(validationService, member, placeable.ItemDefinition)
+                : validationService.ValidateCurrentPlacement(member);
 
             if (!placementResult.IsValid ||
                 placementResult.CandidateArea == null)
@@ -1109,6 +1115,10 @@ public sealed class RestaurantStructureSaveSectionProvider :
             StringComparison.Ordinal
         );
     }
+
+    // JsonUtility materializes a blank inline configuration for items without finishes.
+    private static bool HasSavedFinish(FurnitureFinishConfiguration finish) =>
+        finish != null && (!string.IsNullOrEmpty(finish.variantId) || (finish.overrides?.Count ?? 0) > 0);
 
     private static string NormalizeId(string value)
     {

@@ -70,7 +70,9 @@ public sealed class BistroBuilderMenuSelectionService : MonoBehaviour
         }
     }
 
-    public bool ValidateConfiguration(out string error)
+    public bool ValidateConfiguration(out string error) => CheckConfiguration(true, out error);
+
+    private bool CheckConfiguration(bool full, out string error)
     {
         CacheDependenciesIfNeeded();
 
@@ -80,7 +82,7 @@ public sealed class BistroBuilderMenuSelectionService : MonoBehaviour
             return false;
         }
 
-        if (!offerService.ValidateConfiguration(out error))
+        if (!(full ? offerService.ValidateConfiguration(out error) : offerService.EnsureReady(out error)))
         {
             return false;
         }
@@ -121,7 +123,7 @@ public sealed class BistroBuilderMenuSelectionService : MonoBehaviour
             return false;
         }
 
-        if (!ValidateConfiguration(out error))
+        if (!CheckConfiguration(false, out error))
         {
             return false;
         }

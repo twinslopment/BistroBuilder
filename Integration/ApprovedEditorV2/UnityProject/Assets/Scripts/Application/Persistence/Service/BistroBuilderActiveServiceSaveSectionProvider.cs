@@ -510,6 +510,12 @@ public sealed class BistroBuilderActiveServiceSaveSectionProvider :
             }
         }
 
+        if (!waiterTaskCoordinator.TryEnsureShiftCapacity(
+                pendingData.waiters.Count, out error, pendingData.waiters))
+        {
+            context.Fail(error);
+            yield break;
+        }
         BuildWaiterIndexAndRestoreTransforms(pendingData, context, out error);
         if (!string.IsNullOrWhiteSpace(error))
         {

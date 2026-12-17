@@ -37,6 +37,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 4969dd1f97b22b848b7f67e81442f108, type: 2}
     swatch: {fileID: 21300000, guid: 02a7d9e77899ec04d9f5370458f93215, type: 3}
   - id: finish.floor.mosaic
+    allowedRoomUses: 4
     label: "Mosaico bistr\xF3"
     description: "Mosaico bistr\xF3 de tonos marfil y carb\xF3n, con juntas y dibujo
       geom\xE9trico."
@@ -45,6 +46,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 3ff07311ee1d4344d9483cfb93f9c482, type: 2}
     swatch: {fileID: 21300000, guid: 0b5802aaa1ecf0547a53273816bedeaf, type: 3}
   - id: finish.floor.pearlstone
+    allowedRoomUses: 2
     label: Caliza perla
     description: "Gran formato 60\xD760 en caliza gris perla, con vetas finas
       y juntas discretas."
@@ -110,6 +112,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: ea5aa84c9ad07ae4e8e791df2107ef89, type: 2}
     swatch: {fileID: 21300000, guid: 6039fa0fb4f46a94190e265f75798c49, type: 3}
   - id: finish.wall.tile
+    allowedRoomUses: 6
     label: "Cer\xE1mica marfil"
     description: "Cer\xE1mica marfil de brillo suave y juntas finas."
     roles:
@@ -117,6 +120,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 76aecc3a0068ad84eb648abe16c82332, type: 2}
     swatch: {fileID: 21300000, guid: c86c5be946ab3d14dac5fe09a6b11888, type: 3}
   - id: finish.ceiling.ivory
+    allowedRoomUses: 31
     label: Marfil
     description: Acabado mate de textura fina y tono uniforme.
     roles:
@@ -124,6 +128,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: e9dcb62e8341eeb408505af12e2170b1, type: 2}
     swatch: {fileID: 21300000, guid: 0db7aff1740fc394e908893a904c2add, type: 3}
   - id: finish.ceiling.white
+    allowedRoomUses: 31
     label: Blanco mate
     description: Acabado mate de textura fina y tono uniforme.
     roles:
@@ -161,6 +166,7 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: bf0649886ee924e4c8bd9d1c81cf81f5, type: 2}
     swatch: {fileID: 21300000, guid: 1d214d47a0ec37b4c92361a3949359b2, type: 3}
   - id: finish.skirting.ivory
+    allowedRoomUses: 31
     label: Marfil
     description: Acabado mate de textura fina y tono uniforme.
     roles:
@@ -168,12 +174,40 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 3c07fd5ad6b72df4bae1dab2475e20fa, type: 2}
     swatch: {fileID: 21300000, guid: 34ee1c224da1e354a82d17f3cf51ee61, type: 3}
   - id: finish.skirting.graphite
+    allowedRoomUses: 31
     label: Grafito
     description: Acabado mate de textura fina y tono uniforme.
     roles:
     - skirting
     material: {fileID: 2100000, guid: 48eabb13e89b3164fa65eac034266b0a, type: 2}
     swatch: {fileID: 21300000, guid: 1cde4c3381c1da248a9dd5660edeb886, type: 3}
+  - id: finish.skirting.sage_low
+    label: "Zócalo salvia"
+    description: "Rodapié liso de 5,5 cm, pintado en verde salvia a juego con el enlucido."
+    allowedRoomUses: 31
+    roles:
+    - skirting
+    material: {fileID: 2100000, guid: d5ccfd9e8b38fa45e62358df12637fe3, type: 2}
+    swatch: {fileID: 21300000, guid: e2731e09890255e22c746002932064d0, type: 3}
+    skirtingHeightMeters: 0.055
+  - id: finish.skirting.warm_ivory_flat
+    label: "Marfil liso"
+    description: "Zócalo recto de 11,5 cm con una arista fina y acabado marfil cálido."
+    allowedRoomUses: 31
+    roles:
+    - skirting
+    material: {fileID: 2100000, guid: f9335166075c3b27d89f65fb5d7666a9, type: 2}
+    swatch: {fileID: 21300000, guid: ed0e74b1acdbbbfb77abae4bee1adcf4, type: 3}
+    skirtingHeightMeters: 0.115
+  - id: finish.skirting.cream_flutes
+    label: "Crema liso"
+    description: "Rodapié recto de 7 cm, pintado en crema cálido a juego con el enlucido acanalado."
+    allowedRoomUses: 31
+    roles:
+    - skirting
+    material: {fileID: 2100000, guid: 7fac3b4a4a6d642d54e8125fea571278, type: 2}
+    swatch: {fileID: 21300000, guid: b71a842486fc655e1820f63ee9dbcaf7, type: 3}
+    skirtingHeightMeters: 0.07
   - id: finish.exterior.stone
     label: Piedra clara
     description: Piedra de textura mineral y tono natural, con juntas discretas.
@@ -202,3 +236,193 @@ MonoBehaviour:
     - exterior
     material: {fileID: 2100000, guid: bf126ffab11bd054390c4e1913f9ec11, type: 2}
     swatch: {fileID: 21300000, guid: 75e52f6a89b1510488e797db1a020e5a, type: 3}
+  - id: finish.floor.herringbone
+    label: "Roble en espiga"
+    description: "Parquet mate de roble miel con tablas biseladas y variación de veta."
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: 6785715883ae320cc89ff36337bb4e4b, type: 2}
+    swatch: {fileID: 21300000, guid: 7198c69e82da560b660a8435dd75f7d5, type: 3}
+  - id: finish.floor.encaustic
+    label: "Baldosa hidráulica"
+    description: "Baldosa de cemento marfil y grafito con estrellas y juntas finas."
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: fafe21d7b2f28661a500820b80000950, type: 2}
+    swatch: {fileID: 21300000, guid: 069b2128507aace7791a841c128a968f, type: 3}
+  - id: finish.floor.bistro_checker
+    label: "Damero bistró"
+    description: "Baldosas mate de 40 cm en marfil y carbón, con juntas finas y un relieve suave."
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: 49ece95fea3b4bffb6867906d1dadbdc, type: 2}
+    swatch: {fileID: 21300000, guid: 36cc474fc5f7478bbedd76a3d8e6e9a1, type: 3}
+  - id: finish.floor.terrazzo
+    label: "Terrazo crema"
+    description: "Terrazo satinado con áridos cálidos y juntas ejecutadas con perfiles finos."
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: 1687c4adde1fcbc17ae492b6779fa615, type: 2}
+    swatch: {fileID: 21300000, guid: 2f20e37874d585c1da497ca916a96972, type: 3}
+  - id: finish.floor.terracotta
+    label: "Terracota artesanal"
+    description: "Barro cocido mate, colocado a matajunta, con bordes irregulares."
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: d7ea0434115739040adb8c4663ee79e7, type: 2}
+    swatch: {fileID: 21300000, guid: ed6cef3486c6bef4abf3ebc11445bce4, type: 3}
+  - id: finish.floor.square_terracotta
+    label: "Barro cuadrado"
+    description: "Baldosas de barro cocido de 25 × 25 cm, en cuadrícula con juntas arena y variación de cocción."
+    allowedRoomUses: 31
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: 9c38e89dd7361420ee4a230579eb3897, type: 2}
+    swatch: {fileID: 21300000, guid: 4721677d79e1742da1f73a1c696b0551, type: 3}
+  - id: finish.floor.anthracite_slate
+    label: "Pizarra antracita"
+    description: "Losas de 60 × 30 cm aparejadas a media pieza, con relieve mineral, tonos carbón y juntas finas."
+    allowedRoomUses: 31
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: a1a5e8cc067fb9e0292d4437dd242614, type: 2}
+    swatch: {fileID: 21300000, guid: 94769accb8fe6c15b11d7a6b07715f1b, type: 3}
+  - id: finish.floor.honey_oak_planks
+    label: "Roble miel"
+    description: "Tarima satinada de roble miel con tablas de 17,5 × 135 cm, veta natural y juntas alternadas."
+    allowedRoomUses: 31
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: a0d255fe8096fe345a2c5b65328007a5, type: 2}
+    swatch: {fileID: 21300000, guid: e9d17bc43f8bf48cf97c7653594b94fd, type: 3}
+  - id: finish.floor.light_limestone_slab
+    label: "Caliza gris clara"
+    description: "Losas mate de caliza gris cálida de 90 × 60 cm, poro mineral y juntas finas alternadas."
+    allowedRoomUses: 31
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: 1d9e13a3c73a60bb7dcab6426150e7da, type: 2}
+    swatch: {fileID: 21300000, guid: 84a7bf1522ce98160fdf5930cee19e17, type: 3}
+  - id: finish.floor.limestone_oat
+    label: "Caliza color avena"
+    description: "Losas mate de 60 × 90 cm con poro mineral y juntas finas en tono arena."
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: 9fd3bf12f84a416187ed05a13a84a891, type: 2}
+    swatch: {fileID: 21300000, guid: 671d45ca8bc0470a9eddb098910e092a, type: 3}
+  - id: finish.floor.limestone
+    label: "Caliza gran formato"
+    description: "Losas de caliza mate de 60 × 90 cm con poro mineral y junta fina."
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: c63a9836b46e3c13838a607e680c3f64, type: 2}
+    swatch: {fileID: 21300000, guid: 29f930429fa28b5152aeb7643ba42676, type: 3}
+  - id: finish.floor.polished_concrete
+    label: "Hormigón pulido"
+    description: "Hormigón gris cálido continuo, con árido mineral fino y brillo satinado."
+    roles:
+    - floor
+    material: {fileID: 2100000, guid: a473b408d1fbdb0cd0cdfd3dbd94016c, type: 2}
+    swatch: {fileID: 21300000, guid: 175f5313b22fa3c30517f5523b8cccdc, type: 3}
+  - id: finish.wall.sage_panels
+    label: "Marfil y verde salvia"
+    description: "Estuco marfil mate con arrimadero de paneles color salvia y molduras."
+    roles:
+    - wall
+    material: {fileID: 2100000, guid: 6d57d111f82a4be28d53487cc258e9c0, type: 2}
+    swatch: {fileID: 21300000, guid: fcc8a18004664b7394bd72e4a075a051, type: 3}
+    continuousWallTexture: 1
+  - id: finish.wall.lime_panels
+    label: "Cal con molduras"
+    description: "Cal marfil con arrimadero de paneles color arena y remate moldurado."
+    roles:
+    - wall
+    material: {fileID: 2100000, guid: 6cdbd80fd2e42898eafa5d4fddf047d9, type: 2}
+    swatch: {fileID: 21300000, guid: f682ed88a799271cabcb6f11dfe126de, type: 3}
+    continuousWallTexture: 1
+  - id: finish.wall.green_glaze
+    label: "Azulejo verde"
+    description: "Cerámica esmaltada a media altura con cal marfil en la parte superior."
+    roles:
+    - wall
+    material: {fileID: 2100000, guid: f8d3e0a21e3680896b8695ae87dd37c8, type: 2}
+    swatch: {fileID: 21300000, guid: 8a2f677aac6d0971c5a3fe4f6dbe9351, type: 3}
+    continuousWallTexture: 1
+  - id: finish.wall.fluted_walnut
+    label: "Nogal acanalado"
+    description: "Friso de nogal vertical y estuco mineral de tono arcilla."
+    roles:
+    - wall
+    material: {fileID: 2100000, guid: 044bec57ede9f24d1f2f3da785419400, type: 2}
+    swatch: {fileID: 21300000, guid: 6e5a2cc900ddffafc19be0703269b52a, type: 3}
+    continuousWallTexture: 1
+  - id: finish.wall.exposed_brick
+    label: "Ladrillo visto"
+    description: "Ladrillo cocido con aparejo trabado y mortero de cal retranqueado."
+    roles:
+    - wall
+    material: {fileID: 2100000, guid: 069b93f7f3f8dc8052ee759967632aaa, type: 2}
+    swatch: {fileID: 21300000, guid: 319e31a2eaa98ff50f3d60819aeb7e50, type: 3}
+    continuousWallTexture: 1
+  - id: finish.wall.painted_white_brick
+    label: "Ladrillo blanco"
+    description: "Ladrillo pintado en blanco mate, con juntas claras y un relieve irregular."
+    roles:
+    - wall
+    material: {fileID: 2100000, guid: f2ff653325fa74c333af689b6bae5093, type: 2}
+    swatch: {fileID: 21300000, guid: 0d635f96d120727f86eede364670f035, type: 3}
+    continuousWallTexture: 1
+  - id: finish.wall.limewash
+    label: "Cal artesanal"
+    description: "Enlucido de cal mate con marcas de llana y rodapié de barro cocido."
+    roles:
+    - wall
+    material: {fileID: 2100000, guid: 9779de15d3ae07acbd8ab9bc41a5f2d0, type: 2}
+    swatch: {fileID: 21300000, guid: c5a10274f635b6558578fdbfb6291136, type: 3}
+    continuousWallTexture: 1
+  - id: finish.wall.sage_plaster
+    label: "Estuco salvia"
+    description: "Enlucido verde salvia mate, con poro fino y huellas suaves de llana."
+    allowedRoomUses: 31
+    roles:
+    - wall
+    material: {fileID: 2100000, guid: 1a9224ee6725f0bdc987d32c4e1b358f, type: 2}
+    swatch: {fileID: 21300000, guid: 957f2c34a5c10197962af8c404000a90, type: 3}
+    continuousWallTexture: 1
+  - id: finish.wall.warm_ivory_plaster
+    label: "Estuco marfil"
+    description: "Enlucido marfil cálido de acabado mate, poro fino y ligera textura de llana."
+    allowedRoomUses: 31
+    roles:
+    - wall
+    material: {fileID: 2100000, guid: 69649607294c78e939f8130fe2c43c5b, type: 2}
+    swatch: {fileID: 21300000, guid: 774e4c6f3a3727dd22feeb8634579019, type: 3}
+    continuousWallTexture: 1
+  - id: finish.wall.cream_flutes
+    label: "Crema acanalado"
+    description: "Enlucido crema mate, con acanalado vertical de perfil redondeado y paso de 11,2 cm."
+    allowedRoomUses: 31
+    roles:
+    - wall
+    material: {fileID: 2100000, guid: a53a1510427796ffd1c622b622f6d8be, type: 2}
+    swatch: {fileID: 21300000, guid: 05b66896c5fa887c8ffe9ced6195a2ff, type: 3}
+    continuousWallTexture: 1
+    flutePitchMeters: 0.112
+    fluteDepthMeters: 0.0036
+  - id: finish.wall.white_lime_screed
+    label: "Cal blanca a llana"
+    description: "Enlucido blanco mineral, con pasadas de llana y una línea horizontal baja de aplicación."
+    allowedRoomUses: 31
+    roles:
+    - wall
+    material: {fileID: 2100000, guid: fa79b3a75cdac02af2da86080546a491, type: 2}
+    swatch: {fileID: 21300000, guid: 056b4cace5ea7195807d1ac661d358ba, type: 3}
+    continuousWallTexture: 1
+  - id: finish.wall.olive_stucco
+    label: "Estuco oliva"
+    description: "Estuco mineral oliva con juntas de sombra y rodapié de caliza."
+    roles:
+    - wall
+    material: {fileID: 2100000, guid: 59f050eb6c7cd25ce4fd27c41a6e3962, type: 2}
+    swatch: {fileID: 21300000, guid: ed77e944e83b92267142e87f9b44eb83, type: 3}
+    continuousWallTexture: 1

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03676899ed839945b85f2e453586ea7, type: 3}
+  m_Name: PlaceableItem_Lavabo_01
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
+  itemId: bb_sanitary_lavabo_01
+  displayName: Lavabo suspendido blanco
+  category: 5
+  placementScope: 1
+  description: Mueble suspendido, cubeta ceramica y grifo funcional.
+  catalogIcon: {fileID: 0}
+  inspectorPreview: {fileID: 0}
+  dimensionsCentimeters: {x: 80, y: 107.35, z: 46}
+  finishProfile: {fileID: 0}
+  inspectorRules: 0
+  snapProfile: {fileID: 0}
+  prefab: {fileID: 4983674426034922837, guid: 62aaaae5e3b22764abe2e4d7a0f5dfec, type: 3}
+  editableDefinition: {fileID: 11400000, guid: 0459d3d84e699e14698febb1aa323844, type: 2}
+  purchasePrice: 250
+  disposalMode: 0
+  resaleBasisPoints: 5000
+  removalCost: 0
+  demolitionBasisPoints: 1500
+  catalogSubcategory: bathroom
+  allowedRoomUses: 4

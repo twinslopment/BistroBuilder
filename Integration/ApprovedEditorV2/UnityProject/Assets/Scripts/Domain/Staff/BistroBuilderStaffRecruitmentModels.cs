@@ -67,6 +67,7 @@ public sealed class BistroBuilderStaffRecruitmentSnapshot
     public long revision = 1L;
     public int generationSequence = 0;
     public int lastRefreshDayIndex = 0;
+    public bool balancedRolePool;
     public List<BistroBuilderStaffCandidateRecord> candidates =
         new List<BistroBuilderStaffCandidateRecord>();
 
@@ -79,6 +80,7 @@ public sealed class BistroBuilderStaffRecruitmentSnapshot
             revision = revision,
             generationSequence = generationSequence,
             lastRefreshDayIndex = lastRefreshDayIndex,
+            balancedRolePool = balancedRolePool,
             candidates = new List<BistroBuilderStaffCandidateRecord>()
         };
 

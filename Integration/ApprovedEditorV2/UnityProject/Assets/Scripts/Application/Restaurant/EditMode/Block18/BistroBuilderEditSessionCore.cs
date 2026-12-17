@@ -184,6 +184,16 @@ public sealed class BistroBuilderEditSession
     public bool TryReview(out List<BistroBuilderEditDiagnostic> diagnostics)
     {
         diagnostics = validation.Validate(Draft, DraftRevision);
+        foreach (var room in roomProjections)
+        {
+            var zone = BistroBuilderRoomUses.ZoneForRoom(Draft, room);
+            if (zone != null && zone.bindToRoom && !BistroBuilderRoomUses.CheckMinimum(zone.zoneDefinitionId, room.boundary, out string message))
+                diagnostics.Add(new BistroBuilderEditDiagnostic
+                {
+                    code = "ROOM_MINIMUM_DIMENSIONS", message = message,
+                    severity = BistroBuilderEditDiagnosticSeverity.Blocking
+                });
+        }
         for (int i = 0; i < diagnostics.Count; i++)
             if (diagnostics[i].severity == BistroBuilderEditDiagnosticSeverity.Blocking) return false;
         State = BistroBuilderEditSessionState.ReviewingCommit; return true;
@@ -243,35 +253,92 @@ public sealed class BistroBuilderEditSession
 
     private void RebuildRooms()
     {
-        topologyWalls.Clear();
-        for (int i = 0; i < Draft.walls.Count; i++)
-            if (Draft.walls[i] != null) topologyWalls.Add(Draft.walls[i]);
-        for (int i = 0; i < premisesBoundaryWalls.Count; i++)
-            if (premisesBoundaryWalls[i] != null) topologyWalls.Add(premisesBoundaryWalls[i]);
-        var topology = new BistroBuilderWallTopologyBuilder(policy).Build(topologyWalls, DraftRevision);
-        var faces = new BistroBuilderRoomFaceDetector(policy).Detect(topology);
+        var faces = DetectRoomFaces(Draft, DraftRevision, topologyWalls);
         if (roomProjections.Count == 0 && Draft.rooms.Count > 0)
         {
-            for (int i = 0; i < Draft.rooms.Count; i++)
+            // Reserve a saved classified face before assigning the surrounding rooms.
+            var available = new List<BistroBuilderEnclosedFaceCandidate>(faces);
+            foreach (var record in Draft.rooms)
             {
-                var record = Draft.rooms[i];
-                for (int f = 0; f < faces.Count; f++)
-                {
-                    if (!BistroBuilderRoomIdentityReconciler.PointInPolygon(record.identityAnchor, faces[f].boundary)) continue;
-                    var p = new BistroBuilderRoomProjection { room = record.DeepClone(), area = faces[f].area, centroid = faces[f].centroid };
-                    p.boundary.AddRange(faces[f].boundary); roomProjections.Add(p); break;
-                }
+                var zone = Draft.zones.Find(z => z.bindToRoom && z.roomIds.Contains(record.roomId));
+                if (zone == null) continue;
+                var face = available.Find(f => BistroBuilderRoomUses.SameBoundary(zone.explicitRegion, f.boundary));
+                if (face != null) AddRestoredProjection(record, face, available);
+            }
+            available.Sort((a, b) => b.area.CompareTo(a.area));
+            foreach (var record in Draft.rooms)
+            {
+                if (roomProjections.Exists(p => p.room.roomId == record.roomId)) continue;
+                var face = available.Find(f => BistroBuilderRoomIdentityReconciler.PointInPolygon(record.identityAnchor, f.boundary));
+                if (face != null) AddRestoredProjection(record, face, available);
             }
         }
         var reconciled = new BistroBuilderRoomIdentityReconciler().Reconcile(roomProjections, faces, "default", DraftRevision);
         roomProjections = CloneRoomProjections(reconciled.projections);
         Draft.rooms.Clear(); for (int i = 0; i < roomProjections.Count; i++) Draft.rooms.Add(roomProjections[i].room.DeepClone());
+        BindAssignedRooms();
+    }
+
+    public List<BistroBuilderEnclosedFaceCandidate> PreviewEnclosedRooms(IBistroBuilderEditCommand trial)
+    {
+        var created = new List<BistroBuilderEnclosedFaceCandidate>();
+        if (trial == null) return created;
+        var candidate = Draft.DeepClone();
+        if (!trial.TryExecute(candidate, out _, out _)) return created;
+        var faces = DetectRoomFaces(candidate, DraftRevision + 1, new List<BistroBuilderWallRecord>());
+        int additionalRooms = faces.Count - roomProjections.Count;
+        if (additionalRooms <= 0) return created;
+        foreach (var face in faces)
+        {
+            if (!roomProjections.Exists(previous => Mathf.Abs(previous.area - face.area) < .01f &&
+                BistroBuilderRoomUses.SameBoundary(previous.boundary, face.boundary))) created.Add(face);
+        }
+        // A division can leave the old room and a newly enclosed room. Assign the enclosed part first.
+        created.Sort((a, b) => a.area.CompareTo(b.area));
+        if (created.Count > additionalRooms) created.RemoveRange(additionalRooms, created.Count - additionalRooms);
+        return created;
+    }
+
+    private IReadOnlyList<BistroBuilderEnclosedFaceCandidate> DetectRoomFaces(
+        BistroBuilderEditDocument document, long revision, List<BistroBuilderWallRecord> walls)
+    {
+        walls.Clear();
+        foreach (var wall in document.walls) if (wall != null) walls.Add(wall);
+        foreach (var wall in premisesBoundaryWalls) if (wall != null) walls.Add(wall);
+        var topology = new BistroBuilderWallTopologyBuilder(policy).Build(walls, revision);
+        return new BistroBuilderRoomFaceDetector(policy).Detect(topology);
+    }
+
+    private void AddRestoredProjection(BistroBuilderRoomRecord record, BistroBuilderEnclosedFaceCandidate face,
+        List<BistroBuilderEnclosedFaceCandidate> available)
+    {
+        var projection = new BistroBuilderRoomProjection { room = record.DeepClone(), area = face.area, centroid = face.centroid };
+        projection.boundary.AddRange(face.boundary);
+        roomProjections.Add(projection);
+        available.Remove(face);
+    }
+
+    private void BindAssignedRooms()
+    {
+        foreach (var zone in Draft.zones)
+        {
+            if (!zone.bindToRoom) continue;
+            var room = zone.roomIds.Count == 0
+                ? roomProjections.Find(candidate => BistroBuilderRoomUses.SameBoundary(zone.explicitRegion, candidate.boundary))
+                : roomProjections.Find(candidate => zone.roomIds.Contains(candidate.room.roomId));
+            if (room == null) continue;
+            if (zone.roomIds.Count == 0) zone.roomIds.Add(room.room.roomId);
+            if (BistroBuilderRoomUses.SameBoundary(zone.explicitRegion, room.boundary)) continue;
+            zone.explicitRegion.Clear();
+            zone.explicitRegion.AddRange(room.boundary);
+        }
     }
 
     private void RestoreRooms(List<BistroBuilderRoomProjection> source)
     {
         roomProjections = CloneRoomProjections(source); Draft.rooms.Clear();
         for (int i = 0; i < roomProjections.Count; i++) Draft.rooms.Add(roomProjections[i].room.DeepClone());
+        BindAssignedRooms();
     }
 
     private static List<BistroBuilderRoomProjection> CloneRoomProjections(IReadOnlyList<BistroBuilderRoomProjection> source)

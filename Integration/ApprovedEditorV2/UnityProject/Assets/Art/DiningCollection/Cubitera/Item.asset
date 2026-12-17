@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03676899ed839945b85f2e453586ea7, type: 3}
+  m_Name: Item
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
+  itemId: bb_dining_cubitera
+  displayName: Cubitera con pie
+  category: 5
+  placementScope: 0
+  description: Cubitera con pie
+  catalogIcon: {fileID: 21300000, guid: e967d34489465e24c9117276a9f9ea8f, type: 3}
+  inspectorPreview: {fileID: 21300000, guid: e967d34489465e24c9117276a9f9ea8f, type: 3}
+  dimensionsCentimeters: {x: 29.041237, y: 83, z: 26.43525}
+  finishProfile: {fileID: 11400000, guid: f6c2f8d27d14e0846ac3a996aae7ffac, type: 2}
+  inspectorRules: 0
+  snapProfile: {fileID: 0}
+  prefab: {fileID: 5348034116504106668, guid: 1fac6d2d05e2ae04db5651f4bd23ecb1, type: 3}
+  editableDefinition: {fileID: 11400000, guid: 7365c10bfe8f88f40937fc53d82d0865, type: 2}
+  purchasePrice: 95
+  disposalMode: 0
+  resaleBasisPoints: 5000
+  removalCost: 0
+  demolitionBasisPoints: 1500
+  catalogSubcategory: bar
+  wallMountBottomMeters: 0
+  allowedRoomUses: 25
+  originalAppearance: 1

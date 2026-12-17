@@ -31,6 +31,48 @@ namespace BistroBuilder.CameraSystem
 
         public event Action<BistroBuilderCameraViewId> ViewChanged;
 
+        /// <summary>Frames the dining room from the east side with the entrance on the left.</summary>
+        public bool TryFrameDiningRoom(bool immediate)
+        {
+            ResolveReferences();
+            if (controller == null || !controller.IsInitialized || navigationBounds == null ||
+                !navigationBounds.IsValid || controller.ControlledCamera == null ||
+                controller.ControlledCamera.orthographic)
+                return false;
+
+            const float pitch = 44f;
+            const float verticalFieldOfView = 58f;
+            var footprint = navigationBounds.transform;
+            var size = navigationBounds.LocalSize;
+            var cameraAnchor = navigationBounds.LocalCenter;
+            cameraAnchor.y = navigationBounds.LocalGroundHeight;
+            cameraAnchor.x += size.x * .4875f;
+            // This shift keeps the entrance in frame with the narrower Editor viewport.
+            cameraAnchor.z -= size.z * .12f;
+
+            var direction = Vector3.ProjectOnPlane(-footprint.right, Vector3.up).normalized;
+            if (direction.sqrMagnitude < .99f)
+                return false;
+
+            float width = footprint.TransformVector(Vector3.forward * size.z).magnitude;
+            float depth = footprint.TransformVector(Vector3.right * size.x).magnitude;
+            float height = Mathf.Max(depth * .4875f, width * .38f);
+            float yaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
+            var rotation = Quaternion.Euler(pitch, yaw, 0f);
+            float distance = (height - 1.1f) / Mathf.Sin(pitch * Mathf.Deg2Rad);
+            distance = Mathf.Clamp(distance, controller.Settings.MinimumDistance,
+                controller.Settings.MaximumDistance);
+            var position = footprint.TransformPoint(cameraAnchor) + Vector3.up * height;
+            var focus = position + rotation * Vector3.forward * distance;
+
+            if (activeView != BistroBuilderCameraViewId.None)
+                ExitPresetKeepingCurrentView();
+            controller.ControlledCamera.fieldOfView = verticalFieldOfView;
+            controller.SetTargetState(new BistroBuilderCameraNavigationState(
+                focus, yaw, pitch, distance), immediate);
+            return true;
+        }
+
         private void Reset()
         {
             ResolveReferences();

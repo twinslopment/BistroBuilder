@@ -29,21 +29,20 @@ public sealed partial class BistroBuilderApprovedStartupProbe
         yield return new WaitForEndOfFrame();
         var gallery=FindObjectsByType<BistroBuilderGalleryViva>(FindObjectsSortMode.None).First(g=>g.OwnsPresentation);
         var search=gallery.GetComponentsInChildren<TMP_InputField>().Single(input=>input.name=="Search");
-        var pager=gallery.GetComponentsInChildren<BistroBuilderPagedViewport>()
-            .First(p=>p.GetComponent<ScrollRect>()?.name=="ItemsScroll");
+        var scroll=gallery.GetComponentInChildren<BistroBuilderGalleryVivaScrollChrome>().GetComponent<ScrollRect>();
         search.text="a";
         yield return new WaitForSecondsRealtime(.25f);
-        if(!PressInterface("FeaturedNext"))yield break;
+        scroll.verticalNormalizedPosition=.55f;
         yield return new WaitForSecondsRealtime(.2f);
-        if(!ManagementCheck(pager.PageCount>1&&pager.CurrentPage>0,
-            "Interface: catalog has a real search query and is past the first page"))yield break;
+        if(!ManagementCheck(scroll.enabled&&scroll.verticalNormalizedPosition<.95f,
+            "Interface: the real search results can be scrolled"))yield break;
         var selected=selection.PrimarySelection.stableId;
         foreach(int width in new[]{1280,1920})
         {
             Screen.SetResolution(width,width==1280?720:1080,FullScreenMode.Windowed);
             yield return new WaitForSecondsRealtime(.55f);
             var unfolded=editor.ViewportPixels;
-            int page=pager.CurrentPage;
+            float offset=scroll.content.anchoredPosition.y;
             int tab=gallery.SelectedTab;
             if(!PressInterface("EditorialToggleCatalog"))yield break;
             yield return new WaitForEndOfFrame();
@@ -66,8 +65,8 @@ public sealed partial class BistroBuilderApprovedStartupProbe
             yield return new WaitForEndOfFrame();
             if(!ManagementCheck(Mathf.Abs(editor.ViewportPixels.xMin-unfolded.xMin)<2&&
                 Mathf.Abs(editor.ViewportPixels.xMax-both.xMax)<2&&search.text=="a"&&
-                leftGroup.alpha==1&&pager.CurrentPage==page&&gallery.SelectedTab==tab,
-                "Interface: reopening the catalog restores the search, page and tab · "+width))yield break;
+                leftGroup.alpha==1&&Mathf.Abs(scroll.content.anchoredPosition.y-offset)<.5f&&gallery.SelectedTab==tab,
+                "Interface: reopening the catalog preserves the search, scroll position and tab · "+width))yield break;
             if(!PressInterface("EditorialToggleInspector"))yield break;
             yield return new WaitForEndOfFrame();
             if(!ManagementCheck(Mathf.Abs(editor.ViewportPixels.width-unfolded.width)<2&&rightGroup.alpha==1&&

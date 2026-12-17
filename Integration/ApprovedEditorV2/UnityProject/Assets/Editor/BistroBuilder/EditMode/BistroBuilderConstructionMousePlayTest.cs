@@ -76,6 +76,8 @@ public static class BistroBuilderConstructionMousePlayTest
                 case 2: Pointer(36,34,true); break;
                 case 3: Check(coordinator.Session.Draft.walls.Count==baselineWalls,"drag preview isolated"); Pointer(36,34,false); break;
                 case 4:
+                    if (tool.IsRoomPurposePending)
+                        Check(tool.TryChooseRoomPurpose(null, out var purposeError), "confirm room purpose: " + purposeError);
                     Check(coordinator.Session.Draft.walls.Count==baselineWalls+4,"drag release creates four walls: "+tool.StatusMessage);
                     Check(tool.TryUndo(out _),"undo room"); Check(coordinator.Session.Draft.walls.Count==baselineWalls,"one undo removes room");
                     Check(tool.TryRedo(out _),"redo room"); tool.SetMode(BistroBuilderConstructionRuntimeMode.Door);

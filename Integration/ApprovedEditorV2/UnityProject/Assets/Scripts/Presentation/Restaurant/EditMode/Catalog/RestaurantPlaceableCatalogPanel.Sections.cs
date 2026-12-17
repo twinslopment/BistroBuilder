@@ -10,6 +10,12 @@ public sealed partial class RestaurantPlaceableCatalogPanel
 
     public void SelectSection(RestaurantEditCatalogSection section)
     {
+        if (!changingRoomContextSection)
+        {
+            if (contextRoomId.IsValid)
+                FindFirstObjectByType<BistroBuilderConstructionAuthoringRuntimeTool>()?.ClearArchitectureSelection();
+            ClearRoomContextFields();
+        }
         CacheDependenciesIfNeeded();
         if(interactionController!=null&&interactionController.HasActivePlacement)
             interactionController.CancelActivePlacement();

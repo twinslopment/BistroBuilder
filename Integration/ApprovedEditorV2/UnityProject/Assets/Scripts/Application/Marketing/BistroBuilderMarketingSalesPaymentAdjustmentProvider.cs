@@ -69,6 +69,14 @@ public sealed class BistroBuilderMarketingSalesPaymentAdjustmentProvider :
             return false;
         }
 
+        // A neutral adjustment needs no target list or portfolio traversal.
+        if (marketingService != null && menuPortfolioService != null &&
+            context.dayIndex == marketingService.CurrentDayIndex &&
+            marketingService.CurrentDayIndex > 0 && marketingService.ActiveCampaignCount == 0)
+        {
+            error = string.Empty;
+            return true;
+        }
         if (!ValidateConfiguration(out error))
             return false;
 

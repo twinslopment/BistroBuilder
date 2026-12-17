@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03676899ed839945b85f2e453586ea7, type: 3}
+  m_Name: Item
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
+  itemId: bb_dining_cubobasura
+  displayName: Cubo de basura
+  category: 4
+  placementScope: 0
+  description: Cubo de basura
+  catalogIcon: {fileID: 21300000, guid: 0e9238a9ea2fdb847a223530e03c8f92, type: 3}
+  inspectorPreview: {fileID: 21300000, guid: 0e9238a9ea2fdb847a223530e03c8f92, type: 3}
+  dimensionsCentimeters: {x: 31.171295, y: 64, z: 37.028008}
+  finishProfile: {fileID: 11400000, guid: 7b66f22aea4122849944c98ca88c2cdd, type: 2}
+  inspectorRules: 0
+  snapProfile: {fileID: 0}
+  prefab: {fileID: 4358363305145584125, guid: e80497e1059696b449095fff74093b4d, type: 3}
+  editableDefinition: {fileID: 11400000, guid: 2009f5402581fc14e9a5ff5124eb4934, type: 2}
+  purchasePrice: 65
+  disposalMode: 0
+  resaleBasisPoints: 5000
+  removalCost: 0
+  demolitionBasisPoints: 1500
+  catalogSubcategory: support
+  wallMountBottomMeters: 0
+  allowedRoomUses: 127
+  originalAppearance: 0

@@ -31,43 +31,77 @@ public sealed partial class BistroBuilderApprovedStartupProbe
         foreach(var scroll in FindObjectsByType<ScrollRect>(FindObjectsSortMode.None))
         {
             if(!VisibleForAudit(scroll.transform)||scroll.horizontal&&!scroll.vertical||scroll.GetComponentInParent<TMP_Dropdown>()!=null||scroll.GetComponentInParent<TMP_InputField>()!=null)continue;
-            viewportsAudited++;var pager=scroll.GetComponent<BistroBuilderPagedViewport>();
+            viewportsAudited++;
+            if(scroll.GetComponent<BistroBuilderGalleryVivaScrollChrome>()!=null)continue;
+            var pager=scroll.GetComponent<BistroBuilderPagedViewport>();
             if(pager==null||scroll.enabled||scroll.verticalScrollbar!=null&&scroll.verticalScrollbar.gameObject.activeInHierarchy)readabilityFindings.Add(frame+" · scroll remains · "+scroll.name);
         }
     }
     private void WriteReadabilityAudit()
     {File.WriteAllText(Path.Combine(output,"readability-audit.txt"),"Captions checked: "+captionsAudited+"\nViewports checked: "+viewportsAudited+"\nFindings: "+readabilityFindings.Count+"\n"+string.Join("\n",readabilityFindings.OrderBy(x=>x)));}
+    private IEnumerator CheckCatalogStudio()
+    {
+        var gallery = FindObjectsByType<BistroBuilderGalleryViva>(FindObjectsSortMode.None).FirstOrDefault(candidate => candidate.OwnsPresentation);
+        if (gallery == null) { Finish(false, "Galería Viva no encontrada desde el arranque Ivory"); yield break; }
+        foreach (int width in new[] {1280, 1920})
+        {
+            Screen.SetResolution(width, width == 1280 ? 720 : 1080, FullScreenMode.Windowed);
+            yield return new WaitForSecondsRealtime(.65f);
+            foreach (string family in new[] {"Todos", "Mesas", "Asientos", "Barra", "Iluminación"})
+            {
+                if (family == "Barra")
+                {
+                    if (!PressInterface("Category_Muebles auxiliares")) yield break;
+                    yield return null;
+                }
+                if (!Click(FindButton("Category_" + family), out string error))
+                { Finish(false, error); yield break; }
+                yield return new WaitForSecondsRealtime(.35f);
+                var cards = gallery.GetComponentsInChildren<BistroBuilderGalleryVivaCard>()
+                    .Where(card => card.Definition != null && VisibleForAudit(card.transform)).ToArray();
+                if (!ManagementCheck(cards.Length > 0, "Catálogo " + family + " visible a " + width)) yield break;
+                foreach (var card in cards)
+                {
+                    var image = card.transform.Find("ItemImage").GetComponent<Image>();
+                    var frame = image.sprite?.rect ?? default;
+                    var rect = image.rectTransform;
+                    var shadow = card.GetComponentInChildren<BistroBuilderCatalogPreviewStage>(true);
+                    var cardWidth = ((RectTransform)card.transform).rect.width;
+                    if (!ManagementCheck(image.enabled && image.sprite.texture.name.StartsWith("Catalog studio ") &&
+                        frame.width > 0 && frame.height > 0 && frame.width <= 448 && frame.height <= 448 &&
+                        (frame.width < 448 || frame.height < 448) && rect.rect.width <= cardWidth - 11.9f &&
+                        Mathf.Abs(rect.rect.width / rect.rect.height - frame.width / frame.height) < .02f &&
+                        Mathf.Abs(-rect.anchoredPosition.y + rect.rect.height - 86) < .1f && shadow != null &&
+                        ((family != "Mesas" && family != "Asientos") || shadow.HasProductShadow),
+                        "Encuadre, base y apoyo correctos · " + card.Definition.ItemId)) yield break;
+                }
+                yield return Capture("catalogo-" + family.ToLowerInvariant() + "-" + width + ".png");
+                if (finished) yield break;
+            }
+        }
+    }
+
     private IEnumerator CheckReadableEditor()
     {
         foreach(int width in new[]{1280,1920})
         {
             Screen.SetResolution(width,width==1280?720:1080,FullScreenMode.Windowed);yield return new WaitForSecondsRealtime(.5f);
             yield return CheckEditorialReference(width);if(finished)yield break;
-            var list=FindObjectsByType<BistroBuilderEditorV2CatalogVirtualizedList>(FindObjectsSortMode.None).FirstOrDefault(v=>v.IsReady);
-            var pager=FindObjectsByType<BistroBuilderPagedViewport>(FindObjectsSortMode.None).FirstOrDefault(p=>list!=null&&list.OwnsScroll(p.GetComponent<ScrollRect>()));
-            if(!ManagementCheck(list!=null&&pager!=null&&pager.PageCount==Mathf.CeilToInt(list.FilteredCount/(float)list.ReadablePageCapacity),"READABILITY Editor: pages cover the entire canonical catalog, beyond its recycled card pool · "+width))yield break;
-            pager.GoToPage(0);yield return null;
-            for(int n=0;n<pager.PageCount;n++)
-            {
-                if(n>0){var next=pager.UsesExternalNavigation?FindObjectsByType<BistroBuilderGalleryViva>(FindObjectsSortMode.None).First(v=>v.OwnsPresentation).GetComponentsInChildren<Button>().First(b=>b.name=="FeaturedNext"):pager.GetComponentsInChildren<Button>().First(b=>b.name=="Página siguiente");if(!Click(next,out var error)){Finish(false,error);yield break;}yield return null;}
-                if(!ManagementCheck(list.FirstVisibleIndex==n*list.ReadablePageCapacity&&list.VisibleCount==Math.Min(list.ReadablePageCapacity,list.FilteredCount-list.FirstVisibleIndex),"READABILITY Editor page "+(n+1)+": exact canonical range, complete reachable cards"))yield break;
-                foreach(var card in pager.GetComponentsInChildren<BistroBuilderGalleryVivaCard>().Where(c=>c.Definition!=null))
-                {var photo=card.transform.Find("ItemImage").GetComponent<Image>();if(!ManagementCheck(photo.sprite!=null&&photo.sprite!=card.Definition.CatalogIcon,"EDITOR REFERENCE: catalog uses isolated actual product · "+card.Definition.ItemId))yield break;}
-                var clip=pager.GetComponentsInChildren<RectMask2D>().First(r=>r.name=="Página visible");
-                foreach(var text in pager.GetComponentsInChildren<TMP_Text>().Where(t=>t.name=="Price"))
-                {
-                    var corners=new Vector3[4];text.rectTransform.GetWorldCorners(corners);
-                    if(!ManagementCheck(corners.All(c=>clip.rectTransform.rect.Contains((Vector2)clip.transform.InverseTransformPoint(c))),"READABILITY Editor: complete price inside the page · "+text.text))yield break;
-                }
-                yield return Capture("editor-catalogo-pagina-"+(n+1)+"-"+width+".png");if(finished)yield break;
-            }
-            yield return Capture("editor-catalogo-ultima-pagina-"+width+".png");
-            while(pager.CurrentPage>0)
-            {
-                var previous=pager.UsesExternalNavigation?FindObjectsByType<BistroBuilderGalleryViva>(FindObjectsSortMode.None).First(v=>v.OwnsPresentation).GetComponentsInChildren<Button>().First(b=>b.name=="FeaturedPrevious"):pager.GetComponentsInChildren<Button>().First(b=>b.name=="Página anterior");
-                if(!Click(previous,out var error)){Finish(false,error);yield break;}yield return null;
-            }
-            yield return Capture("editor-catalogo-primera-pagina-"+width+".png");
+            var list = FindObjectsByType<BistroBuilderEditorV2CatalogVirtualizedList>(FindObjectsSortMode.None).FirstOrDefault(candidate => candidate.IsReady);
+            var scroll = FindObjectsByType<ScrollRect>(FindObjectsSortMode.None).FirstOrDefault(candidate => list != null && list.OwnsScroll(candidate));
+            if (!ManagementCheck(scroll != null && scroll.enabled && scroll.vertical && scroll.GetComponent<BistroBuilderPagedViewport>() == null,
+                    "READABILITY Editor: native vertical scrolling reaches all catalog results · " + width)) yield break;
+            scroll.verticalNormalizedPosition = 1;
+            yield return null;
+            if (!ManagementCheck(list.VisibleItemRange.x == 1, "The first catalog item is reachable · " + width)) yield break;
+            yield return Capture("editor-catalogo-primeros-" + width + ".png");
+            if (finished) yield break;
+            scroll.verticalNormalizedPosition = 0;
+            yield return null;
+            if (!ManagementCheck(list.VisibleItemRange.y == list.FilteredCount, "The last catalog item is reachable · " + width)) yield break;
+            yield return Capture("editor-catalogo-ultimos-" + width + ".png");
+            if (finished) yield break;
+            scroll.verticalNormalizedPosition = 1;
             yield return CheckEditorialArchitecture(width);if(finished)yield break;
         }
         yield return CheckEditorCorrections();if(finished)yield break;

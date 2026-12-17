@@ -8,6 +8,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using System.Linq;
 using BistroBuilder.UI.Iconography;
+using BistroBuilder.CameraSystem;
 
 // The actual menu must appear before this opt-in test can click anything.
 // No calls create a game, dismiss the opening, or enter edit mode directly.
@@ -38,11 +39,127 @@ public sealed partial class BistroBuilderApprovedStartupProbe:MonoBehaviour
     }
     void Log(string message,string stack,LogType type){if(type==LogType.Error||type==LogType.Assert||type==LogType.Exception)report.errors.Add(message);}
     void Update(){if(!finished&&Time.realtimeSinceStartup>deadline)Finish(false,"Timeout: "+report.phase);}
+
+    private static bool HasOfficialBrand(string name)
+    {
+        var brand = GameObject.Find(name);
+        var mark = brand?.transform.Find("House")?.GetComponent<Image>();
+        return mark != null && mark.enabled && mark.preserveAspect && mark.sprite != null &&
+            mark.sprite.texture == BistroBuilderBrandLockup.House &&
+            brand.transform.Find("Bistro")?.GetComponent<TMP_Text>()?.text == "BISTRO" &&
+            brand.transform.Find("Builder")?.GetComponent<TMP_Text>()?.text == "BUILDER";
+    }
+
+    IEnumerator CheckDiningCameraFromIvory(BistroBuilderNewGameOpeningService opening)
+    {
+        report.phase = "checking the side camera and entrance in the initial Editor V2";
+        var context = FindFirstObjectByType<BistroBuilderCameraInspectionService>();
+        var controller = context?.Controller;
+        var camera = controller?.ControlledCamera;
+        if (!ManagementCheck(camera != null && !camera.orthographic &&
+                controller.ContextAllowsNavigation && context.CurrentMode == BistroBuilderCameraContextMode.Edit,
+                "The Ivory flow enters Editor V2 with the perspective camera and manual editing navigation"))
+            yield break;
+
+        var editPose = camera.transform.position;
+        var editRotation = camera.transform.rotation;
+        var editState = controller.CurrentState;
+        var lateral = -controller.NavigationBounds.transform.right;
+        var heading = Vector3.ProjectOnPlane(camera.transform.forward, Vector3.up).normalized;
+        if (!ManagementCheck(Vector3.Dot(lateral, heading) > .999f && MainDoorIsOnLeft(camera),
+                "The side view shows the complete entrance on the left of the Editor viewport"))
+            yield break;
+
+        controller.SetTargetState(new BistroBuilderCameraNavigationState(
+            editState.FocusPoint, editState.Yaw + 15f, editState.Pitch, editState.Distance), true);
+        if (!PressInterface("EditorialReturnToGame")) yield break;
+        float transitionDeadline = Time.realtimeSinceStartup + 10f;
+        while (opening.IsInitialEditModeActive && Time.realtimeSinceStartup < transitionDeadline)
+            yield return null;
+
+        if (!ManagementCheck(!opening.IsInitialEditModeActive &&
+                context.CurrentMode == BistroBuilderCameraContextMode.Service &&
+                !controller.ContextAllowsNavigation &&
+                Vector3.Distance(camera.transform.position, editPose) < .05f &&
+                Quaternion.Angle(camera.transform.rotation, editRotation) < .2f,
+                "Validation from Editor V2 restores the side framing and locks free camera movement in service"))
+            yield break;
+
+        report.phase = "opening the restaurant from the normal HUD";
+        var clock = FindFirstObjectByType<GameClock>();
+        var service = FindFirstObjectByType<RestaurantServiceStateService>();
+        if (!ManagementCheck(clock != null && service != null, "The normal restaurant and clock are available"))
+            yield break;
+        float hudDeadline = Time.realtimeSinceStartup + 12f;
+        while ((opening.IsSaveBusy || FindButton("RestaurantServiceMenu")?.IsInteractable() != true) &&
+            Time.realtimeSinceStartup < hudDeadline)
+            yield return null;
+        var activityClose = FindButton("Ocultar Actividad");
+        if (activityClose != null && !Click(activityClose, out var activityError))
+        {
+            Finish(false, activityError);
+            yield break;
+        }
+        yield return new WaitForSecondsRealtime(.35f);
+        if (!ManagementCheck(HasOfficialBrand("ServiceOfficialBrand"),
+                "The normal HUD displays the official Ivory house and fork")) yield break;
+
+        clock.TryRestoreState(12, 45, 1f, true, 0f, true);
+        if (!PressInterface("RestaurantServiceMenu")) yield break;
+        yield return new WaitForSecondsRealtime(.35f);
+        if (!PressInterface("OpenRestaurantService")) yield break;
+        yield return new WaitForSecondsRealtime(1.0f);
+        if (!ManagementCheck(service.AcceptsNewCustomers, "The authentic service control opens the dining room"))
+            yield break;
+
+        float customerDeadline = Time.realtimeSinceStartup + 15f;
+        while (FindFirstObjectByType<CustomerGroup>() == null && Time.realtimeSinceStartup < customerDeadline)
+            yield return null;
+        if (!ManagementCheck(Vector3.Distance(camera.transform.position, editPose) < .05f &&
+                Quaternion.Angle(camera.transform.rotation, editRotation) < .2f &&
+                MainDoorIsOnLeft(camera),
+                "The camera remains fixed with the entrance on the left during service"))
+            yield break;
+        yield return Capture("camara-servicio-1280.png");
+        if (finished) yield break;
+        Screen.SetResolution(1920, 1080, FullScreenMode.Windowed);
+        yield return new WaitForSecondsRealtime(.85f);
+        if (!ManagementCheck(MainDoorIsOnLeft(camera), "The complete entrance stays on the left at 1920 × 1080"))
+            yield break;
+        yield return Capture("camara-servicio-1920.png");
+    }
+
+    static bool MainDoorIsOnLeft(Camera camera)
+    {
+        var shell = FindFirstObjectByType<BistroBuilderPremisesShellSettings>();
+        var walls = new List<BistroBuilderWallRecord>();
+        var openings = new List<BistroBuilderOpeningRecord>();
+        if (shell == null || !shell.TryWrite(walls, openings)) return false;
+        var door = openings.Find(opening => opening.openingType == "door");
+        var wall = door == null ? null : walls.Find(candidate => candidate.wallId == door.hostWallId);
+        if (wall == null) return false;
+
+        var center = Vector2.Lerp(wall.axisStart, wall.axisEnd, door.axisPosition01);
+        var halfWidth = (wall.axisEnd - wall.axisStart).normalized * (door.width * .5f);
+        float bottom = wall.baseElevation + door.bottomElevation;
+        foreach (var edge in new[] { center - halfWidth, center + halfWidth })
+        foreach (float height in new[] { bottom, bottom + door.height })
+        {
+            var pixel = camera.WorldToViewportPoint(new Vector3(edge.x, height, edge.y));
+            if (pixel.z <= 0f || pixel.x <= .015f || pixel.x >= .49f ||
+                pixel.y <= .015f || pixel.y >= .985f)
+                return false;
+        }
+        return true;
+    }
+
     IEnumerator Run()
     {
+        bool normalHudOnly = Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-normal-hud-qa");
         bool personalOnly=Array.Exists(Environment.GetCommandLineArgs(),a=>a=="--bb-personal-qa-only");
         bool interfaceOnly=Array.Exists(Environment.GetCommandLineArgs(),a=>a=="--bb-interface-qa-only");
         bool dishPhotoOnly=Array.Exists(Environment.GetCommandLineArgs(),a=>a=="--bb-dish-photo-qa-only");
+        bool effectsOnly = Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-editor-effects-qa");
         bool neighborhoodOnly=Array.Exists(Environment.GetCommandLineArgs(),a=>a=="--bb-neighborhood-qa");
         report.phase="waiting for the real default menu";
         GameObject menu=null;
@@ -63,6 +180,60 @@ public sealed partial class BistroBuilderApprovedStartupProbe:MonoBehaviour
         yield return Capture("inicio-1280.png");if(finished)yield break;
         Screen.SetResolution(1920,1080,FullScreenMode.Windowed);yield return new WaitForSecondsRealtime(.8f);
         yield return Capture("inicio-1920.png");if(finished)yield break;
+        if (Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-ivory-qa"))
+        {
+            var title = menu.GetComponentsInChildren<TMP_Text>().SingleOrDefault(label => label.name == "NewGameTitle");
+            var logo = menu.GetComponentsInChildren<BistroBuilderIvoryBrandMotion>().SingleOrDefault();
+            if (title == null || logo == null || title.rectTransform.position.y >= logo.transform.position.y ||
+                title.font != BistroBuilderEditorV2ApprovedTypography.Heading)
+            { Finish(false, "Ivory logo hierarchy or Recoleta title missing"); yield break; }
+            if (!Click(FindButton("Back"), out string ivoryError))
+            { Finish(false, ivoryError); yield break; }
+            yield return null;
+            var newGame = FindButton("NewGame");
+            if (newGame == null || newGame.GetComponentInChildren<TMP_Text>().font != BistroBuilderEditorV2ApprovedTypography.Heading)
+            { Finish(false, "Ivory home did not show its Recoleta New Game action"); yield break; }
+            yield return Capture("ivory-menu-principal.png"); if (finished) yield break;
+            var fork = menu.GetComponentsInChildren<RawImage>().SingleOrDefault(image => image.name == "ForkLight");
+            if (fork == null || fork.texture == null)
+            { Finish(false, "Ivory fork lighting resource missing"); yield break; }
+            if (!BistroBuilderOptionsScreen.ReducedMotion)
+            {
+                float deadline = Time.realtimeSinceStartup + 6;
+                bool sawTurn = false;
+                while (Time.realtimeSinceStartup < deadline && fork.color.a < .85f)
+                {
+                    float angle = fork.transform.parent.localEulerAngles.y;
+                    sawTurn |= angle > 25 && angle < 335;
+                    yield return null;
+                }
+                if (!sawTurn || fork.color.a < .85f)
+                { Finish(false, "Ivory house turn or fork light did not play"); yield break; }
+                yield return Capture("ivory-tenedor-iluminado.png"); if (finished) yield break;
+            }
+            if (!Click(newGame, out ivoryError))
+            { Finish(false, ivoryError); yield break; }
+            yield return new WaitForSecondsRealtime(.35f);
+            yield return new WaitForEndOfFrame();
+            for (int i = 0; i < 3; i++)
+            {
+                if (!Click(FindButton("Choice" + i), out ivoryError))
+                { Finish(false, ivoryError); yield break; }
+                var selected = Enumerable.Range(0, 3).Where(index =>
+                    FindButton("Choice" + index).transform.Find("Selected").gameObject.activeSelf).ToArray();
+                var preparation = FindButton("Choice" + i);
+                if (selected.Length != 1 || selected[0] != i || preparation.transform.Find("Selected/Cutlery") == null ||
+                    preparation.transform.Find("PremisesPreview").GetComponent<RawImage>().texture == null)
+                { Finish(false, "Ivory did not select exactly one prepared local with art and cutlery"); yield break; }
+            }
+            report.checks.Add("Ivory: logo above Recoleta title, home and return, house turn, fork light, three photos and one cutlery marker");
+        }
+
+        if (LocalizationRoute)
+        {
+            yield return CheckTranslatedIvory(menu);
+            if (finished) yield break;
+        }
         report.phase="choosing the actual Finishing Touches profile";
         if(!Click(FindButton("Choice2"),out string error)||!Click(FindButton("CreateRestaurant"),out error)){Finish(false,error);yield break;}
         var opening=FindFirstObjectByType<BistroBuilderNewGameOpeningService>();
@@ -72,16 +243,131 @@ public sealed partial class BistroBuilderApprovedStartupProbe:MonoBehaviour
         yield return new WaitForSecondsRealtime(.7f);
         report.checks.Add("Actual Choice2 and CreateRestaurant buttons accepted by EventSystem raycast");
         report.checks.Add("The normal opening flow enters its approved initial Editor V2, without review flags");
+        var initialDocument = FindFirstObjectByType<BistroBuilderEditDocumentRuntimeService>()?.GetCommittedSnapshot();
+        var initialFinishes = new[] { (role: "floor", finish: "limestone_oat"), (role: "wall", finish: "sage_panels") };
+        foreach (var (role, finish) in initialFinishes)
+        {
+            string patchId = role + "_finish_premises";
+            var surface = initialDocument?.surfaces.Find(patch => patch.surfacePatchId.Value == patchId);
+            var visual = GameObject.Find("SurfaceFinish_" + patchId)?.GetComponent<MeshRenderer>();
+            if (surface?.finishDefinitionId != "finish." + role + "." + finish ||
+                visual?.sharedMaterial?.name != "finish_" + role + "_" + finish)
+            { Finish(false, "New restaurant did not commit and render " + finish); yield break; }
+        }
+        if (FindObjectsByType<RestaurantPlaceableObject>(FindObjectsSortMode.None).Any(item =>
+            item.InstanceId == "roomkit-arctic-bar-main" || item.InstanceId.StartsWith("roomkit-bar-stool-", StringComparison.Ordinal)))
+        { Finish(false, "The starter bar or a matching stool remained in the new restaurant"); yield break; }
+        report.checks.Add("New restaurant commits and renders oat limestone and sage wainscoting, with no starter bar or stools");
         report.premisesProfile=opening.PremisesProfile.ToString();
+        if (!ManagementCheck(HasOfficialBrand("EditorOfficialBrand"),
+                "Editor V2 displays the official Ivory house and fork")) yield break;
         report.meshRenderers=FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None).Length;
         yield return Capture("restaurante-editor-1920.png");if(finished)yield break;
         Screen.SetResolution(1280,720,FullScreenMode.Windowed);yield return new WaitForSecondsRealtime(.8f);
         yield return Capture("restaurante-editor-1280.png");if(finished)yield break;
-        if(interfaceOnly){yield return CheckInterfacePanels();if(finished)yield break;}
+        if (Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-ivory-qa"))
+        {
+            yield return CheckGraphiteHeader();
+            if (finished) yield break;
+        }
+        if (Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-ivory-footer-qa"))
+        {
+            yield return CheckIvoryFooter();
+            if (!finished) Finish(report.errors.Count == 0, string.Join("; ", report.errors));
+            yield break;
+        }
+        if (Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-catalog-scroll-qa"))
+        {
+            yield return CheckCatalogScroll();
+            if (!finished) Finish(report.errors.Count == 0, string.Join("; ", report.errors));
+            yield break;
+        }
+        if (Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-catalog-tickets-qa"))
+        {
+            yield return CheckCatalogTickets();
+            if (!finished) Finish(report.errors.Count == 0, string.Join("; ", report.errors));
+            yield break;
+        }
+        if (Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-dining-tables-qa"))
+        {
+            yield return CheckDiningTables();
+            if (!finished) Finish(report.errors.Count == 0, string.Join("; ", report.errors));
+            yield break;
+        }
+        if (Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-kitchen-deliveries-qa"))
+        {
+            yield return CheckKitchenDeliveries();
+            if (!finished) Finish(report.errors.Count == 0, string.Join("; ", report.errors));
+            yield break;
+        }
+        if (Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-dining-collection-qa"))
+        {
+            yield return CheckDiningCollection();
+            if (!finished) Finish(report.errors.Count == 0, string.Join("; ", report.errors));
+            yield break;
+        }
+        if (Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-catalog-photo-qa"))
+        {
+            yield return CheckCatalogStudio();
+            if (!finished) Finish(report.errors.Count == 0, string.Join("; ", report.errors));
+            yield break;
+        }
+        if (Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-dining-camera-qa"))
+        {
+            yield return CheckDiningCameraFromIvory(opening);
+            if (!finished) Finish(report.errors.Count == 0, string.Join("; ", report.errors));
+            yield break;
+        }
+        if (Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-surface-finishes-qa" ||
+            a == "--bb-reference-finishes-qa" || a == "--bb-sage-finishes-qa" || a == "--bb-slate-finishes-qa" ||
+            a == "--bb-oak-finishes-qa" || a == "--bb-lime-finishes-qa"))
+        {
+            yield return CheckSurfaceFinishesFromIvory();
+            if(!finished)Finish(report.errors.Count==0,string.Join("; ",report.errors));
+            yield break;
+        }
+        if(Array.Exists(Environment.GetCommandLineArgs(),a=>a=="--bb-bathroom-qa"))
+        {
+            yield return CheckBathroomFromIvory();
+            if(!finished)Finish(report.errors.Count==0,string.Join("\n",report.errors));
+            yield break;
+        }
+        if (Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-perimeter-joins-qa"))
+        {
+            yield return CheckPerimeterJoinsFromIvory();
+            if (!finished) Finish(report.errors.Count == 0, string.Join("; ", report.errors));
+            yield break;
+        }
+        if (effectsOnly)
+        {
+            yield return CheckEditorEffectsFromIvory();
+            if (finished) yield break;
+        }
+        string batteryCase = BatteryCase();
+        if (batteryCase == "editor-herramientas")
+        {
+            yield return CheckReadableEditor();
+            if (!finished) Finish(report.errors.Count == 0, string.Join("; ", report.errors));
+            yield break;
+        }
+        if (LocalizationRoute)
+        {
+            yield return CheckTranslatedEditor();
+            if (finished) yield break;
+        }
+        else if (normalHudOnly && batteryCase.Length == 0)
+        {
+            yield return CheckEditorWindowWorkArea(); if (finished) yield break;
+            if (Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-editor-polish-qa"))
+            {
+                yield return CheckEditorPolish(); if (finished) yield break;
+            }
+        }
+        else if(interfaceOnly){yield return CheckInterfacePanels();if(finished)yield break;}
         else if(neighborhoodOnly){yield return CheckEditorNeighborhood();if(finished)yield break;}
-        else if(!personalOnly&&!dishPhotoOnly){yield return CheckReadableEditor();if(finished)yield break;}
+        else if(!normalHudOnly&&!personalOnly&&!dishPhotoOnly&&!effectsOnly){yield return CheckReadableEditor();if(finished)yield break;}
         report.phase="entering the normal presentation through the approved editor controls";
-        if(interfaceOnly||dishPhotoOnly||neighborhoodOnly)
+        if(normalHudOnly||interfaceOnly||dishPhotoOnly||neighborhoodOnly||effectsOnly)
         {
             var action=FindButton("EditorialReturnToGame");
             if(!ManagementCheck(action?.GetComponentInChildren<TMP_Text>()?.text=="Validar y continuar",
@@ -111,10 +397,42 @@ public sealed partial class BistroBuilderApprovedStartupProbe:MonoBehaviour
         if(!CheckHeader(header,out error)){Finish(false,"Same-resolution header re-enable: "+error);yield break;}
         report.checks.Add("Normal header remains exclusively V21 after repeated legacy iconography updates");
         yield return Capture("barra-normal-1280.png");if(finished)yield break;
+        if (batteryCase.Length != 0)
+        {
+            yield return RunBatteryCase(batteryCase, header);
+            if (!finished) Finish(report.errors.Count == 0, string.Join("; ", report.errors));
+            yield break;
+        }
+        if (LocalizationRoute)
+        {
+            yield return CheckTranslatedManagement(header);
+            if (!finished) Finish(report.errors.Count == 0, string.Join("; ", report.errors));
+            yield break;
+        }
+        if (Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-management-polish-qa"))
+        {
+            yield return CheckManagementPolish();
+            if (finished) yield break;
+            var args = Environment.GetCommandLineArgs();
+            if (!args.Contains("--bb-management-staff-qa") && !args.Contains("--bb-management-options-qa"))
+                yield return CheckReputacion(header);
+            if (!finished) Finish(report.errors.Count == 0, string.Join("; ", report.errors));
+            yield break;
+        }
+        if (Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-editor-polish-qa"))
+        {
+            Finish(report.errors.Count == 0, string.Join("; ", report.errors));
+            yield break;
+        }
         if(neighborhoodOnly)
         {
             yield return CheckNeighborhood();
             if(!finished)Finish(report.errors.Count==0,string.Join("\n",report.errors));
+            yield break;
+        }
+        if (effectsOnly)
+        {
+            Finish(report.errors.Count == 0, string.Join("; ", report.errors));
             yield break;
         }
         if(dishPhotoOnly)
@@ -160,7 +478,7 @@ public sealed partial class BistroBuilderApprovedStartupProbe:MonoBehaviour
             yield break;
         }
         if(Array.Exists(Environment.GetCommandLineArgs(),a=>a=="--bb-editor-reference-qa-only")){Finish(report.errors.Count==0,string.Join("; ",report.errors));yield break;}
-        if(!CheckFreshReservationTopology())yield break;
+        if(!normalHudOnly && !CheckFreshReservationTopology())yield break;
         if(Array.Exists(Environment.GetCommandLineArgs(),a=>a=="--bb-management-qa-only"))
         {
             yield return CheckManagement(header);
@@ -173,6 +491,11 @@ public sealed partial class BistroBuilderApprovedStartupProbe:MonoBehaviour
             report.phase="validating actual animated HUD controls and canonical data";
             yield return BistroBuilderAnimatedHudQa.Run(report.checks,report.errors,output);
             if(report.errors.Count>0){Finish(false,string.Join("; ",report.errors));yield break;}
+            if (normalHudOnly)
+            {
+                Finish(true, string.Empty);
+                yield break;
+            }
         }
         if (Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-personal-qa"))
         {
@@ -243,7 +566,7 @@ public sealed partial class BistroBuilderApprovedStartupProbe:MonoBehaviour
         Canvas.ForceUpdateCanvases();var rect=(RectTransform)button.transform;var canvas=button.GetComponentInParent<Canvas>();
         var point=RectTransformUtility.WorldToScreenPoint(canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera,rect.TransformPoint(rect.rect.center));
         var data=new PointerEventData(EventSystem.current){position=point,button=PointerEventData.InputButton.Left};var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(data,hits);
-        if(hits.Count==0||ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject)!=button.gameObject){error="Raycast blocked: "+button.name+" · "+(hits.Count==0?"no target":hits[0].gameObject.name)+" · point="+point+" · viewport="+Screen.width+"x"+Screen.height+" · rect="+rect.rect+" · scale="+rect.lossyScale;return false;}
+        if(hits.Count==0||ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject)!=button.gameObject){error="Raycast blocked: "+button.name+" · "+(hits.Count==0?"no target":hits[0].gameObject.name)+" · point="+point+" · viewport="+Screen.width+"x"+Screen.height+" · rect="+rect.rect+" · scale="+rect.lossyScale+" · hit image="+(button.GetComponent<Graphic>() is Graphic hitImage ? $"depth={hitImage.depth} cull={hitImage.canvasRenderer.cull} target={hitImage.raycastTarget} inside={RectTransformUtility.RectangleContainsScreenPoint(hitImage.rectTransform, point)}" : "missing");return false;}
         ExecuteEvents.Execute(button.gameObject,data,ExecuteEvents.pointerDownHandler);ExecuteEvents.Execute(button.gameObject,data,ExecuteEvents.pointerUpHandler);ExecuteEvents.Execute(button.gameObject,data,ExecuteEvents.pointerClickHandler);return true;
     }
     IEnumerator Capture(string name,int topRows=0)

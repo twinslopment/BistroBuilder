@@ -90,7 +90,7 @@ public static class BistroBuilderAnimatedHudQa
             {
                 Screen.SetResolution(width,width==1280?720:1080,FullScreenMode.Windowed);yield return new WaitForSecondsRealtime(1);
                 Check(hud.ValidateNativeArtwork(out string nativeError),width+": native RGBA pixels, no static resampling, pixel alignment and live speed labels "+nativeError,checks,errors);
-                Check(hud.ValidateComposition(out string compositionError),width+": centered saved identity, balanced side groups, icon-only speed, no kitchen/wait block "+compositionError,checks,errors);
+                Check(hud.ValidateComposition(out string compositionError),width+": centered saved identity, balanced side groups, editorial signature and two station modules "+compositionError,checks,errors);
                 var bar=GameObject.Find("AnimatedOperations").GetComponent<RectTransform>();
                 var bounds=new Vector3[4];bar.GetWorldCorners(bounds);var owner=bar.GetComponentInParent<Canvas>();
                 var cam=owner.renderMode==RenderMode.ScreenSpaceOverlay?null:owner.worldCamera;
@@ -104,9 +104,9 @@ public static class BistroBuilderAnimatedHudQa
                     float topHeight=RectTransformUtility.WorldToScreenPoint(cam,topBounds[2]).y-RectTransformUtility.WorldToScreenPoint(cam,topBounds[0]).y;
                     Check(Mathf.Abs(barTop-BistroBuilderHudAppearance.FooterHeight)<1&&Mathf.Abs(topHeight-BistroBuilderHudAppearance.HeaderHeight)<1,
                         width+": compact header/footer measured at their intended physical heights",checks,errors);
-                    Check(rect.Find("WarmGraphiteSurface")!=null&&bar.Find("WarmGraphiteSurface")!=null,width+": shared warm graphite presentation on both bars",checks,errors);
+                    Check(rect.Find("WarmGraphiteSurface")!=null&&bar.Find("StationSceneFade")!=null,width+": original graphite header and graduated station footer",checks,errors);
                 }
-                foreach(string icon in new[]{"GoldCoins","SatisfactionGauge","WeatherIcon","SpeedControl"})
+                foreach(string icon in new[]{"GoldCoins","SatisfactionGauge","WeatherIcon","CircularClock","SpeedControl"})
                 {
                     var rect=GameObject.Find(icon).GetComponent<RectTransform>();var corners=new Vector3[4];rect.GetWorldCorners(corners);
                     var low=RectTransformUtility.WorldToScreenPoint(cam,corners[0]);var high=RectTransformUtility.WorldToScreenPoint(cam,corners[2]);
@@ -119,6 +119,7 @@ public static class BistroBuilderAnimatedHudQa
                 }
                 yield return new WaitForSecondsRealtime(.8f);
                 yield return Capture(output,"hud-normal-"+width+".png");
+                Check(HasRenderedClockAndSpeedSymbols(bar, cam), width+": circular clock and transport symbols are visible in the rendered frame",checks,errors);
                 Check(HeaderLabelsFit(upper),width+": all header labels render on one line at 100%",checks,errors);
                 var serviceEntry=FindNamedButton("RestaurantServiceMenu");
                 var feedback=serviceEntry.GetComponent<BistroBuilderHudButtonChrome>();
@@ -167,6 +168,34 @@ public static class BistroBuilderAnimatedHudQa
                 climate.SetDebugOverride(weatherBefore.isSnowing?BistroBuilderWeatherDebugPreset.Snow:weatherBefore.isRaining?BistroBuilderWeatherDebugPreset.Rain:
                     weatherBefore.cloudState==BistroBuilderCloudState.Cloudy?BistroBuilderWeatherDebugPreset.Cloudy:BistroBuilderWeatherDebugPreset.Clear,true,weatherBefore.temperatureC);
             else climate.ClearDebugOverride();
+        }
+    }
+
+    static bool HasRenderedClockAndSpeedSymbols(RectTransform bar, Camera camera)
+    {
+        var clock = bar.Find("CircularClock") as RectTransform;
+        var pause = bar.Find("SpeedControl/Pause/Symbol") as RectTransform;
+        var play = bar.Find("SpeedControl/Play/Symbol") as RectTransform;
+        if (clock == null || pause == null || play == null) return false;
+        var frame = ScreenCapture.CaptureScreenshotAsTexture();
+        try { return HasInk(clock, true) && HasInk(pause, true) && HasInk(play, false); }
+        finally { UnityEngine.Object.Destroy(frame); }
+
+        bool HasInk(RectTransform rect, bool light)
+        {
+            var corners = new Vector3[4];
+            rect.GetWorldCorners(corners);
+            var low = RectTransformUtility.WorldToScreenPoint(camera, corners[0]);
+            var high = RectTransformUtility.WorldToScreenPoint(camera, corners[2]);
+            int x = Mathf.Clamp(Mathf.CeilToInt(low.x), 0, frame.width - 1);
+            int y = Mathf.Clamp(Mathf.CeilToInt(low.y), 0, frame.height - 1);
+            int w = Mathf.Min(Mathf.FloorToInt(high.x) - x, frame.width - x);
+            int h = Mathf.Min(Mathf.FloorToInt(high.y) - y, frame.height - y);
+            if (w < 1 || h < 1) return false;
+            int ink = 0;
+            foreach (var color in frame.GetPixels(x, y, w, h))
+                if (light ? color.r > .45f && color.g > .30f : color.r < .40f) ink++;
+            return ink >= 8;
         }
     }
 

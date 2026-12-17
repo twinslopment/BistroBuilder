@@ -19,11 +19,11 @@ public sealed class BistroBuilderHudButtonChrome:MonoBehaviour,IPointerEnterHand
         if (image == null) return;
         bool highlighted = open || hover || focus;
         // Outline duplicates the fill geometry, so a translucent fill would show brass behind the label.
-        image.color = highlighted ? new Color32(60, 54, 40, 255) : new Color32(35, 35, 30, 255);
+        image.color = highlighted ? new Color32(78, 60, 40, 245) : Color.clear;
         border.effectDistance = focus ? new Vector2(2, -2) : new Vector2(1, -1);
         border.effectColor = focus
             ? new Color32(213, 185, 127, 255)
-            : new Color32(178, 148, 93, highlighted ? (byte)205 : (byte)78);
+            : new Color32(178, 148, 93, highlighted ? (byte)205 : (byte)0);
     }
     public void OnPointerEnter(PointerEventData e){hover=true;Refresh();}
     public void OnPointerExit(PointerEventData e){hover=false;Refresh();}

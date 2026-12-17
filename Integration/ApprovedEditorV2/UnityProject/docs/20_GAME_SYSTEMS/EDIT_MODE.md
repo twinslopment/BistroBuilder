@@ -48,6 +48,12 @@ La referencia visual vinculante para el Catálogo de artículos y su inspector e
 ## Feedback universal aprobado
 Preview/ghost, snapping suave y visible, medidas útiles, materialización breve, pulsos/reveal discretos, estados de validez y Undo/Redo. El feedback es abstracto: no simula obra física.
 
+La marca provisional es común al catálogo y a Construir. El contorno aparece
+verde cuando la colocación libre es válida, azul cuando el candidato válido
+encaja en un apoyo y naranja cuando la posición está bloqueada. Los accesorios
+murales y los huecos muestran el contorno a la altura de instalación. El
+contorno acompaña a los efectos de trazado y se retira al confirmar o cancelar.
+
 ## Requisitos de interacción
 - mover, rotar, colocar y retirar elementos sin pausas perceptibles injustificadas;
 - `Confirmar`, `Validar` y `Guardar` producen feedback visible y resultado inequívoco;

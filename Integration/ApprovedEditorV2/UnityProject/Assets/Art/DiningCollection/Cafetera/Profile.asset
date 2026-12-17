@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: Profile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: bb_dining_cafetera
+  displayName: Cafetera de dos grupos
+  sourceAsset: {fileID: 4794751213365844895, guid: 9fcf9ecc9c5fe0d489058a388b4f4b71, type: 3}
+  defaultVariantId: original
+  zones:
+  - id: surface_0
+    displayName: "Acabado de f\xE1brica"
+    family: 4
+    compatibleFamilies: 04000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Product
+      materialIndex: 0
+    allowedFinishIds:
+    - bb_dining_cafetera_surface_0_original
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: 2a0dadd1c3ca2824f900f66d04ce92a2, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 23781a1e7bec3b54b89c1007989a4b80, type: 2}
+  availableFinishes:
+  - {fileID: 11400000, guid: 23781a1e7bec3b54b89c1007989a4b80, type: 2}
+  photographyContext: Dining

@@ -9,6 +9,7 @@ public sealed partial class BistroBuilderGalleryViva
     public bool EditorialReferenceEnabled{get;private set;}
     private Button editorialSearch;private bool showEditorialSearch;
     private Material editorialBackdrop;
+    private RectTransform bathroomDoors;
     public void ApplyEditorialReference(bool visible)
     {
         if(!IsReady||!OwnsPresentation||!host.gameObject.activeInHierarchy)return;
@@ -31,8 +32,8 @@ public sealed partial class BistroBuilderGalleryViva
             editorialSearch=SymbolButton("EditorialSearch",expanded,397,42,42,42,BistroBuilderGalleryVivaSymbol.Shape.Search,()=>showEditorialSearch=!showEditorialSearch,false);
             var searchGraphic=editorialSearch.GetComponentInChildren<BistroBuilderGalleryVivaSymbol>();A.Place(searchGraphic.rectTransform,6,6,30,30);searchGraphic.color=A.Ink;
             detailsButton.onClick.RemoveAllListeners();detailsButton.onClick.AddListener(()=>{if(featured!=null&&interaction!=null)interaction.TryBeginPlaceableCreation(featured);});
-            var prev=expanded.Find("FeaturedPrevious").GetComponent<Button>();prev.onClick.RemoveAllListeners();prev.onClick.AddListener(()=>ChangeEditorialPage(-1));
-            var next=expanded.Find("FeaturedNext").GetComponent<Button>();next.onClick.RemoveAllListeners();next.onClick.AddListener(()=>ChangeEditorialPage(1));
+            var prev=expanded.Find("FeaturedPrevious").GetComponent<Button>();prev.onClick.RemoveAllListeners();prev.onClick.AddListener(()=>CycleFeatured(-1));
+            var next=expanded.Find("FeaturedNext").GetComponent<Button>();next.onClick.RemoveAllListeners();next.onClick.AddListener(()=>CycleFeatured(1));
         }
         search.gameObject.SetActive(showEditorialSearch);A.Place(search.GetComponent<RectTransform>(),19,119,383,34);A.Skin(search.GetComponent<RectTransform>(),false,false,6,true);A.Place(search.textViewport,35,0,342,34);A.Place(search.textComponent.rectTransform,0,0,342,34);
         var filter=expanded.Find("Filters");filter.gameObject.SetActive(showEditorialSearch);A.Place(filter as RectTransform,407,119,39,34);
@@ -45,20 +46,8 @@ public sealed partial class BistroBuilderGalleryViva
             if(i==1){if(icon!=null)icon.gameObject.SetActive(false);if(r.Find("EditorialHeart")==null)Symbol("EditorialHeart",r,7,10,16,17,BistroBuilderGalleryVivaSymbol.Shape.Heart,A.Ink);}
             var underline=r.Find("EditorialUnderline") as RectTransform;if(underline==null){underline=A.Node(r,"EditorialUnderline",5,33,83,2);var line=underline.gameObject.AddComponent<Image>();line.color=A.Dark;line.raycastTarget=false;}underline.gameObject.SetActive(i==tab);
         }
-        string[] labels={"Todos","Mesas","Sillas","Barras","Cocina","Almacenamiento","Iluminación","Decoración","Exterior"};
-        for(int i=0;i<categoryImages.Length;i++)
-        {
-            var r=categoryImages[i].rectTransform;A.Place(r,-5-i*3.6f,167+i*51,144,49);var skin=A.Skin(r,i==categoryIndex,true,6);r.GetComponent<Button>().targetGraphic=skin;
-            if(i!=categoryIndex)skin.SetColors(Color.clear,Color.clear,6,null,0);
-            var label=r.Find("Caption").GetComponent<TMP_Text>();label.font=A.Strong;label.fontWeight=FontWeight.Regular;label.fontStyle=FontStyles.Normal;label.text=labels[i];A.Place(label.rectTransform,49,0,94,49);label.enableAutoSizing=true;label.fontSize=label.fontSizeMax=13;label.fontSizeMin=11.5f;label.textWrappingMode=TextWrappingModes.NoWrap;label.overflowMode=TextOverflowModes.Overflow;label.color=i==categoryIndex?A.Paper:A.Ink;
-            var icon=r.Find("Icon");if(icon!=null){A.Place(icon as RectTransform,11,12,27,27);Tint(icon,i==categoryIndex?A.Paper:A.Ink);}
-            if(i==0){if(icon!=null)icon.gameObject.SetActive(false);var categoryGridIcon=r.Find("EditorialGridIcon")?.GetComponent<BistroBuilderEditorialUtilityIcon>();if(categoryGridIcon==null){categoryGridIcon=A.Node(r,"EditorialGridIcon",11,12,27,27).gameObject.AddComponent<BistroBuilderEditorialUtilityIcon>();categoryGridIcon.HasCommand=true;categoryGridIcon.Command=BistroBuilderEditChromeSymbol.Grid;categoryGridIcon.raycastTarget=false;}categoryGridIcon.color=i==categoryIndex?A.Paper:A.Ink;}
-            if(icon!=null)icon.gameObject.SetActive(false);var oldGrid=r.Find("EditorialGridIcon");if(oldGrid!=null)oldGrid.gameObject.SetActive(false);
-            var referenceIcon=r.Find("ReferenceSilhouette")?.GetComponent<BistroBuilderEditorialReferenceIcon>();if(referenceIcon==null){referenceIcon=A.Node(r,"ReferenceSilhouette",5.5f,7,35,35).gameObject.AddComponent<BistroBuilderEditorialReferenceIcon>();referenceIcon.Configure(i);}referenceIcon.color=i==categoryIndex?A.Paper:A.Ink;
-            var feedback=r.GetComponent<BistroBuilderEditorialControlFeedback>()??r.gameObject.AddComponent<BistroBuilderEditorialControlFeedback>();feedback.Configure(referenceIcon.rectTransform);
-            if(feedback.Hovered&&i!=categoryIndex){skin.SetColors(new Color32(250,241,226,255),new Color32(233,216,191,255),6,new Color32(205,182,148,255),.7f);skin.GetComponent<BistroBuilderEditorialRelief>()?.Configure(6,true);}
-        }
-        var hero=expanded.Find("Featured") as RectTransform;A.Place(hero,147,188,300,228);A.Skin(hero,false,false,8,true).GetComponent<BistroBuilderEditorialRelief>().Profile(BistroBuilderEditorialRelief.Finish.Card);
+        int auxiliaryOffset = LayoutEditorialCategories(categoryIndex);
+        var hero=expanded.Find("Featured") as RectTransform;A.Place(hero,147,188+auxiliaryOffset,300,228);A.Skin(hero,false,false,8,true).GetComponent<BistroBuilderEditorialRelief>().Profile(BistroBuilderEditorialRelief.Finish.Card);
         var backdrop=hero.Find("BistroBackdrop").GetComponent<RawImage>();A.Place(backdrop.rectTransform,1,1,298,226);backdrop.color=featured!=null?Color.white:A.Dark;
         if(editorialBackdrop==null){var shader=Resources.Load<Shader>("BistroBuilder/UI/EditorEditorial/EditorialBlur");if(shader!=null)editorialBackdrop=new Material(shader);}
         backdrop.material=editorialBackdrop;backdrop.texture=Resources.Load<Texture2D>("BistroBuilder/UI/GalleryViva/RestaurantEditorialBackdropR1");
@@ -70,6 +59,8 @@ public sealed partial class BistroBuilderGalleryViva
         featuredName.fontSharedMaterial=featuredName.font.material;
         A.Place(featuredDescription.rectTransform,18,105,115,38);featuredDescription.fontSize=11;featuredDescription.color=new Color32(245,233,214,255);
         featuredDescription.font=A.Body;
+        if (featured?.Prefab != null && featured.Prefab.GetComponent<BistroBuilderBarSeatBinding>() != null)
+            featuredDescription.text = "Para una plaza libre de barra, orientado al mostrador.";
         A.Place(featuredPrice.rectTransform,18,148,140,32);featuredPrice.font=BistroBuilderEditorV2ReferenceLayout.HeadingRegular;featuredPrice.fontWeight=FontWeight.Regular;featuredPrice.fontStyle=FontStyles.Normal;featuredPrice.fontSizeMax=27;featuredPrice.color=new Color32(250,239,219,255);
         featuredPrice.fontSharedMaterial=featuredPrice.font.material;
         A.Place(detailsButton.transform as RectTransform,17,186,100,29);A.Skin(detailsButton.transform as RectTransform,true);var caption=detailsButton.transform.Find("Caption").GetComponent<TMP_Text>();caption.text="Añadir  +";A.Place(caption.rectTransform,5,0,90,29);caption.fontSize=13;caption.color=A.Ink;
@@ -79,22 +70,89 @@ public sealed partial class BistroBuilderGalleryViva
         if(detailsButton.transform.Find("Arrow") is Transform arrow)arrow.gameObject.SetActive(false);
         A.Place(hero.Find("FeaturedFavorite") as RectTransform,267,8,26,26);
         for(int i=0;i<5;i++){var dot=hero.Find("FeaturedDot_"+i) as RectTransform;A.Place(dot,114+i*15,243,8,8);}
-        A.Place(expanded.Find("FeaturedPrevious") as RectTransform,143,421,25,28);A.Place(expanded.Find("FeaturedNext") as RectTransform,429,421,25,28);
+        A.Place(expanded.Find("FeaturedPrevious") as RectTransform,143,421+auxiliaryOffset,25,28);A.Place(expanded.Find("FeaturedNext") as RectTransform,429,421+auxiliaryOffset,25,28);
         foreach(string name in new[]{"FeaturedPrevious","FeaturedNext"}){var b=expanded.Find(name);var bg=b.GetComponent<Image>();if(bg!=null){bg.enabled=true;bg.sprite=null;bg.color=Color.clear;bg.raycastTarget=true;bg.canvasRenderer.cullTransparentMesh=false;}Tint(b,A.Ink);}
         foreach(var button in new[]{editorialSearch,hero.Find("FeaturedFavorite").GetComponent<Button>(),expanded.Find("FeaturedPrevious").GetComponent<Button>(),expanded.Find("FeaturedNext").GetComponent<Button>()})A.Quiet(button,button.GetComponentInChildren<BistroBuilderGalleryVivaSymbol>());
-        var items=expanded.Find("ItemsScroll") as RectTransform;A.Place(items,137,466,313,294);
-        var scroll=items.GetComponent<ScrollRect>();A.Place(scroll.viewport,0,0,313,294);
-        var grid=ItemContainer.GetComponent<GridLayoutGroup>();if(grid!=null){grid.cellSize=new(99,142);grid.spacing=new(6,6);grid.padding=new RectOffset(0,0,0,0);}
-        scroll.GetComponent<BistroBuilderPagedViewport>()?.UseExternalNavigation(true);
-        A.Place(resultNote.rectTransform,147,478,300,126);resultNote.fontSize=14;resultNote.color=A.Ink;
+        bool showDoors=RefreshBathroomDoors();
+        int listTop = showDoors ? 452 + Mathf.CeilToInt(bathroomDoors.rect.height) + 10 : 466 + auxiliaryOffset;
+        const int gridBottom = 709;
+        var items = (RectTransform)expanded.Find("ItemsScroll");
+        float gridHeight = gridBottom - listTop;
+        A.Place(items, 137, listTop, 323, gridHeight);
+        var grid = ItemContainer.GetComponent<GridLayoutGroup>();
+        if (firstEditorial && grid != null)
+        {
+            grid.cellSize = new Vector2(grid.cellSize.x, 142);
+            grid.spacing = new Vector2(6, 6);
+            grid.padding = new RectOffset();
+            panel.VirtualList?.InvalidateGeometry();
+        }
+        items.GetComponent<BistroBuilderGalleryVivaScrollChrome>().LayoutEditorial(panel.VirtualList, gridHeight);
+        A.Place(resultNote.rectTransform,147,listTop+12,300,126);resultNote.fontSize=14;resultNote.color=A.Ink;
         if(firstEditorial)panel.VirtualList?.RefreshStyledCards();
         if(filterPopup!=null)A.Place(filterPopup,18,158,424,234);if(orderPopup!=null)A.Place(orderPopup,200,158,246,139);
         // The first native binding can leave TMP's old mesh/material cached
         // until a resolution change. Finish the reference typography now.
         featuredName.ForceMeshUpdate();featuredPrice.ForceMeshUpdate();featuredDescription.ForceMeshUpdate();
     }
-    private void ChangeEditorialPage(int delta)
-    {var pager=expanded.Find("ItemsScroll").GetComponent<BistroBuilderPagedViewport>();if(pager==null)return;if(pager.PageCount<=1){CycleFeatured(delta);return;}int target=Mathf.Clamp(pager.CurrentPage+delta,0,pager.PageCount-1);pager.GoToPage(target);if(panel.GalleryResults.Count>0){featuredIndex=Mathf.Min(panel.GalleryResults.Count-1,target*(panel.VirtualList?.ReadablePageCapacity??6));BindEditorial();}}
+
+    private bool RefreshBathroomDoors()
+    {
+        bool visible = panel.SelectedCategoryCode == BistroBuilderEditorV2CatalogIndex.BathroomGalleryCategory;
+        if (visible && bathroomDoors == null)
+        {
+            var kit = BistroBuilderConstructionAssetKit.Load();
+            var doors = kit?.OpeningAssets.Where(x => x != null && x.prefab && !string.IsNullOrEmpty(x.bathroomCatalogName)).ToArray();
+            if (doors == null || doors.Length == 0) return false;
+            const int row = 33;
+            bathroomDoors = A.Node(expanded, "BathroomDoors", 147, 452, 300, 22 + ((doors.Length + 1) / 2) * row);
+            var heading = A.Text(bathroomDoors, "Title", "Puertas de baño", 2, 0, 294, 20, 13);
+            heading.font = A.Strong;
+            var brass = new Color32(132, 93, 52, 255);
+            for (int i = 0; i < doors.Length; i++)
+            {
+                var door = doors[i];
+                string label = door.bathroomCatalogName;
+                if (label.StartsWith("Puerta ", System.StringComparison.OrdinalIgnoreCase))
+                {
+                    label = label.Substring(7);
+                    label = char.ToUpper(label[0]) + label.Substring(1);
+                }
+                var button = A.Button(bathroomDoors, "BathroomDoor_" + door.definitionId, label,
+                    (i % 2) * 152, 22 + (i / 2) * row, 147, 30, () =>
+                    {
+                        panel.SelectSection(RestaurantEditCatalogSection.Walls);
+                        panel.GetComponent<RestaurantArchitectureCatalogPanel>()?.SelectPublishedDoor(door.definitionId);
+                    });
+                var rect = (RectTransform)button.transform;
+                var skin = A.Skin(rect, false, false, 6, true);
+                skin.GetComponent<BistroBuilderEditorialRelief>().Profile(BistroBuilderEditorialRelief.Finish.Card);
+                button.transition = Selectable.Transition.ColorTint;
+                var colors = button.colors;
+                colors.highlightedColor = colors.selectedColor = new Color(1.09f, 1.03f, .91f);
+                colors.pressedColor = new Color(.90f, .81f, .68f);
+                button.colors = colors;
+                var plate = A.Node(rect, "DoorPlaque", 6, 4, 23, 22);
+                var plaque = A.Skin(plate, false, false, 4);
+                plaque.SetColors(new Color32(237, 222, 197, 255), new Color32(222, 199, 162, 255), 4, null, 0);
+                plaque.raycastTarget = false;
+                var symbol = Symbol("Door", plate, 4, 3, 15, 16, BistroBuilderGalleryVivaSymbol.Shape.Door, brass);
+                symbol.raycastTarget = false;
+                Symbol("Enter", rect, 130, 9, 11, 12, BistroBuilderGalleryVivaSymbol.Shape.Right, brass).raycastTarget = false;
+                var caption = rect.Find("Caption").GetComponent<TMP_Text>();
+                A.Place(caption.rectTransform, 36, 0, 91, 30);
+                caption.alignment = TextAlignmentOptions.MidlineLeft;
+                caption.font = A.Strong;
+                caption.enableAutoSizing = true;
+                caption.fontSizeMin = 10;
+                caption.fontSizeMax = 13;
+                caption.textWrappingMode = TextWrappingModes.NoWrap;
+                button.gameObject.AddComponent<BistroBuilderEditorialControlFeedback>().Configure(symbol.rectTransform);
+            }
+        }
+        if (bathroomDoors != null) bathroomDoors.gameObject.SetActive(visible);
+        return visible && bathroomDoors != null;
+    }
     private void Hide(string name){var t=expanded.Find(name);if(t!=null)t.gameObject.SetActive(false);}
     private static void Tint(Transform parent,Color color)
     {foreach(var shadow in parent.GetComponentsInChildren<Shadow>(true))shadow.enabled=false;foreach(var text in parent.GetComponentsInChildren<TMP_Text>(true)){if(text.name=="CastShadow"||text.name=="EdgeLight"||text.name=="RimLight"||text.name=="RimShade")text.gameObject.SetActive(false);else{text.enableVertexGradient=false;text.color=color;}}foreach(var symbol in parent.GetComponentsInChildren<BistroBuilderGalleryVivaSymbol>(true))symbol.color=color;}

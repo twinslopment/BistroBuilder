@@ -10,14 +10,16 @@ public static class BistroBuilderConstructionAuthoringRuntimeBootstrap
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Install()
     {
-        if (Object.FindFirstObjectByType<BistroBuilderConstructionAuthoringRuntimeTool>() != null)
-            return;
-
         BistroBuilderEditRuntimeCoordinator coordinator =
             Object.FindFirstObjectByType<BistroBuilderEditRuntimeCoordinator>();
         RestaurantEditModeService editMode =
             Object.FindFirstObjectByType<RestaurantEditModeService>();
         if (coordinator == null || editMode == null)
+            return;
+        BistroBuilderRoomUsePlacementRule.Install(
+            Object.FindFirstObjectByType<RestaurantPlacementConstraintService>(), coordinator,
+            Object.FindFirstObjectByType<BistroBuilderEditDocumentRuntimeService>());
+        if (Object.FindFirstObjectByType<BistroBuilderConstructionAuthoringRuntimeTool>() != null)
             return;
 
         var host = new GameObject("BB18N_ConstructionAuthoringRuntime");

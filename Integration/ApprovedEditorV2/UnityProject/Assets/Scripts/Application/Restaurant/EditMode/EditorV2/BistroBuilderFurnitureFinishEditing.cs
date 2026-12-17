@@ -17,6 +17,8 @@ public static class BistroBuilderFurnitureFinishEditing
         error = "";
         var mode = Object.FindFirstObjectByType<RestaurantEditModeService>();
         var profile = target != null ? target.ItemDefinition?.FinishProfile : null;
+        if (target?.ItemDefinition?.HasFixedOriginalAppearance == true)
+        { error = "Este artículo conserva su acabado original."; return false; }
         if (target == null || profile == null || mode == null || !mode.IsEditModeActive ||
             !target.TryGetComponent<RestaurantEditableObject>(out var editable) || !editable.EditingEnabled)
         { error = "Selecciona un mueble editable para cambiar su acabado."; return false; }

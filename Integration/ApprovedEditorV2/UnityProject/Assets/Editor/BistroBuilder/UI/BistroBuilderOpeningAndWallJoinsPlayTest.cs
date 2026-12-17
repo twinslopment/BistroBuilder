@@ -46,6 +46,58 @@ public static class BistroBuilderOpeningAndWallJoinsPlayTest
         Debug.Log("BB_NEW_GAME_UI_PASS");
     }
 
+    public static void PremisesGeometry()
+    {
+        var facade = Wall(0, 0, 10, 0);
+        facade.thickness = .24f;
+        facade.height = 2.8f;
+        facade.baseElevation = -.04f;
+
+        foreach (var wall in new[] { Wall(2, 0, 2, 3), Wall(2, 3, 2, 0), Wall(2, 0, 3, 3) })
+        {
+            var mesh = BistroBuilderWallGeometryBuilder.Build(wall, null, premises: new[] { facade });
+            try
+            {
+                var distances = mesh.vertices.Select(vertex => World(wall, vertex).z).ToArray();
+                Check(Mathf.Abs(distances.Min() - .12f) < .0001f &&
+                    mesh.vertices.Max(vertex => Mathf.Abs(vertex.z)) > .15f,
+                    "the structural returns reach a taller, thicker facade in either direction and at an angle");
+                Check(mesh.normals.Any(normal => Mathf.Abs(normal.y) < .0001f &&
+                    Mathf.Abs(normal.x) > .3f && Mathf.Abs(normal.z) > .3f),
+                    "the curve carries intermediate normals between the two flat walls");
+            }
+            finally { Object.DestroyImmediate(mesh); }
+        }
+
+        var partition = Wall(2, 0, 2, 3);
+        var opening = new BistroBuilderOpeningRecord
+        {
+            hostWallId = partition.wallId, width = .8f, height = 2.1f, axisPosition01 = .42f / partition.Length
+        };
+        var cut = BistroBuilderWallGeometryBuilder.Build(partition, new[] { opening }, premises: new[] { facade });
+        try
+        {
+            Check(cut.vertices.All(vertex => vertex.x >= .12f - .0001f),
+                "an opening near the end cannot send wall geometry through the facade face");
+            Check(cut.vertices.Any(vertex => Mathf.Abs(vertex.x - .82f) < .0001f &&
+                Mathf.Abs(vertex.y - 2.1f) < .0001f), "the far jamb and head remain at the saved opening coordinates");
+        }
+        finally { Object.DestroyImmediate(cut); }
+        var doorway = new BistroBuilderOpeningRecord
+        {
+            hostWallId = facade.wallId, width = 1f, height = 2.2f, axisPosition01 = .2f
+        };
+        var nextToDoor = BistroBuilderWallGeometryBuilder.Build(partition, null,
+            premises: new[] { facade }, premisesOpenings: new[] { doorway });
+        try
+        {
+            Check(nextToDoor.vertices.All(vertex => Mathf.Abs(vertex.z) <= .061f),
+                "a facade opening suppresses the structural return where it would obstruct the aperture");
+        }
+        finally { Object.DestroyImmediate(nextToDoor); }
+        Debug.Log("BB_PERIMETER_GEOMETRY_PASS");
+    }
+
     public static void Joins()
     {
         var a=Wall(0,0,4,0);var b=Wall(4,0,4,3);var walls=new[]{a,b};

@@ -22,7 +22,6 @@ public sealed partial class BistroBuilderUiShell
     private readonly List<TMP_Text> v21Labels = new();
     private readonly List<BistroBuilderV21NavigationVisual> v21Visuals = new();
     private readonly Dictionary<string,Sprite> v21Sprites = new();
-    private Image v21Logo;
     private int v21ScreenWidth;
     private float v21TextScale;
 
@@ -43,11 +42,11 @@ public sealed partial class BistroBuilderUiShell
         var fitter=topNavigation.GetComponent<AspectRatioFitter>();if(fitter!=null)fitter.enabled=false;
         foreach(string name in new[]{"ApprovedTopBarV3Background","ApprovedFrame","NavigationContent","Wordmark","BrandDivider","IdentityDivider","RestaurantIdentity","ClockDivider","Calendar","Clock"})
         {var previous=topNavigation.Find(name);if(previous!=null)previous.gameObject.SetActive(false);}
-        var headerCanvas=topNavigation.GetComponent<Canvas>()??topNavigation.gameObject.AddComponent<Canvas>();
+        var headerCanvas=topNavigation.TryGetComponent<Canvas>(out var existingCanvas) ? existingCanvas : topNavigation.gameObject.AddComponent<Canvas>();
         headerCanvas.overrideSorting=true;headerCanvas.sortingOrder=60;
         if(topNavigation.GetComponent<GraphicRaycaster>()==null)topNavigation.gameObject.AddComponent<GraphicRaycaster>();
         navContent=topNavigation;
-        var driver=topNavigation.GetComponent<BistroBuilderV21NativeLayout>()??topNavigation.gameObject.AddComponent<BistroBuilderV21NativeLayout>();
+        var driver=topNavigation.TryGetComponent<BistroBuilderV21NativeLayout>(out var existingBistroBuilderV21NativeLayout) ? existingBistroBuilderV21NativeLayout : topNavigation.gameObject.AddComponent<BistroBuilderV21NativeLayout>();
         driver.Refresh=()=>{LayoutApprovedTopBar();};
         driver.Rebuild=()=>{LayoutApprovedTopBar(true);};
     }
@@ -57,8 +56,7 @@ public sealed partial class BistroBuilderUiShell
         if(approvedCells.Count>0){LayoutApprovedTopBar(true);return;}
         proxyButtons.Clear();topPresenters.Clear();
         identityButton=CreateApprovedButton("ApprovedIdentity");identityButton.enabled=false;identityButton.interactable=false;
-        v21Logo=HeaderImage(identityButton.transform,"OriginalLogo");v21Logo.sprite=V21Sprite("Logo");v21Logo.preserveAspect=true;v21Logo.raycastTarget=false;
-        Stretch(v21Logo.rectTransform);
+        BistroBuilderBrandLockup.Add(identityButton.transform, "ServiceOfficialBrand", false);
         restaurantHeading=EnsureApprovedHiddenText(identityButton.transform,"RestaurantNameState","Mi restaurante");
         serviceHeading=EnsureApprovedHiddenText(identityButton.transform,"ServiceState","");
         for(int i=0;i<10;i++)
@@ -110,7 +108,6 @@ public sealed partial class BistroBuilderUiShell
         topNavigation.anchoredPosition=Vector2.zero;topNavigation.sizeDelta=new(0,h);
         float brand=(Screen.width<=1280?184:Screen.width<=1450?195:Mathf.Clamp(Screen.width*.14f,188,250))*unit;
         PlaceHeader((RectTransform)identityButton.transform,8*unit,5*unit,brand-12*unit,h-10*unit);
-        v21Logo.rectTransform.pivot=new(.5f,.5f);
         float start=brand+(Screen.width<=1450?8:12)*unit,cell=(viewport.x-start-9*unit)/10,bh=h-8*unit;
         for(int i=0;i<10;i++)
         {

@@ -103,11 +103,11 @@ public sealed partial class BistroBuilderCartaView : MonoBehaviour
     private void LateUpdate()
     {
         if (!IsOpen) return;
+        if (BistroBuilderManagementDropdown.HasOpenList && Keyboard.current?.escapeKey.wasPressedThisFrame != true) return;
         if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
         {
-            var dropdown=surface.GetComponentsInChildren<TMP_Dropdown>().FirstOrDefault(item=>item.IsExpanded);
-            if(dropdown!=null)dropdown.Hide();
-            else if (modal != null) DismissModal();
+            if (BistroBuilderManagementDropdown.TryConsumeEscape()) return;
+            if (modal != null) DismissModal();
             else RequestClose();
             return;
         }
@@ -151,7 +151,7 @@ public sealed partial class BistroBuilderCartaView : MonoBehaviour
     {
         var rail=Box(body,"Lateral",0,0,240,564,0,new Color32(48,43,35,255),new Color32(57,48,36,255));
         Box(rail,"Separador",239,0,1,564,0,Edge,Edge);
-        if (titleArt != null) Art(rail,"Carta",titleArt,new Rect(0,0,1,1),25,-2,238,88);
+        if (titleArt != null && BistroBuilderInterfaceLanguage.Selected == 0) Art(rail,"Carta",titleArt,new Rect(0,0,1,1),25,-2,238,88);
         else Label(rail,"Carta","Carta",35,12,180,60,44,Ivory,overrideFont:BistroBuilderTypography.Title);
         if (decoration != null)
         {

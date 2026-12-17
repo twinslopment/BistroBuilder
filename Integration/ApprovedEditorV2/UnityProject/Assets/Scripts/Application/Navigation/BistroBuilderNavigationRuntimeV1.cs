@@ -203,8 +203,14 @@ public sealed partial class BistroBuilderNavigationService
                     trip.request.origin,
                     trip.request.destination,
                     trip.request.mobilityRadius,
-                    out BistroBuilderNavigationRoute route))
+                    out BistroBuilderNavigationRoute route, trip))
             {
+                if (trip.dock != null)
+                {
+                    v1PathScheduler.Enqueue(ownerId, BistroBuilderNavigationQueryPriority.NewTrip,
+                        trip.request.externalUrgency);
+                    continue;
+                }
                 trip.trace.lastDecision = "Path Query Scheduler could not resolve route.";
                 FailNavigation(
                     ownerId,
@@ -212,6 +218,7 @@ public sealed partial class BistroBuilderNavigationService
                 continue;
             }
 
+            trip.dock = null;
             float now = Time.unscaledTime;
             BistroBuilderNavigationTopologySnapshot topology = CaptureTopologySnapshot();
             trip.plan = new BistroBuilderNavigationPlan
@@ -718,6 +725,17 @@ public sealed partial class BistroBuilderNavigationService
         if (string.IsNullOrWhiteSpace(ownerId) ||
             !v1Trips.TryGetValue(ownerId, out NavigationTripRuntime trip) || trip == null)
             return false;
+        // A group can give up its waiting point before the scheduler has
+        // planned the walk there. Keep its slot and resolve only the latest target.
+        // No route is ready synchronously, so the movement view will poll the plan.
+        if (trip.plan == null)
+        {
+            trip.request.origin = origin;
+            trip.request.destination = destination;
+            trip.lastPosition = origin;
+            trip.trace.lastDecision = "Updated pending route destination.";
+            return false;
+        }
         if (level == BistroBuilderNavigationReplanLevel.CorridorRepair &&
             TryRepairCurrentCorridorV1(ownerId, trip, origin, destination, out route))
             return true;
@@ -1128,7 +1146,7 @@ public sealed partial class BistroBuilderNavigationService
         Vector3 origin,
         Vector3 destination,
         float mobilityRadius,
-        out BistroBuilderNavigationRoute route)
+        out BistroBuilderNavigationRoute route, NavigationTripRuntime pending = null)
     {
         long __perf = BistroBuilderPerfProbe.Begin();
         try
@@ -1141,6 +1159,7 @@ public sealed partial class BistroBuilderNavigationService
                 topology, agent, origin, destination, radius))
         {
             SyncRouteCacheMetricsV1();
+            if (pending != null) pending.dock = null;
             route = null;
             return false;
         }
@@ -1167,14 +1186,15 @@ public sealed partial class BistroBuilderNavigationService
                 out route))
         {
             v1Metrics.topologicalFallbackCount++;
-            if (!TryBuildRouteDetailed(
+            if (!TryBuildRouteDetailedCore(
                     ownerId,
                     agent,
                     origin,
                     destination,
                     radius,
-                    out route))
+                    out route, pending))
             {
+                if (pending?.dock != null) return false;
                 v1RouteCache.StoreUnavailable(
                     topology, agent, origin, destination, radius);
                 SyncRouteCacheMetricsV1();
@@ -1883,6 +1903,7 @@ public sealed partial class BistroBuilderNavigationService
 
     private sealed class NavigationTripRuntime
     {
+        public DockSearch dock;
         public BistroBuilderNavigationRequest request;
         public BistroBuilderNavigationPlan plan;
         public BistroBuilderNavigationDecisionTrace trace;

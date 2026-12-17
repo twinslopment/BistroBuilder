@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03676899ed839945b85f2e453586ea7, type: 3}
+  m_Name: Item
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
+  itemId: bb_dining_pizarramenu
+  displayName: "Pizarra de men\xFA"
+  category: 3
+  placementScope: 0
+  description: "Pizarra de men\xFA"
+  catalogIcon: {fileID: 21300000, guid: 9e6e394a6cedf504280e8b62c63de6ff, type: 3}
+  inspectorPreview: {fileID: 21300000, guid: 9e6e394a6cedf504280e8b62c63de6ff, type: 3}
+  dimensionsCentimeters: {x: 58.316402, y: 110, z: 59.50209}
+  finishProfile: {fileID: 11400000, guid: 06bc446cb826c1943bce77c0ce586b7a, type: 2}
+  inspectorRules: 0
+  snapProfile: {fileID: 0}
+  prefab: {fileID: 2149285328496713584, guid: d3dd248846466ae408b772d22271a7b9, type: 3}
+  editableDefinition: {fileID: 11400000, guid: 079f3cb8948664346983bfd05f1743f7, type: 2}
+  purchasePrice: 68
+  disposalMode: 0
+  resaleBasisPoints: 5000
+  removalCost: 0
+  demolitionBasisPoints: 1500
+  catalogSubcategory: accessories
+  wallMountBottomMeters: 0
+  allowedRoomUses: 25
+  originalAppearance: 0

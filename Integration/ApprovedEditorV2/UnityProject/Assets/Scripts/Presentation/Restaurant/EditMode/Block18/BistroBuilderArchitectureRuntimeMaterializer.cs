@@ -65,6 +65,8 @@ public sealed class BistroBuilderArchitectureRuntimeMaterializer : MonoBehaviour
         ResolveWallVisualModule();
 
         PremisesWallCount = PremisesOpeningCount = 0;
+        premisesWalls.Clear();
+        premisesOpenings.Clear();
         var premises = GetComponent<BistroBuilderPremisesShellSettings>();
         if (premises != null && premises.TryWrite(premisesWalls, premisesOpenings))
         {
@@ -137,7 +139,9 @@ public sealed class BistroBuilderArchitectureRuntimeMaterializer : MonoBehaviour
         IReadOnlyList<BistroBuilderOpeningRecord> openings,
         IReadOnlyList<BistroBuilderWallRecord> neighbours = null)
     {
-        Mesh mesh = BistroBuilderWallGeometryBuilder.Build(wall, openings, neighbours ?? lastDocument?.walls);
+        bool isPremises = BistroBuilderPremisesBoundaryRuntimeProvider.IsBoundaryWall(wall.wallId);
+        Mesh mesh = BistroBuilderWallGeometryBuilder.Build(wall, openings, neighbours ?? lastDocument?.walls,
+            isPremises ? null : premisesWalls, premisesOpenings: premisesOpenings);
         var go = new GameObject("Wall_" + wall.wallId.Value);
         go.transform.SetParent(generatedRoot, false);
 
@@ -370,7 +374,8 @@ public sealed class BistroBuilderArchitectureRuntimeMaterializer : MonoBehaviour
         IReadOnlyList<BistroBuilderOpeningRecord> openings, IReadOnlyList<BistroBuilderWallRecord> neighbours = null)
     {
         if (parent == null || wall == null || !wall.wallId.IsValid) return false;
-        parent.gameObject.AddComponent<MeshFilter>().sharedMesh = BistroBuilderWallGeometryBuilder.Build(wall, openings, neighbours);
+        parent.gameObject.AddComponent<MeshFilter>().sharedMesh = BistroBuilderWallGeometryBuilder.Build(wall, openings,
+            neighbours, premisesWalls, premisesOpenings: premisesOpenings);
         var material = ContinuousWallMaterial();
         parent.gameObject.AddComponent<MeshRenderer>().sharedMaterial = material;
         BistroBuilderOpeningVisuals.Build(parent, wall, openings, material);

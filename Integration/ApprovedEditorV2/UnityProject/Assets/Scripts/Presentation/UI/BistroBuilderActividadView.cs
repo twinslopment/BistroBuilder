@@ -36,12 +36,27 @@ public sealed partial class BistroBuilderActividadView : MonoBehaviour
     private int sceneInputReleaseFrame=-1;
     public bool BlocksSceneInput => modal!=null||Time.frameCount<=sceneInputReleaseFrame;
     public bool IsCriticalIndicatorVisible => indicator != null && indicator.gameObject.activeInHierarchy;
-    public int PendingCriticalCount => feed == null ? 0 : feed.Events.Count(e => e != null && !e.resolved && ActivityEventCatalog.TryGet(e.eventId, out var d) && d.Severity == ActivitySeverity.Critical);
+    private int criticalCount = -1;
+    private void InvalidateCriticalCount() => criticalCount = -1;
+    public int PendingCriticalCount
+    {
+        get
+        {
+            if (feed == null) return 0;
+            if (criticalCount < 0)
+                criticalCount = feed.Events.Count(e => e != null && !e.resolved &&
+                    ActivityEventCatalog.TryGet(e.eventId, out var d) && d.Severity == ActivitySeverity.Critical);
+            return criticalCount;
+        }
+    }
     public IReadOnlyList<ActivityDisplayEntry> Entries => entries;
 
     public void Configure(ActivityPanelController controller, ActivityFeedService source, ActivityTargetRouter targets)
     {
+        if (feed != null) feed.Changed -= InvalidateCriticalCount;
         owner = controller; feed = source; router = targets; shell = GetComponent<BistroBuilderUiShell>();
+        InvalidateCriticalCount();
+        if (feed != null) feed.Changed += InvalidateCriticalCount;
         selection = FindFirstObjectByType<BistroBuilderTableSelectionController>();
         actions = FindFirstObjectByType<BistroBuilderTableContextActionService>();
         orders = FindFirstObjectByType<OrderSystem>(); canonical = FindFirstObjectByType<BistroBuilderCanonicalOrderService>(); dishes=FindFirstObjectByType<BistroBuilderDishCatalogService>();
@@ -52,7 +67,7 @@ public sealed partial class BistroBuilderActividadView : MonoBehaviour
         foreach (var panel in new[] { oldLeft, oldRight })
         {
             if (panel == null) continue;
-            var g = panel.GetComponent<CanvasGroup>() ?? panel.gameObject.AddComponent<CanvasGroup>();
+            var g = panel.TryGetComponent<CanvasGroup>(out var existingCanvasGroup) ? existingCanvasGroup : panel.gameObject.AddComponent<CanvasGroup>();
             g.alpha = 0; g.blocksRaycasts = g.interactable = false;
         }
         font = TMP_FontAsset.CreateFontAsset(Resources.Load<Font>("BistroBuilder/UI/Personal/RobotoCondensed-Variable"));
@@ -63,7 +78,11 @@ public sealed partial class BistroBuilderActividadView : MonoBehaviour
         body = new GameObject("Paneles de juego", typeof(RectTransform)).GetComponent<RectTransform>(); body.SetParent(surface,false); Stretch(body);
         bodyGroup = body.gameObject.AddComponent<CanvasGroup>(); Layout();
     }
-    void OnDestroy() { if (font != null) Destroy(font); }
+    void OnDestroy()
+    {
+        if (feed != null) feed.Changed -= InvalidateCriticalCount;
+        if (font != null) Destroy(font);
+    }
     void Layout()
     {
         float sc = Mathf.Max(.01f, canvas.scaleFactor); sx = sy = unit = 1 / sc;
@@ -77,16 +96,30 @@ public sealed partial class BistroBuilderActividadView : MonoBehaviour
     float RightWidth => Mathf.Clamp(Screen.width * .26f, 300, 380);
     public void Present(List<ActivityDisplayEntry> snapshot, ActivityTemplateFormatter textFormatter)
     {
-        entries = new List<ActivityDisplayEntry>(snapshot); formatter = textFormatter;
+        entries.Clear();
+        entries.AddRange(snapshot);
+        formatter = textFormatter;
         if (surface == null) return;
         Layout();
-        string key = Screen.width + ":" + Screen.height + ":" + canvas.scaleFactor + ":" + BistroBuilderHudAppearance.HeaderHeight + ":" + BistroBuilderHudAppearance.FooterHeight + ":" + feed.CurrentDayIndex + ":" + owner.ActiveFilter + ":" + selectedSequence + ":" + feedback + ":" + PendingCriticalCount + ":" + string.Join(";",entries.Select(e => e.Primary.sequence + ":" + e.IsResolved + ":" + e.AggregatedCount + ":" + formatter.Format(e).Body));
-        if (key != feedKey) { feedKey = key; DrawLeft(); }
+        string key = Screen.width + ":" + Screen.height + ":" + canvas.scaleFactor + ":" +
+            BistroBuilderHudAppearance.HeaderHeight + ":" + BistroBuilderHudAppearance.FooterHeight +
+            ":" + owner.ActiveFilter + ":" + feedback + ":" + BistroBuilderInterfaceLanguage.Selected;
+        if (left == null || key != feedKey) { feedKey = key; DrawLeft(); }
+        int pinned = entries.Count(e => !e.IsResolved && e.Definition.Severity == ActivitySeverity.Critical);
+        pinnedText.text = pinned == 0 ? "" : pinned + (pinned == 1 ? " aviso fijado" : " avisos fijados");
+        int critical = PendingCriticalCount;
+        criticalText.text = critical == 0 ? "" : critical + " críticas";
+        countText.text = entries.Count + " avisos · agrupación activa";
+        emptyTitle.gameObject.SetActive(entries.Count == 0);
+        emptyHint.gameObject.SetActive(entries.Count == 0);
+        feedPager.SetFeed(entries.Count, (Wide ? 104 : 87) * sy, BindFeedPage);
     }
+    private RestaurantEditModeService editMode;
     void LateUpdate()
     {
         if (surface == null) return;
-        bool play = !BistroBuilderNewGameOpeningPlayerScreen.IsOpeningMenuBlocking && FindFirstObjectByType<RestaurantEditModeService>()?.IsEditModeActive != true;
+        if (editMode == null) editMode = FindFirstObjectByType<RestaurantEditModeService>();
+        bool play = !BistroBuilderNewGameOpeningPlayerScreen.IsOpeningMenuBlocking && (editMode == null || !editMode.IsEditModeActive);
         bool showLeft = play && oldLeft != null && oldLeft.gameObject.activeInHierarchy;
         bool showRight = play && oldRight != null && oldRight.gameObject.activeInHierarchy && selection?.SelectedTable != null;
         if (left != null) left.gameObject.SetActive(showLeft);
@@ -118,49 +151,101 @@ public sealed partial class BistroBuilderActividadView : MonoBehaviour
     void DrawLeft()
     {
         string focus=FocusedWithin(left);
-        float scroll = left != null ? left.GetComponentInChildren<ScrollRect>()?.verticalNormalizedPosition ?? 1 : 1;
+        feedRows.Clear();
         if (left != null) { left.gameObject.SetActive(false); Destroy(left.gameObject); }
-        float w=LeftWidth,h=Height,header=Wide?76:63,rowH=Wide?104:87,iconSize=Wide?59:49;
+        float w=LeftWidth,h=Height,header=Wide?76:63;
         left=Box(body,"Panel Actividad",Margin,Top,w,h,13,Stone,Coal,Edge); left.GetComponent<BistroBuilderPersonalSurface>().raycastTarget=true;
         Box(left,"Hoja marfil",1,header,w-2,h-header-1,11,Cream,Paper,Ivory);
         Label(left,"Actividad","Actividad",16,9,w-154,header-10,Wide?34:28,Ivory,overrideFont:BistroBuilderTypography.Title);
-        if(PendingCriticalCount>0)Label(left,"Críticas",PendingCriticalCount+" críticas",w-157,15,112,28,Wide?15:13,Brass);
+        criticalText=Label(left,"Críticas","",w-157,15,112,28,Wide?15:13,Brass);
         Button(left,"Ocultar Actividad","×",w-39,18,25,25,()=>shell.NavigateApprovedActivity(),textSize:19);
         float fy=header+13,fx=12; string[] names={"Hoy","Incidencias","Oportunidades","Reservas"}; float[] ratios={.15f,.26f,.34f,.25f};
         for(int i=0;i<4;i++){int f=i;float bw=(w-32)*ratios[i];bool active=owner.ActiveFilter==(ActivityFilter)i;var filter=Button(left,"Filtro Actividad "+i,names[i],fx,fy,bw,29,()=>{feedback="";owner.SetFilter((ActivityFilter)f);},active?ButtonStyle.Gold:ButtonStyle.Dark,textSize:Wide?16:13);filter.GetComponent<BistroBuilderPersonalSurface>().SetColors(active?GoldTop:Stone,active?GoldBottom:Coal,14*unit,active?Brass:Edge,unit);fx+=bw+3;}
         Label(left,"Ámbito",names[(int)owner.ActiveFilter],13,fy+37,w-26,26,13,GoldInk);
-        int pinned=entries.Count(e=>!e.IsResolved&&e.Definition.Severity==ActivitySeverity.Critical);
-        if(pinned>0)Label(left,"Avisos fijados",pinned+(pinned==1?" aviso fijado":" avisos fijados"),w-148,fy+37,134,26,Wide?14:12,GoldInk,TextAlignmentOptions.MidlineRight);
+        pinnedText=Label(left,"Avisos fijados","",w-148,fy+37,134,26,Wide?14:12,GoldInk,TextAlignmentOptions.MidlineRight);
         float y=fy+69,foot=feedback.Length>0?55:34,viewH=Mathf.Max(90,h-y-foot);
-        var rows=Scroll(left,"Feed de Actividad",2,y,w-4,viewH,entries.Count*rowH);
-        for(int i=0;i<entries.Count;i++)
-        {
-            var e=entries[i]; var text=formatter.Format(e); bool critical=!e.IsResolved&&e.Definition.Severity==ActivitySeverity.Critical;
-            var row=Button(rows,"Actividad evento "+e.Primary.sequence,"",0,i*rowH,w-10,rowH,()=>Route(e),ButtonStyle.Rail);
-            if(critical||selectedSequence==e.Primary.sequence)Box(row,"Prioridad",0,0,w-10,rowH,0,new Color32(239,218,181,230),Paper);
-            if(critical)Box(row,"Marca crítica",0,0,3,rowH,0,Brass,GoldInk);
-            Box(row,"Línea",0,rowH-1,w-10,1,0,new Color32(190,166,127,90),new Color32(190,166,127,90));
-            var sprite=ActivityIconResolver.ResolveOrNull(e.Definition.IconFamilyKey);
-            if(sprite!=null){var img=Place(row,"Icono aprobado",10,(rowH-iconSize)/2,iconSize,iconSize).gameObject.AddComponent<Image>();img.sprite=sprite;img.preserveAspect=true;img.raycastTarget=false;}
-            float tx=iconSize+22;
-            Label(row,"Título",text.Title,tx,10,w-tx-66,25,Wide?20:17,Ink,bold:true);
-            Label(row,"Hora",Stamp(e.Primary),w-79,11,60,23,Wide?13:11,GoldInk,TextAlignmentOptions.MidlineRight);
-            Label(row,"Descripción",text.Body,tx,35,w-tx-20,24,Wide?17:14,GoldInk);
-            Label(row,"Estado",e.IsResolved?"Resuelta":critical?"Crítica pendiente" : e.Definition.Severity==ActivitySeverity.Attention?"Atención":e.Definition.Category==ActivityCategory.Opportunity?"Oportunidad":e.Definition.Category==ActivityCategory.Reservation?"Reserva":"Acontecimiento",tx,rowH-26,w-tx-20,21,Wide?13:11,GoldInk);
-        }
-        if(entries.Count==0){Label(rows,"Sin actividad","Todo tranquilo por aquí",18,38,w-48,43,23,Ink);Label(rows,"Ayuda vacío","Los acontecimientos aparecerán aquí.",18,85,w-48,30,15,GoldInk);}
-        rows.GetComponentInParent<ScrollRect>().verticalNormalizedPosition=scroll;
-        Label(left,"Conteo",entries.Count+" avisos · agrupación activa",13,h-foot+4,w-128,26,Wide?14:12,GoldInk);
+        feedContent=Scroll(left,"Feed de Actividad",2,y,w-4,viewH,viewH);
+        feedPager = feedContent.GetComponentInParent<BistroBuilderPagedViewport>(true);
+        emptyTitle=Label(feedContent,"Sin actividad","Todo tranquilo por aquí",18,38,w-48,43,23,Ink);
+        emptyHint=Label(feedContent,"Ayuda vacío","Los acontecimientos aparecerán aquí.",18,85,w-48,30,15,GoldInk);
+        countText=Label(left,"Conteo","",13,h-foot+4,w-128,26,Wide?14:12,GoldInk);
         Button(left,"Ayuda Actividad","Cómo funciona",w-115,h-foot+3,103,27,ShowHelp,ButtonStyle.Rail,textSize:Wide?15:13).GetComponentInChildren<TMP_Text>().color=GoldInk;
         if(feedback.Length>0)Label(left,"Destino no disponible",feedback,13,h-29,w-26,25,12,GoldInk);
         RestoreFocus(left,focus);
     }
+    private sealed class FeedRow
+    {
+        public ActivityDisplayEntry entry;
+        public RectTransform root, highlight, marker;
+        public Image icon;
+        public TMP_Text title, stamp, body, status;
+    }
+    private readonly List<FeedRow> feedRows = new();
+    private BistroBuilderPagedViewport feedPager;
+    private RectTransform feedContent;
+    private TMP_Text criticalText, pinnedText, countText, emptyTitle, emptyHint;
+
+    private FeedRow CreateFeedRow(int slot)
+    {
+        float w=LeftWidth, rowH=Wide?104:87, iconSize=Wide?59:49, tx=iconSize+22;
+        var item = new FeedRow();
+        // Clicks always refer to the entry currently displayed in this slot.
+        var row = item.root = Button(feedContent,"Actividad evento","",0,slot*rowH,w-10,rowH,
+            ()=> { if (item.entry != null) Route(item.entry); },ButtonStyle.Rail);
+        item.highlight = Box(row,"Prioridad",0,0,w-10,rowH,0,new Color32(239,218,181,230),Paper);
+        item.marker = Box(row,"Marca crítica",0,0,3,rowH,0,Brass,GoldInk);
+        Box(row,"Línea",0,rowH-1,w-10,1,0,new Color32(190,166,127,90),new Color32(190,166,127,90));
+        item.icon=Place(row,"Icono aprobado",10,(rowH-iconSize)/2,iconSize,iconSize).gameObject.AddComponent<Image>();
+        item.icon.preserveAspect=true;
+        item.icon.raycastTarget=false;
+        item.title=Label(row,"Título","",tx,10,w-tx-66,25,Wide?20:17,Ink,bold:true);
+        item.stamp=Label(row,"Hora","",w-79,11,60,23,Wide?13:11,GoldInk,TextAlignmentOptions.MidlineRight);
+        item.body=Label(row,"Descripción","",tx,35,w-tx-20,24,Wide?17:14,GoldInk);
+        item.status=Label(row,"Estado","",tx,rowH-26,w-tx-20,21,Wide?13:11,GoldInk);
+        return item;
+    }
+
+    private void BindFeedPage(int first, int capacity)
+    {
+        int count = Mathf.Clamp(entries.Count - first, 0, capacity);
+        while (feedRows.Count < count) feedRows.Add(CreateFeedRow(feedRows.Count));
+        for (int i = 0; i < feedRows.Count; i++)
+        {
+            var row = feedRows[i];
+            row.root.gameObject.SetActive(i < count);
+            if (i >= count) { row.entry = null; continue; }
+            var e = entries[first + i];
+            if (row.entry?.Primary.sequence != e.Primary.sequence)
+            {
+                if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == row.root.gameObject)
+                    EventSystem.current.SetSelectedGameObject(null);
+                row.root.name = "Actividad evento " + e.Primary.sequence;
+            }
+            row.entry = e;
+            var text = formatter.Format(e);
+            bool critical = !e.IsResolved && e.Definition.Severity == ActivitySeverity.Critical;
+            row.highlight.gameObject.SetActive(critical || selectedSequence == e.Primary.sequence);
+            row.marker.gameObject.SetActive(critical);
+            row.icon.sprite = ActivityIconResolver.ResolveOrNull(e.Definition.IconFamilyKey);
+            row.icon.enabled = row.icon.sprite != null;
+            row.title.text = text.Title;
+            row.stamp.text = Stamp(e.Primary);
+            row.body.text = text.Body;
+            row.status.text = e.IsResolved ? "Resuelta" : critical ? "Crítica pendiente" :
+                e.Definition.Severity == ActivitySeverity.Attention ? "Atención" :
+                e.Definition.Category == ActivityCategory.Opportunity ? "Oportunidad" :
+                e.Definition.Category == ActivityCategory.Reservation ? "Reserva" : "Acontecimiento";
+        }
+    }
+
     string Stamp(ActivityEventInstance e){int m=(int)e.minuteOfDay;return(e.dayIndex==feed.CurrentDayIndex?"":"D"+e.dayIndex+" · ")+ (m/60).ToString("00")+":"+(m%60).ToString("00");}
     void Route(ActivityDisplayEntry entry)
     {
         selectedSequence=entry.Primary.sequence;
         feedback=router!=null&&router.TryRoute(entry)?"":"El destino no está disponible. Se conserva el aviso.";
-        feedKey=null;
+        // Preserve the current page when following an event. New feedback
+        // changes the layout key on the next refresh.
+        if (feedPager != null) feedPager.GoToPage(feedPager.CurrentPage);
     }
     string ContextFingerprint(RestaurantTable t)
     {

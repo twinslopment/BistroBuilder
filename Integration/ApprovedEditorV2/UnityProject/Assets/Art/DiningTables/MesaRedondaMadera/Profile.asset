@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: Profile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: bb_table_meshy_mesaredondamadera
+  displayName: Mesa redonda de nogal
+  sourceAsset: {fileID: 2206777644481057213, guid: 7bcd5fafb12ba92449abd5c2392243db, type: 3}
+  defaultVariantId: original
+  zones:
+  - id: surface_0
+    displayName: Tablero
+    family: 1
+    compatibleFamilies: 01000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Product
+      materialIndex: 0
+    allowedFinishIds:
+    - bb_table_meshy_mesaredondamadera_surface_0_original
+    - bb_table_meshy_mesaredondamadera_surface_0_petrol
+    - bb_table_meshy_mesaredondamadera_surface_0_terracotta
+    - bb_table_meshy_mesaredondamadera_surface_0_sage
+  - id: surface_1
+    displayName: Pedestal
+    family: 4
+    compatibleFamilies: 04000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Product
+      materialIndex: 1
+    allowedFinishIds:
+    - bb_table_meshy_mesaredondamadera_surface_1_original
+    - bb_table_meshy_mesaredondamadera_surface_1_petrol
+    - bb_table_meshy_mesaredondamadera_surface_1_terracotta
+    - bb_table_meshy_mesaredondamadera_surface_1_sage
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: e5aef988eb9830b448d51364decc9fc6, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 57347982aea920843bc65f415674142c, type: 2}
+    - zoneId: surface_1
+      finish: {fileID: 11400000, guid: 6b3b437cfcb485b4cab37f32398f0a7b, type: 2}
+  - id: petrol
+    displayName: Claro
+    thumbnail: {fileID: 2800000, guid: a90f02dc753622b4a9c7ce24468fb3b3, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 296f0b2c9026fd546a30c88ba73486e0, type: 2}
+    - zoneId: surface_1
+      finish: {fileID: 11400000, guid: d026d19792b412f4d81f299057ef5d6c, type: 2}
+  - id: terracotta
+    displayName: "C\xE1lido"
+    thumbnail: {fileID: 2800000, guid: 8825eea187417574a9e3418d1b19ddc0, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: c844efa0c2e1f944aa9ee21b4253b89f, type: 2}
+    - zoneId: surface_1
+      finish: {fileID: 11400000, guid: bc95ae29c7b555b4c8f9069ab53c276d, type: 2}
+  - id: sage
+    displayName: Oscuro
+    thumbnail: {fileID: 2800000, guid: a4416bf01423e7b4f9e8b936df76769e, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 1bce6538c6826ea42a75f5b65eac31cf, type: 2}
+    - zoneId: surface_1
+      finish: {fileID: 11400000, guid: 60bfcc7b31ea3ac44b4416855f24910d, type: 2}
+  availableFinishes:
+  - {fileID: 11400000, guid: 57347982aea920843bc65f415674142c, type: 2}
+  - {fileID: 11400000, guid: 296f0b2c9026fd546a30c88ba73486e0, type: 2}
+  - {fileID: 11400000, guid: c844efa0c2e1f944aa9ee21b4253b89f, type: 2}
+  - {fileID: 11400000, guid: 1bce6538c6826ea42a75f5b65eac31cf, type: 2}
+  - {fileID: 11400000, guid: 6b3b437cfcb485b4cab37f32398f0a7b, type: 2}
+  - {fileID: 11400000, guid: d026d19792b412f4d81f299057ef5d6c, type: 2}
+  - {fileID: 11400000, guid: bc95ae29c7b555b4c8f9069ab53c276d, type: 2}
+  - {fileID: 11400000, guid: 60bfcc7b31ea3ac44b4416855f24910d, type: 2}
+  photographyContext: Dining

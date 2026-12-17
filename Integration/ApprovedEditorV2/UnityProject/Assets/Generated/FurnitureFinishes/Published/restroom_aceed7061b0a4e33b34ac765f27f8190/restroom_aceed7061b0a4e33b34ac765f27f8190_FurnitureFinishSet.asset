@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f57d025fdf828e042bdd5497a58c8c98, type: 3}
+  m_Name: restroom_aceed7061b0a4e33b34ac765f27f8190_FurnitureFinishSet
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishPublishedSet
+  furnitureId: restroom_aceed7061b0a4e33b34ac765f27f8190
+  sourceAsset: {fileID: 3108718508320317105, guid: 89721063500e3e743b63391fce4b7520, type: 3}
+  defaultVariantId: original
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: a59d1ded5216cda4b880707293462a33, type: 3}
+    bindings:
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-8fca4df151d38b7bc97ee720b0b24240_6a1a9caef3994052b2975e3e51c99144
+      materialIndex: 0
+      material: {fileID: 7668057772895961322, guid: c87e754a6c315d541a92d1c0a104ad39, type: 3}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-d72c42faaa7b8a4a8e5d2f7d7800a8f5_191b8de6eaf044168d82158e815c4f3e
+      materialIndex: 0
+      material: {fileID: 7668057772895961322, guid: c87e754a6c315d541a92d1c0a104ad39, type: 3}
+  - id: marfil
+    displayName: "Paneles \xB7 Marfil"
+    thumbnail: {fileID: 2800000, guid: e0793034d1775fc47b54028675765c0b, type: 3}
+    bindings:
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-8fca4df151d38b7bc97ee720b0b24240_6a1a9caef3994052b2975e3e51c99144
+      materialIndex: 0
+      material: {fileID: 2100000, guid: 12c82475782a21043a97b09b89d4677e, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-d72c42faaa7b8a4a8e5d2f7d7800a8f5_191b8de6eaf044168d82158e815c4f3e
+      materialIndex: 0
+      material: {fileID: 7668057772895961322, guid: c87e754a6c315d541a92d1c0a104ad39, type: 3}
+  - id: oliva
+    displayName: "Hoja \xB7 Verde oliva"
+    thumbnail: {fileID: 2800000, guid: b794dfea0bbf7af40918d6e0b7101a15, type: 3}
+    bindings:
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-8fca4df151d38b7bc97ee720b0b24240_6a1a9caef3994052b2975e3e51c99144
+      materialIndex: 0
+      material: {fileID: 7668057772895961322, guid: c87e754a6c315d541a92d1c0a104ad39, type: 3}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-d72c42faaa7b8a4a8e5d2f7d7800a8f5_191b8de6eaf044168d82158e815c4f3e
+      materialIndex: 0
+      material: {fileID: 2100000, guid: ce3dfaf33b704e240917788e5c3d5dbf, type: 2}
+  - id: pizarra
+    displayName: "Paneles \xB7 Azul pizarra"
+    thumbnail: {fileID: 2800000, guid: b85df3cbeac632c4c97c04ae5372618f, type: 3}
+    bindings:
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-8fca4df151d38b7bc97ee720b0b24240_6a1a9caef3994052b2975e3e51c99144
+      materialIndex: 0
+      material: {fileID: 2100000, guid: 133944ed9600ae2409f44c55eb6678fb, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-d72c42faaa7b8a4a8e5d2f7d7800a8f5_191b8de6eaf044168d82158e815c4f3e
+      materialIndex: 0
+      material: {fileID: 7668057772895961322, guid: c87e754a6c315d541a92d1c0a104ad39, type: 3}

@@ -49,3 +49,38 @@ public sealed class BistroBuilderEditorialDockShade:MaskableGraphic
     {mesh.Clear();var r=rectTransform.rect;var ink=new Color(.18f,.12f,.07f,.14f);var clear=new Color(.18f,.12f,.07f,0);Color Shade(bool far)=>far!=Reverse?clear:ink;
      mesh.AddVert(new Vector3(r.xMin,r.yMin),Shade(!Vertical),Vector2.zero);mesh.AddVert(new Vector3(r.xMin,r.yMax),Shade(false),Vector2.zero);mesh.AddVert(new Vector3(r.xMax,r.yMax),Shade(Vertical),Vector2.zero);mesh.AddVert(new Vector3(r.xMax,r.yMin),Shade(true),Vector2.zero);mesh.AddTriangle(0,1,2);mesh.AddTriangle(0,2,3);}
 }
+
+// Covers the baked artwork using an unlettered part of the same rail texture.
+public sealed class BistroBuilderEditorialBrandBackdrop : RawImage
+{
+    protected override void OnPopulateMesh(VertexHelper mesh)
+    {
+        mesh.Clear();
+        var rect = GetPixelAdjustedRect();
+        var sample = uvRect;
+        for (int y = 0; y < 4; y++)
+        for (int x = 0; x < 4; x++)
+        {
+            float u = FeatherPosition(x);
+            float v = FeatherPosition(y);
+            bool inside = x > 0 && x < 3 && y > 0 && y < 3;
+            var position = new Vector2(Mathf.Lerp(rect.xMin, rect.xMax, u), Mathf.Lerp(rect.yMin, rect.yMax, v));
+            var uv = new Vector2(Mathf.Lerp(sample.xMin, sample.xMax, u), Mathf.Lerp(sample.yMin, sample.yMax, v));
+            mesh.AddVert(position, new Color32(255, 255, 255, (byte)(inside ? 255 : 0)), uv);
+        }
+        for (int row = 0; row < 3; row++)
+        for (int col = 0; col < 3; col++)
+        {
+            int lowerLeft = row * 4 + col;
+            mesh.AddTriangle(lowerLeft, lowerLeft + 4, lowerLeft + 5);
+            mesh.AddTriangle(lowerLeft + 5, lowerLeft + 1, lowerLeft);
+        }
+    }
+
+    private static float FeatherPosition(int index) => index switch
+    {
+        1 => .085f,
+        2 => .915f,
+        _ => index / 3f
+    };
+}

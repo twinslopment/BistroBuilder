@@ -33,6 +33,7 @@ public sealed class BistroBuilderAdvancedCustomerSeatingPreferenceService : Mono
 
     private void OnEnable()
     {
+        ready = false;
         CacheDependencies();
         Subscribe();
         evaluationRequested = true;
@@ -58,8 +59,18 @@ public sealed class BistroBuilderAdvancedCustomerSeatingPreferenceService : Mono
         EvaluateRegisteredGroups();
     }
 
+    private bool ready;
+    private bool EnsureReady(out string error)
+    {
+        error = string.Empty;
+        return (ready && profileService != null && historyService != null &&
+            tableAssignmentSystem != null && tableRegistry != null &&
+            !BistroBuilderActiveServiceRuntimeLoadScope.IsRestoring) || ValidateConfiguration(out error);
+    }
+
     public bool ValidateConfiguration(out string error)
     {
+        ready = false;
         CacheDependencies();
         if (profileService == null || historyService == null ||
             tableAssignmentSystem == null || tableRegistry == null)
@@ -71,6 +82,7 @@ public sealed class BistroBuilderAdvancedCustomerSeatingPreferenceService : Mono
             !historyService.ValidateConfiguration(out error))
             return false;
         error = string.Empty;
+        ready = true;
         return true;
     }
 
@@ -99,7 +111,13 @@ public sealed class BistroBuilderAdvancedCustomerSeatingPreferenceService : Mono
     public bool TryReserveBestPreferredTable(CustomerGroup group, out string error)
     {
         error = string.Empty;
-        if (!ValidateConfiguration(out error) || group == null || group.HasAssignedTable ||
+        return EnsureReady(out error) && TryReserveForGroup(group, out error);
+    }
+
+    private bool TryReserveForGroup(CustomerGroup group, out string error)
+    {
+        error = string.Empty;
+        if (group == null || group.HasAssignedTable ||
             group.RequestedServiceMode == BistroBuilderServiceMode.BarService)
             return false;
         if (tableAssignmentSystem.TryGetPreferredTable(group, out _)) return true;
@@ -140,13 +158,13 @@ public sealed class BistroBuilderAdvancedCustomerSeatingPreferenceService : Mono
 
     private void EvaluateRegisteredGroups()
     {
-        if (!ValidateConfiguration(out _)) return;
+        if (!EnsureReady(out _)) return;
         IReadOnlyList<CustomerGroup> groups = tableAssignmentSystem.RegisteredGroups;
         for (int i = 0; i < groups.Count; i++)
         {
             CustomerGroup group = groups[i];
             if (group == null || group.HasAssignedTable) continue;
-            TryReserveBestPreferredTable(group, out _);
+            TryReserveForGroup(group, out _);
         }
     }
 

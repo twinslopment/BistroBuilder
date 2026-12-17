@@ -18,7 +18,10 @@ public sealed class BistroBuilderOptionsScreen : MonoBehaviour
     bool verifying, ownOperation;
     BistroBuilderSaveOperationKind pendingKind;
     string confirmation = "";
+    const double SaveReminderSeconds = 300;
     float nextAutosave;
+    double lastSavedAt;
+    string lastSavedGameId;
     public event Action Changed;
     public bool IsOpen => view != null && view.IsOpen;
     public bool IsBusy => verifying || saves != null && saves.IsBusy;
@@ -96,6 +99,12 @@ public sealed class BistroBuilderOptionsScreen : MonoBehaviour
         PlayerPrefs.SetInt(Pref + key, value ? 1 : 0); PlayerPrefs.Save();
         if (key == "VSync") QualitySettings.vSyncCount = value ? 1 : 0;
         if (key == "PauseOptions") ApplyPauseLock();
+        Notify();
+    }
+    public void SetLanguage(int value)
+    {
+        if (IsBusy) return;
+        BistroBuilderInterfaceLanguage.Choose(value);
         Notify();
     }
     public void SetVolume(float value)
@@ -180,6 +189,12 @@ public sealed class BistroBuilderOptionsScreen : MonoBehaviour
     }
     void Saved(BistroBuilderSaveOperationResult result)
     {
+        if (result.Succeeded && (result.OperationKind == BistroBuilderSaveOperationKind.Save ||
+                result.OperationKind == BistroBuilderSaveOperationKind.Load))
+        {
+            lastSavedAt = Time.realtimeSinceStartupAsDouble;
+            lastSavedGameId = game?.GameId;
+        }
         if (ownOperation && result.SlotIndex == pendingSlot && result.OperationKind == pendingKind)
         {
             ownOperation = false; verifying = false; requestVersion++; confirmation = "";
@@ -191,7 +206,15 @@ public sealed class BistroBuilderOptionsScreen : MonoBehaviour
     public void ConfirmExit()
     {
         if (IsBusy) { view?.ShowBusy(); return; }
-        CancelUiRequest(); view.ShowExit(() => { if (IsBusy) { view.ShowBusy(); return; } PlayerPrefs.Save(); Application.Quit(); });
+        bool suggestSaving = lastSavedGameId == null || lastSavedGameId != game?.GameId ||
+            Time.realtimeSinceStartupAsDouble - lastSavedAt >= SaveReminderSeconds;
+        CancelUiRequest();
+        view.ShowExit(suggestSaving, () =>
+        {
+            if (IsBusy) { view.ShowBusy(); return; }
+            PlayerPrefs.Save();
+            Application.Quit();
+        });
     }
     void EnsureView()
     {

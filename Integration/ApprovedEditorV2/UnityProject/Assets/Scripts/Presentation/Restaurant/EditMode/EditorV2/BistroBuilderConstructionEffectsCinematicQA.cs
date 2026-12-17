@@ -59,9 +59,10 @@ public sealed class BistroBuilderConstructionEffectsCinematicQA : MonoBehaviour
         FindFirstObjectByType<BistroBuilderNewGameOpeningPlayerScreen>(FindObjectsInactive.Include)?.Hide();
         var editing=FindFirstObjectByType<RestaurantEditModeService>();Check(editing.IsEditModeActive||editing.TryEnterEditMode(out _,out _),"Canonical edit mode enabled");
         var catalog=FindFirstObjectByType<RestaurantPlaceableCatalogPanel>();var panel=catalog.GetComponent<RestaurantArchitectureCatalogPanel>();
-        tool=FindFirstObjectByType<BistroBuilderConstructionAuthoringRuntimeTool>();effects=tool.ConstructionEffects;
+        tool=FindFirstObjectByType<BistroBuilderConstructionAuthoringRuntimeTool>();
         history=FindFirstObjectByType<BistroBuilderEditorV2GlobalHistory>();runtime=FindFirstObjectByType<BistroBuilderEditRuntimeCoordinator>();finance=FindFirstObjectByType<BistroBuilderFinanceService>();
         catalog.SelectSection(RestaurantEditCatalogSection.Walls);yield return Frames(8);panel.SelectById("wall-interior");yield return Frames(8);
+        effects = tool.ConstructionEffects;
         Check(effects.Ready&&effects.Configuration!=null,"Reusable engine and editable configuration initialized");
         balance=finance.CurrentBalanceCents;ledger=finance.TransactionCount;wallCount=runtime.Session.Draft.walls.Count;
         // A shared, explicitly recorded review light makes all twelve sequences comparable to the lit references.

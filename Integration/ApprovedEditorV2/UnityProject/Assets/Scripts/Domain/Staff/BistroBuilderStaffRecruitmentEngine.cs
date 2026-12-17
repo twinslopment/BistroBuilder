@@ -116,10 +116,36 @@ public static class BistroBuilderStaffRecruitmentEngine
             revision = nextRevision,
             generationSequence = nextSequence,
             lastRefreshDayIndex = dayIndex,
+            balancedRolePool = true,
             candidates = candidates
         };
 
         return TryValidateSnapshot(result, profile, roleCatalog, false, out error);
+    }
+
+    public static bool TryExpandLegacyMarket(BistroBuilderStaffRecruitmentSnapshot snapshot,
+        BistroBuilderStaffRecruitmentProfile profile, BistroBuilderStaffRoleCatalog roles,
+        out BistroBuilderStaffRecruitmentSnapshot expanded, out string error)
+    {
+        expanded = snapshot;
+        error = string.Empty;
+        if (snapshot.balancedRolePool || snapshot.generationSequence == 0 || !ProfileAllowsRole(profile, "cook"))
+            return true;
+        if (!TryGenerateCandidates(profile, roles, snapshot.lastRefreshDayIndex, snapshot.generationSequence,
+                out var candidates, out error, snapshot.candidates))
+            return false;
+
+        expanded = snapshot.DeepClone();
+        expanded.balancedRolePool = true;
+        int cooks = expanded.candidates.FindAll(candidate => candidate.roleId == "cook").Count;
+        foreach (var cook in candidates)
+        {
+            if (cooks >= 2 || expanded.candidates.Count >= profile.CandidateCount) break;
+            if (cook.roleId != "cook") continue;
+            expanded.candidates.Add(cook);
+            cooks++;
+        }
+        return TryValidateSnapshot(expanded, profile, roles, false, out error);
     }
 
     public static bool TryRemoveCandidate(
@@ -390,7 +416,7 @@ public static class BistroBuilderStaffRecruitmentEngine
         int dayIndex,
         int generationSequence,
         out List<BistroBuilderStaffCandidateRecord> candidates,
-        out string error)
+        out string error, IReadOnlyList<BistroBuilderStaffCandidateRecord> existing = null)
     {
         candidates = new List<BistroBuilderStaffCandidateRecord>(
             profile.CandidateCount);
@@ -403,6 +429,16 @@ public static class BistroBuilderStaffRecruitmentEngine
         var ids = new HashSet<string>(StringComparer.Ordinal);
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var signatures = new HashSet<string>(StringComparer.Ordinal);
+
+        if (existing != null)
+        {
+            foreach (var candidate in existing)
+            {
+                ids.Add(candidate.candidateId);
+                names.Add(candidate.firstName + "|" + candidate.lastName);
+                signatures.Add(BuildDecisionSignature(candidate));
+            }
+        }
 
         for (int index = 0; index < profile.CandidateCount; index++)
         {
@@ -419,9 +455,10 @@ public static class BistroBuilderStaffRecruitmentEngine
                     continue;
                 }
 
-                string roleId = BistroBuilderStaffStableIdUtility.Normalize(
-                    profile.EnabledRoleIds[
-                        random.NextInt(profile.EnabledRoleIds.Count)]);
+                int roleIndex = random.NextInt(profile.EnabledRoleIds.Count);
+                if (index < profile.EnabledRoleIds.Count * 2)
+                    roleIndex = index % profile.EnabledRoleIds.Count;
+                string roleId = BistroBuilderStaffStableIdUtility.Normalize(profile.EnabledRoleIds[roleIndex]);
 
                 int speed = random.NextIntInclusive(
                     profile.MinimumSkill,

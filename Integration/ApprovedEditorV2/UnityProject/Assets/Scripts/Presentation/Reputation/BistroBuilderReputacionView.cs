@@ -105,7 +105,7 @@ public sealed partial class BistroBuilderReputacionView : MonoBehaviour
     {
         var rail = Box(body, "Lateral", 0, 0, 240, 564, 0, new Color32(48, 43, 35, 255), new Color32(57, 48, 36, 255));
         Box(rail, "Separador", 239, 0, 1, 564, 0, Edge, Edge);
-        if (titleArt != null) Art(rail, "Reputación", titleArt, new Rect(0, 0, 1, 1), 18, 8, 220, 67);
+        if (titleArt != null && BistroBuilderInterfaceLanguage.Selected == 0) Art(rail, "Reputación", titleArt, new Rect(0, 0, 1, 1), 18, 8, 220, 67);
         else Label(rail, "Reputación", "Reputación", 23, 10, 214, 64, 36, Ivory);
         if (decoration != null)
         {
@@ -195,7 +195,7 @@ public sealed partial class BistroBuilderReputacionView : MonoBehaviour
         Label(p, "Subtítulo", "Una misma experiencia, distintas lecturas", 0, 0, 635, 39, 24, Ink, bold: true);
         float? hud = BistroBuilderAnimatedHud.ReadSatisfaction(tracking, reputation, data.dayIndex);
         string[] labels = { "Valoración global", "Satisfacción global", "Última experiencia", "Satisfacción de E5.5" };
-        string[] values = { Known ? Score(data.globalScoreBasisPoints) + " / 100" : "Sin datos contrastados", Known ? Band(data.satisfactionBand) : "Sin datos suficientes", Known && data.hasLatestExperience ? Score(data.latestSatisfactionBasisPoints) + " %" : "Sin registrar", hud.HasValue ? hud.Value.ToString("0.#", Spanish) + " %" : "Sin valoraciones del día" };
+        string[] values = { Known ? Score(data.globalScoreBasisPoints) + " / 100" : "Sin datos contrastados", Known ? Band(data.satisfactionBand) : "Sin datos suficientes", Known && data.hasLatestExperience ? Score(data.latestSatisfactionBasisPoints) + " %" : "Sin registrar", hud.HasValue ? hud.Value.ToString("0.#", BistroBuilderInterfaceLanguage.Culture) + " %" : "Sin valoraciones del día" };
         for (int i = 0; i < 4; i++) { Label(p, "Alcance", labels[i], 0, 48 + i * 43, 285, 32, 19, Ink); Label(p, "Lectura", values[i], 300, 48 + i * 43, 334, 32, 20, GoldInk, TextAlignmentOptions.MidlineRight); }
         Para(p, "Diferencia", "E5.5 pondera por comensales las experiencias del día y las visitas en curso evaluables. Puede diferir de la percepción acumulada y de la última experiencia.", 0, 226, 630, 73, 17);
         Para(p, "Estrellas", "La valoración global no se convierte en estrellas. Cada opinión conserva las suyas, de 1 a 5.", 0, 306, 630, 53, 17, Ink);
@@ -250,8 +250,8 @@ public sealed partial class BistroBuilderReputacionView : MonoBehaviour
         Label(p, "Lectura", "Consulta de solo lectura. Las opiniones no se responden ni editan aquí.", 0, 270, 630, 28, 16, GoldInk);
         FinishInfo(p);
     }
-    static string Score(int n) => (n / 100m).ToString("0.0", Spanish);
-    static string Signed(int n) => (n > 0 ? "+" : n < 0 ? "−" : "") + (Math.Abs(n) / 100m).ToString("0.##", Spanish) + " %";
+    static string Score(int n) => (n / 100m).ToString("0.0", BistroBuilderInterfaceLanguage.Culture);
+    static string Signed(int n) => (n > 0 ? "+" : n < 0 ? "−" : "") + (Math.Abs(n) / 100m).ToString("0.##", BistroBuilderInterfaceLanguage.Culture) + " %";
     static string Band(BistroBuilderCustomerSatisfactionBand b) => b switch { BistroBuilderCustomerSatisfactionBand.VeryBad => "Muy mala", BistroBuilderCustomerSatisfactionBand.Bad => "Mala", BistroBuilderCustomerSatisfactionBand.Neutral => "Correcta", BistroBuilderCustomerSatisfactionBand.Good => "Buena", BistroBuilderCustomerSatisfactionBand.Excellent => "Excelente", _ => "Sin datos" };
     static string ReviewLabel(string key)
     {

@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: Profile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: bb_dining_flor1
+  displayName: "Flor 1 \xB7 Solitario"
+  sourceAsset: {fileID: 2791095988493972861, guid: 77e06fcb227989b4a92f0a773a30f1b6, type: 3}
+  defaultVariantId: original
+  zones:
+  - id: surface_0
+    displayName: "Jarr\xF3n"
+    family: 9
+    compatibleFamilies: 09000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Product
+      materialIndex: 1
+    allowedFinishIds:
+    - bb_dining_flor1_surface_0_original
+    - bb_dining_flor1_surface_0_petrol
+    - bb_dining_flor1_surface_0_terracotta
+    - bb_dining_flor1_surface_0_sage
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: db22160bbbec8f642b3daeb0970d5d2b, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 5fd2bbc547fd2e24b87f71d1af604d82, type: 2}
+  - id: petrol
+    displayName: "Azul petr\xF3leo"
+    thumbnail: {fileID: 2800000, guid: 7f6b8c0dae65717468eb281284ecf9b2, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: f3e12ae76661a60488ce13055efd1b05, type: 2}
+  - id: terracotta
+    displayName: Terracota
+    thumbnail: {fileID: 2800000, guid: 1daf002edbbfd6049b4851c2075d5fc1, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 419e6749c053dee4aab736bb8f8b61a1, type: 2}
+  - id: sage
+    displayName: Verde salvia
+    thumbnail: {fileID: 2800000, guid: e00eaa62f4f11fe40915ae8b8f37ab95, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 6c4db6d6fe4bc624fb67a737ba099b85, type: 2}
+  availableFinishes:
+  - {fileID: 11400000, guid: 5fd2bbc547fd2e24b87f71d1af604d82, type: 2}
+  - {fileID: 11400000, guid: f3e12ae76661a60488ce13055efd1b05, type: 2}
+  - {fileID: 11400000, guid: 419e6749c053dee4aab736bb8f8b61a1, type: 2}
+  - {fileID: 11400000, guid: 6c4db6d6fe4bc624fb67a737ba099b85, type: 2}
+  photographyContext: Dining

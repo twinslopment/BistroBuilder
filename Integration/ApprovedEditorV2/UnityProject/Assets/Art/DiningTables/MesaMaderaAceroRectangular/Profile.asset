@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: Profile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: bb_table_meshy_mesamaderaacerorectangular
+  displayName: Mesa rectangular de madera y acero
+  sourceAsset: {fileID: 974822412124092651, guid: cc518cbf42ec8ae4590c012a1457b3ae, type: 3}
+  defaultVariantId: original
+  zones:
+  - id: surface_0
+    displayName: Tablero
+    family: 1
+    compatibleFamilies: 01000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Product
+      materialIndex: 0
+    allowedFinishIds:
+    - bb_table_meshy_mesamaderaacerorectangular_surface_0_original
+    - bb_table_meshy_mesamaderaacerorectangular_surface_0_petrol
+    - bb_table_meshy_mesamaderaacerorectangular_surface_0_terracotta
+    - bb_table_meshy_mesamaderaacerorectangular_surface_0_sage
+  - id: surface_1
+    displayName: Estructura
+    family: 4
+    compatibleFamilies: 04000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Product
+      materialIndex: 1
+    allowedFinishIds:
+    - bb_table_meshy_mesamaderaacerorectangular_surface_1_original
+    - bb_table_meshy_mesamaderaacerorectangular_surface_1_petrol
+    - bb_table_meshy_mesamaderaacerorectangular_surface_1_terracotta
+    - bb_table_meshy_mesamaderaacerorectangular_surface_1_sage
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: f28b42d4be4c908448cfa2eec675f098, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 1e7441537c7d4c74a877e0ca2fc3ebd9, type: 2}
+    - zoneId: surface_1
+      finish: {fileID: 11400000, guid: f496f046e6941964e984ebb7f555f972, type: 2}
+  - id: petrol
+    displayName: Claro
+    thumbnail: {fileID: 2800000, guid: 88b46ae8bed56aa4d86e45168eb66c2f, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 1863d69b9ad8daf4a8254b1f0a8f3e72, type: 2}
+    - zoneId: surface_1
+      finish: {fileID: 11400000, guid: a7d07829d8ca72f40996e5bbe5a569e1, type: 2}
+  - id: terracotta
+    displayName: "C\xE1lido"
+    thumbnail: {fileID: 2800000, guid: 114d4ff3a4be39d4c8b329a92fb1b4fa, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 78a9dd3e9cfbc6542b57895771b9ca51, type: 2}
+    - zoneId: surface_1
+      finish: {fileID: 11400000, guid: fd4cc915cb08a4343a417237b163d444, type: 2}
+  - id: sage
+    displayName: Oscuro
+    thumbnail: {fileID: 2800000, guid: b9d484c88b07e7b4a830d92880a033ed, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: d6111c3026b3871419db4974d7dd721f, type: 2}
+    - zoneId: surface_1
+      finish: {fileID: 11400000, guid: 6ee46365b6062e44fb4b7a90c51c15a9, type: 2}
+  availableFinishes:
+  - {fileID: 11400000, guid: 1e7441537c7d4c74a877e0ca2fc3ebd9, type: 2}
+  - {fileID: 11400000, guid: 1863d69b9ad8daf4a8254b1f0a8f3e72, type: 2}
+  - {fileID: 11400000, guid: 78a9dd3e9cfbc6542b57895771b9ca51, type: 2}
+  - {fileID: 11400000, guid: d6111c3026b3871419db4974d7dd721f, type: 2}
+  - {fileID: 11400000, guid: f496f046e6941964e984ebb7f555f972, type: 2}
+  - {fileID: 11400000, guid: a7d07829d8ca72f40996e5bbe5a569e1, type: 2}
+  - {fileID: 11400000, guid: fd4cc915cb08a4343a417237b163d444, type: 2}
+  - {fileID: 11400000, guid: 6ee46365b6062e44fb4b7a90c51c15a9, type: 2}
+  photographyContext: Dining

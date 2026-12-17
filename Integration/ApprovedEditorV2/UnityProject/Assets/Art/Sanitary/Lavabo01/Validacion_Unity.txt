@@ -1,0 +1,9 @@
+PASS
+LOD: 7940,2840,1302
+Clips: 0,4 / 0,4 s
+Apertura: 24,00002 grados
+Chorro: 0,1394283 m
+Colisionadores: 3
+Anclajes: 5
+Tests agua: inicio cerrado, apertura parcial y total, flujo sostenido, cierre, caudal parcial y corte PASS
+Prefab: BB_Lavabo_01.prefab

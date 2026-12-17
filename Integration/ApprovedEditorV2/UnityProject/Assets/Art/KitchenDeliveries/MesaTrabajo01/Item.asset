@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03676899ed839945b85f2e453586ea7, type: 3}
+  m_Name: Item
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
+  itemId: bb_kitchen_mesa_trabajo_01
+  displayName: Mesa de trabajo de acero
+  category: 4
+  placementScope: 1
+  description: "Mesa de preparaci\xF3n de 180 \xD7 65 cm con cuatro cajones y encimera
+    de acero."
+  catalogIcon: {fileID: 21300000, guid: 4030e0f9b8964544e966fbeeb65dc7af, type: 3}
+  inspectorPreview: {fileID: 21300000, guid: 4030e0f9b8964544e966fbeeb65dc7af, type: 3}
+  dimensionsCentimeters: {x: 180, y: 85, z: 65.50999}
+  finishProfile: {fileID: 0}
+  inspectorRules: 0
+  snapProfile: {fileID: 0}
+  prefab: {fileID: 3667681441696276720, guid: 4e192f2bec56adc429eca7eef5be6720, type: 3}
+  editableDefinition: {fileID: 11400000, guid: bc639cf44e81567499a7916e5248f37f, type: 2}
+  purchasePrice: 450
+  disposalMode: 0
+  resaleBasisPoints: 5000
+  removalCost: 0
+  demolitionBasisPoints: 1500
+  catalogSubcategory: preparation
+  providesTabletopSupport: 1
+  wallMountBottomMeters: 0
+  allowedRoomUses: 2
+  originalAppearance: 1

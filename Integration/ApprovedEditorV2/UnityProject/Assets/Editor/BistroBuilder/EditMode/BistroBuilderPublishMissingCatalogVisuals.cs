@@ -29,12 +29,54 @@ public static class BistroBuilderPublishMissingCatalogVisuals
             for(int sub=0;sub<geometry.submeshes.Length;sub++)mesh.SetTriangles(geometry.submeshes[sub].triangles,sub,false);
             if(geometry.normals.Length==geometry.vertices.Length)mesh.normals=geometry.normals;else mesh.RecalculateNormals();mesh.RecalculateBounds();mesh.RecalculateTangents();AssetDatabase.CreateAsset(mesh,target);created++;
         }
+        PublishFixedCatalogMaterials();
         AssetDatabase.SaveAssets();
         var start=new System.Diagnostics.ProcessStartInfo("C:/Users/mruperez/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe","\""+Path.Combine(repository,"Tools/UIVisualMigration/PreparePublishedVisualBindings.py")+"\""){WorkingDirectory=repository,UseShellExecute=false,CreateNoWindow=true,WindowStyle=System.Diagnostics.ProcessWindowStyle.Hidden,RedirectStandardOutput=true,RedirectStandardError=true};
         using(var process=System.Diagnostics.Process.Start(start)){string output=process.StandardOutput.ReadToEnd(),error=process.StandardError.ReadToEnd();process.WaitForExit();if(process.ExitCode!=0)throw new InvalidOperationException(error);Debug.Log(output);}
         AssetDatabase.ImportAsset("Assets/Resources/BistroBuilder/Rendering/PublishedVisualBindings.json",ImportAssetOptions.ForceSynchronousImport);
         Debug.Log("BB_SMALL_VISUAL_PUBLICATIONS|CREATED="+created);
     }
+    private static void PublishFixedCatalogMaterials()
+    {
+        const string catalog = "Assets/Generated/BistroBuilder/SAVIC/Published/Generic";
+        foreach (var guid in AssetDatabase.FindAssets("t:RestaurantPlaceableItemDefinition", new[] { catalog }))
+        {
+            var item = AssetDatabase.LoadAssetAtPath<RestaurantPlaceableItemDefinition>(AssetDatabase.GUIDToAssetPath(guid));
+            if (item == null || !item.HasFixedOriginalAppearance) continue;
+            var profile = item.FinishProfile;
+            foreach (var zone in profile.Zones)
+            {
+                var finish = profile.FindVariant(profile.DefaultVariantId)?.FindFinish(zone.Id);
+                var texture = FurnitureFinishMaterialProperties.ReadTexture(finish?.Material);
+                if (finish == null || texture == null) throw new InvalidOperationException("Original artwork missing: " + item.ItemId);
+                bool mirror = item.OriginalAppearance == BistroBuilderOriginalAppearance.Mirror;
+                var shader = mirror
+                    ? Resources.Load<Shader>("BistroBuilder/Rendering/FixedMirrorFinish")
+                    : Shader.Find("Universal Render Pipeline/Lit");
+                if (shader == null) throw new InvalidOperationException("Original appearance shader missing: " + item.ItemId);
+                string target = AssetDatabase.GetAssetPath(finish).Replace(".asset", "_fixed.mat");
+                var material = AssetDatabase.LoadAssetAtPath<Material>(target);
+                if (material == null)
+                {
+                    material = new Material(shader) { name = item.DisplayName + " · original" };
+                    AssetDatabase.CreateAsset(material, target);
+                }
+                material.shader = shader;
+                material.SetTexture("_BaseMap", texture);
+                material.SetColor("_BaseColor", Color.white);
+                if (!mirror)
+                {
+                    material.SetFloat("_Metallic", .08f);
+                    material.SetFloat("_Smoothness", .28f);
+                }
+                EditorUtility.SetDirty(material);
+                var serialized = new SerializedObject(finish);
+                serialized.FindProperty("material").objectReferenceValue = material;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+    }
+
     private static void RestoreOriginalMaterials(Geometry geometry)
     {
         string sourceGuid=geometry.key.Substring(0,32);

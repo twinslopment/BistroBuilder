@@ -45,6 +45,16 @@ public sealed class RestaurantArea : MonoBehaviour
 
     [SerializeField]
     private bool isOperational = true;
+    private List<Vector2> roomBoundary;
+
+    public void SetRoomBoundary(string id, RestaurantAreaDefinition roomDefinition, IReadOnlyList<Vector2> boundary)
+    {
+        areaId = id;
+        definition = roomDefinition;
+        if (roomBoundary == null) roomBoundary = new List<Vector2>();
+        roomBoundary.Clear();
+        roomBoundary.AddRange(boundary);
+    }
 
     /// <summary>
     /// Se emite únicamente cuando cambia el estado operativo.
@@ -102,6 +112,9 @@ public sealed class RestaurantArea : MonoBehaviour
         Vector3 worldPosition
     )
     {
+        if (roomBoundary != null)
+            return worldPosition.y >= -.15f && worldPosition.y <= 6.1f &&
+                BistroBuilderRoomUses.ContainsPoint(roomBoundary, new Vector2(worldPosition.x, worldPosition.z));
         if (boundaryColliders == null)
         {
             return false;
@@ -182,8 +195,8 @@ public sealed class RestaurantArea : MonoBehaviour
             );
         }
 
-        if (boundaryColliders == null ||
-            boundaryColliders.Length == 0)
+        if (roomBoundary == null && (boundaryColliders == null ||
+            boundaryColliders.Length == 0))
         {
             Debug.LogError(
                 $"{name} no tiene ningún Collider que " +

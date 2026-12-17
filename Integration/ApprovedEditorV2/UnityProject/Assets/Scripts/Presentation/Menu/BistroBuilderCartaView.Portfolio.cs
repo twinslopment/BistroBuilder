@@ -26,7 +26,7 @@ public sealed partial class BistroBuilderCartaView
         float menuHeight=Mathf.Clamp(snapshot.MenuCount,1,3)*56+3;
         var menus=Box(body,"Cartas del restaurante",259,175,493,147+menuHeight,18,Stone,Coal,Edge);
         Label(menus,"Cabecera","Cartas del restaurante",19,0,353,54,22,Ivory,bold:true);
-        Label(menus,"Número",snapshot.MenuCount+" cartas",390,0,85,54,15,Ivory);
+        Label(menus,"Número",snapshot.MenuCount+(snapshot.MenuCount==1?" carta":" cartas"),390,0,85,54,15,Ivory);
         var paper=Box(menus,"Marfil",3,54,487,menuHeight,15,Cream,Paper,Ivory);
         paper.gameObject.AddComponent<UnityEngine.UI.Mask>();
         var list=Scroll(paper,"Lista de cartas",1,1,485,menuHeight-2,snapshot.MenuCount*56);

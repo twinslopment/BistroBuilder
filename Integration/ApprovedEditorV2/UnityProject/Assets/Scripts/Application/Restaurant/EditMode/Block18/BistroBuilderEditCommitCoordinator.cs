@@ -207,17 +207,22 @@ public static class BistroBuilderEditEconomicProposalBuilder
     }
 
     private static BistroBuilderEditEconomicLine SurfaceLine(BistroBuilderEditEconomicChangeKind kind,
-        BistroBuilderSurfaceFinishPatchRecord surface, BistroBuilderEditDocument document) => new BistroBuilderEditEconomicLine
+        BistroBuilderSurfaceFinishPatchRecord surface, BistroBuilderEditDocument document)
+    {
+        float area = BistroBuilderSurfaceCoverage.Area(document, surface);
+        return new BistroBuilderEditEconomicLine
         {
             kind = kind, entityId = surface.surfacePatchId, definitionId = surface.finishDefinitionId,
-            quantity = 1f, area = BistroBuilderSurfaceCoverage.Area(document,surface),
-            length = surface.surfaceRole=="skirting"?BistroBuilderSurfaceCoverage.Area(document,surface)/.14f:0
+            quantity = 1f, area = area,
+            length = surface.surfaceRole == "skirting" ? area / surface.SkirtingHeight : 0f
         };
+    }
 
     private static bool SameSurface(BistroBuilderSurfaceFinishPatchRecord a, BistroBuilderSurfaceFinishPatchRecord b)
     {
         if (a.buildPlaneId != b.buildPlaneId || a.surfaceRole != b.surfaceRole ||
-            a.finishDefinitionId != b.finishDefinitionId || a.fallbackBoundary.Count != b.fallbackBoundary.Count) return false;
+            a.finishDefinitionId != b.finishDefinitionId || a.SkirtingHeight != b.SkirtingHeight ||
+            a.fallbackBoundary.Count != b.fallbackBoundary.Count) return false;
         for (int i = 0; i < a.fallbackBoundary.Count; i++) if (a.fallbackBoundary[i] != b.fallbackBoundary[i]) return false;
         return true;
     }

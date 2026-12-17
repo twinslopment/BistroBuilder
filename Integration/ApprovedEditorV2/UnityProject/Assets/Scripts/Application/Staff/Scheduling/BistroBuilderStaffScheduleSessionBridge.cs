@@ -134,8 +134,6 @@ public sealed class BistroBuilderStaffScheduleSessionBridge : MonoBehaviour
         }
         eligibleIds.Sort(StringComparer.Ordinal);
 
-        if (!sessionService.TryCopyServiceAgentIds(waiterIds, out error))
-            return false;
         foreach (var binding in current.bindings)
         {
             if (binding == null || eligibleIds.Contains(binding.employeeId) ||
@@ -144,10 +142,11 @@ public sealed class BistroBuilderStaffScheduleSessionBridge : MonoBehaviour
             return false;
         }
 
+        if (!sessionService.TryCopyServiceAgentIds(waiterIds, out error, eligibleIds.Count))
+            return false;
         if (eligibleIds.Count > waiterIds.Count)
         {
-            error = "El turno programa " + eligibleIds.Count +
-                " camareros pero solo hay " + waiterIds.Count + " agentes Waiter resolubles por 4D.";
+            error = "No se ha podido preparar el turno completo de sala.";
             return false;
         }
 

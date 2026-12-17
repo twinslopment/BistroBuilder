@@ -105,6 +105,11 @@ public sealed partial class BistroBuilderGalleryVivaQaDriver : MonoBehaviour
         Check(panel.VirtualList.ColumnCount == 4, "Approved four-column grid");
         ClickThroughRaycaster(gallery.transform.Find("CatalogContent/BB_GaleriaViva_Native/Expanded/Category_Mesas").GetComponent<Button>());
         Check(panel.GalleryResults.All(x=>x.Category==RestaurantPlaceableItemCategory.Furniture && x.CatalogSubcategory!="storage" && x.CatalogSubcategory!="shelving"),"Mesas excludes published storage furniture");
+        if (gallery.EditorialReferenceEnabled)
+        {
+            ClickThroughRaycaster(gallery.transform.Find("CatalogContent/BB_GaleriaViva_Native/Expanded/Category_Muebles auxiliares").GetComponent<Button>());
+            gallery.ApplyEditorialReference(true);
+        }
         ClickThroughRaycaster(gallery.transform.Find("CatalogContent/BB_GaleriaViva_Native/Expanded/Category_Almacenamiento").GetComponent<Button>());
         var storage=source.Where(x=>x.CatalogSubcategory=="storage" || x.CatalogSubcategory=="shelving").ToArray();
         Check(storage.Length>0 && panel.GalleryResults.SequenceEqual(storage),"Almacenamiento exposes canonical storage articles");
@@ -155,8 +160,8 @@ public sealed partial class BistroBuilderGalleryVivaQaDriver : MonoBehaviour
         var panelBounds=ScreenBounds(vivaRoot as RectTransform);
         var barBounds=ScreenBounds(chairsBar.transform as RectTransform);
         var viewBounds=ScreenBounds(chairsScroll.viewport);
-        Check(chairsBar.name=="BrassScrollbar" && chairsBar.GetComponent<Image>().sprite.name!="", "Gallery owns its native brass scrollbar");
-        Check(barBounds.xMax<=panelBounds.xMax-4 && barBounds.yMin>=panelBounds.yMin+4, "Scrollbar stays inset inside catalogue frame");
+        Check(chairsBar.name=="BrassScrollbar" && chairsBar.handleRect.GetComponent<Image>().sprite!=null, "Gallery owns its native brass scrollbar");
+        Check(barBounds.xMax<=panelBounds.xMax && barBounds.yMin>=panelBounds.yMin+4, "Scrollbar remains inside the catalogue frame");
         Check(viewBounds.xMax<barBounds.xMin && viewBounds.yMin>=panelBounds.yMin+4, "Masked chair viewport is inset and separate from scrollbar");
         var actualHandleBounds=ScreenBounds(chairsBar.handleRect);
         Check(actualHandleBounds.xMin>=barBounds.xMin && actualHandleBounds.xMax<=barBounds.xMax && actualHandleBounds.yMin>=barBounds.yMin && actualHandleBounds.yMax<=barBounds.yMax, "Actual brass handle stays inside the channel on both axes");

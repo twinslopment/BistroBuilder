@@ -939,6 +939,106 @@ public sealed class WaiterTaskCoordinator : MonoBehaviour
         RequestDispatch();
     }
 
+    // Extra agents use the authored service flows and keep their IDs across shifts.
+    private readonly List<Waiter> shiftAgents = new();
+
+    internal void ParkUnusedShiftAgents()
+    {
+        foreach (var agent in shiftAgents)
+            if (agent != null && !agent.IsStaffServiceEligible && agent.CurrentState == WaiterState.Idle)
+                agent.gameObject.SetActive(false);
+    }
+
+    internal bool TryEnsureShiftCapacity(int required, out string error,
+        List<BistroBuilderWaiterRuntimeSaveRecord> saved = null)
+    {
+        error = string.Empty;
+        var active = new List<Waiter>(FindObjectsByType<Waiter>(FindObjectsSortMode.None));
+        if (active.Count >= required) return true;
+        active.Sort((a, b) => a.WaiterId.CompareTo(b.WaiterId));
+        var template = active.Find(w => w.CurrentState == WaiterState.Idle &&
+            w.AssignedTable == null && w.AssignedBarSpot == null &&
+            w.TryGetComponent<WaiterMovementView>(out _) && w.TryGetComponent<WaiterTableServiceFlow>(out _) &&
+            w.TryGetComponent<FoodDeliveryServiceFlow>(out _) && w.TryGetComponent<BillServiceFlow>(out _) &&
+            w.TryGetComponent<TableCleaningServiceFlow>(out _));
+        if (template == null)
+        {
+            error = "No hay un puesto de sala libre para preparar el turno.";
+            return false;
+        }
+
+        int nextId = active[active.Count - 1].WaiterId;
+        var positions = new List<Vector3>();
+        var navigation = FindFirstObjectByType<BistroBuilderNavigationService>();
+        var bar = FindFirstObjectByType<BistroBuilderBarServiceSystem>();
+        for (int i = active.Count; i < required; i++)
+        {
+            int id = ++nextId;
+            if (saved != null)
+            {
+                var record = saved.Find(r => r.waiterId == id);
+                if (record == null)
+                {
+                    error = "Falta un puesto de sala en la partida guardada.";
+                    return false;
+                }
+                positions.Add(record.worldPosition.ToVector3());
+                continue;
+            }
+
+            // Spread new agents around the authored stations, without stacking them.
+            bool found = false;
+            for (int ring = 1; ring <= 12 && !found; ring++)
+            for (int step = 0; step < 8 * ring && !found; step++)
+            {
+                float angle = step * Mathf.PI / (4 * ring);
+                Vector3 offset = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * (1.05f * ring);
+                foreach (var anchor in active)
+                {
+                    Vector3 point = anchor.transform.position + offset;
+                    if (active.Exists(w => (w.transform.position - point).sqrMagnitude < 1f) ||
+                        positions.Exists(p => (p - point).sqrMagnitude < 1f) ||
+                        (navigation != null && !navigation.IsFreeWaiterStart(point, .28f))) continue;
+                    positions.Add(point);
+                    found = true;
+                    break;
+                }
+            }
+            if (!found)
+            {
+                error = "Deja más espacio libre en sala para que pueda entrar todo el turno.";
+                return false;
+            }
+        }
+
+        nextId = active[active.Count - 1].WaiterId;
+        var staging = new GameObject("Waiter staging");
+        staging.SetActive(false);
+        try
+        {
+            foreach (Vector3 position in positions)
+            {
+                int id = ++nextId;
+                var agent = shiftAgents.Find(w => w != null && w.WaiterId == id);
+                if (agent == null)
+                {
+                    agent = Instantiate(template, staging.transform);
+                    agent.gameObject.SetActive(false);
+                    agent.name = "Waiter_" + id;
+                    agent.InitializeShiftAgent(id);
+                    agent.transform.SetParent(template.transform.parent, false);
+                    shiftAgents.Add(agent);
+                }
+                agent.transform.SetPositionAndRotation(position, template.transform.rotation);
+                agent.gameObject.SetActive(true);
+                RegisterWaiter(agent);
+                bar?.RegisterWaiter(agent);
+            }
+        }
+        finally { Destroy(staging); }
+        return true;
+    }
+
     private void DiscoverExistingSceneObjects()
     {
         KitchenSystem[] kitchens =

@@ -157,9 +157,18 @@ public sealed partial class BistroBuilderUiShell : MonoBehaviour
         if (!Application.isPlaying) return;
         TickTopMenuInput();
         if (TickEditV2ConfirmationInput()) return;
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && IsAnyManagementScreenOpen())
+        if (Keyboard.current?.escapeKey.wasPressedThisFrame == true && IsAnyManagementScreenOpen())
         {
-            CloseCurrentManagementScreen();
+            if (BistroBuilderManagementDropdown.TryConsumeEscape()) return;
+            // Each native view dismisses its own dialog before returning to the restaurant.
+            if (FindScene<BistroBuilderCartaView>()?.IsOpen != true &&
+                FindScene<BistroBuilderMarketingView>()?.IsOpen != true &&
+                FindScene<BistroBuilderEconomiaView>()?.IsOpen != true &&
+                FindScene<BistroBuilderInventarioView>()?.IsOpen != true &&
+                FindScene<BistroBuilderProveedoresView>()?.IsOpen != true &&
+                FindScene<BistroBuilderReservasView>()?.IsOpen != true &&
+                FindScene<BistroBuilderReputacionView>()?.IsOpen != true)
+                CloseCurrentManagementScreen();
             return;
         }
         if (Time.unscaledTime < nextRefreshAt) return;
@@ -650,17 +659,18 @@ public sealed partial class BistroBuilderUiShell : MonoBehaviour
     private void ReconcileNavigation()
     {
         if (canvas == null || navContent == null) return;
-        bool editing = FindScene<RestaurantEditModeService>()?.IsEditModeActive == true;
-        Button[] sceneButtons = UnityEngine.Object.FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-        foreach (Button candidate in sceneButtons)
+        // A single traversal instead of rescanning every button for each
+        // alternative name of each tab. Preserve first match and name priority.
+        legacyByName.Clear();
+        var scene = gameObject.scene;
+        foreach (var candidate in UnityEngine.Object.FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
-            if (candidate.gameObject.scene != gameObject.scene || candidate.transform.IsChildOf(shellRoot)) continue;
-            if (Array.IndexOf(ServiceLaunchers, candidate.name) < 0) continue;
-            CanvasGroup group = candidate.GetComponent<CanvasGroup>();
-            if (group == null) group = candidate.gameObject.AddComponent<CanvasGroup>();
-            group.alpha = 0f;
-            group.interactable = false;
-            group.blocksRaycasts = false;
+            if (candidate == null) continue;
+            string key = candidate.name;
+            if (!launcherNames.Contains(key) || candidate.gameObject.scene != scene ||
+                candidate.transform.IsChildOf(shellRoot)) continue;
+            if (!legacyByName.ContainsKey(key)) legacyByName.Add(key, candidate);
+            SuppressLegacyLauncher(candidate);
         }
 
         for (int i = 0; i < Navigation.Length; i++)
@@ -683,8 +693,9 @@ public sealed partial class BistroBuilderUiShell : MonoBehaviour
                 continue;
             }
 
-            Button legacy = FindLegacyLauncher(spec.TargetNames, sceneButtons);
-            SuppressLegacyLaunchers(spec.TargetNames, sceneButtons);
+            Button legacy = null;
+            foreach (string key in spec.TargetNames)
+                if (legacyByName.TryGetValue(key, out legacy)) break;
 
             string capturedLabel = spec.Label;
             if (HasDirectNavigation(capturedLabel))
@@ -914,29 +925,24 @@ public sealed partial class BistroBuilderUiShell : MonoBehaviour
         return null;
     }
 
-    private void SuppressLegacyLaunchers(string[] names, Button[] buttons)
+    private readonly Dictionary<string, Button> legacyByName = new Dictionary<string, Button>(StringComparer.Ordinal);
+    private static readonly HashSet<string> launcherNames = BuildLauncherNames();
+
+    private static HashSet<string> BuildLauncherNames()
     {
-        if (canvas == null || names == null || names.Length == 0) return;
-        for (int i = 0; i < buttons.Length; i++)
-        {
-            Button candidate = buttons[i];
-            if (candidate == null || candidate.gameObject.scene != gameObject.scene || candidate.transform.IsChildOf(shellRoot)) continue;
-            for (int n = 0; n < names.Length; n++)
-            {
-                if (!string.Equals(candidate.name, names[n], StringComparison.Ordinal)) continue;
-                SuppressLegacyLauncher(candidate);
-                break;
-            }
-        }
+        var names = new HashSet<string>(ServiceLaunchers, StringComparer.Ordinal);
+        foreach (var spec in Navigation)
+            if (spec.TargetNames != null) names.UnionWith(spec.TargetNames);
+        return names;
     }
 
     private static void SuppressLegacyLauncher(Button target)
     {
         CanvasGroup group = target.GetComponent<CanvasGroup>();
         if (group == null) group = target.gameObject.AddComponent<CanvasGroup>();
-        group.alpha = 0f;
-        group.interactable = false;
-        group.blocksRaycasts = false;
+        if (group.alpha != 0f) group.alpha = 0f;
+        if (group.interactable) group.interactable = false;
+        if (group.blocksRaycasts) group.blocksRaycasts = false;
     }
 
     private void ToggleActivityPanel()
@@ -1837,13 +1843,7 @@ public sealed partial class BistroBuilderUiShell : MonoBehaviour
 
     private int ResolveWaitingClientCount()
     {
-        if (frontOfHouse == null) return 0;
-        var entries = new List<BistroBuilderFrontOfHouseQueueEntry>(16);
-        frontOfHouse.CopyQueueSnapshot(entries);
-        int total = 0;
-        for (int i = 0; i < entries.Count; i++)
-            if (entries[i] != null) total += Mathf.Max(0, entries[i].partySize);
-        return total;
+        return frontOfHouse != null ? frontOfHouse.WaitingCustomerCount : 0;
     }
 
     private void ReconcileTimeDock()

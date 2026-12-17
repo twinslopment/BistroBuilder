@@ -10,14 +10,14 @@ public static class BistroBuilderWorkshopDSelfTest
     {
         int checks=0;var report=new List<string>();
         void Check(bool condition,string label){if(!condition)throw new InvalidOperationException(label);checks++;report.Add(label);}
-        var library=BistroBuilderSurfaceLibrary.Load();Check(library!=null&&library.finishes.Count==26,"Twenty-six published surface definitions exist");
+        var library=BistroBuilderSurfaceLibrary.Load();Check(library!=null&&library.finishes.Count>=37 && library.finishes.Select(f=>f.id).Distinct().Count()==library.finishes.Count,"Published finish IDs are unique and include the expanded collection");
         var document=new BistroBuilderEditDocument();Vector2[] boundary={new Vector2(0,0),new Vector2(4,0),new Vector2(4,3),new Vector2(0,3)};
         for(int i=0;i<4;i++)document.walls.Add(new BistroBuilderWallRecord{wallId=new BistroBuilderEditId("wall-"+i),axisStart=boundary[i],axisEnd=boundary[(i+1)%4],height=2.5f,thickness=.12f,wallDefinitionId="wall.default"});
         document.openings.Add(new BistroBuilderOpeningRecord{openingId=new BistroBuilderEditId("door"),hostWallId=document.walls[0].wallId,axisPosition01=.5f,width=.9f,height=2.1f,bottomElevation=0});
         document.openings.Add(new BistroBuilderOpeningRecord{openingId=new BistroBuilderEditId("window"),hostWallId=document.walls[2].wallId,axisPosition01=.5f,width=1.2f,height=1.2f,bottomElevation=.8f});
         foreach(string role in new[]{"floor","wall","ceiling","skirting","exterior"})
         {
-            var finishes=library.ForRole(role).ToArray();Check(finishes.Length==(role=="floor"?10:4),"Real finishes for "+role+" (floor includes Caliza perla and the oak family)");
+            var finishes=library.ForRole(role).ToArray();Check(finishes.Length>=(role=="floor"?15:role=="wall"?10:4),"Real finishes for "+role);
             var patch=new BistroBuilderSurfaceFinishPatchRecord{surfacePatchId=new BistroBuilderEditId(role),surfaceRole=role,finishDefinitionId=finishes[0].id};patch.fallbackBoundary.AddRange(boundary);
             float expected=role=="floor"||role=="ceiling"?12:role=="skirting"?14*.14f-.9f*.14f:35-.9f*2.1f-1.2f*1.2f;
             Check(Mathf.Abs(BistroBuilderSurfaceCoverage.Area(document,patch)-expected)<.001f,"Correct measured coverage minus union of openings: "+role);
@@ -71,6 +71,17 @@ public static class BistroBuilderWorkshopDSelfTest
         var trimMesh=BistroBuilderSurfaceFinishVisuals.Mesh(context,trimPatch);
         Check(trimMesh!=null&&trimMesh.bounds.max.y>2.5f&&trimMesh.bounds.max.y<2.51f,"Wall-top cap sits on top of the wall");
         trimMesh.RecalculateTangents();Check(trimMesh.tangents.Length==trimMesh.vertexCount,"Finish meshes carry tangents for normal-mapped lighting");UnityEngine.Object.DestroyImmediate(trimMesh);
+        trimPatch.finishDefinitionId="finish.wall.green_glaze";
+        var continuous=BistroBuilderSurfaceFinishVisuals.Mesh(context,trimPatch);
+        var positions=continuous.vertices;var coordinates=continuous.uv;
+        Check(coatOnly.Any(face=>face.a.y>.1f),"The test exercises the wall surface above an opening");
+        foreach(var face in coatOnly)
+        {
+            int vertex=4*withTrim.FindIndex(f=>f.a==face.a && f.b==face.b && f.c==face.c && f.d==face.d);
+            Check(vertex>=0 && Mathf.Abs(coordinates[vertex].y-positions[vertex].y)<.00001f,
+                "Wall texture keeps floor-relative height across opening subdivisions");
+        }
+        UnityEngine.Object.DestroyImmediate(continuous);
         var lowFloor=BistroBuilderSurfaceFinishVisuals.Mesh(document,baseFloor);Check(lowFloor.bounds.max.y<=.0031f&&lowFloor.bounds.min.y>0,"Premises floor finish sits 3 mm above the base floor");UnityEngine.Object.DestroyImmediate(lowFloor);
         Directory.CreateDirectory("Logs/WorkshopD20261017");File.WriteAllText("Logs/WorkshopD20261017/domain.txt","PASS\n"+string.Join("\n",report)+"\nCHECKS="+checks);Debug.Log("WORKSHOP_D_DOMAIN=PASS|CHECKS="+checks);
     }

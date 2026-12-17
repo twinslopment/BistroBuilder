@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f57d025fdf828e042bdd5497a58c8c98, type: 3}
+  m_Name: restroom_8c91c751562b4efba9f74900d81ef503_FurnitureFinishSet
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishPublishedSet
+  furnitureId: restroom_8c91c751562b4efba9f74900d81ef503
+  sourceAsset: {fileID: 1883444161727351337, guid: 206fe212f008aeb4791efb11050ba961, type: 3}
+  defaultVariantId: original
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: 6df0a677487535e48a0d72954f882148, type: 3}
+    bindings:
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-58b3832556cc37a8345f0e7d528ebce4_77ed5acaea1244978fda56d37d59aac6
+      materialIndex: 4
+      material: {fileID: -6016024615054708448, guid: e78e7edadd4b39047949377ed65a9720, type: 3}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-ae76f1f02a012caf104a949376614916_77ed5acaea1244978fda56d37d59aac6
+      materialIndex: 2
+      material: {fileID: -6016024615054708448, guid: e78e7edadd4b39047949377ed65a9720, type: 3}
+  - id: marfil
+    displayName: Marfil
+    thumbnail: {fileID: 2800000, guid: 6c5d9d4e63cc3924d8d8b388f9df45ac, type: 3}
+    bindings:
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-58b3832556cc37a8345f0e7d528ebce4_77ed5acaea1244978fda56d37d59aac6
+      materialIndex: 4
+      material: {fileID: 2100000, guid: 6f599d5ebc425cb48b264c0534918ba6, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-ae76f1f02a012caf104a949376614916_77ed5acaea1244978fda56d37d59aac6
+      materialIndex: 2
+      material: {fileID: 2100000, guid: 6f599d5ebc425cb48b264c0534918ba6, type: 2}
+  - id: oliva
+    displayName: Verde oliva
+    thumbnail: {fileID: 2800000, guid: 37f1d6fd852bab94ebe901f79c974500, type: 3}
+    bindings:
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-58b3832556cc37a8345f0e7d528ebce4_77ed5acaea1244978fda56d37d59aac6
+      materialIndex: 4
+      material: {fileID: 2100000, guid: dba2e0aebf8bdd44382bfdd9af6f379c, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-ae76f1f02a012caf104a949376614916_77ed5acaea1244978fda56d37d59aac6
+      materialIndex: 2
+      material: {fileID: 2100000, guid: dba2e0aebf8bdd44382bfdd9af6f379c, type: 2}
+  - id: pizarra
+    displayName: Azul pizarra
+    thumbnail: {fileID: 2800000, guid: cc11464a99ed70c4ab25ac0a90563b71, type: 3}
+    bindings:
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-58b3832556cc37a8345f0e7d528ebce4_77ed5acaea1244978fda56d37d59aac6
+      materialIndex: 4
+      material: {fileID: 2100000, guid: d4255d3d645fc2b47849e74b315ec738, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-ae76f1f02a012caf104a949376614916_77ed5acaea1244978fda56d37d59aac6
+      materialIndex: 2
+      material: {fileID: 2100000, guid: d4255d3d645fc2b47849e74b315ec738, type: 2}

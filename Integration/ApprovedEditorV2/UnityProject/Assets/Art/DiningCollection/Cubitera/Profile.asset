@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: Profile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: bb_dining_cubitera
+  displayName: Cubitera con pie
+  sourceAsset: {fileID: 2824346789400010233, guid: 1fac6d2d05e2ae04db5651f4bd23ecb1, type: 3}
+  defaultVariantId: original
+  zones:
+  - id: surface_0
+    displayName: "Acabado de f\xE1brica"
+    family: 4
+    compatibleFamilies: 04000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Product
+      materialIndex: 0
+    allowedFinishIds:
+    - bb_dining_cubitera_surface_0_original
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: e967d34489465e24c9117276a9f9ea8f, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: fea6036e7a8718c458d8a6a9085a1bf3, type: 2}
+  availableFinishes:
+  - {fileID: 11400000, guid: fea6036e7a8718c458d8a6a9085a1bf3, type: 2}
+  photographyContext: Dining

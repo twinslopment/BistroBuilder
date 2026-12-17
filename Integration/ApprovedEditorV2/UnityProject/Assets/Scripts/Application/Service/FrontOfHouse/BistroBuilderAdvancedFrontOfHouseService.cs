@@ -43,6 +43,7 @@ public sealed class BistroBuilderAdvancedFrontOfHouseService : MonoBehaviour
     private RestaurantEditModeService editMode;
     private float nextEditModeLookup;
     private bool evaluating;
+    private bool roomValidated;
     private long revision;
     private long nextSeatSequence = 1L;
 
@@ -55,6 +56,18 @@ public sealed class BistroBuilderAdvancedFrontOfHouseService : MonoBehaviour
     public BistroBuilderFrontOfHouseOperationalState OperationalState { get; private set; } =
         BistroBuilderFrontOfHouseOperationalState.Fluid;
     public int WaitingGroupCount => CountCurrentWaitingGroups();
+    public int WaitingCustomerCount
+    {
+        get
+        {
+            if (tableAssignmentSystem == null) return 0;
+            var groups = tableAssignmentSystem.RegisteredGroups;
+            int total = 0;
+            for (int i = 0; i < groups.Count; i++)
+                if (IsCurrentQueueCandidate(groups[i])) total += groups[i].GroupSize;
+            return total;
+        }
+    }
     public long Revision => revision;
 
     private void Awake() => CacheDependencies();
@@ -80,6 +93,7 @@ public sealed class BistroBuilderAdvancedFrontOfHouseService : MonoBehaviour
         queueByGroup.Clear();
         queueScratch.Clear();
         pendingAutomaticBarOffers.Clear();
+        roomValidated = false;
     }
 
     private void Update()
@@ -87,7 +101,7 @@ public sealed class BistroBuilderAdvancedFrontOfHouseService : MonoBehaviour
         if (!Application.isPlaying || BistroBuilderActiveServiceRuntimeLoadScope.IsRestoring)
             return;
         if(editMode==null && Time.unscaledTime>=nextEditModeLookup){editMode=FindFirstObjectByType<RestaurantEditModeService>(FindObjectsInactive.Include);nextEditModeLookup=Time.unscaledTime+1f;}
-        if(editMode!=null && editMode.IsEditModeActive)return;
+        if (editMode != null && editMode.IsEditModeActive) { roomValidated = false; return; }
         evaluationCountdown -= Time.unscaledDeltaTime;
         if (evaluationCountdown > 0f) return;
         evaluationCountdown = Mathf.Max(0.1f, evaluationIntervalSeconds);
@@ -322,12 +336,22 @@ public sealed class BistroBuilderAdvancedFrontOfHouseService : MonoBehaviour
         queueByGroup.Clear();
         queueScratch.Clear();
         pendingAutomaticBarOffers.Clear();
+        roomValidated = false;
         evaluationCountdown = 0f;
     }
 
     private void EvaluateRoom()
     {
-        if (evaluating || !ValidateConfiguration(out _)) return;
+        if (evaluating) return;
+        // Deep validation walks the menu and order catalogues. Revalidate on setup,
+        // reload or edit, keeping live dependency checks on every evaluation.
+        if (!roomValidated || !tableAssignmentSystem || !waitingAreaSystem || !tableRegistry ||
+            !barRegistry || !barServiceSystem || !reservationService || !profileService ||
+            !seatingPreferenceService || !advancedWaiterService || !generalGameStateService || !gameClock)
+        {
+            roomValidated = ValidateConfiguration(out _);
+            if (!roomValidated) return;
+        }
         evaluating = true;
         try
         {
@@ -347,7 +371,7 @@ public sealed class BistroBuilderAdvancedFrontOfHouseService : MonoBehaviour
                 queueScratch.Add(group);
                 maxPressure = Mathf.Max(maxPressure, entry.pressure01);
             }
-            queueScratch.Sort(CompareWaitingGroups);
+            queueScratch.Sort((a, b) => CompareQueueEntries(queueByGroup[a], queueByGroup[b]));
             for (int i = 0; i < queueScratch.Count; i++)
                 queueByGroup[queueScratch[i]].queuePosition = i + 1;
 
@@ -490,11 +514,7 @@ public sealed class BistroBuilderAdvancedFrontOfHouseService : MonoBehaviour
     {
         if (group == null || !group.TryGetComponent(out BistroBuilderCustomerAcquisitionTag tag))
             return string.Empty;
-        BistroBuilderCustomerAcquisitionProfile acquisition = tag.CreateSnapshot();
-        if (acquisition == null ||
-            !string.Equals(acquisition.discoverySourceId, "reservation", StringComparison.Ordinal))
-            return string.Empty;
-        return acquisition.sourceReferenceId ?? string.Empty;
+        return tag.DiscoverySourceId == "reservation" ? tag.SourceReferenceId ?? string.Empty : string.Empty;
     }
 
     private int ResolveZonePreferenceScore(CustomerGroup group, RestaurantTable table)

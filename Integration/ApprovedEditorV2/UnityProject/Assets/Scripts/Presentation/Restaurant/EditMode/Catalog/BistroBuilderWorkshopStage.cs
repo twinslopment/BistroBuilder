@@ -44,7 +44,8 @@ public static class BistroBuilderWorkshopStage
             float h=tool=="divider"?1.2f:height;float w=Mathf.Max(1,length);
             // Every camera ray meets the continuous studio floor; no finite platform edge against a black clear colour.
             Box("Floor",new Vector3(w*.5f,-.06f,1.6f),new Vector3(240,.12f,240),floorMat);
-            if(tool=="room" || role!="")Box("SideWall",new Vector3(-.06f,h*.5f,1.1f),new Vector3(.12f,h,2.2f),wallMat);
+            bool layeredWall=role=="wall" && finish!=null && finish.continuousWallTexture;
+            if(!layeredWall && (tool=="room" || role!=""))Box("SideWall",new Vector3(-.06f,h*.5f,1.1f),new Vector3(.12f,h,2.2f),wallMat);
             var wall=new BistroBuilderWallRecord{wallId=new BistroBuilderEditId("stage"),axisStart=Vector2.zero,axisEnd=Vector2.right*w,height=h,thickness=.12f};
             var openings=new List<BistroBuilderOpeningRecord>();
             bool aperture=tool!="divider" && tool!="wall-module";
@@ -52,7 +53,18 @@ public static class BistroBuilderWorkshopStage
             if(aperture && w>1.4f && h>1.8f)
                 openings.Add(new BistroBuilderOpeningRecord{openingId=new BistroBuilderEditId("stage-opening"),hostWallId=wall.wallId,axisPosition01=.63f,width=door?.9f:Mathf.Min(1.2f,w*.36f),height=door?Mathf.Min(2.1f,h-.2f):Mathf.Min(1.25f,h-.7f),bottomElevation=door?0:.7f,openingType=door?"door":"window"});
             var go=new GameObject("Wall");go.transform.SetParent(root.transform,false);
-            var wallMesh=BistroBuilderWallGeometryBuilder.Build(wall,openings);meshes.Add(wallMesh);go.AddComponent<MeshFilter>().sharedMesh=wallMesh;go.AddComponent<MeshRenderer>().sharedMaterial=wallMat;
+            Mesh wallMesh;
+            if(layeredWall)
+            {
+                var document=new BistroBuilderEditDocument();
+                document.walls.Add(wall);document.openings.AddRange(openings);
+                document.walls.Add(new BistroBuilderWallRecord{wallId=new BistroBuilderEditId("side"),axisStart=new Vector2(0,2.2f),axisEnd=Vector2.zero,height=h,thickness=.12f});
+                var patch=new BistroBuilderSurfaceFinishPatchRecord{surfacePatchId=new BistroBuilderEditId("stage_finish_premises"),surfaceRole="wall",finishDefinitionId=finish.id};
+                patch.fallbackBoundary.AddRange(new[]{Vector2.zero,new Vector2(w,0),new Vector2(w,2.2f),new Vector2(0,2.2f)});
+                wallMesh=BistroBuilderSurfaceFinishVisuals.Mesh(document,patch);wallMesh.RecalculateTangents();
+            }
+            else wallMesh=BistroBuilderWallGeometryBuilder.Build(wall,openings);
+            meshes.Add(wallMesh);go.AddComponent<MeshFilter>().sharedMesh=wallMesh;go.AddComponent<MeshRenderer>().sharedMaterial=wallMat;
             foreach(var opening in openings)
             {
                 float x=w*opening.axisPosition01,b=opening.bottomElevation,t=b+opening.height;
@@ -69,8 +81,10 @@ public static class BistroBuilderWorkshopStage
             if(role=="skirting")
             {
                 var m=finish!=null?finish.material:trimMat;
-                Box("SkirtingBack",new Vector3(w*.5f,.07f,.08f),new Vector3(w,.14f,.045f),m);
-                Box("SkirtingSide",new Vector3(.025f,.07f,1.1f),new Vector3(.045f,.14f,2.2f),m);
+                float trimHeight = finish?.SkirtingHeight ?? BistroBuilderSurfaceFinishPatchRecord.DefaultSkirtingHeight;
+                float trimDepth = finish != null && finish.skirtingHeightMeters > 0 ? .012f : .045f;
+                Box("SkirtingBack",new Vector3(w*.5f,trimHeight*.5f,.08f),new Vector3(w,trimHeight,trimDepth),m);
+                Box("SkirtingSide",new Vector3(.025f,trimHeight*.5f,1.1f),new Vector3(trimDepth,trimHeight,2.2f),m);
             }
             if(role=="ceiling")Box("Ceiling",new Vector3(w*.5f,h+.02f,.8f),new Vector3(w,.05f,1.6f),finish!=null?finish.material:fallback);
             if(role=="")
@@ -102,7 +116,7 @@ public static class BistroBuilderWorkshopStage
         void Box(string name,Vector3 position,Vector3 size,Material material)
         {
             var box=GameObject.CreatePrimitive(PrimitiveType.Cube);box.name=name;box.transform.SetParent(root.transform,false);box.transform.localPosition=position;box.transform.localScale=size;var renderer=box.GetComponent<Renderer>();renderer.sharedMaterial=material;
-            if(name=="Floor"){var block=new MaterialPropertyBlock();block.SetVector("_BaseMap_ST",new Vector4(size.x,size.z,0,0));renderer.SetPropertyBlock(block);}
+            if(name=="Floor"){var block=new MaterialPropertyBlock();block.SetVector("_BaseMap_ST",new Vector4(size.x*material.mainTextureScale.x,size.z*material.mainTextureScale.y,material.mainTextureOffset.x,material.mainTextureOffset.y));renderer.SetPropertyBlock(block);}
             Object.DestroyImmediate(box.GetComponent<Collider>());
         }
     }

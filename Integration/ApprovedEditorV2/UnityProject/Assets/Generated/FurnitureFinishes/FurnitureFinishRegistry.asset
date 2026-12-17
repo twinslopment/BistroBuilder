@@ -13,6 +13,14 @@ MonoBehaviour:
   m_Name: FurnitureFinishRegistry
   m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishRegistry
   entries:
+  - furnitureId: restroom_aceed7061b0a4e33b34ac765f27f8190
+    publishedSet: {fileID: 11400000, guid: 820f0cd4a1f361c4b97f8ecd68aa06b2, type: 2}
+  - furnitureId: restroom_43382e7590114d6eacea4d044a552705
+    publishedSet: {fileID: 11400000, guid: ebd8f8a354c43fa4cae8d9bf468e2199, type: 2}
+  - furnitureId: restroom_13c17be1d6ea4bfb9239231da21e375e
+    publishedSet: {fileID: 11400000, guid: 5dfbf67bf4fa55146a1e8e36de997a73, type: 2}
+  - furnitureId: restroom_8c91c751562b4efba9f74900d81ef503
+    publishedSet: {fileID: 11400000, guid: a0ecb1f517edd3745ac9f5f5b7fd3750, type: 2}
   - furnitureId: table_basic_stylized
     publishedSet: {fileID: 0}
   - furnitureId: factory_test_plant_stylized
@@ -103,3 +111,45 @@ MonoBehaviour:
     publishedSet: {fileID: 11400000, guid: 9abb0e193394a6a4a8868f9fd65f7842, type: 2}
   - furnitureId: chair_bistro_01_walnut_dark_inspector
     publishedSet: {fileID: 11400000, guid: 6120af4ea4f35a84998e08a605f439ea, type: 2}
+  - furnitureId: bb_dining_cubobasura
+    publishedSet: {fileID: 11400000, guid: 37c737bac2a52d942a81cd5d7f458ceb, type: 2}
+  - furnitureId: bb_dining_fregadero
+    publishedSet: {fileID: 11400000, guid: c2ada52889b83cb4f984f2f9cd334895, type: 2}
+  - furnitureId: bb_dining_campanaextractora
+    publishedSet: {fileID: 11400000, guid: 1b747ae47e56abf4891d5a4b71690f4d, type: 2}
+  - furnitureId: bb_dining_cafetera
+    publishedSet: {fileID: 11400000, guid: 560d0098445408a4c905ee955b92d951, type: 2}
+  - furnitureId: bb_dining_cubitera
+    publishedSet: {fileID: 11400000, guid: 6ec15afef3b27e0408b0f967e07bb929, type: 2}
+  - furnitureId: bb_dining_grifocerveza
+    publishedSet: {fileID: 11400000, guid: 232b05e0cbcd6e847a98a56a4a9aa79f, type: 2}
+  - furnitureId: bb_dining_cestapan
+    publishedSet: {fileID: 11400000, guid: ca8d80c73b221654fb1a59ca548b3540, type: 2}
+  - furnitureId: bb_dining_cuchara
+    publishedSet: {fileID: 11400000, guid: dc2a16031d91f334ca328a9311aaf245, type: 2}
+  - furnitureId: bb_dining_cucharilla
+    publishedSet: {fileID: 11400000, guid: 68b4a46a2d561f847a2ea23a451b0d87, type: 2}
+  - furnitureId: bb_dining_tazacafe
+    publishedSet: {fileID: 11400000, guid: 86c74cdbb5177804c980389753cd9a21, type: 2}
+  - furnitureId: bb_dining_flor1
+    publishedSet: {fileID: 11400000, guid: e1a0db9eacd1c6b4ab521b632c24b8db, type: 2}
+  - furnitureId: bb_dining_flor2
+    publishedSet: {fileID: 11400000, guid: 8eb28a08c75e29647a0f05e17acc1ac4, type: 2}
+  - furnitureId: bb_dining_flor3
+    publishedSet: {fileID: 11400000, guid: cd489681807a7944fb7c4e905c315e9d, type: 2}
+  - furnitureId: bb_dining_pizarramenu
+    publishedSet: {fileID: 11400000, guid: 3a09f24981a5013408e412509bdc9917, type: 2}
+  - furnitureId: bb_table_meshy_mesaredondapiedra
+    publishedSet: {fileID: 11400000, guid: a7442f6a11c43954da4cdb6afea6b828, type: 2}
+  - furnitureId: bb_table_meshy_mesaredondamarmol
+    publishedSet: {fileID: 11400000, guid: 331f10e71bbe68142814b772e2ca849f, type: 2}
+  - furnitureId: bb_table_meshy_mesamaderaclasica
+    publishedSet: {fileID: 11400000, guid: 6bbfebe6c28c04a4482d04c337ca5794, type: 2}
+  - furnitureId: bb_table_meshy_mesaredondamadera
+    publishedSet: {fileID: 11400000, guid: 9aedfd97e6c4e164ab8c6a13430cc90a, type: 2}
+  - furnitureId: bb_table_meshy_mesarectangularmadera
+    publishedSet: {fileID: 11400000, guid: da0263eadd0039045ab2583b49ac23a6, type: 2}
+  - furnitureId: bb_table_meshy_mesamaderaacerorectangular
+    publishedSet: {fileID: 11400000, guid: 85ba6a1eedd87c24995bcdeeb36e0953, type: 2}
+  - furnitureId: bb_table_meshy_mesaovaladamadera
+    publishedSet: {fileID: 11400000, guid: 01f1fb5690614f649a02e932073cae2d, type: 2}

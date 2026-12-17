@@ -24,7 +24,6 @@ public sealed partial class BistroBuilderConstructionEffects : MonoBehaviour
         new Style("K","Encaje laminar","Habitaciones: 0,65–0,90 s. Láminas curvas y sellado de 120 ms.",.40f),
         new Style("T","Molde evanescente","Cristal esmerilado, abrazaderas de latón y llenado desde los extremos.",1.5f)
     };
-    public static bool Requested=>Environment.GetCommandLineArgs().Any(a=>a=="-bb-construction-effects"||a=="-bb-construction-effects-qa"||a=="-bb-effects-reference-qa"||a=="-bb-effects-cinematic-qa"||a=="-bb-effects-k2-preview");
     public bool Ready=>material!=null;
     public int SelectedIndex{get;private set;}
     public bool EffectsEnabled{get;private set;}=true;
@@ -87,7 +86,7 @@ public sealed partial class BistroBuilderConstructionEffects : MonoBehaviour
         confirmPool.Init(transform,material,metalMaterial,glassMaterial,guideMaterial,glowMaterial,cube,sphere,"ConstructionConfirm");
         defaultSurface=BistroBuilderConstructionAssetKit.Load()?.wallMaterial;ApplySourceSurface(defaultSurface);
         ghostPool.Warm(52);confirmPool.Warm(52);BuildSelector();InitializeLaminarAudio();
-        if(Environment.GetCommandLineArgs().Contains("-bb-effects-k2-preview"))Select(4);
+        Select(Array.FindIndex(Styles, style => style.Code == "K"));
     }
     static Material LoadMaterial(string resource,string name)
     {

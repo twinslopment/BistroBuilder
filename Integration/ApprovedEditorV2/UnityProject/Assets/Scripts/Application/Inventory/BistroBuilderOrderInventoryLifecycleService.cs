@@ -439,9 +439,13 @@ public sealed class BistroBuilderOrderInventoryLifecycleService : MonoBehaviour
         session = null;
         error = string.Empty;
 
-        if (!ValidateConfiguration(out error))
+        // Creation has just validated this canonical link. Do not rebuild
+        // every recipe and offer for each reservation. Validation of the
+        // order, quantities and transactional rollback still happens below.
+        if (orderSystem == null || orderSystem.CanonicalIntegrationService == null ||
+            inventoryService == null || !inventoryService.IsInitialized || recipeCatalogService == null)
         {
-            return false;
+            if (!ValidateConfiguration(out error)) return false;
         }
 
         BistroBuilderCanonicalOrderIntegrationService integration =

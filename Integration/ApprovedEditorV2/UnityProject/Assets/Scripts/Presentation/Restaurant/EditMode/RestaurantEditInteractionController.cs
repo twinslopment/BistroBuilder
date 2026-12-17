@@ -247,6 +247,15 @@ public sealed partial class RestaurantEditInteractionController :
     private float effectiveRotationStepDegrees = 90f;
 
     private bool hasCandidatePose;
+    private BistroBuilderRoomUsePlacementRule roomPlacementRule;
+
+    private BistroBuilderRoomUsePlacementRule RoomPlacementRule =>
+        roomPlacementRule != null ? roomPlacementRule :
+            roomPlacementRule = FindFirstObjectByType<BistroBuilderRoomUsePlacementRule>();
+
+    private RestaurantPlaceableItemDefinition ActiveWallFixture =>
+        activeMember != null && activeMember.TryGetComponent(out RestaurantPlaceableObject item) &&
+        item.ItemDefinition != null && item.ItemDefinition.RequiresBathroomWall ? item.ItemDefinition : null;
 
     private bool hasPublishedPreviewPose;
 
@@ -365,6 +374,11 @@ public sealed partial class RestaurantEditInteractionController :
             return lastValidationResult;
         }
     }
+
+    public bool CanChooseCatalogItem => !HasActivePlacement || creationService?.HasActiveCreation == true;
+
+    public bool IsPlacingCatalogItem(RestaurantPlaceableItemDefinition item) =>
+        item != null && creationService?.ActiveProvisionalPlaceable?.ItemDefinition == item;
 
     public RestaurantPlacementSnapService PlacementSnapService =>
         placementSnapService;
@@ -616,7 +630,18 @@ public sealed partial class RestaurantEditInteractionController :
             return false;
         }
 
-        if (useGridSnapping)
+        Quaternion initialRotation = Quaternion.identity;
+        if (definition.RequiresBathroomWall)
+        {
+            if (RoomPlacementRule == null || !RoomPlacementRule.TryFindWallFixturePose(definition, initialPosition, false, out var mount))
+            {
+                PublishMessage("Crea una habitación de tipo Baño con una pared libre para este accesorio.");
+                return false;
+            }
+            initialPosition = mount.position;
+            initialRotation = mount.rotation;
+        }
+        else if (useGridSnapping)
         {
             initialPosition.x =
                 SnapValue(
@@ -635,7 +660,7 @@ public sealed partial class RestaurantEditInteractionController :
             creationService.TryBeginCreation(
                 definition,
                 initialPosition,
-                Quaternion.identity,
+                initialRotation,
                 null,
                 out RestaurantPlaceableObject placeable,
                 out RestaurantPlaceableCreationResult result
@@ -689,6 +714,8 @@ public sealed partial class RestaurantEditInteractionController :
         }
 
         ApplyPreparedInspectorTransform(definition, placeable);
+        if (definition.RequiresBathroomWall)
+            placeable.transform.SetPositionAndRotation(initialPosition, initialRotation);
         InitializeActivePlacementState(
             editableObject,
             member,
@@ -832,7 +859,7 @@ public sealed partial class RestaurantEditInteractionController :
             selectedWorldPoint =
                 Vector3.zero;
 
-            return false;
+            return editorV2SelectionCoordinator?.ClearSelectionSet() == true;
         }
 
         selectedEditableObject =
@@ -1325,6 +1352,12 @@ public sealed partial class RestaurantEditInteractionController :
 
     private void HandleEditModeWithoutPlacement()
     {
+        if (WasMouseButtonPressedThisFrame(cancelMouseButton) && !IsPointerOverUserInterface())
+        {
+            if (ClearSelection()) PublishMessage("Selección cancelada.");
+            return;
+        }
+
         if (WasKeyPressedThisFrame(cancelKey))
         {
             /*
@@ -1347,6 +1380,8 @@ public sealed partial class RestaurantEditInteractionController :
                 return;
             }
 
+            var catalog = FindFirstObjectByType<RestaurantPlaceableCatalogPanel>();
+            if (catalog != null && catalog.CloseRoomContext()) return;
             TryExitEditMode(
                 false
             );
@@ -1379,6 +1414,13 @@ public sealed partial class RestaurantEditInteractionController :
                 out rejectionReason
             );
 
+        if (TryBuildPointerRay(out var roomRay))
+        {
+            var roomTool = FindFirstObjectByType<BistroBuilderConstructionAuthoringRuntimeTool>();
+            float nearestObject = foundMember ? Vector3.Distance(roomRay.origin, hitWorldPoint) : float.PositiveInfinity;
+            if (roomTool != null && roomTool.Mode == BistroBuilderConstructionRuntimeMode.Furniture &&
+                roomTool.TryOpenRoomAtSurface(roomRay, nearestObject)) return;
+        }
         if (!foundMember)
         {
             ClearSelection();
@@ -1442,6 +1484,7 @@ public sealed partial class RestaurantEditInteractionController :
         }
 
         UpdateCandidatePositionFromPointer();
+        if (!hasCandidatePose) return;
         PublishPreviewIfChanged();
 
         if (WasMouseButtonPressedThisFrame(
@@ -1778,12 +1821,38 @@ public sealed partial class RestaurantEditInteractionController :
 
     private void UpdateCandidatePositionFromPointer()
     {
+        var fixture = ActiveWallFixture;
+        if (fixture != null)
+        {
+            if (TryBuildPointerRay(out var ray) && RoomPlacementRule != null &&
+                RoomPlacementRule.TryPickWallFixture(fixture, ray, maximumRayDistance, out var mount))
+            {
+                candidatePosition = mount.position;
+                candidateRotation = mount.rotation;
+                hasCandidatePose = true;
+            }
+            else
+            {
+                BlockPointerCandidate("Apunta a una pared libre del baño.");
+            }
+            return;
+        }
+        if (activeMember != null && activeMember.TryGetComponent<BistroBuilderDisplayMount>(out var display) &&
+            display.Tabletop && TryBuildPointerRay(out var pointer) &&
+            display.Pick(pointer, candidateRotation, useGridSnapping ? effectiveGridSize : 0f, out var onTable))
+        {
+            placementSnapService?.ReleaseCurrentCapture();
+            candidatePosition = onTable;
+            hasCandidatePose = true;
+            return;
+        }
         Vector3 surfacePoint;
 
         if (!TryGetPlacementSurfacePoint(
                 out surfacePoint
             ))
         {
+            BlockPointerCandidate("Apunta a una superficie de colocación.");
             return;
         }
 
@@ -1834,6 +1903,21 @@ public sealed partial class RestaurantEditInteractionController :
         }
 
         hasCandidatePose = true;
+    }
+
+    private void BlockPointerCandidate(string message)
+    {
+        if (!hasCandidatePose) return;
+        hasCandidatePose = false;
+        hasPublishedPreviewPose = false;
+        placementSnapService?.ReleaseCurrentCapture();
+        lastValidationResult = new RestaurantPlacementValidationResult(
+            RestaurantPlacementValidationStatus.OutsideRegisteredAreas,
+            activeMember, activeMember.GetComponent<RestaurantPlacementFootprint>(),
+            null, null, null, null, RestaurantPlacementConflictType.None,
+            RestaurantPlacementConstraintEvaluation.Invalid("pointer-surface", message, "Pointer has no placement surface."));
+        PlacementValidationChanged?.Invoke(lastValidationResult);
+        PublishMessage(message);
     }
 
     public bool TryPreviewActivePlacementAtWorldPose(

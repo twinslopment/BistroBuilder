@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59bc86e4fb8b02b47b1a6a07f3401903, type: 3}
+  m_Name: surface_0_terracotta
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishDefinition
+  finishId: bb_dining_flor1_surface_0_terracotta
+  displayName: Terracota
+  family: 9
+  material: {fileID: 2100000, guid: e16d6035c3da03d4d8690a6c91978e39, type: 2}
+  providedChannels: 3
+  tags:
+  - Published
+  - InspectorB

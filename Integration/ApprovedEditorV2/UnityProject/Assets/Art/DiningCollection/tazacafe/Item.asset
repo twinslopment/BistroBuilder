@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03676899ed839945b85f2e453586ea7, type: 3}
+  m_Name: Item
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
+  itemId: bb_dining_tazacafe
+  displayName: "Taza de caf\xE9"
+  category: 3
+  placementScope: 0
+  description: Sobre una mesa o barra
+  catalogIcon: {fileID: 21300000, guid: ed1f4f23a6b936a4fbda7319d3fa8dbc, type: 3}
+  inspectorPreview: {fileID: 21300000, guid: ed1f4f23a6b936a4fbda7319d3fa8dbc, type: 3}
+  dimensionsCentimeters: {x: 14.300001, y: 6.724193, z: 14.296147}
+  finishProfile: {fileID: 11400000, guid: 860531b178a8a5449b7d26e0b6b02ea1, type: 2}
+  inspectorRules: 0
+  snapProfile: {fileID: 0}
+  prefab: {fileID: 2816660316149284339, guid: 234adfff8b94d4e4893b85a304084e07, type: 3}
+  editableDefinition: {fileID: 11400000, guid: c31e115db1db7aa459c224f00556569e, type: 2}
+  purchasePrice: 9
+  disposalMode: 0
+  resaleBasisPoints: 5000
+  removalCost: 0
+  demolitionBasisPoints: 1500
+  catalogSubcategory: accessories
+  wallMountBottomMeters: 0
+  allowedRoomUses: 27
+  originalAppearance: 0

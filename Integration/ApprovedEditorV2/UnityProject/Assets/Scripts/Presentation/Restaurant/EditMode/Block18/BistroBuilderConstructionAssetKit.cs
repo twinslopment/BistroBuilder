@@ -6,6 +6,7 @@ using UnityEngine;
 public sealed class BistroBuilderConstructionOpeningAsset
 {
     public string definitionId = string.Empty;
+    public string bathroomCatalogName = string.Empty;
     public string openingType = "door";
     public GameObject prefab;
     public Vector3 nominalSizeMeters = new Vector3(0.9f, 2.1f, 0.12f);

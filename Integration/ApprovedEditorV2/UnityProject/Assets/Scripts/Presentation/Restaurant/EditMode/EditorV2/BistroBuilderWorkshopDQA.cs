@@ -105,6 +105,9 @@ public sealed class BistroBuilderWorkshopDQA : MonoBehaviour
         Queue(first,false);yield return Settle();Queue(first,true);yield return Settle(2);
         for(int step=1;step<=10;step++){Queue(Vector2.Lerp(first,last,step/10f),true);yield return null;}
         Queue(last,false);yield return Settle(12);
+        Check(tool.IsRoomPurposePending, "A rectangle waits for the room purpose");
+        Click(GameObject.Find("RoomPurposeKeep").GetComponent<Button>());
+        yield return Settle();
         Check(tool.WorkshopRooms().Count>roomCount && history.UndoCount==undo+1,"A native mouse drag creates a closed room as one global undo operation; rooms="+roomCount+"->"+tool.WorkshopRooms().Count+" history="+undo+"->"+history.UndoCount+" status="+tool.StatusMessage+" gesture="+tool.HasActiveGesture);
         Check(finance.CurrentBalanceCents==balance && finance.TransactionCount==ledger,"Room drafting does not charge Finance before Apply");
         Check(history.TryUndo(out _) && tool.WorkshopRooms().Count==roomCount,"Global Undo removes the room gesture");
@@ -140,7 +143,7 @@ public sealed class BistroBuilderWorkshopDQA : MonoBehaviour
         Check(history.TryUndo(out _),"Global Undo restores the wall before the numeric spinner");yield return Settle();
         catalog.SelectSection(RestaurantEditCatalogSection.Surfaces);yield return Settle();
         Check(panel.IsVisible && panel.IsSurfaces,"Surfaces uses the same native D workshop");
-        var library=BistroBuilderSurfaceLibrary.Load();Check(library!=null && library.finishes.Count==26,"Twenty-six actual materials are published across the five surface roles");
+        var library=BistroBuilderSurfaceLibrary.Load();Check(library!=null && library.finishes.Count>=37,"Actual materials are published across the five surface roles");
         string[] roles={"floor","wall","ceiling","skirting","exterior"};
         for(int role=0;role<roles.Length;role++)
         {
@@ -149,10 +152,11 @@ public sealed class BistroBuilderWorkshopDQA : MonoBehaviour
             Check(tool.TryGetWorkshopSurface(roles[role],library.ForRole(roles[role]).First().id,out var basePatch,out float baseArea,out _,out var baseError) && baseArea>0 && basePatch.surfacePatchId.Value.EndsWith("_finish_premises"),"A canonical premises destination works without a player-authored room: "+roles[role]+" "+baseError);
             var target=role==4?tool.WorkshopRooms().OrderByDescending(r=>BistroBuilderSurfaceCoverage.PolygonArea(r.boundary)).First():room;
             Check(tool.TrySelectArchitecture(EntityKind.Room,target.room.roomId,out _),"Select a genuine compatible surface destination: "+roles[role]);yield return Settle();
-            int published=library.ForRole(roles[role]).Count();
+            var finishes = library.ForRole(roles[role]).Where(finish => finish.SupportsRoom(BistroBuilderRoomUse.Dining));
+            int published=finishes.Count();
             Check(content.Find("Finishes/Body").GetComponentsInChildren<Button>().Count(b=>b.name.StartsWith("Finish_"))==Mathf.Min(4,published),"The first finish page is filled first: "+roles[role]);
             Check((published>4)==(content.Find("Finishes/Body/FinishPages")!=null),"Finish pages appear only when there are more than four finishes: "+roles[role]);
-            foreach(var finish in library.ForRole(roles[role]))
+            foreach(var finish in finishes)
             {
                 for(int guard=0;guard<8 && !content.Find("Finishes/Body").GetComponentsInChildren<Button>().Any(b=>b.name=="Finish_"+finish.id);guard++)
                 {Click(content.Find("Finishes/Body/FinishPages/FinishPageNext").GetComponent<Button>());yield return Settle();}
@@ -177,14 +181,14 @@ public sealed class BistroBuilderWorkshopDQA : MonoBehaviour
         Check(tool.TryGetWorkshopDraftCost(out long draftCost,out _) && draftCost>0,"The fixed footer obtains its exact complete renovation cost from Finance");
         tool.ClearWorkshopSurfacePreview();Check(tool.TryCommitDraft(out var commitError),"Apply publishes the renovation through its transaction coordinator: "+commitError);yield return Settle(12);
         Check(balance-finance.CurrentBalanceCents==draftCost,"Apply charges exactly the amount quoted in the footer");
-        Check(materializer.GetComponentsInChildren<MeshRenderer>().Any(r=>r.sharedMaterial==library.Find("finish.floor.mosaic").material),"Committed architecture materializes the actual selected floor material");
+        Check(materializer.GetComponentsInChildren<MeshRenderer>().Any(r=>r.sharedMaterial==library.ForRole("floor").Last(f=>f.SupportsRoom(BistroBuilderRoomUse.Dining)).material),"Committed architecture materializes the actual selected floor material");
         var capture=new BistroBuilderSaveCaptureContext(998);yield return provider.CaptureState(capture);Check(!capture.HasFailed && capture.State is BistroBuilderEditDocument,"Canonical architecture Save captures the applied surface state");
         string json=JsonUtility.ToJson((BistroBuilderEditDocument)capture.State,true);File.WriteAllText(folder+"/architecture.json",json);var loaded=JsonUtility.FromJson<BistroBuilderEditDocument>(File.ReadAllText(folder+"/architecture.json"));
         Check(loaded.surfaces.Count>=5 && provider.ValidateState(loaded,out _),"Actual JSON round-trip retains all five surface families");
         var corrupt=JsonUtility.FromJson<BistroBuilderEditDocument>(json);corrupt.surfaces[0].finishDefinitionId="unknown.finish";Check(!provider.ValidateState(corrupt,out _),"The real save provider rejects unknown finish IDs before scene reconstruction");
         runtime.DiscardSessionForLoad();var load=new BistroBuilderSaveLoadContext(998,false,64);yield return provider.PrepareForLoad(load);yield return provider.ApplyState(loaded,load);provider.FinalizeLoad(load);yield return Settle();
         Check(!load.HasFailed && FindFirstObjectByType<BistroBuilderEditDocumentRuntimeService>().GetCommittedSnapshot().ComputeFingerprint()==loaded.ComputeFingerprint(),"Architecture Load restores the exact canonical document and finish identities");
-        Check(materializer.GetComponentsInChildren<MeshRenderer>().Any(r=>r.sharedMaterial==library.Find("finish.wall.tile").material),"Restored walls retain their actual finish materials after Load");
+        Check(materializer.GetComponentsInChildren<MeshRenderer>().Any(r=>r.sharedMaterial==library.ForRole("wall").Last(f=>f.SupportsRoom(BistroBuilderRoomUse.Dining)).material),"Restored walls retain their actual finish materials after Load");
         panel.SelectSurfaceRole(0);yield return Settle();panel.SelectFinish("finish.floor.oak");yield return Settle(15);
         Check(GameObject.Find("WorkshopSurfacePreview")!=null,"A fresh material selection after Load previews normally");
         long afterLoadMoney=finance.CurrentBalanceCents;Click(root.Find("Footer/Discard").GetComponent<Button>());yield return Settle(15);

@@ -7,18 +7,17 @@ using System.Globalization;
 /// </summary>
 public static class BistroBuilderFinanceUiFormat
 {
-    private static readonly CultureInfo Spanish =
-        CultureInfo.GetCultureInfo("es-ES");
+    private static CultureInfo Locale => BistroBuilderInterfaceLanguage.Culture;
 
     public static string Money(long cents, bool signed = false)
     {
         decimal euros = cents / 100m;
-        string value = Math.Abs(euros).ToString("N2", Spanish) + " €";
+        string value = Math.Abs(euros).ToString("N2", Locale) + " €";
         if (signed)
         {
             if (cents > 0L) return "+" + value;
             if (cents < 0L) return "−" + value;
-            return "0,00 €";
+            return value;
         }
         return cents < 0L ? "−" + value : value;
     }
@@ -26,7 +25,7 @@ public static class BistroBuilderFinanceUiFormat
     public static string Percent(int basisPoints)
     {
         decimal percent = basisPoints / 100m;
-        return percent.ToString("N2", Spanish) + " %";
+        return percent.ToString("N2", Locale) + " %";
     }
 
     public static string Ratio(int basisPoints)

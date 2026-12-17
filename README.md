@@ -34,7 +34,7 @@ El constructor usa directamente la integración guardada en esta rama. No lee
 Unity 6000.3.19f1 con Windows Build Support. `-UnityPath` permite elegir el editor.
 Para verificar los efectos del barrio, usa `-NeighborhoodQa`.
 
-La build se genera en `Builds/BistroBuilder_TilosClima_20261130`. El lanzador
+La build se genera en `Builds/BistroBuilder_EditorV2_Efectos_20261201`. El lanzador
 `ABRIR_BISTRO_BUILDER_UI_APROBADA.cmd` abre el juego desde su inicio normal Ivory,
 sin saltos de previsualización ni argumentos QA. Los ejecutables y las cachés se
 generan localmente y no se guardan en Git.

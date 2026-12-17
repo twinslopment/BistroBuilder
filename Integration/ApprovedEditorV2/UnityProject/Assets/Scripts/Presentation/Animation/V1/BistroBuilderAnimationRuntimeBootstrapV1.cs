@@ -22,10 +22,22 @@ public sealed class BistroBuilderAnimationRuntimeBootstrapV1 : MonoBehaviour
         ScanNow();
     }
 
+    private bool pendingTargets;
     private void Update()
     {
-        if (!Application.isPlaying || Time.unscaledTime < nextScanAt) return;
-        ScanNow();
+        if (!Application.isPlaying || !BistroBuilderUiReadability.BeginSweep(nextScanAt)) return;
+        if (!pendingTargets)
+        {
+            LastActorsAdded = BootstrapActors();
+            pendingTargets = true;
+            nextScanAt = Time.unscaledTime;
+            return;
+        }
+        LastTargetsAdded = BootstrapTargets();
+        if (service == null) service = GetComponent<BistroBuilderCharacterAnimationServiceV1>();
+        service?.RefreshRegistry();
+        pendingTargets = false;
+        nextScanAt = Time.unscaledTime + Mathf.Max(0.1f, scanIntervalSeconds);
     }
 
     public void ConfigureRuntime(BistroBuilderCharacterAnimationServiceV1 configuredService, float configuredScanIntervalSeconds = 0.5f)
@@ -43,6 +55,7 @@ public sealed class BistroBuilderAnimationRuntimeBootstrapV1 : MonoBehaviour
 
     public void ScanNow()
     {
+        pendingTargets = false;
         LastActorsAdded = BootstrapActors();
         LastTargetsAdded = BootstrapTargets();
         if (service == null) service = GetComponent<BistroBuilderCharacterAnimationServiceV1>();
@@ -50,7 +63,9 @@ public sealed class BistroBuilderAnimationRuntimeBootstrapV1 : MonoBehaviour
         nextScanAt = Time.unscaledTime + Mathf.Max(0.1f, scanIntervalSeconds);
     }
 
-    public bool TryBootstrapActor(GameObject root)
+    public bool TryBootstrapActor(GameObject root) => TryBootstrapActor(root, true);
+
+    private bool TryBootstrapActor(GameObject root, bool refresh)
     {
         if (root == null || !root.scene.IsValid()) return false;
         Animator animator = root.GetComponentInChildren<Animator>(true);
@@ -66,11 +81,14 @@ public sealed class BistroBuilderAnimationRuntimeBootstrapV1 : MonoBehaviour
         player.ConfigureRuntime(animator, driver);
         if (binding == null) binding = root.AddComponent<BistroBuilderAnimationActorBinding>();
         binding.ConfigureRuntime(string.Empty, driver, player, root.GetComponent<BistroBuilderCharacterRigAdapter>(), root.GetComponent<BistroBuilderCarryPresenter>());
-        service?.RefreshRegistry();
+        if (refresh) service?.RefreshRegistry();
         return binding.RecipePlayer != null && !string.IsNullOrWhiteSpace(binding.ActorId);
     }
 
-    public bool TryBootstrapTarget(BistroBuilderAssetInteractionDescriptor descriptor)
+    public bool TryBootstrapTarget(BistroBuilderAssetInteractionDescriptor descriptor) =>
+        TryBootstrapTarget(descriptor, true);
+
+    private bool TryBootstrapTarget(BistroBuilderAssetInteractionDescriptor descriptor, bool refresh)
     {
         if (descriptor == null || descriptor.Slots == null || descriptor.Slots.Count == 0) return false;
         BistroBuilderInteractionTarget logicalTarget = descriptor.GetComponent<BistroBuilderInteractionTarget>();
@@ -81,13 +99,13 @@ public sealed class BistroBuilderAnimationRuntimeBootstrapV1 : MonoBehaviour
         BistroBuilderAnimationTargetBinding binding = descriptor.GetComponent<BistroBuilderAnimationTargetBinding>();
         if (binding == null) binding = descriptor.gameObject.AddComponent<BistroBuilderAnimationTargetBinding>();
         binding.ConfigureRuntime(logicalTarget.TargetId, Math.Max(1L, binding.Generation), MapTargetKind(slots[0].Family), slots);
-        service?.RefreshRegistry();
+        if (refresh) service?.RefreshRegistry();
         return binding.ValidateConfiguration(out _);
     }
 
     private int BootstrapActors()
     {
-        int before = FindObjectsByType<BistroBuilderAnimationActorBinding>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+        int added = 0;
         Animator[] animators = FindObjectsByType<Animator>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         var visited = new HashSet<int>();
         for (int i = 0; i < animators.Length; i++)
@@ -95,19 +113,26 @@ public sealed class BistroBuilderAnimationRuntimeBootstrapV1 : MonoBehaviour
             Animator animator = animators[i];
             if (animator == null) continue;
             GameObject root = animator.transform.root.gameObject;
-            if (root != null && visited.Add(root.GetInstanceID())) TryBootstrapActor(root);
+            if (root == null || !visited.Add(root.GetInstanceID())) continue;
+            bool existed = root.TryGetComponent<BistroBuilderAnimationActorBinding>(out _);
+            TryBootstrapActor(root, false);
+            if (!existed && root.TryGetComponent<BistroBuilderAnimationActorBinding>(out _)) added++;
         }
-        int after = FindObjectsByType<BistroBuilderAnimationActorBinding>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
-        return Mathf.Max(0, after - before);
+        return added;
     }
 
     private int BootstrapTargets()
     {
-        int before = FindObjectsByType<BistroBuilderAnimationTargetBinding>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+        int added = 0;
         BistroBuilderAssetInteractionDescriptor[] descriptors = FindObjectsByType<BistroBuilderAssetInteractionDescriptor>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-        for (int i = 0; i < descriptors.Length; i++) TryBootstrapTarget(descriptors[i]);
-        int after = FindObjectsByType<BistroBuilderAnimationTargetBinding>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
-        return Mathf.Max(0, after - before);
+        foreach (var descriptor in descriptors)
+        {
+            if (descriptor == null) continue;
+            bool existed = descriptor.TryGetComponent<BistroBuilderAnimationTargetBinding>(out _);
+            TryBootstrapTarget(descriptor, false);
+            if (!existed && descriptor.TryGetComponent<BistroBuilderAnimationTargetBinding>(out _)) added++;
+        }
+        return added;
     }
 
     private static List<BistroBuilderAnimationTargetSlot> BuildSlots(BistroBuilderAssetInteractionDescriptor descriptor)

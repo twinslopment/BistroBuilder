@@ -1,4 +1,5 @@
 using UnityEngine;
+using BistroBuilder.FurnitureFinishes;
 
 /// <summary>Presentation only: reuse native Mesh LOD, without extra colliders, subjects or saved data.</summary>
 public sealed class BistroBuilderFurnitureRenderLOD : MonoBehaviour
@@ -23,6 +24,15 @@ public sealed class BistroBuilderFurnitureRenderLOD : MonoBehaviour
     {
         if(item==null)return;
         BistroBuilderPublishedVisualBindings.RestoreInstance(item);
+        if (item.ItemDefinition?.HasFixedOriginalAppearance == true)
+        {
+            foreach (var renderer in item.GetComponentsInChildren<MeshRenderer>(true))
+                renderer.forceMeshLod = 0;
+            var profile = item.ItemDefinition.FinishProfile;
+            var binding = item.GetComponent<FurnitureFinishRuntimeBinding>() ?? item.gameObject.AddComponent<FurnitureFinishRuntimeBinding>();
+            binding.ApplyConfiguration(profile, FurnitureFinishConfiguration.Default(profile), out _);
+            return;
+        }
         foreach(var filter in item.GetComponentsInChildren<MeshFilter>(true))
         {
             var visual=library!=null?library.Find(filter.sharedMesh):null;if(visual==null)continue;

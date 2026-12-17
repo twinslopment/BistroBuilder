@@ -64,7 +64,8 @@ public sealed partial class BistroBuilderMarketingView:MonoBehaviour
     private void LateUpdate()
     {
         if(!IsOpen)return;
-        if(Keyboard.current?.escapeKey.wasPressedThisFrame==true){if(modal!=null)DismissModal();else close();return;}
+        if (BistroBuilderManagementDropdown.HasOpenList && Keyboard.current?.escapeKey.wasPressedThisFrame != true) return;
+        if(Keyboard.current?.escapeKey.wasPressedThisFrame==true){if(BistroBuilderManagementDropdown.TryConsumeEscape())return;if(modal!=null)DismissModal();else close();return;}
         var root=(RectTransform)transform;float scale=Mathf.Max(.01f,canvas.scaleFactor);root.anchorMin=Vector2.zero;root.anchorMax=Vector2.one;root.offsetMin=new(0,BistroBuilderHudAppearance.FooterHeight/scale);root.offsetMax=new(0,-BistroBuilderHudAppearance.HeaderHeight/scale);
         var next=root.rect.size;if((next-size).sqrMagnitude>.25f){size=next;dirty=true;}if(!dirty||modal!=null||size.x<1||size.y<1)return;
         var obj=EventSystem.current!=null?EventSystem.current.currentSelectedGameObject:null;var input=obj!=null?obj.GetComponent<TMP_InputField>():null;bool searching=input!=null&&input.isFocused&&input.name=="Buscar campaña";int caret=searching?input.caretPosition:0;
@@ -81,7 +82,7 @@ public sealed partial class BistroBuilderMarketingView:MonoBehaviour
         if(!cashKnown)return "No está disponible la autorización del gasto.";if(available<c.costCents)return "Fondos insuficientes. Disponible: "+Money(available)+".";return "";
     }
     private string RowBlock(BistroBuilderMarketingPlayerCampaignRow c){if(c.targetKind==BistroBuilderMarketingTargetKind.None)return Block(c,"");var ts=Targets(c);return ts.Any(t=>string.IsNullOrEmpty(Block(c,t.targetId)))?"":Block(c,ts.FirstOrDefault()?.targetId??"");}
-    private List<BistroBuilderMarketingPlayerCampaignRow> Rows()=>data.campaigns.Where(c=>(family<0||(int)c.type==family)&&((c.displayName+" "+c.description+" "+c.effectsSummary+" "+Families[(int)c.type]).IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0)&&(availability==0||(availability==1?RowBlock(c)=="":availability==2?RowBlock(c)!="":data.activeCampaigns.Any(a=>a.campaignId==c.campaignId)))).OrderBy(c=>(int)c.type).ThenBy(c=>c.costCents).ThenBy(c=>c.displayName).ToList();
+    private List<BistroBuilderMarketingPlayerCampaignRow> Rows()=>data.campaigns.Where(c=>(family<0||(int)c.type==family)&&BistroBuilderInterfaceLanguage.Matches(query,c.displayName,c.description,c.effectsSummary,Families[(int)c.type])&&(availability==0||(availability==1?RowBlock(c)=="":availability==2?RowBlock(c)!="":data.activeCampaigns.Any(a=>a.campaignId==c.campaignId)))).OrderBy(c=>(int)c.type).ThenBy(c=>c.costCents).ThenBy(c=>c.displayName).ToList();
     private void Draw()
     {
         Clear(surface);body=Box(surface,"Marketing",0,0,1280,564,0,new Color32(49,44,37,255),new Color32(41,39,35,255));body.GetComponent<BistroBuilderPersonalSurface>().raycastTarget=true;bodyGroup=body.gameObject.AddComponent<CanvasGroup>();Sidebar();
@@ -94,7 +95,7 @@ public sealed partial class BistroBuilderMarketingView:MonoBehaviour
     private void Sidebar()
     {
         var rail=Box(body,"Lateral",0,0,240,564,0,new Color32(48,43,35,255),new Color32(57,48,36,255));Box(rail,"Separador",239,0,1,564,0,Edge,Edge);
-        if(titleArt!=null)Art(rail,"Marketing",titleArt,new Rect(0,0,1,1),21,8,218,67);else Label(rail,"Marketing","Marketing",23,10,214,64,36,Ivory);
+        if (titleArt != null && BistroBuilderInterfaceLanguage.Selected == 0)Art(rail,"Marketing",titleArt,new Rect(0,0,1,1),21,8,218,67);else Label(rail,"Marketing","Marketing",23,10,214,64,36,Ivory);
         if(decoration!=null){Art(rail,"Planta y luz",decoration,new Rect(0,0,92f/489,101f/241),0,327,239,237);var c=new Color32(53,46,36,255);Box(rail,"Degradado",0,327,239,57,0,c,new Color(c.r/255f,c.g/255f,c.b/255f,0));}
         for(int i=0;i<2;i++){bool a=i==1;var b=Button(rail,a?"Campañas activas":"Catálogo de campañas","",10,91+i*84,228,70,()=>SetActiveTab(a),a==activeTab?ButtonStyle.Selected:ButtonStyle.Rail);Icon(b,a?"calendar":"marketing",20,22,27,Ivory);Para(b,"Texto",a?"Campañas\nactivas":"Catálogo de\ncampañas",65,8,156,56,22,Ivory);}
     }
@@ -106,7 +107,7 @@ public sealed partial class BistroBuilderMarketingView:MonoBehaviour
         var rows=Rows();if(!rows.Any(c=>c.campaignId==selected)){selected=rows.FirstOrDefault()?.campaignId??"";target="";}
         var c=rows.FirstOrDefault(r=>r.campaignId==selected);if(c!=null&&c.targetKind!=BistroBuilderMarketingTargetKind.None&&!Targets(c).Any(t=>t.targetId==target))target=Targets(c).FirstOrDefault()?.targetId??"";
         var sheet=Tray(body,"Campañas del restaurante",260,71,535,453);
-        Label(sheet.parent as RectTransform,"Contador",rows.Count+" de "+data.campaigns.Count,407,3,110,29,15,Ivory,TextAlignmentOptions.MidlineRight);
+        Label(sheet.parent as RectTransform,"Contador",BistroBuilderInterfaceLanguage.Format("{0} de {1}", rows.Count, data.campaigns.Count),407,3,110,29,15,Ivory,TextAlignmentOptions.MidlineRight);
         Input(sheet,"Buscar campaña",query,14,12,505,q=>{query=q;Invalidate();});
         Dropdown(sheet,"Familia de campaña",new[]{"Todas las familias"}.Concat(Families).ToArray(),family+1,14,57,341,i=>{family=i-1;Invalidate();});
         Dropdown(sheet,"Disponibilidad",new[]{"Todas","Disponibles","Bloqueadas","Ya activas"},availability,364,57,155,i=>{availability=i;Invalidate();});
@@ -130,7 +131,7 @@ public sealed partial class BistroBuilderMarketingView:MonoBehaviour
         Button(row,"Comparar "+c.campaignId,comparison.Contains(c.campaignId)?"✓ Comparar":"+ Comparar",395,79,115,25,()=>{if(comparison.Contains(c.campaignId))comparison.Remove(c.campaignId);else if(comparison.Count<3)comparison.Add(c.campaignId);else message="Puedes comparar hasta tres campañas.";Invalidate();},ButtonStyle.Paper,textSize:13);
     }
     private float Wrap(RectTransform parent,string name,string text,float x,float y,float width,float fs,Color color)
-    {var label=Label(parent,name,text,x,y,width,60,fs,color,bold:fs>=23);label.textWrappingMode=TextWrappingModes.Normal;label.alignment=TextAlignmentOptions.TopLeft;float h=Mathf.Max(fs*1.4f,label.GetPreferredValues(text,width*sx,10000).y/sy+3);label.rectTransform.sizeDelta=new Vector2(width*sx,h*sy);return y+h;}
+    {var label=Label(parent,name,text,x,y,width,60,fs,color,bold:fs>=23);label.textWrappingMode=TextWrappingModes.Normal;label.alignment=TextAlignmentOptions.TopLeft;float h=Mathf.Max(fs*1.4f,label.GetPreferredValues(BistroBuilderInterfaceLanguage.Text(text),width*sx,10000).y/sy+3);label.rectTransform.sizeDelta=new Vector2(width*sx,h*sy);return y+h;}
     private float EffectRows(RectTransform p,BistroBuilderMarketingCampaignDefinition d,float y,float width)
     {
         foreach(var m in d.modifiers)
@@ -203,5 +204,5 @@ public sealed partial class BistroBuilderMarketingView:MonoBehaviour
         if(comparison.Count<2)return;var card=Dialog("Comparar campañas",970,460);var scroll=Scroll(card,"Comparación",17,52,936,385,630);
         float width=930f/comparison.Count;for(int i=0;i<comparison.Count;i++){var d=Definition(comparison[i]);var col=Box(scroll,"Campaña comparada",i*width+3,0,width-8,610,8,Cream,Paper,Brass);Para(col,"Nombre",d.displayName,15,9,width-38,89,22,Ink);Label(col,"Coste",Money(d.baseCostCents),15,102,width-38,45,29,Ink,bold:true);Para(col,"Condiciones",d.durationDays+" días · Nivel "+d.minProgressionLevel+"\n"+(d.targetKind==BistroBuilderMarketingTargetKind.None?"General":d.targetKind==BistroBuilderMarketingTargetKind.Dish?"Objetivo: plato":"Objetivo: carta"),15,155,width-38,65,18);EffectRows(col,d,232,width-10);}
     }
-    private static string SignedPercent(int value)=>(value>0?"+":value<0?"−":"")+(Math.Abs(value)/100m).ToString("0.##",Spanish)+" %";
+    private static string SignedPercent(int value)=>(value>0?"+":value<0?"−":"")+(Math.Abs(value)/100m).ToString("0.##",BistroBuilderInterfaceLanguage.Culture)+" %";
 }

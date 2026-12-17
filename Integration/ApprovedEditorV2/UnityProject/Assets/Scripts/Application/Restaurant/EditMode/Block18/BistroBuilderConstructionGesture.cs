@@ -43,7 +43,13 @@ namespace BistroBuilder.ConstructionAuthoring
     public sealed class ConstructionGesture
     {
         private readonly List<WallPose> walls = new List<WallPose>(16);
+        private readonly List<WallPose> newWalls = new List<WallPose>(16);
+        private readonly List<Vector2> uncoveredSpans = new List<Vector2>(4);
         public IReadOnlyList<WallPose> PreviewWalls { get; }
+        public IReadOnlyList<WallPose> PreviewVisibleWalls =>
+            State == ConstructionGestureState.Ready &&
+            (Kind == ConstructionGestureKind.Wall || Kind == ConstructionGestureKind.Rectangle)
+                ? newWalls : walls;
         private BistroBuilderEditSession session;
         private ArchitectureQueryCache queries;
         private long revision;
@@ -55,6 +61,9 @@ namespace BistroBuilder.ConstructionAuthoring
         private ConstructionDefinitionCatalog definitions;
         private string zoneId, plane;
         private float minimumSide;
+        private const float RoomWallSnapDistance = .24f;
+        public const string RoomOutsidePremises = "ROOM_OUTSIDE_PREMISES";
+        public const string WallAlreadyCovered = "WALL_ALREADY_COVERED";
         public ConstructionGestureKind Kind { get; private set; }
         public ConstructionGestureState State { get; private set; }
         public ConstructionDimensions Dimensions { get; private set; }
@@ -82,7 +91,9 @@ namespace BistroBuilder.ConstructionAuthoring
             { error = "ZONE_DEFINITION_NOT_PUBLISHED"; return false; }
             if (!Begin(session, queries, start, ConstructionGestureKind.Rectangle, template.buildPlaneId, out error)) return false;
             wallTemplate = template.DeepClone(); this.definitions = definitions; zoneId = zoneDefinitionId;
-            this.minimumSide = minimumSide; return true;
+            this.minimumSide = minimumSide;
+            anchor = SnapRoomCorner(start);
+            return true;
         }
 
         public bool BeginMoveWall(BistroBuilderEditSession session, ArchitectureQueryCache queries,
@@ -142,8 +153,11 @@ namespace BistroBuilder.ConstructionAuthoring
                     Dimensions = new ConstructionDimensions(anchor, pointer, false);
                     break;
                 case ConstructionGestureKind.Rectangle:
+                    pointer = SnapRoomCorner(pointer);
                     ok = ConstructionGeometry.TryRectangle(anchor, pointer, minimumSide, walls, out error);
                     Dimensions = new ConstructionDimensions(anchor, pointer, true);
+                    if (ok && !RoomFitsPremises(anchor, pointer))
+                    { ok = false; error = RoomOutsidePremises; }
                     break;
                 case ConstructionGestureKind.MoveWall:
                     ok = ConstructionGeometry.TryMoveWall(queries, targetId, pointer-anchor, walls, out error);
@@ -165,27 +179,51 @@ namespace BistroBuilder.ConstructionAuthoring
             if (ok && walls.Count > 0 && ConstructionGeometry.HasCrossing(queries, walls, plane,
                 wallTemplate != null ? wallTemplate.baseElevation : 0f, wallTemplate != null ? wallTemplate.height : 2.8f))
             { ok = false; error = BistroBuilderWallCrossingPolicy.Code; }
+            if (ok && (Kind == ConstructionGestureKind.Wall || Kind == ConstructionGestureKind.Rectangle))
+            {
+                newWalls.Clear();
+                foreach (var pose in walls)
+                    ConstructionWallCoverage.AppendUncovered(queries, pose, wallTemplate, session.PremisesBoundaryWalls,
+                        uncoveredSpans, newWalls);
+                if (Kind == ConstructionGestureKind.Wall && newWalls.Count == 0)
+                { ok = false; error = WallAlreadyCovered; }
+            }
             State = ok ? ConstructionGestureState.Ready : ConstructionGestureState.Invalid;
             Diagnostic = error; return ok;
         }
 
-        public bool Confirm(ConstructionCommandExecutor execute, out string error)
+        public bool Confirm(ConstructionCommandExecutor execute, out string error,
+            IReadOnlyList<BistroBuilderFunctionalZoneRecord> assignedRooms = null)
         {
+            error = "GESTURE_NOT_READY";
+            if (execute == null || !TryBuildCommand(assignedRooms, out var command, out error)) return false;
+            if (!execute(command, out _, out error))
+            { Diagnostic = error; return false; }
+            State = ConstructionGestureState.Confirmed; walls.Clear(); Diagnostic = string.Empty; return true;
+        }
+
+        public bool TryBuildCommand(IReadOnlyList<BistroBuilderFunctionalZoneRecord> assignedRooms,
+            out BistroBuilderAtomicEditCommand command, out string error)
+        {
+            command = null;
             error = string.Empty;
-            if (State != ConstructionGestureState.Ready || execute == null)
-            { error = "GESTURE_NOT_READY"; return false; }
+            if (State != ConstructionGestureState.Ready) { error = "GESTURE_NOT_READY"; return false; }
             if (!IsCurrent() || session.Draft.ComputeFingerprint() != fingerprint)
             { error = "GESTURE_STALE"; Invalid(error); return false; }
             var commands = new List<IBistroBuilderEditCommand>();
             if (Kind == ConstructionGestureKind.Wall || Kind == ConstructionGestureKind.Rectangle)
             {
-                foreach (var pose in walls)
+                foreach (var pose in newWalls)
                 {
                     var wall = wallTemplate.DeepClone(); wall.wallId = BistroBuilderEditId.NewId();
                     wall.axisStart = pose.Start; wall.axisEnd = pose.End;
-                    ConstructionWallCoverage.AppendUncovered(queries, wall, commands);
+                    commands.Add(new BistroBuilderCreateWallCommand(wall));
                 }
-                if (Kind == ConstructionGestureKind.Rectangle)
+                if (assignedRooms != null)
+                {
+                    foreach (var room in assignedRooms) commands.Add(new BistroBuilderSetFunctionalZoneCommand(room));
+                }
+                else if (Kind == ConstructionGestureKind.Rectangle)
                 {
                     if (!definitions.ContainsZone(zoneId)) { error = "ZONE_DEFINITION_NOT_PUBLISHED"; return false; }
                     var zone = new BistroBuilderFunctionalZoneRecord { zoneId = BistroBuilderEditId.NewId(), zoneDefinitionId = zoneId };
@@ -207,9 +245,8 @@ namespace BistroBuilder.ConstructionAuthoring
                     commands.Add(new BistroBuilderUpdateWallCommand(wall));
                 }
             }
-            if (!execute(new BistroBuilderAtomicEditCommand("Construction " + Kind, commands.ToArray()), out _, out error))
-            { Diagnostic = error; return false; }
-            State = ConstructionGestureState.Confirmed; walls.Clear(); Diagnostic = string.Empty; return true;
+            command = new BistroBuilderAtomicEditCommand("Construction " + Kind, commands.ToArray());
+            return true;
         }
 
         public void Cancel()
@@ -218,6 +255,53 @@ namespace BistroBuilder.ConstructionAuthoring
             walls.Clear(); session = null; queries = null; fingerprint = null;
             Dimensions = default; OpeningCenter = default; OpeningPosition01 = 0f;
             State = ConstructionGestureState.Cancelled; Diagnostic = string.Empty;
+        }
+
+        private bool RoomFitsPremises(Vector2 first, Vector2 opposite)
+        {
+            // The premises provider publishes the four sides of the actual floor rectangle.
+            Vector2 min = new(float.PositiveInfinity, float.PositiveInfinity);
+            Vector2 max = new(float.NegativeInfinity, float.NegativeInfinity);
+            int edges = 0;
+            foreach (var wall in session.PremisesBoundaryWalls)
+            {
+                if (wall.buildPlaneId != plane) continue;
+                min = Vector2.Min(min, Vector2.Min(wall.axisStart, wall.axisEnd));
+                max = Vector2.Max(max, Vector2.Max(wall.axisStart, wall.axisEnd));
+                edges++;
+            }
+            if (edges < 4) return true;
+            float tolerance = ConstructionGeometry.Tolerance;
+            Vector2 low = Vector2.Min(first, opposite), high = Vector2.Max(first, opposite);
+            return low.x >= min.x - tolerance && low.y >= min.y - tolerance &&
+                   high.x <= max.x + tolerance && high.y <= max.y + tolerance;
+        }
+
+        private Vector2 SnapRoomCorner(Vector2 point)
+        {
+            Vector2 snapped = point;
+            float radius = Mathf.Max(RoomWallSnapDistance, wallTemplate.thickness * .5f);
+            float bestX = radius, bestY = radius;
+            foreach (var edge in session.PremisesBoundaryWalls)
+                Consider(edge);
+            foreach (var edge in queries.Walls)
+                if (Mathf.Abs(edge.baseElevation - wallTemplate.baseElevation) <= ConstructionGeometry.Tolerance)
+                    Consider(edge);
+            return snapped;
+
+            void Consider(BistroBuilderWallRecord edge)
+            {
+                if (edge.buildPlaneId != plane) return;
+                Vector2 a = edge.axisStart, b = edge.axisEnd;
+                float tolerance = ConstructionGeometry.Tolerance;
+                float xDistance = Mathf.Abs(point.x - a.x), yDistance = Mathf.Abs(point.y - a.y);
+                if (Mathf.Abs(a.x - b.x) <= tolerance && xDistance < bestX &&
+                    point.y >= Mathf.Min(a.y, b.y) - radius && point.y <= Mathf.Max(a.y, b.y) + radius)
+                { snapped.x = a.x; bestX = xDistance; }
+                if (Mathf.Abs(a.y - b.y) <= tolerance && yDistance < bestY &&
+                    point.x >= Mathf.Min(a.x, b.x) - radius && point.x <= Mathf.Max(a.x, b.x) + radius)
+                { snapped.y = a.y; bestY = yDistance; }
+            }
         }
 
         private bool IsCurrent() => session != null && queries.Matches(session) && session.DraftRevision == revision &&

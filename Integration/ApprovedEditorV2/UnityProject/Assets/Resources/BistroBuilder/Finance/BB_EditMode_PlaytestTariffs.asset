@@ -27,6 +27,30 @@ MonoBehaviour:
     removedSignedCentsPerUnit: -2500
     unit: 1
     pricedChanges: 7
+  - definitionId: bb_door_adf546b1878c496295ac73dc3373f52b
+    addedSignedCentsPerUnit: 12000
+    modifiedSignedCentsPerUnit: 5000
+    removedSignedCentsPerUnit: -2500
+    unit: 1
+    pricedChanges: 7
+  - definitionId: bb_door_83475a97cba448bba21837b47624e056
+    addedSignedCentsPerUnit: 12000
+    modifiedSignedCentsPerUnit: 5000
+    removedSignedCentsPerUnit: -2500
+    unit: 1
+    pricedChanges: 7
+  - definitionId: bb_door_1d8615e06df94470ada37b145cdb8605
+    addedSignedCentsPerUnit: 12000
+    modifiedSignedCentsPerUnit: 5000
+    removedSignedCentsPerUnit: -2500
+    unit: 1
+    pricedChanges: 7
+  - definitionId: bb_door_425642d101254da58bce5c4b2cc5eb5f
+    addedSignedCentsPerUnit: 12000
+    modifiedSignedCentsPerUnit: 5000
+    removedSignedCentsPerUnit: -2500
+    unit: 1
+    pricedChanges: 7
   - definitionId: window
     addedSignedCentsPerUnit: 9000
     modifiedSignedCentsPerUnit: 4000
@@ -58,6 +82,18 @@ MonoBehaviour:
     unit: 3
     pricedChanges: 7
   - definitionId: zone.bathroom
+    addedSignedCentsPerUnit: 180
+    modifiedSignedCentsPerUnit: 90
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: zone.bathroom.men
+    addedSignedCentsPerUnit: 180
+    modifiedSignedCentsPerUnit: 90
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: zone.bathroom.women
     addedSignedCentsPerUnit: 180
     modifiedSignedCentsPerUnit: 90
     removedSignedCentsPerUnit: 0
@@ -195,6 +231,24 @@ MonoBehaviour:
     removedSignedCentsPerUnit: 0
     unit: 2
     pricedChanges: 7
+  - definitionId: finish.skirting.sage_low
+    addedSignedCentsPerUnit: 900
+    modifiedSignedCentsPerUnit: 450
+    removedSignedCentsPerUnit: 0
+    unit: 2
+    pricedChanges: 7
+  - definitionId: finish.skirting.warm_ivory_flat
+    addedSignedCentsPerUnit: 1000
+    modifiedSignedCentsPerUnit: 500
+    removedSignedCentsPerUnit: 0
+    unit: 2
+    pricedChanges: 7
+  - definitionId: finish.skirting.cream_flutes
+    addedSignedCentsPerUnit: 900
+    modifiedSignedCentsPerUnit: 450
+    removedSignedCentsPerUnit: 0
+    unit: 2
+    pricedChanges: 7
   - definitionId: finish.exterior.stone
     addedSignedCentsPerUnit: 2600
     modifiedSignedCentsPerUnit: 1300
@@ -216,6 +270,150 @@ MonoBehaviour:
   - definitionId: finish.exterior.slate
     addedSignedCentsPerUnit: 3000
     modifiedSignedCentsPerUnit: 1500
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.floor.herringbone
+    addedSignedCentsPerUnit: 3600
+    modifiedSignedCentsPerUnit: 1800
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.floor.encaustic
+    addedSignedCentsPerUnit: 3000
+    modifiedSignedCentsPerUnit: 1500
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.floor.bistro_checker
+    addedSignedCentsPerUnit: 3000
+    modifiedSignedCentsPerUnit: 1500
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.floor.terrazzo
+    addedSignedCentsPerUnit: 3400
+    modifiedSignedCentsPerUnit: 1700
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.floor.terracotta
+    addedSignedCentsPerUnit: 2800
+    modifiedSignedCentsPerUnit: 1400
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.floor.square_terracotta
+    addedSignedCentsPerUnit: 2800
+    modifiedSignedCentsPerUnit: 1400
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.floor.anthracite_slate
+    addedSignedCentsPerUnit: 3600
+    modifiedSignedCentsPerUnit: 1800
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.floor.honey_oak_planks
+    addedSignedCentsPerUnit: 3500
+    modifiedSignedCentsPerUnit: 1750
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.floor.light_limestone_slab
+    addedSignedCentsPerUnit: 3600
+    modifiedSignedCentsPerUnit: 1800
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.floor.limestone_oat
+    addedSignedCentsPerUnit: 3600
+    modifiedSignedCentsPerUnit: 1800
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.floor.limestone
+    addedSignedCentsPerUnit: 3600
+    modifiedSignedCentsPerUnit: 1800
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.floor.polished_concrete
+    addedSignedCentsPerUnit: 3000
+    modifiedSignedCentsPerUnit: 1500
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.wall.sage_panels
+    addedSignedCentsPerUnit: 2800
+    modifiedSignedCentsPerUnit: 1400
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.wall.lime_panels
+    addedSignedCentsPerUnit: 2800
+    modifiedSignedCentsPerUnit: 1400
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.wall.green_glaze
+    addedSignedCentsPerUnit: 2900
+    modifiedSignedCentsPerUnit: 1450
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.wall.fluted_walnut
+    addedSignedCentsPerUnit: 3300
+    modifiedSignedCentsPerUnit: 1650
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.wall.exposed_brick
+    addedSignedCentsPerUnit: 2600
+    modifiedSignedCentsPerUnit: 1300
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.wall.painted_white_brick
+    addedSignedCentsPerUnit: 2600
+    modifiedSignedCentsPerUnit: 1300
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.wall.limewash
+    addedSignedCentsPerUnit: 2200
+    modifiedSignedCentsPerUnit: 1100
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.wall.sage_plaster
+    addedSignedCentsPerUnit: 2400
+    modifiedSignedCentsPerUnit: 1200
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.wall.warm_ivory_plaster
+    addedSignedCentsPerUnit: 2400
+    modifiedSignedCentsPerUnit: 1200
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.wall.cream_flutes
+    addedSignedCentsPerUnit: 3000
+    modifiedSignedCentsPerUnit: 1500
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.wall.white_lime_screed
+    addedSignedCentsPerUnit: 2400
+    modifiedSignedCentsPerUnit: 1200
+    removedSignedCentsPerUnit: 0
+    unit: 3
+    pricedChanges: 7
+  - definitionId: finish.wall.olive_stucco
+    addedSignedCentsPerUnit: 2700
+    modifiedSignedCentsPerUnit: 1350
     removedSignedCentsPerUnit: 0
     unit: 3
     pricedChanges: 7

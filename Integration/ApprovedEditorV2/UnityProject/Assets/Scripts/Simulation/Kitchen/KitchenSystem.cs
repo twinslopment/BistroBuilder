@@ -675,18 +675,6 @@ public sealed class KitchenSystem : MonoBehaviour
         {
             BistroBuilderCanonicalOrderLine line = snapshot.Lines[index];
 
-            // DIAGNOSTICO TEMPORAL (367F/KitchenSystem): ninguna linea llega nunca a
-            // "lista para recoger"; este log confirma, con datos reales, si esta funcion ve la
-            // linea en el estado que se espera (Queued) o si ya llega en otro estado y por eso
-            // se salta aqui sin encolarse nunca.
-            Debug.Log(
-                "[DIAGNOSTICO COCINA] EnqueueQueuedLines ve linea " +
-                (line != null ? line.LineId : "(null)") + " estado=" +
-                (line != null ? line.State.ToString() : "-") +
-                " yaTrackeada=" + (line != null && trackedLineIds.Contains(line.LineId)),
-                this
-            );
-
             if (line == null ||
                 line.State != BistroBuilderCanonicalOrderLineState.Queued ||
                 !trackedLineIds.Add(line.LineId))

@@ -1,4 +1,5 @@
 using System;
+using BistroBuilder.UI.Iconography;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -8,7 +9,7 @@ using UnityEngine.UI;
 
 /// <summary>Presentation only. Artwork is clipped as UI geometry; original PNGs remain intact.</summary>
 [DefaultExecutionOrder(12000), DisallowMultipleComponent]
-public sealed class BistroBuilderAnimatedHud : MonoBehaviour
+public sealed partial class BistroBuilderAnimatedHud : MonoBehaviour
 {
     const string Art = "BistroBuilder/UI/AnimatedHud/";
     BistroBuilderUiShell shell;
@@ -38,13 +39,10 @@ public sealed class BistroBuilderAnimatedHud : MonoBehaviour
     RectTransform speedMarker;
     int markerPart=-2;
     BistroBuilderHudButtonChrome serviceMenuChrome;
-    BistroBuilderHudArtworkGraphic speedArt;
     readonly List<Sprite> sprites = new();
     readonly List<Button> controls = new();
     readonly List<RectTransform> separators = new();
     readonly List<RectTransform> actions = new();
-    readonly List<BistroBuilderHudArtworkGraphic> speedPlates = new();
-    readonly List<TMP_Text> speedPlateLabels = new();
     readonly Dictionary<string,Sprite> nativeSprites = new();
     Vector2 weatherHome,coinHome;
     int previousWeatherKind;
@@ -68,7 +66,7 @@ public sealed class BistroBuilderAnimatedHud : MonoBehaviour
     public float? SatisfactionPercent { get; private set; }
     public float NeedleAngle => needleAngle;
     public bool IsVisible => visibility != null && visibility.alpha > .99f;
-    public bool HasClickGlow => speedArt != null && speedArt.Flash > .001f;
+    public bool HasClickGlow => flashAmount > .001f;
     public int WeatherKind => weatherKind;
     public int SpeedControlCount => controls.Count;
     public string DisplayedRestaurantName => restaurantName!=null?restaurantName.text:string.Empty;
@@ -117,8 +115,9 @@ public sealed class BistroBuilderAnimatedHud : MonoBehaviour
         root = Rect("AnimatedOperations", canvas.transform);
         root.gameObject.AddComponent<BistroBuilderUiThemeScope>().Configure(null);
         visibility = root.gameObject.AddComponent<CanvasGroup>();
-        BistroBuilderHudSurface.Attach(root,true);
-        for (int i = 0; i < 5; i++)
+        BuildStations();
+        var iconCatalog = BBIconCatalog.LoadDefault();
+        for (int i = 0; i < 3; i++)
         {
             var separator = Rect("Divider" + i, root); Surface(separator, new Color32(122, 103, 68, 110)); separators.Add(separator);
         }
@@ -150,54 +149,39 @@ public sealed class BistroBuilderAnimatedHud : MonoBehaviour
         weatherLabel = Text("WeatherCaption", root, "CLIMA", 12);
         clockLabel = Text("Clock", root, "", 18, true);
         Caption("ClockCaption", root, "HORA LOCAL");
+        var clockPicture = Picture("CircularClock", root, iconCatalog.GetSprite(BBIconId.StatusWaiting));
+        clockPicture.useSpriteMesh = true;
+        clockPicture.color = BistroBuilderHudAppearance.Brass;
+        clockIcon = clockPicture.rectTransform;
         restaurantName=Text("RestaurantIdentity",root,"",26,true);
-        restaurantName.font=BistroBuilderTypography.Title;restaurantName.alignment=TextAlignmentOptions.Center;
+        restaurantName.font = BistroBuilderUiTypography.TitleItalicTmp;
         restaurantName.enableAutoSizing=true;restaurantName.fontSizeMin=17;restaurantName.fontSizeMax=26;
-        restaurantName.textWrappingMode=TextWrappingModes.Normal;restaurantName.richText=false;
+        restaurantName.richText = false;
+        BistroBuilderLocalizedView.Preserve(restaurantName);
         serviceMenuButton=ServiceButton("RestaurantServiceMenu",root,new Color32(47,46,38,245));
         serviceMenuChrome=serviceMenuButton.gameObject.AddComponent<BistroBuilderHudButtonChrome>();serviceMenuChrome.Initialize(()=>SetServiceMenu(false));
         serviceMenuButton.onClick.AddListener(()=>SetServiceMenu(!IsServiceMenuOpen));
         serviceStatus=Text("RestaurantServiceState",serviceMenuButton.transform,"",11);
-        serviceStatus.alignment = TextAlignmentOptions.Center;
+        serviceStatus.alignment = TextAlignmentOptions.MidlineLeft;
+        serviceDot = AddOperationsGraphic(serviceMenuButton.transform, "ServiceStateDot", 3, Color.white, Color.white).rectTransform;
         serviceChevron=Rect("ServiceMenuChevron",serviceMenuButton.transform);
         var leftStroke=Rect("Left",serviceChevron);Surface(leftStroke,new Color32(192,163,109,255));Place(leftStroke,2.5f,1,1,4);leftStroke.localRotation=Quaternion.Euler(0,0,45);
         var rightStroke=Rect("Right",serviceChevron);Surface(rightStroke,new Color32(192,163,109,255));Place(rightStroke,2.5f,1,1,4);rightStroke.localRotation=Quaternion.Euler(0,0,-45);
-        speed = Rect("SpeedControl", root);
-        speedArt = Rect("UnlitArtwork", speed).gameObject.AddComponent<BistroBuilderHudArtworkGraphic>();
-        speedArt.ConfigureNative(Resources.Load<Texture2D>(Art+"Native/speed-80")); Fill(speedArt.rectTransform);
-        for(int part=1;part<=3;part++)
-        {
-            var plate=Rect("SharpSpeedPlate"+part,speed).gameObject.AddComponent<BistroBuilderHudArtworkGraphic>();
-            speedPlates.Add(plate);
-            var label=Text("NativeSpeedLabel"+part,plate.transform,"×"+part,11.5f,true);
-            label.alignment=TextAlignmentOptions.Center;Fill(label.rectTransform);label.overflowMode=TextOverflowModes.Overflow;
-            speedPlateLabels.Add(label);
-        }
-        speedMarker=Rect("ActiveSpeedMarker",speed);Surface(speedMarker,new Color32(197,172,120,255));
-        foreach (var hit in config.controls)
-        {
-            var area = Rect(hit.name, speed);
-            area.anchorMin = area.anchorMax = new Vector2((hit.x+hit.width*.5f)/config.speed.width,
-                1-(hit.y+hit.height*.5f)/config.speed.height);
-            area.pivot=new Vector2(.5f,.5f);area.anchoredPosition=Vector2.zero;
-            var image = Surface(area, Color.clear); image.raycastTarget = true;
-            var button = area.gameObject.AddComponent<Button>(); button.targetGraphic = image; button.transition = Selectable.Transition.None;
-            var captured = hit;
-            button.onClick.AddListener(() => Press(captured)); controls.Add(button);
-        }
+        BuildTimeControls(iconCatalog);
         foreach (string name in new[] { BistroBuilderUiShell.ServiceActionName, BistroBuilderUiShell.SecondaryContextActionName, BistroBuilderUiShell.TertiaryContextActionName })
         { var action = bottom.Find(name) as RectTransform; if (action != null) actions.Add(action); }
         BuildServiceMenu();
         ready = true; RefreshReadModels(); Layout();
     }
 
-    void Press(HudControl hit)
+    void Press(HudControl hit, int index)
     {
         if (!ready || clock == null || !IsVisible || shell.GetComponent<BistroBuilderOptionsScreen>()?.IsBusy == true) return;
         if (hit.name == "Pause") clock.SetPaused(true);
         else if (hit.name == "Play") clock.SetPaused(false);
         else { clock.SetSpeedMultiplier(hit.multiplier); if(shell.GetComponent<BistroBuilderOptionsScreen>()?.IsOpen != true) clock.SetPaused(false); }
-        speedArt.ActivePart = hit.part; flashAt = Time.unscaledTime;
+        flashedControl = index;
+        flashAt = Time.unscaledTime;
     }
 
     void LateUpdate()
@@ -218,7 +202,7 @@ public sealed class BistroBuilderAnimatedHud : MonoBehaviour
         Hide(canvas.transform.Find("BB_368B_TimeControlsDock"));
         LayoutActions(visible && !personalOpen && !optionsOpen);
         if(optionsOpen)SetServiceMenu(false);
-        if (!visible) { SetServiceMenu(false);speedArt.Flash = 0; flashAt = -100; return; }
+        if (!visible) { SetServiceMenu(false); flashAmount = 0; flashAt = -100; speedGlow.gameObject.SetActive(false); return; }
         if(IsServiceMenuOpen)
         {
             var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
@@ -245,15 +229,8 @@ public sealed class BistroBuilderAnimatedHud : MonoBehaviour
         float transition = reduced ? 1 : Mathf.Clamp01((Time.unscaledTime - weatherChanged) / .85f);
         weatherImage.color = new Color(1, 1, 1, transition);
         weatherTransition.color = new Color(1, 1, 1, 1-transition);
-        float elapsed = Time.unscaledTime - flashAt;
-        speedArt.Flash = elapsed < .55f ? Mathf.Sin(Mathf.Clamp01(elapsed / .55f) * Mathf.PI) : 0;
-        for(int i=0;i<speedPlates.Count;i++)
-        {
-            speedPlates[i].ActivePart=speedArt.ActivePart;speedPlates[i].Flash=speedArt.Flash;
-            speedPlateLabels[i].color=speedArt.ActivePart==i+1&&speedArt.Flash>.3f?new Color32(35,29,19,255):new Color32(255,243,215,255);
-        }
         foreach (var control in controls) control.interactable = clock != null && !clock.IsRuntimeSuspended;
-        UpdateSpeedMarker();
+        UpdateSpeedAppearance();
             }
         finally { BistroBuilderPerfProbe.End("UI: HUD animado", __perf); }
     }
@@ -289,9 +266,17 @@ public sealed class BistroBuilderAnimatedHud : MonoBehaviour
         clockLabel.text = clock != null ? clock.Hour.ToString("00") + ":" + clock.Minute.ToString("00") : "—";
         root.Find("ClockCaption").GetComponent<TMP_Text>().text = game != null
             ? "DÍA " + game.DayIndex + " · " + game.CalendarDay.ToString("00") + "/" + game.CalendarMonth.ToString("00") : "HORA LOCAL";
-        restaurantName.text=game!=null?game.RestaurantName:"Mi restaurante";
+        string identity = game != null ? game.RestaurantName : "";
+        restaurantName.text = string.IsNullOrWhiteSpace(identity) || identity == "Mi restaurante"
+            ? BistroBuilderInterfaceLanguage.Text("Mi restaurante") : identity;
         if (serviceState == null) serviceState = FindFirstObjectByType<RestaurantServiceStateService>();
         RestaurantServiceState operatingState=serviceState!=null?serviceState.CurrentState:RestaurantServiceState.Closed;
+        serviceDot.GetComponent<BistroBuilderOperationsGraphic>().color = operatingState switch
+        {
+            RestaurantServiceState.Open => new Color32(196, 218, 164, 255),
+            RestaurantServiceState.Preparing => new Color32(232, 198, 129, 255),
+            _ => new Color32(225, 163, 126, 255)
+        };
         string statusLabel=operatingState==RestaurantServiceState.Open?"Servicio abierto":operatingState==RestaurantServiceState.Closing?"Cierre en curso":
             operatingState==RestaurantServiceState.Preparing?"Preparando servicio":"Restaurante cerrado";
         if (serviceStatus.text != statusLabel)
@@ -356,9 +341,9 @@ public sealed class BistroBuilderAnimatedHud : MonoBehaviour
     void LayoutServiceMenu()
     {
         bool hasFeedback=!string.IsNullOrWhiteSpace(serviceFeedback.text);
-        float extra=hasFeedback?Mathf.Clamp(serviceFeedback.GetPreferredValues(serviceFeedback.text,240,0).y+12,42,132):0;
+        float extra=hasFeedback?Mathf.Clamp(serviceFeedback.GetPreferredValues(BistroBuilderInterfaceLanguage.Text(serviceFeedback.text),240,0).y+12,42,132):0;
         float height=102+extra;
-        Place(serviceMenu,root.rect.width*.5f-136,root.rect.height+9,272,height);
+        Place(serviceMenu, serviceMenuButton.GetComponent<RectTransform>().anchoredPosition.x, root.rect.height + 5, 272, height);
         Place(serviceMenuSurface,1,1,270,height-2);
         Place(serviceMenuHeading.rectTransform,17,64+extra,200,28);
         Place((RectTransform)serviceMenuDismiss.transform,231,65+extra,26,26);
@@ -422,95 +407,76 @@ public sealed class BistroBuilderAnimatedHud : MonoBehaviour
         root.anchorMin = root.anchorMax = root.pivot = Vector2.zero;
         root.anchoredPosition = Vector2.zero; root.sizeDelta = new Vector2(width, height);
         root.localScale = Vector3.one * unit; root.SetAsLastSibling();
-        // Equal side wings keep the saved restaurant identity at the exact viewport center.
-        // Left: finances and satisfaction. Right: weather, time and the icon-only time control.
-        float wing=Mathf.Round(width*.35f),leftCell=wing*.5f,rightCell=wing/3,rightStart=width-wing;
-        float edge=Screen.width<=1450?44:48,centerY=height*.5f;
-        float valueHeight=Mathf.Round(25*textScale),captionHeight=Mathf.Round(18*textScale);
-        float captionY=centerY-(valueHeight+captionHeight+2)*.5f,valueY=captionY+captionHeight+2;
-        balance.fontSizeMin=15*textScale;balance.fontSizeMax=18*textScale;
-        satisfaction.fontSize=temperature.fontSize=clockLabel.fontSize=18*textScale;
+        bool compact = width < 1100;
+        float centerY = height * .5f;
+        float edge = BistroBuilderHudAppearance.Compact ? 44 : 48;
+        float gaugeWidth = edge == 44 ? 62 : 68;
+        const float margin = 12;
+        float financeWidth = Mathf.Round(width * (compact ? .295f : .284f));
+        float timeWidth = Mathf.Round(width * (compact ? .40f : .334f));
+        float timeX = width - timeWidth - margin;
+        float stationHeight = height - (compact ? 5 : 15);
+        Place(sceneFade, 0, 0, width, height + 27);
+        Place(financeStation, margin, centerY - stationHeight * .5f, financeWidth, stationHeight);
+        Place(timeStation, timeX, centerY - stationHeight * .5f, timeWidth, stationHeight);
+
+        float valueHeight = compact ? 19 : Mathf.Round(24 * textScale);
+        float captionHeight = compact ? 15 : Mathf.Round(16 * textScale);
+        balance.fontSizeMin = (compact ? 11 : 14) * textScale;
+        balance.fontSizeMax = compact ? 16 : 18 * textScale;
+        satisfaction.fontSize = temperature.fontSize = clockLabel.fontSize = compact ? 16 : 18 * textScale;
         UseNativeArtwork((int)edge);
-        float cashWidth=Mathf.Min(194,leftCell-20),cashX=(leftCell-cashWidth)*.5f;
-        Place(coin,cashX,centerY-edge*.5f,edge,edge);
-        Place(balance.rectTransform,cashX+edge+12,valueY,cashWidth-edge-12,valueHeight);
-        var cashCaption=root.Find("CashCaption").GetComponent<TMP_Text>();cashCaption.fontSize=12*textScale;
-        Place(cashCaption.rectTransform,cashX+edge+12,captionY,cashWidth-edge-12,captionHeight);
-        float gaugeWidth=edge==44?62:68,gaugeGroup=gaugeWidth+14+102,gaugeX=leftCell+(leftCell-gaugeGroup)*.5f;
-        Place(gauge,gaugeX,centerY-edge*.5f,gaugeWidth,edge);
-        Place(needlePivot.GetChild(0) as RectTransform,0,0,gaugeWidth,edge,false);
-        Place(satisfaction.rectTransform,gaugeX+gaugeWidth+14,valueY,102,valueHeight);
-        var satisfactionCaption=root.Find("SatisfactionCaption").GetComponent<TMP_Text>();satisfactionCaption.fontSize=12*textScale;
-        satisfactionCaption.enableAutoSizing=true;satisfactionCaption.fontSizeMin=10;satisfactionCaption.fontSizeMax=12*textScale;
-        Place(satisfactionCaption.rectTransform,gaugeX+gaugeWidth+14,captionY,112,captionHeight);
-        restaurantName.fontSizeMax=24*textScale;
-        Place(restaurantName.rectTransform,wing+16,centerY+1,width-2*wing-32,32+20*(textScale-1));
+
+        const float pad = 12;
+        float financeCell = financeWidth * .5f;
+        LayoutStationMetric(coin, edge, edge, balance, root.Find("CashCaption").GetComponent<TMP_Text>(),
+            margin + pad, financeCell - pad * 2, centerY, valueHeight, captionHeight, textScale, compact);
+        LayoutStationMetric(gauge, gaugeWidth, edge, satisfaction, root.Find("SatisfactionCaption").GetComponent<TMP_Text>(),
+            margin + financeCell + pad, financeCell - pad * 2, centerY, valueHeight, captionHeight, textScale, compact);
+        Place(needlePivot.GetChild(0) as RectTransform, 0, 0, gaugeWidth, edge, false);
+        coinHome = coin.anchoredPosition;
+
+        float controlWidth = compact ? Mathf.Clamp(timeWidth * .49f, 124, 166) : 166;
+        float timeCell = (timeWidth - controlWidth - pad) * .5f;
+        LayoutStationMetric(weather, edge, edge, temperature, weatherLabel, timeX + pad,
+            timeCell - pad, centerY, valueHeight, captionHeight, textScale, compact);
+        Place(weatherTransition.rectTransform, weather.anchoredPosition.x, weather.anchoredPosition.y, edge, edge);
+        weatherHome = weather.anchoredPosition;
+        LayoutStationMetric(clockIcon, 24, 24, clockLabel, root.Find("ClockCaption").GetComponent<TMP_Text>(),
+            timeX + timeCell + pad, timeCell - pad, centerY, valueHeight, captionHeight, textScale, compact);
+        LayoutTimeControls(timeX + 2 * timeCell, centerY, controlWidth, textScale);
+
+        float identityWidth = Mathf.Min(width * .218f, 2 * (timeX - width * .5f - 18));
+        float identityX = (width - identityWidth) * .5f;
+        restaurantName.fontSizeMax = (compact ? 24 : 32) * textScale;
+        Place(restaurantName.rectTransform, identityX, centerY + 1, identityWidth, height * .46f);
+        Place(signatureRule, identityX - 12, 12, 2, height - 24);
         LayoutServiceEntry(textScale);
         LayoutServiceMenu();
-        float weatherCaptionWidth=Mathf.Min(110,rightCell-edge-26),weatherGroup=edge+12+weatherCaptionWidth;
-        float weatherX=rightStart+(rightCell-weatherGroup)*.5f;
-        Place(weather,weatherX,centerY-edge*.5f,edge,edge);
-        Place(weatherTransition.rectTransform,weatherX,centerY-edge*.5f,edge,edge);
-        coinHome=coin.anchoredPosition;weatherHome=weather.anchoredPosition;
-        Place(temperature.rectTransform,weatherX+edge+12,valueY,weatherCaptionWidth,valueHeight);
-        Place(weatherLabel.rectTransform,weatherX+edge+12,captionY,weatherCaptionWidth,captionHeight);
-        weatherLabel.enableAutoSizing=true;weatherLabel.fontSizeMin=9;weatherLabel.fontSizeMax=12*textScale;
-        Place(clockLabel.rectTransform,rightStart+rightCell+8,valueY,rightCell-16,valueHeight);clockLabel.alignment=TextAlignmentOptions.Center;
-        var clockCaption=root.Find("ClockCaption").GetComponent<TMP_Text>();
-        clockCaption.fontSize=12*textScale;
-        Place(clockCaption.rectTransform,rightStart+rightCell+8,captionY,rightCell-16,captionHeight);clockCaption.alignment=TextAlignmentOptions.Center;
-        float speedHeight=80,speedWidth=120;
-        Place(speed,rightStart+rightCell*2+(rightCell-speedWidth)*.5f,centerY-speedHeight*.5f,speedWidth,speedHeight);
-        var plateTexture=Resources.Load<Texture2D>(Art+"Native/speed-plate-44");
-        Vector2[] labelCenters={new Vector2(490,201),new Vector2(892,111),new Vector2(1290,311)};
-        for(int i=0;i<speedPlates.Count;i++)
-        {
-            speedPlates[i].ConfigureNative(plateTexture,1,i+1);
-            Place(speedPlates[i].rectTransform,labelCenters[i].x/config.speed.width*speedWidth-plateTexture.width*.5f,
-                (1-labelCenters[i].y/config.speed.height)*speedHeight-plateTexture.height*.5f,plateTexture.width,plateTexture.height);
-            speedPlateLabels[i].enableAutoSizing=true;speedPlateLabels[i].fontSizeMin=11.5f;speedPlateLabels[i].fontSizeMax=12*textScale;
-        }
-        for(int i=0;i<controls.Count;i++)
-        {
-            var hit=config.controls[i];
-            ((RectTransform)controls[i].transform).sizeDelta=new Vector2(Mathf.Max(30,hit.width/config.speed.width*speedWidth),
-                Mathf.Max(25,hit.height/config.speed.height*speedHeight));
-        }
-        float[] divisions={leftCell,wing,rightStart,rightStart+rightCell,rightStart+2*rightCell};
-        for(int i=0;i<separators.Count;i++)Place(separators[i],divisions[i],centerY-21,1,42);
-        markerPart=-2;UpdateSpeedMarker();
+
+        float[] divisions = {margin + financeCell, timeX + timeCell, timeX + 2 * timeCell};
+        for (int i = 0; i < separators.Count; i++)
+            Place(separators[i], divisions[i], centerY - 21, 1, 42);
+        markerPart = -2;
+        UpdateSpeedAppearance();
     }
 
     void LayoutServiceEntry(float textScale)
     {
-        const float padding = 12;
+        const float leading = 14;
         const float arrowSize = 6;
-        const float arrowGap = 8;
-        float height = 24 + 8 * (textScale - 1);
+        const float arrowGap = 7;
+        float height = 22 + 7 * (textScale - 1);
         serviceStatus.fontSize = 12 * textScale;
-        float labelWidth = Mathf.Ceil(serviceStatus.GetPreferredValues(serviceStatus.text).x) + 1;
-        float width = 2 * padding + labelWidth + arrowGap + arrowSize;
-        Place((RectTransform)serviceMenuButton.transform, (root.rect.width - width) * .5f,
-            root.rect.height * .5f - height - 7, width, height);
-        Place(serviceStatus.rectTransform, padding, 0, labelWidth, height);
-        Place(serviceChevron, padding + labelWidth + arrowGap, (height - arrowSize) * .5f, arrowSize, arrowSize);
-    }
-
-    void UpdateSpeedMarker()
-    {
-        int part=SelectedSpeedPart;if(speedMarker==null||part==markerPart)return;markerPart=part;
-        speedMarker.gameObject.SetActive(part>=0);if(part<0)return;
-        if(part==0)
-        {
-            var pause=config.controls[0];
-            Place(speedMarker,(pause.x+pause.width*.5f)/config.speed.width*speed.rect.width-5,
-                (1-(pause.y+pause.height)/config.speed.height)*speed.rect.height-3,10,2);
-        }
-        else
-        {
-            var plate=speedPlates[part-1].rectTransform;
-            Place(speedMarker,plate.anchoredPosition.x+plate.rect.width*.5f-5,plate.anchoredPosition.y-3,10,2);
-        }
+        float desiredWidth = Mathf.Ceil(serviceStatus.GetPreferredValues(BistroBuilderInterfaceLanguage.Text(serviceStatus.text)).x) + 1;
+        float width = Mathf.Min(restaurantName.rectTransform.rect.width,
+            leading + desiredWidth + arrowGap + arrowSize + 4);
+        float labelWidth = width - leading - arrowGap - arrowSize - 4;
+        Place((RectTransform)serviceMenuButton.transform, restaurantName.rectTransform.anchoredPosition.x - 4,
+            root.rect.height * .5f - height - 3, width, height);
+        Place(serviceDot, 4, (height - 5) * .5f, 5, 5);
+        Place(serviceStatus.rectTransform, leading, 0, labelWidth, height);
+        Place(serviceChevron, leading + labelWidth + arrowGap, (height - arrowSize) * .5f, arrowSize, arrowSize);
     }
 
     void LayoutActions(bool normalVisible)
@@ -520,7 +486,7 @@ public sealed class BistroBuilderAnimatedHud : MonoBehaviour
         foreach (var action in actions)
         {
             bool main=action.name==BistroBuilderUiShell.ServiceActionName;
-            var group=action.GetComponent<CanvasGroup>()??action.gameObject.AddComponent<CanvasGroup>();
+            var group=action.TryGetComponent<CanvasGroup>(out var existingCanvasGroup) ? existingCanvasGroup : action.gameObject.AddComponent<CanvasGroup>();
             bool show=!main||contextual;group.alpha=show?1:0;group.interactable=group.blocksRaycasts=show;
             if (!action.gameObject.activeSelf) continue;
             if(!show||!normalVisible)continue;
@@ -528,7 +494,7 @@ public sealed class BistroBuilderAnimatedHud : MonoBehaviour
             float y=root.rect.height+10+count*34;
             action.anchoredPosition = new Vector2(-(Screen.width-258)*unit,y*unit);
             action.sizeDelta = new Vector2(240*unit,28*unit);
-            var actionCanvas=action.GetComponent<Canvas>()??action.gameObject.AddComponent<Canvas>();
+            var actionCanvas=action.TryGetComponent<Canvas>(out var existingCanvas) ? existingCanvas : action.gameObject.AddComponent<Canvas>();
             actionCanvas.overrideSorting=true;actionCanvas.sortingOrder=65;
             if(action.GetComponent<GraphicRaycaster>()==null)action.gameObject.AddComponent<GraphicRaycaster>();
             count++;
@@ -556,7 +522,6 @@ public sealed class BistroBuilderAnimatedHud : MonoBehaviour
         string[] names={"weather-sun","weather-partly","weather-cloudy","weather-rain","weather-snow"};
         for(int i=0;i<names.Length;i++)weatherSprites[i]=NativeSprite(names[i]+"-"+edge);
         weatherImage.sprite=weatherSprites[Mathf.Max(0,weatherKind)];weatherTransition.sprite=weatherSprites[previousWeatherKind];
-        speedArt.ConfigureNative(Resources.Load<Texture2D>(Art+"Native/speed-80"));
     }
     public bool ValidateNativeArtwork(out string error)
     {
@@ -571,11 +536,12 @@ public sealed class BistroBuilderAnimatedHud : MonoBehaviour
                 Mathf.Abs(low.x-Mathf.Round(low.x))>.1f||Mathf.Abs(low.y-Mathf.Round(low.y))>.1f)
             {error="Native raster is resampled, compressed or off the pixel grid: "+image.name;return false;}
         }
-        var frame=speedArt.NativeFrameSize;var rect=speedArt.rectTransform.rect;
-        var speedTexture=speedArt.mainTexture as Texture2D;
-        if(frame.x!=Mathf.RoundToInt(rect.width)||frame.y!=Mathf.RoundToInt(rect.height)||speedTexture==null||
-            !Uncompressed(speedTexture)||speedTexture.mipmapCount!=1||speedTexture.filterMode!=FilterMode.Point||speedPlateLabels.Count!=3)
-        {error="Speed control is not using its native atlas and live labels";return false;}
+        var clockGlyph = clockIcon.GetComponent<Image>();
+        if (!clockGlyph.useSpriteMesh || clockGlyph.sprite == null ||
+            clockGlyph.sprite != BBIconCatalog.LoadDefault().GetSprite(BBIconId.StatusWaiting))
+        { error = "The catalog's circular clock is missing"; return false; }
+        if (controls.Count != 5 || speedGlyphs.Length != controls.Count)
+        { error = "Missing the five station transport controls"; return false; }
         var pointer=needlePivot.GetChild(0).GetComponent<Image>().sprite.texture;
         if(pointer.mipmapCount<=1||pointer.filterMode!=FilterMode.Trilinear||!Uncompressed(pointer))
         {error="Rotating needle has no alpha-aware minification";return false;}
@@ -595,15 +561,18 @@ public sealed class BistroBuilderAnimatedHud : MonoBehaviour
             {error="Weather, clock or speed moved to the left of the identity";return false;}
         Vector2 coinCenter=RectTransformUtility.WorldToScreenPoint(camera,coin.TransformPoint(coin.rect.center));
         Vector2 speedCenter=RectTransformUtility.WorldToScreenPoint(camera,speed.TransformPoint(speed.rect.center));
-        if(Mathf.Abs(coinCenter.y-speedCenter.y)>1||root.Find("SpeedState")!=null||root.Find("ServiceStatus")!=null)
+        if((Screen.width >= 1100 && Mathf.Abs(coinCenter.y-speedCenter.y)>1)||root.Find("SpeedState")!=null||root.Find("ServiceStatus")!=null)
         {error="Redundant footer text or a vertically displaced speed icon remains";return false;}
+        if (financeStation == null || timeStation == null || sceneFade == null || signatureRule == null ||
+            restaurantName.font != BistroBuilderUiTypography.TitleItalicTmp)
+        { error = "The finance and time stations or editorial signature are missing"; return false; }
         var global=bottom.Find(BistroBuilderUiShell.ServiceActionName)?.GetComponent<CanvasGroup>();
         if(tableSelection?.SelectedTable==null&&(global==null||global.alpha>.001f||global.blocksRaycasts))
         {error="The old global service button still draws or intercepts the clock";return false;}
         return true;
     }
     static bool Uncompressed(Texture2D texture)=>texture.format==TextureFormat.RGBA32||texture.format==TextureFormat.ARGB32||texture.format==TextureFormat.BGRA32;
-    static void Hide(Transform target) { if(target==null)return; var group=target.GetComponent<CanvasGroup>()??target.gameObject.AddComponent<CanvasGroup>(); group.alpha=0; group.interactable=group.blocksRaycasts=false; }
+    static void Hide(Transform target) { if(target==null)return; var group=target.TryGetComponent<CanvasGroup>(out var existingCanvasGroup) ? existingCanvasGroup : target.gameObject.AddComponent<CanvasGroup>(); group.alpha=0; group.interactable=group.blocksRaycasts=false; }
     static RectTransform FindRect(Transform parent,string name) { foreach(var rect in parent.GetComponentsInChildren<RectTransform>(true)) if(rect.name==name)return rect; return null; }
     static RectTransform Rect(string name,Transform parent) {var go=new GameObject(name,typeof(RectTransform)); go.layer=5;go.transform.SetParent(parent,false);return go.GetComponent<RectTransform>();}
     static Image Surface(RectTransform rect,Color color) {var image=rect.gameObject.AddComponent<Image>();image.color=color;image.raycastTarget=false;return image;}
@@ -614,8 +583,6 @@ public sealed class BistroBuilderAnimatedHud : MonoBehaviour
     static void Fill(RectTransform rect) {rect.anchorMin=Vector2.zero;rect.anchorMax=Vector2.one;rect.pivot=new Vector2(.5f,.5f);rect.offsetMin=rect.offsetMax=Vector2.zero;}
     static void Place(RectTransform rect,float x,float y,float w,float h,bool anchored=true)
     {if(rect==null)return;if(anchored){rect.anchorMin=rect.anchorMax=rect.pivot=Vector2.zero;rect.anchoredPosition=new Vector2(Mathf.Round(x),Mathf.Round(y));}rect.sizeDelta=new Vector2(Mathf.Round(w),Mathf.Round(h));}
-    static HudShape Circle(float x,float y,float radius,int part)
-    {var shape=new HudShape{part=part,points=new Vector2[48]};for(int i=0;i<48;i++){float a=i*Mathf.PI*2/48;shape.points[i]=new Vector2(x+Mathf.Cos(a)*radius,y+Mathf.Sin(a)*radius);}return shape;}
     void OnDestroy() {foreach(var sprite in sprites)if(sprite!=null)Destroy(sprite);if(root!=null)Destroy(root.gameObject);}
 
     [Serializable] public sealed class HudConfig

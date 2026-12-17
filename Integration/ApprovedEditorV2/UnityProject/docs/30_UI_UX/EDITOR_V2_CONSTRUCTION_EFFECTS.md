@@ -78,3 +78,19 @@ El frente tiene láminas con nariz redondeada en tres subdivisiones, franja nomi
 Confirmación y previsualización tienen dimensiones independientes. Iniciar otro gesto no puede cambiar el alto/espesor de la animación anterior; el comando ya confirmado sigue siendo inmediato. Cancelar el gesto siguiente conserva el documento anterior. La presentación mantiene un único slot de confirmación: un nuevo comando puede terminar la representación anterior y entregar sus Renderer, sin bloquear la edición ni revertir el comando.
 
 Build separada: `Builds/Windows/EditorV2_K2_Breve_20261020`, método `BistroBuilderConstructionEffectsBuild.RunK2Short`. La revisión 9 y sus medios quedan históricos. El creador aprueba el aspecto y ritmo de la revisión 10 el 20/10/2026 («ok, pues asi lo dejamos»). Se conserva esta versión sin cambios en código ni animación; esta aceptación se limita a K2 breve y no autoriza integración en MASTER ni aprueba los demás efectos. La página compara recortes temporales nativos de ambas, con las mismas cámara y luz, y trazados de tamaño similar con dimensiones registradas; no usa interpolación ni aceleración de fotogramas para simular el resultado.
+
+
+## Acceso en el juego — 01/12/2026
+
+La build acumulada de Tilos incluía los efectos, pero el presentador se instalaba
+solo con los argumentos de las demos de construcción. El arranque normal
+conserva Ivory y ahora inicializa el presentador al usar Construir. K2 breve se
+activa automáticamente para Pared, Habitación y los separadores trazados como
+pared. El botón **Efectos** de Construir abre el selector plegable con A, C, E,
+I, K2 y T, las pruebas, el interruptor, la calidad y la velocidad. La calidad
+inicial es Optimizada. El selector ofrece Ultra cuando el jugador la necesita.
+
+Conservar los tiempos, los recursos de K2 revisión 10 y la misma geometría
+confirmada. El efecto se ejecuta al concluir el trazado válido del borrador.
+Colocar mobiliario sigue mostrando el proxy con elevación y asentamiento desde
+la transacción existente. La envolvente K5 corresponde a la selección de muebles.

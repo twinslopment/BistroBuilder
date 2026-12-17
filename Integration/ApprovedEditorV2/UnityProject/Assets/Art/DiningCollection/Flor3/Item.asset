@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03676899ed839945b85f2e453586ea7, type: 3}
+  m_Name: Item
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
+  itemId: bb_dining_flor3
+  displayName: "Flor 3 \xB7 Lirios"
+  category: 3
+  placementScope: 0
+  description: "Flor 3 \xB7 Lirios"
+  catalogIcon: {fileID: 21300000, guid: 16ad8ae85c4c2574eb45c1fd3382dd76, type: 3}
+  inspectorPreview: {fileID: 21300000, guid: 16ad8ae85c4c2574eb45c1fd3382dd76, type: 3}
+  dimensionsCentimeters: {x: 52.270107, y: 127, z: 42.694275}
+  finishProfile: {fileID: 11400000, guid: 426c420d354cefe4a94ca65910487deb, type: 2}
+  inspectorRules: 0
+  snapProfile: {fileID: 0}
+  prefab: {fileID: 5806835187728552937, guid: 5aa1027e429af4a498fa9406ebbfb148, type: 3}
+  editableDefinition: {fileID: 11400000, guid: 85bf04df50da5ac4cbd73ec17b221259, type: 2}
+  purchasePrice: 75
+  disposalMode: 0
+  resaleBasisPoints: 5000
+  removalCost: 0
+  demolitionBasisPoints: 1500
+  catalogSubcategory: plants
+  wallMountBottomMeters: 0
+  allowedRoomUses: 127
+  originalAppearance: 0

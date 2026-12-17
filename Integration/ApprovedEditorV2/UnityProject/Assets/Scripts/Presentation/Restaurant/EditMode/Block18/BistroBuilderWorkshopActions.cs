@@ -44,6 +44,13 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool
         if(!EnsureSession(out error))return false;
         var library=BistroBuilderSurfaceLibrary.Load();var finish=library!=null?library.Find(finishId):null;
         if(finish==null || finish.material==null || !finish.Supports(role)){error="Este acabado no es compatible con el destino.";return false;}
+        var zone = role != "exterior" && selection.Kind == EntityKind.Room ? WorkshopRoomZone(selection.Id) : string.Empty;
+        if (!finish.SupportsRoom(BistroBuilderRoomUses.FromZone(zone)))
+        {
+            error = "Este acabado no está disponible para " +
+                (string.IsNullOrEmpty(zone) ? "el local" : BistroBuilderRoomUses.Label(zone)) + ".";
+            return false;
+        }
         string measurementKey=WorkshopSessionId+"|"+DraftRevision+"|"+selection.Kind+"|"+selection.Id.Value+"|"+role+"|"+finishId;
         if(workshopMeasurementKey==measurementKey && workshopMeasuredPatch!=null)
         {patch=workshopMeasuredPatch.DeepClone();area=workshopMeasuredArea;}
@@ -54,7 +61,8 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool
         bool premises=role=="exterior" || selectedRoom==null;
         patch=new BistroBuilderSurfaceFinishPatchRecord{
             surfacePatchId=new BistroBuilderEditId(premises?role+"_finish_premises":role=="floor"?"floor_finish_"+selection.Id.Value:role+"_finish_"+selection.Id.Value),
-            buildPlaneId=selectedRoom!=null?selectedRoom.room.buildPlaneId:"default",surfaceRole=role,finishDefinitionId=finishId};
+            buildPlaneId=selectedRoom!=null?selectedRoom.room.buildPlaneId:"default",surfaceRole=role,finishDefinitionId=finishId,
+            skirtingHeightMeters=role=="skirting"?finish.skirtingHeightMeters:0f};
         if(premises)
         {
             var walls=coordinator.Session.PremisesBoundaryWalls;
@@ -72,8 +80,8 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool
         var patchId=patch.surfacePatchId;var baseline=coordinator.Session.Baseline.surfaces.Find(p=>p.surfacePatchId==patchId);
         bool exists=baseline!=null;
         var proposal=new BistroBuilderEditEconomicProposal();
-        if(baseline==null || baseline.finishDefinitionId!=finishId || !SameBoundary(baseline.fallbackBoundary,patch.fallbackBoundary))proposal.lines.Add(new BistroBuilderEditEconomicLine{
-            entityId=patch.surfacePatchId,definitionId=finishId,area=area,length=role=="skirting"?area/.14f:0,quantity=1,
+        if(baseline==null || baseline.finishDefinitionId!=finishId || baseline.SkirtingHeight!=patch.SkirtingHeight || !SameBoundary(baseline.fallbackBoundary,patch.fallbackBoundary))proposal.lines.Add(new BistroBuilderEditEconomicLine{
+            entityId=patch.surfacePatchId,definitionId=finishId,area=area,length=role=="skirting"?area/patch.SkirtingHeight:0,quantity=1,
             kind=exists?BistroBuilderEditEconomicChangeKind.Modified:BistroBuilderEditEconomicChangeKind.Added});
         var gateway=FindFirstObjectByType<BistroBuilderEditFinanceGateway>();
         if(gateway==null){error="La tarifa de reforma no está disponible.";return false;}
@@ -84,7 +92,7 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool
     {
         if(!TryGetWorkshopSurface(role,finishId,out var patch,out _,out _,out error))return false;
         var current=coordinator.Session.Draft.surfaces.Find(p=>p.surfacePatchId==patch.surfacePatchId);
-        if(current!=null && current.finishDefinitionId==patch.finishDefinitionId && SameBoundary(current.fallbackBoundary,patch.fallbackBoundary))return true;
+        if(current!=null && current.finishDefinitionId==patch.finishDefinitionId && current.SkirtingHeight==patch.SkirtingHeight && SameBoundary(current.fallbackBoundary,patch.fallbackBoundary))return true;
         ClearWorkshopSurfacePreview();
         if(!coordinator.TryExecute(new BistroBuilderApplySurfaceFinishCommand(patch),out _,out error))return false;
         RefreshAfterDraftMutation("Acabado preparado. Aplica los cambios para confirmar el coste.");return true;
@@ -97,8 +105,13 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool
         string key=WorkshopSessionId+"|"+DraftRevision+"|"+patch.surfacePatchId.Value+"|"+finishId;
         if(workshopSurfaceKey==key && workshopSurfacePreview!=null){TryRefreshSelectedRoomFloorFinishPreview(out _);return true;}
         ClearWorkshopSurfacePreview();
-        foreach(var renderer in FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
-            if(renderer.name=="SurfaceFinish_"+patch.surfacePatchId.Value){workshopHiddenFinishes[renderer]=renderer.enabled;renderer.enabled=false;}
+        foreach (var renderer in FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
+            if (renderer.name == "SurfaceFinish_" + patch.surfacePatchId.Value)
+                foreach (var surface in renderer.GetComponentsInChildren<MeshRenderer>())
+                {
+                    workshopHiddenFinishes[surface] = surface.enabled;
+                    surface.enabled = false;
+                }
         workshopSurfacePreview=new GameObject("WorkshopSurfacePreview");workshopSurfacePreview.transform.SetParent(transform,false);
         var projection=WorkshopSurfaceDocument();projection.surfaces.RemoveAll(p=>p.surfacePatchId==patch.surfacePatchId);projection.surfaces.Add(patch);
         BistroBuilderSurfaceFinishVisuals.Build(workshopSurfacePreview.transform,projection,patch.surfacePatchId);
@@ -132,8 +145,8 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool
         var proposal=BistroBuilderEditEconomicProposalBuilder.Build(coordinator.Session);
         proposal.lines.RemoveAll(line=>line.entityId==patch.surfacePatchId);
         var baseline=coordinator.Session.Baseline.surfaces.Find(s=>s.surfacePatchId==patch.surfacePatchId);
-        if(baseline==null || baseline.finishDefinitionId!=finishId || !SameBoundary(baseline.fallbackBoundary,patch.fallbackBoundary))
-            proposal.lines.Add(new BistroBuilderEditEconomicLine{entityId=patch.surfacePatchId,definitionId=finishId,quantity=1,area=area,length=role=="skirting"?area/.14f:0,kind=baseline==null?BistroBuilderEditEconomicChangeKind.Added:BistroBuilderEditEconomicChangeKind.Modified});
+        if(baseline==null || baseline.finishDefinitionId!=finishId || baseline.SkirtingHeight!=patch.SkirtingHeight || !SameBoundary(baseline.fallbackBoundary,patch.fallbackBoundary))
+            proposal.lines.Add(new BistroBuilderEditEconomicLine{entityId=patch.surfacePatchId,definitionId=finishId,quantity=1,area=area,length=role=="skirting"?area/patch.SkirtingHeight:0,kind=baseline==null?BistroBuilderEditEconomicChangeKind.Added:BistroBuilderEditEconomicChangeKind.Modified});
         var gateway=FindFirstObjectByType<BistroBuilderEditFinanceGateway>();
         if(gateway==null){error="La pasarela financiera no está disponible.";return false;}
         if(!gateway.TryQuoteProposal(proposal,out long credit,out long debit,out error))return false;

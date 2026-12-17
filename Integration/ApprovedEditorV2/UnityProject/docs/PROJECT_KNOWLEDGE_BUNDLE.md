@@ -710,6 +710,16 @@ R11 mejora la lectura de las últimas categorías de Opciones, encuadra la fotog
 
 La build vigente `BistroBuilder_CartaFotoR12_20261118` ajusta el marco de Platos a cada fotografía. Validación acotada al arranque normal y Platos, con 11 comprobaciones y 0 errores de ejecución. [Estado de interfaz](../30_UI_UX/UI_VISUAL_MIGRATION_STATUS_20261112.md).
 
+## Construir · unión estructural con el perímetro — 16/12/2026
+
+El creador aprueba la transición curva del tabique a la fachada. El
+redondeo pertenece a la geometría del muro, se reproduce en borrador y tras
+Aplicar y se reconstruye al cargar. El lanzador local del Editor V2 abre
+la build `0.28.44-editor-v2-uniones.20261216`. La revisión pasó la prueba
+de geometría, 325 comprobaciones del Taller y 26 comprobaciones nativas
+desde Ivory. [Contrato D-050](../20_GAME_SYSTEMS/CONSTRUCTION_AUTHORING.md#encuentro-estructural-con-el-perímetro--d-050)
+· [Evidencia](../../../../../docs/40_TESTING/EDITOR_V2_UNIONES_ESTRUCTURALES_20261216.md).
+
 ---
 
 ## SOURCE: docs/10_ARCHITECTURE/ASSETS4ALL_SAVIC_DELIVERY.md
@@ -1199,6 +1209,64 @@ Un usuario debe poder abrir Modo Edición y, sin conocer el código, crear una h
 
 La presentación evoluciona al taller D aprobado por el creador: herramientas/medidas reales, aberturas y secciones contextuales; Superficies añade cinco destinos con veinte materiales, medidas compartidas con Finance y persistencia del documento existente. [Diseño](../30_UI_UX/EDITOR_V2_WORKSHOP_D.md) · [Pruebas Windows](../40_TESTING/EDITOR_V2_WORKSHOP_D_20261017.md). Conserva el alcance y gates globales indicados anteriormente.
 
+## Encuentro estructural con el perímetro — D-050
+
+Al acercar el extremo de un tabique a la fachada, el trazado se ajusta al eje
+del perímetro. Las habitaciones reutilizan los tramos coincidentes como lados
+del recinto. Ambos gestos conservan las autoridades de estructura, coste y
+persistencia.
+
+La revisión aprobada el 16/12/2026 modela un redondeo cóncavo tangente en la
+malla del tabique. `BistroBuilderWallEndFillet` calcula un radio de hasta 18 cm
+según el tramo disponible y los huecos. `BistroBuilderWallGeometryBuilder`
+usa esa geometría para el muro y su colisionador de malla. El borrador y la
+estructura aplicada se calculan con los mismos ejes, alturas y aberturas.
+La forma se reconstruye a partir del documento existente al cargar.
+
+El revestimiento y el zócalo siguen el perfil estructural. La aprobación
+visual se comprobó primero con el muro desnudo y después con salvia y roble,
+y con cal y grafito. Para evaluar futuras revisiones, captura el mismo
+encuentro desde dentro del local y conserva el arranque Ivory en el recorrido.
+[Verificación y zooms](../../../../../docs/40_TESTING/EDITOR_V2_UNIONES_ESTRUCTURALES_20261216.md).
+
+## Tipos de habitación en el editor
+
+Al cerrar un recinto con Habitación, Pared o Módulo, el editor propone Cocina,
+Baño Hombres y Baño Mujeres. El jugador puede conservar el uso seleccionado con
+Habitación o dejar sin asignar un recinto cerrado con Pared o Módulo. Cancelar
+descarta el trazado pendiente. Las paredes y el uso se guardan en la misma
+acción del historial. Una pared suelta no abre el diálogo.
+
+Cocina requiere 6 m² y una anchura mínima de 2 m. Cada baño requiere 3 m² y
+una anchura mínima de 1,4 m. Son medidas de juego sobre los contornos
+arquitectónicos. El aviso muestra el mínimo y las medidas del recinto. Si
+hay artículos incompatibles, se pide reubicarlos o venderlos antes de
+asignar el uso. Aplicar vuelve a comprobar las dimensiones de los recintos
+clasificados.
+
+El documento existente conserva el tipo y el ID de la habitación. El registro
+espacial usa la misma geometría para validar que el mueble entero quepa
+dentro. Cocinas construidas usan la capacidad canónica de producción de
+comida. Los baños comparten los artículos y acabados sanitarios generales.
+Cada definición puede declarar usos admitidos, incluidos los artículos
+reservados a un solo tipo de baño.
+
+## Equipamiento y puertas de baño
+
+En **Colocar → Baño** se agrupan los artículos sanitarios. El catálogo abre
+esta categoría al seleccionar el interior de un baño. Las puertas son
+variantes del hueco constructivo. Se eligen desde **Baño** o **Construir →
+Puerta**, se colocan en una pared y se guardan por su identificador de
+modelo. El hueco usa las medidas publicadas del marco o de la hoja.
+
+El espejo, el dispensador, el secamanos y el portarrollos se orientan hacia
+el interior al apuntar a una pared de baño. BBSIS comprueba que la instalación
+quepa por completo en la cara del muro, respete su altura y deje libres los
+huecos. Una reforma que quite el apoyo requiere reubicar el accesorio antes de
+aplicarse. Al cargar partidas anteriores, se busca un apoyo en el mismo baño
+para los accesorios sin anclaje. Si no hay un apoyo válido, se conserva su
+posición guardada hasta que el jugador los reubique.
+
 ---
 
 ## SOURCE: docs/20_GAME_SYSTEMS/EDIT_MODE.md
@@ -1254,6 +1322,12 @@ La referencia visual vinculante para el Catálogo de artículos y su inspector e
 
 ## Feedback universal aprobado
 Preview/ghost, snapping suave y visible, medidas útiles, materialización breve, pulsos/reveal discretos, estados de validez y Undo/Redo. El feedback es abstracto: no simula obra física.
+
+La marca provisional es común al catálogo y a Construir. El contorno aparece
+verde cuando la colocación libre es válida, azul cuando el candidato válido
+encaja en un apoyo y naranja cuando la posición está bloqueada. Los accesorios
+murales y los huecos muestran el contorno a la altura de instalación. El
+contorno acompaña a los efectos de trazado y se retira al confirmar o cancelar.
 
 ## Requisitos de interacción
 - mover, rotar, colocar y retirar elementos sin pausas perceptibles injustificadas;
@@ -2991,6 +3065,22 @@ Confirmación y previsualización tienen dimensiones independientes. Iniciar otr
 
 Build separada: `Builds/Windows/EditorV2_K2_Breve_20261020`, método `BistroBuilderConstructionEffectsBuild.RunK2Short`. La revisión 9 y sus medios quedan históricos. El creador aprueba el aspecto y ritmo de la revisión 10 el 20/10/2026 («ok, pues asi lo dejamos»). Se conserva esta versión sin cambios en código ni animación; esta aceptación se limita a K2 breve y no autoriza integración en MASTER ni aprueba los demás efectos. La página compara recortes temporales nativos de ambas, con las mismas cámara y luz, y trazados de tamaño similar con dimensiones registradas; no usa interpolación ni aceleración de fotogramas para simular el resultado.
 
+
+## Acceso en el juego — 01/12/2026
+
+La build acumulada de Tilos incluía los efectos, pero el presentador se instalaba
+solo con los argumentos de las demos de construcción. El arranque normal
+conserva Ivory y ahora inicializa el presentador al usar Construir. K2 breve se
+activa automáticamente para Pared, Habitación y los separadores trazados como
+pared. El botón **Efectos** de Construir abre el selector plegable con A, C, E,
+I, K2 y T, las pruebas, el interruptor, la calidad y la velocidad. La calidad
+inicial es Optimizada. El selector ofrece Ultra cuando el jugador la necesita.
+
+Conservar los tiempos, los recursos de K2 revisión 10 y la misma geometría
+confirmada. El efecto se ejecuta al concluir el trazado válido del borrador.
+Colocar mobiliario sigue mostrando el proxy con elevación y asentamiento desde
+la transacción existente. La envolvente K5 corresponde a la selección de muebles.
+
 ---
 
 ## SOURCE: docs/30_UI_UX/EDITOR_V2_INSPECTOR_B.md
@@ -3267,6 +3357,8 @@ Construir presenta Habitación, Pared, Módulo, Puerta, Ventana y Separador. Tra
 
 Pared y Habitación admiten arrastre y la interacción de dos clics. El umbral de ocho píxeles distingue el arrastre de un clic; una confirmación completa sigue siendo una acción de historial. No cambia el arrastre de paredes/uniones existentes. La altura de mobiliario continúa bloqueada por D-042.
 
+La cabecera editorial usa grafito con un borde inferior difuminado sobre el local. «Modo Edición» lleva el compás aprobado y los mandos de la cabecera responden al cursor y al foco con un realce en latón. Los iconos de Taller de diseño son un muestrario para Catálogo, una pieza entre guías para Inspector y un foco orientable para Iluminación.
+
 ## Superficies y destinos
 
 La biblioteca publicada contiene veinte acabados: cuatro por cada destino Suelos, Paredes, Techos, Zócalos y Exterior. Cada entrada tiene ID, roles compatibles, material real, muestra y descripción. El precio procede de la tabla canónica de Finance. Se conservan las tarifas anteriores y se añaden tarifas provisionales para el nuevo contenido; los zócalos usan metro lineal y los demás destinos metro cuadrado. Las muestras no constituyen una tarifa separada de la UI.
@@ -3274,6 +3366,10 @@ La biblioteca publicada contiene veinte acabados: cuatro por cada destino Suelos
 Los destinos proceden de las habitaciones reales y del perímetro inmutable del local. El acabado base puede elegirse sin dibujar otra habitación. Las habitaciones con acabado propio conservan su prioridad sobre el acabado base; los planos se separan milímetros para impedir parpadeo por coplanaridad. Exterior utiliza las caras externas de la fachada del local, no las caras internas de una habitación. El techo se representa hacia abajo para mantener despejada la cámara superior.
 
 La medición compartida usa la geometría de las paredes y la unión de sus aberturas. Las caras verticales conservan el hueco de puertas y ventanas. Los zócalos miden las franjas realmente disponibles, incluyendo la discontinuidad de pasos. El contexto inmutable del perímetro se transmite de su proveedor a la sesión, cotización y proyecciones; no se guarda/cobra como paredes construidas por el jugador.
+
+Los revestimientos y zócalos de los tabiques unidos al perímetro siguen el redondeo de la geometría estructural, con continuidad de altura en la moldura. La proyección del acabado de fachada se prolonga en las caras del tabique, y el acabado propio de una estancia conserva su prioridad. [Unión estructural aprobada](../20_GAME_SYSTEMS/CONSTRUCTION_AUTHORING.md#encuentro-estructural-con-el-perímetro--d-050).
+
+Desde el 10/12/2026, las partidas nuevas de Ivory incluyen caliza mate color avena y estuco marfil con arrimadero salvia. Los dos acabados iniciales se guardan en el documento del local. La barra curva de demostración y sus cuatro taburetes se retiran de la preparación inicial.
 
 ## Borrador, dinero e historial
 
@@ -3314,17 +3410,35 @@ La barra conserva su proporción original al adaptarse al panel. El contenido in
 
 Se añade una revisión nativa para comparar A, C, E, I, K y T, conservando las miniaturas A del taller y la autoridad de construcción. [Contrato y manejo](EDITOR_V2_CONSTRUCTION_EFFECTS.md). La validación de esta revisión está en [la aceptación de efectos](../40_TESTING/EDITOR_V2_CONSTRUCTION_EFFECTS_20261019.md).
 
+## Edición contextual de cocina y baños
+
+Pulsar el suelo o la cara de una pared abre el contexto de la habitación.
+**Objetos** filtra el catálogo compatible y conserva las herramientas de
+selección, movimiento y retirada habituales. **Superficies** abre el taller
+con la habitación como destino. Sus muestras se filtran por uso, también
+al validar vistas previas y al preparar un acabado. El suelo y las paredes
+de cocina y baño tienen opciones propias. Las partidas anteriores conservan
+los acabados que ya se habían aplicado.
+
 ---
 
 ## SOURCE: docs/30_UI_UX/NEW_GAME_APPROVED.md
 
 Category: CANONICAL
 
-# Nueva partida — marfil clásico aprobado
+# Nueva partida — Ivory
+
+## Rediseño nocturno aprobado — 09/12/2026
+
+Ivory presenta el logotipo de casa y tenedor en su propia fila, con «Nueva partida» en segundo plano. Los títulos y acciones usan Recoleta con el respaldo de caracteres del Editor V2. Inter acompaña las descripciones y el nombre editable. Tres tarjetas apiladas muestran sus propias fotografías y un plato con cubiertos marca la selección.
+
+Las letras se balancean de forma independiente. La casa gira cada doce segundos y el tenedor se ilumina al acabar. La preferencia de movimiento reducido se aplica al logo y al marcador. El arranque abre Nueva partida. Atrás conduce al menú con Nueva partida, Continuar partida y Salir.
+
+## Referencia anterior
 
 Aprobado por el usuario el 24/09/2026: la primera de las tres últimas imágenes, en versión interactiva. La referencia queda en [approved-reference.png](../UI/NewGame/approved-reference.png); la [maqueta ejecutable](../UI/NewGame/index.html) se abre en un navegador.
 
-## Diseño vinculante
+### Diseño clásico
 - Marco marfil opaco con borde latón y logo centrado en una franja propia.
 - Título y subtítulo a la izquierda; nombre editable del restaurante a la derecha, con separación suficiente.
 - Desde cero y Lo esencial en la primera fila, separadas; Últimos retoques centrada debajo. Las tres tarjetas tienen exactamente el mismo ancho y alto en cada resolución. En pantallas estrechas se apilan.
@@ -3332,7 +3446,7 @@ Aprobado por el usuario el 24/09/2026: la primera de las tres últimas imágenes
 - Botones Al pase: Atrás con flecha grande de latón; Crear restaurante con campana. Texto e iconos centrados. Respuesta al pasar, pulsar y usar teclado; movimiento reducido cuando se solicita.
 - Tipografía de producción: Recoleta en títulos e Inter en controles. La maqueta usa alternativas del sistema sin distribuir fuentes comerciales.
 
-## Integración en el juego — 24/09/2026
+### Integración en el juego — 24/09/2026
 Pantalla nativa uGUI/TMP conectada al servicio de apertura existente. No se ejecuta un navegador dentro de Unity. Nombre editable, selección única, validación de nombre vacío y bloqueo de doble creación. Atrás conduce a un menú con Nueva partida, Continuar partida y Salir. Crear abre el modo edición; allí se conservan Guardar recuperación y Validar y continuar.
 
 Desde cero usa el perfil Empty existente. Lo esencial añade Essentials (valor 4), que conserva dos mesas y sus asientos asociados, cocina y equipamiento funcional de la escena base y retira decoración. Últimos retoques añade FinishingTouches (valor 5), que conserva la escena equipada. Ambos perfiles se guardan y cargan; los valores anteriores 0–3 permanecen compatibles. No se cambia el tamaño del terreno. El número de mesas básicas es un parámetro de autoría del servicio.
@@ -3340,7 +3454,7 @@ Desde cero usa el perfil Empty existente. Lo esencial añade Essentials (valor 4
 Las miniaturas ilustradas son orientativas de preparación; el mobiliario real procede del contenido ya integrado. El recurso aprobado se reutiliza como atlas visual para logo y miniaturas, con coordenadas normalizadas sobre la referencia original. Textos, controles y paneles son nativos y escalan con la resolución. Se usan Recoleta e Inter del proyecto. La preferencia existente de movimiento reducido desactiva los movimientos de los iconos.
 
 La maqueta web se conserva como referencia de diseño; sus botones siguen siendo demostraciones, mientras que la versión Unity sí crea y recupera partidas.
-## Archivos y comprobación
+### Archivos y comprobación
 - `docs/UI/NewGame/index.html`: versión autónoma; recursos visuales incluidos.
 - `docs/UI/NewGame/new-game.fragment.html`: fuente editable de la maqueta.
 - `docs/UI/NewGame/approved-reference.png`: imagen elegida.
@@ -3348,10 +3462,10 @@ La maqueta web se conserva como referencia de diseño; sus botones siguen siendo
 
 Verificado sin red a 1920, 1280, 1024, 736 y 320 px: tarjetas iguales, sin desbordamiento horizontal, selección única, nombre obligatorio, respuesta de botones, teclado y movimiento reducido. No constituye una prueba del juego ni una build Windows.
 
-## Validación nativa
+### Validación nativa
 BistroBuilderOpeningIvorySelfTest.Run: PASS en creación por botón, Atrás/reapertura, nombre vacío, selección única, tres tarjetas iguales y guardar/cargar los tres perfiles. Resultado: 0 artículos/0 mesas, 6 artículos/2 mesas y 38 artículos/10 mesas respectivamente en la escena canónica. Panel completo y texto sin desbordamiento a 1920×1080, 1280×720 y 3440×1440, con capturas renderizadas e inspección visual. Pruebas usan ranuras libres 901–999 y eliminan únicamente los guardados que generan.
 
-## Correcciones de apertura — 25/09/2026
+### Correcciones de apertura — 25/09/2026
 La barra de construcción y sus atajos se ocultan durante Nueva partida y el menú al que conduce Atrás. Se recupera el comportamiento de edición al crear el restaurante. La flecha y la campana se dibujan como siluetas nativas de latón, sin fondos rectangulares; conservan el movimiento al pasar el ratón, pulsar y usar teclado.
 
 Regresión de estas correcciones: 84 comprobaciones PASS en BistroBuilderOpeningIvorySelfTest.Run, incluyendo ocultación de la barra en Nueva partida y Atrás, recuperación de entrada al crear, iconos nativos y los tres perfiles. Capturas revisadas a 1280 y 1920 px; comprobación de encaje también a 3440 px.
@@ -7885,6 +7999,7 @@ Category: CANONICAL
 
 | D-048 | VIGENTE | El 16/11/2026 el creador aporta una referencia visual completa y exige reproducir el menú de Edición entero: marca lateral oscura, papel mate, catálogo, inspector y barras mínimas. Sustituye la composición visual previa; conserva capacidades y autoridades existentes, sin inventar propiedades del ejemplo ni cambiar D-042. [Referencia](../30_UI_UX/EDITOR_REFERENCE_20261116.md). |
 | D-049 | VIGENTE | El 20/11/2026 el creador elige el modelo **rango + ayudantes** para camareros (concreta D-007). Rango fijo de mesas por camarero dentro de una sola zona, capacidad en comensales según nivel (inicial 16/24, por datos). Recibir, tomar nota, cuenta y cobro: siempre el titular, sin salir de su zona principal. Platos, retirar y limpiar: cualquier libre, preferencia titular y misma zona; solo cruza de zona quien la tenga como secundaria, esté libre y la destino vaya saturada. Zona sin titular: mesas cerradas con aviso en planificación, en servicio y en el resumen del día. Terraza cerrada por clima: su personal pasa a apoyo interior. Detalle en `docs/20_GAME_SYSTEMS/SERVICE_SYSTEMS.md` (Rangos de mesas). |
+| D-050 | VIGENTE | El 16/12/2026 el creador aprueba que el encuentro entre un tabique nuevo y el perímetro se resuelva con un redondeo tangente de la geometría del muro. El criterio visual se verifica con la malla desnuda. Revestimientos y zócalos recorren ese mismo perfil. El alcance comprende Pared y los tabiques de Habitación que conectan con el perímetro. [Contrato](../20_GAME_SYSTEMS/CONSTRUCTION_AUTHORING.md#encuentro-estructural-con-el-perímetro--d-050). |
 
 ---
 
@@ -11461,7 +11576,7 @@ El selector del restaurante abre las herramientas del local. El engranaje abre u
 - Guardar y cargar utilizan `BistroBuilderSaveGameService`, con listado asíncrono de partidas. Sobrescribir, cargar y salir requieren confirmación en la interfaz.
 - Autosave es opcional, cada cinco minutos reales, y utiliza exclusivamente el espacio 999. Respeta los bloqueos del servicio de persistencia; no sustituye guardados manuales.
 - Volumen, pantalla, sincronización vertical, límite de FPS, pausa en Opciones y movimiento reducido se conservan mediante PlayerPrefs. El acceso directo a pantalla completa tiene prioridad sobre el modo de ventana guardado.
-- Movimiento reducido elimina el desplazamiento y escalado de los iconos y las pulsaciones animadas. El idioma disponible es español; la pantalla de Controles muestra las acciones actuales.
+- Movimiento reducido elimina el desplazamiento y escalado de los iconos y las pulsaciones animadas. En Idioma se puede elegir español, inglés, francés o alemán. La preferencia se guarda en el equipo y se aplica a Ivory, el HUD, Edición, el catálogo y las pantallas de gestión. La pantalla de Controles muestra las acciones actuales.
 - Los nuevos SVG de Opciones son assets locales originales registrados en el catálogo 21B. El instalador no intenta descargarlos de Lucide.
 - Carta reserva 76 unidades para cada barra y permite desplazamiento vertical cuando falta altura. Los paneles de Actividad y Contexto se ocultan durante la gestión. Horarios permanece accesible desde el menú del restaurante.
 

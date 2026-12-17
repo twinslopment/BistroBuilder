@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f57d025fdf828e042bdd5497a58c8c98, type: 3}
+  m_Name: bb_dining_cuchara_FurnitureFinishSet
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishPublishedSet
+  furnitureId: bb_dining_cuchara
+  sourceAsset: {fileID: 5507747299248583453, guid: fc96fe66b4020d84a8c502b3c127c8a6, type: 3}
+  defaultVariantId: original
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: 33161db9bbabbad43b396dbb9c09a2aa, type: 3}
+    bindings:
+    - rendererPath: Product
+      materialIndex: 0
+      material: {fileID: 2100000, guid: 43b70d49906712848a218847977a3f2f, type: 2}

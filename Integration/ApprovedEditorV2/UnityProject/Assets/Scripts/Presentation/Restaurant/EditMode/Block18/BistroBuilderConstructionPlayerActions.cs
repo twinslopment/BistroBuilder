@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using BistroBuilder.ConstructionAuthoring;
 using TMPro;
 using UnityEngine;
@@ -72,10 +73,29 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool
         return go != null && (go.GetComponent<TMP_InputField>() != null || go.GetComponent<InputField>() != null);
     }
 
-    private bool TryPickWallSurface(Ray ray, out Vector2 point, out float elevation)
+    private bool TryPickWallSurface(Ray ray, out Vector2 point, out float elevation) =>
+        TryPickWallSurface(ray, out point, out elevation, out _, out _, false);
+
+    private bool TryPickWallSurface(Ray ray, out Vector2 point, out float elevation, out float closest,
+        out BistroBuilderWallRecord hitWall, bool respectOpenings, bool premisesOnly = false)
     {
-        point=default; elevation=0; float closest=float.PositiveInfinity;
-        foreach (var wall in queries.Walls)
+        point = default;
+        elevation = 0;
+        closest = float.PositiveInfinity;
+        hitWall = null;
+        IEnumerable<BistroBuilderWallRecord> walls = queries.Walls;
+        IEnumerable<BistroBuilderOpeningRecord> openings = queries.Openings;
+        if (premisesOnly)
+        {
+            walls = coordinator.Session.PremisesBoundaryWalls;
+            openings = coordinator.Session.PremisesBoundaryOpenings;
+        }
+        else if (respectOpenings)
+        {
+            walls = walls.Concat(coordinator.Session.PremisesBoundaryWalls);
+            openings = openings.Concat(coordinator.Session.PremisesBoundaryOpenings);
+        }
+        foreach (var wall in walls)
         {
             Vector2 axis=wall.axisEnd-wall.axisStart;
             if(axis.sqrMagnitude<0.000001f) continue;
@@ -87,16 +107,16 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool
             Vector2 flat=new Vector2(hit.x,hit.z);
             float t=Vector2.Dot(flat-wall.axisStart,axis)/axis.sqrMagnitude;
             if(t<0 || t>1) continue;
-            if(mode==BistroBuilderConstructionRuntimeMode.Door || mode==BistroBuilderConstructionRuntimeMode.Window)
+            if(respectOpenings || mode==BistroBuilderConstructionRuntimeMode.Door || mode==BistroBuilderConstructionRuntimeMode.Window)
             {
                 bool hole=false;float localY=hit.y-wall.baseElevation;
-                foreach(var opening in queries.Openings)
+                foreach(var opening in openings)
                     if(opening.hostWallId==wall.wallId && Mathf.Abs((t-opening.axisPosition01)*wall.Length)<opening.width*.5f-.001f &&
                         localY>opening.bottomElevation+.001f && localY<opening.bottomElevation+opening.height-.001f)
                     {hole=true;break;}
                 if(hole)continue;
             }
-            point=wall.axisStart+t*axis; elevation=hit.y; closest=distance;
+            point=wall.axisStart+t*axis; elevation=hit.y; closest=distance; hitWall=wall;
         }
         return !float.IsPositiveInfinity(closest);
     }
@@ -204,9 +224,20 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool
         var command = CreateWallTemplate();
         command.axisStart = start;
         command.axisEnd = ModuleEnd(start);
-        if (!coordinator.TryExecute(new BistroBuilderAtomicEditCommand("Colocar módulo",new BistroBuilderCreateWallCommand(command)), out _, out string error))
-        { SetStatus(error); return; }
-        RefreshAfterDraftMutation("Módulo colocado. Puedes seguir colocando módulos.");
+        BistroBuilderAtomicEditCommand MakeCommand(IReadOnlyList<BistroBuilderFunctionalZoneRecord> zones)
+        {
+            var items = new List<IBistroBuilderEditCommand> { new BistroBuilderCreateWallCommand(command) };
+            foreach (var zone in zones) items.Add(new BistroBuilderSetFunctionalZoneCommand(zone));
+            return new BistroBuilderAtomicEditCommand("Colocar módulo", items.ToArray());
+        }
+        bool Apply(IReadOnlyList<BistroBuilderFunctionalZoneRecord> zones, out string error)
+        {
+            if (!coordinator.TryExecute(MakeCommand(zones), out _, out error)) return false;
+            RefreshAfterDraftMutation("Módulo colocado. Puedes seguir colocando módulos.");
+            return true;
+        }
+        var noZones = System.Array.Empty<BistroBuilderFunctionalZoneRecord>();
+        if (!AskRoomPurpose(MakeCommand(noZones), null, Apply) && !Apply(noZones, out string error)) SetStatus(error);
     }
 
     public string SelectionDescription()
@@ -268,7 +299,8 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool
         var opening = FindOpening(selection.Id);
         if (opening != null)
         {
-            SetMode(opening.openingType == "window" ? BistroBuilderConstructionRuntimeMode.Window : BistroBuilderConstructionRuntimeMode.Door);
+            if (opening.openingType == "window") SetMode(BistroBuilderConstructionRuntimeMode.Window);
+            else if (!SelectDoorAsset(opening.fillDefinitionId)) SelectDoorAsset("door");
             return true;
         }
         error = "Selecciona una pared, puerta o ventana."; return false;

@@ -92,13 +92,17 @@ public sealed class BistroBuilderSurfaceFinishPatchRecord
     public string buildPlaneId = "default";
     public string surfaceRole = "floor";
     public string finishDefinitionId = string.Empty;
+    public const float DefaultSkirtingHeight = .14f;
+    public float skirtingHeightMeters;
+    public float SkirtingHeight => skirtingHeightMeters > 0f ? skirtingHeightMeters : DefaultSkirtingHeight;
     public List<Vector2> fallbackBoundary = new List<Vector2>();
     public BistroBuilderSurfaceFinishPatchRecord DeepClone()
     {
         var copy = new BistroBuilderSurfaceFinishPatchRecord
         {
             surfacePatchId = surfacePatchId, buildPlaneId = buildPlaneId,
-            surfaceRole = surfaceRole, finishDefinitionId = finishDefinitionId
+            surfaceRole = surfaceRole, finishDefinitionId = finishDefinitionId,
+            skirtingHeightMeters = skirtingHeightMeters
         };
         copy.fallbackBoundary.AddRange(fallbackBoundary);
         return copy;
@@ -110,11 +114,12 @@ public sealed class BistroBuilderFunctionalZoneRecord
 {
     public BistroBuilderEditId zoneId;
     public string zoneDefinitionId = string.Empty;
+    public bool bindToRoom;
     public List<BistroBuilderEditId> roomIds = new List<BistroBuilderEditId>();
     public List<Vector2> explicitRegion = new List<Vector2>();
     public BistroBuilderFunctionalZoneRecord DeepClone()
     {
-        var copy = new BistroBuilderFunctionalZoneRecord { zoneId = zoneId, zoneDefinitionId = zoneDefinitionId };
+        var copy = new BistroBuilderFunctionalZoneRecord { zoneId = zoneId, zoneDefinitionId = zoneDefinitionId, bindToRoom = bindToRoom };
         copy.roomIds.AddRange(roomIds); copy.explicitRegion.AddRange(explicitRegion); return copy;
     }
 }
@@ -219,6 +224,7 @@ public sealed class BistroBuilderEditDocument
             for (int i = 0; i < sortedSurfaces.Count; i++)
             {
                 var s = sortedSurfaces[i]; Mix(s.surfacePatchId.Value); Mix(s.buildPlaneId); Mix(s.surfaceRole); Mix(s.finishDefinitionId);
+                if (s.skirtingHeightMeters > 0f) Mix(F(s.skirtingHeightMeters));
                 for (int p = 0; p < s.fallbackBoundary.Count; p++) { Mix(F(s.fallbackBoundary[p].x)); Mix(F(s.fallbackBoundary[p].y)); }
             }
 
@@ -226,6 +232,7 @@ public sealed class BistroBuilderEditDocument
             for (int i = 0; i < sortedZones.Count; i++)
             {
                 var z = sortedZones[i]; Mix(z.zoneId.Value); Mix(z.zoneDefinitionId);
+                if (z.bindToRoom) Mix("room");
                 var roomIds = new List<BistroBuilderEditId>(z.roomIds); roomIds.Sort();
                 for (int r = 0; r < roomIds.Count; r++) Mix(roomIds[r].Value);
                 for (int p = 0; p < z.explicitRegion.Count; p++) { Mix(F(z.explicitRegion[p].x)); Mix(F(z.explicitRegion[p].y)); }

@@ -50,6 +50,12 @@ public sealed class BistroBuilderCharacterAnimationServiceV1 : MonoBehaviour, IB
         return bootstrap;
     }
 
+    internal void RegisterRuntimeActor(BistroBuilderAnimationActorBinding actor)
+    {
+        if (actor != null && !string.IsNullOrWhiteSpace(actor.ActorId))
+            actors[actor.ActorId] = actor;
+    }
+
     public void RefreshRegistry()
     {
         actors.Clear();

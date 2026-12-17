@@ -12,6 +12,8 @@ Construir presenta Habitación, Pared, Módulo, Puerta, Ventana y Separador. Tra
 
 Pared y Habitación admiten arrastre y la interacción de dos clics. El umbral de ocho píxeles distingue el arrastre de un clic; una confirmación completa sigue siendo una acción de historial. No cambia el arrastre de paredes/uniones existentes. La altura de mobiliario continúa bloqueada por D-042.
 
+La cabecera editorial usa grafito con un borde inferior difuminado sobre el local. «Modo Edición» lleva el compás aprobado y los mandos de la cabecera responden al cursor y al foco con un realce en latón. Los iconos de Taller de diseño son un muestrario para Catálogo, una pieza entre guías para Inspector y un foco orientable para Iluminación.
+
 ## Superficies y destinos
 
 La biblioteca publicada contiene veinte acabados: cuatro por cada destino Suelos, Paredes, Techos, Zócalos y Exterior. Cada entrada tiene ID, roles compatibles, material real, muestra y descripción. El precio procede de la tabla canónica de Finance. Se conservan las tarifas anteriores y se añaden tarifas provisionales para el nuevo contenido; los zócalos usan metro lineal y los demás destinos metro cuadrado. Las muestras no constituyen una tarifa separada de la UI.
@@ -19,6 +21,10 @@ La biblioteca publicada contiene veinte acabados: cuatro por cada destino Suelos
 Los destinos proceden de las habitaciones reales y del perímetro inmutable del local. El acabado base puede elegirse sin dibujar otra habitación. Las habitaciones con acabado propio conservan su prioridad sobre el acabado base; los planos se separan milímetros para impedir parpadeo por coplanaridad. Exterior utiliza las caras externas de la fachada del local, no las caras internas de una habitación. El techo se representa hacia abajo para mantener despejada la cámara superior.
 
 La medición compartida usa la geometría de las paredes y la unión de sus aberturas. Las caras verticales conservan el hueco de puertas y ventanas. Los zócalos miden las franjas realmente disponibles, incluyendo la discontinuidad de pasos. El contexto inmutable del perímetro se transmite de su proveedor a la sesión, cotización y proyecciones; no se guarda/cobra como paredes construidas por el jugador.
+
+Los revestimientos y zócalos de los tabiques unidos al perímetro siguen el redondeo de la geometría estructural, con continuidad de altura en la moldura. La proyección del acabado de fachada se prolonga en las caras del tabique, y el acabado propio de una estancia conserva su prioridad. [Unión estructural aprobada](../20_GAME_SYSTEMS/CONSTRUCTION_AUTHORING.md#encuentro-estructural-con-el-perímetro--d-050).
+
+Desde el 10/12/2026, las partidas nuevas de Ivory incluyen caliza mate color avena y estuco marfil con arrimadero salvia. Los dos acabados iniciales se guardan en el documento del local. La barra curva de demostración y sus cuatro taburetes se retiran de la preparación inicial.
 
 ## Borrador, dinero e historial
 
@@ -58,3 +64,13 @@ La barra conserva su proporción original al adaptarse al panel. El contenido in
 ## Efectos opcionales de construcción — 19/10/2026
 
 Se añade una revisión nativa para comparar A, C, E, I, K y T, conservando las miniaturas A del taller y la autoridad de construcción. [Contrato y manejo](EDITOR_V2_CONSTRUCTION_EFFECTS.md). La validación de esta revisión está en [la aceptación de efectos](../40_TESTING/EDITOR_V2_CONSTRUCTION_EFFECTS_20261019.md).
+
+## Edición contextual de cocina y baños
+
+Pulsar el suelo o la cara de una pared abre el contexto de la habitación.
+**Objetos** filtra el catálogo compatible y conserva las herramientas de
+selección, movimiento y retirada habituales. **Superficies** abre el taller
+con la habitación como destino. Sus muestras se filtran por uso, también
+al validar vistas previas y al preparar un acabado. El suelo y las paredes
+de cocina y baño tienen opciones propias. Las partidas anteriores conservan
+los acabados que ya se habían aplicado.

@@ -6,7 +6,11 @@ using UnityEngine;
 /// <summary>Publish the real architectural vignettes once; the player only loads images.</summary>
 public static class BistroBuilderWorkshopPhotographyAuthoring
 {
-    public static void BakeAll()
+    public static void BakeAll() => Bake(false);
+    public static void BakeMissing() => Bake(true);
+    public static void BakeMissingOrRefresh(params string[] finishIds) => Bake(true, finishIds);
+
+    static void Bake(bool missingOnly, string[] refreshFinishIds = null)
     {
         const string folder="Assets/Resources/BistroBuilder/Construction/WorkshopD/Photography";
         Directory.CreateDirectory(folder);int count=0;
@@ -19,6 +23,8 @@ public static class BistroBuilderWorkshopPhotographyAuthoring
         void Publish(string tool,string role,BistroBuilderSurfaceLibrary.Finish finish,float height,float length)
         {
             string path=folder+"/"+BistroBuilderWorkshopStage.PublishedKey(tool,role,finish)+".png";
+            bool refresh = finish != null && refreshFinishIds != null && Array.IndexOf(refreshFinishIds, finish.id) >= 0;
+            if (missingOnly && !refresh && File.Exists(path)) return;
             var sprite=BistroBuilderWorkshopStage.Bake(tool,role,finish,height,length);
             try{File.WriteAllBytes(path,sprite.texture.EncodeToPNG());}
             finally{UnityEngine.Object.DestroyImmediate(sprite.texture);UnityEngine.Object.DestroyImmediate(sprite);}

@@ -92,6 +92,13 @@ public sealed class RestaurantPlaceableItemDefinition : ScriptableObject
     [Tooltip("Subcategoría de presentación: plants, pictures, dividers, textiles, accessories; ceiling, wall, floor, exterior, ambient; checkout, dining, reception, support, safety; signage, organization, display, technical, auxiliary.")]
     [SerializeField] private string catalogSubcategory = "";
     public string CatalogSubcategory => catalogSubcategory ?? "";
+    public bool IsBathroomFixture => string.Equals(CatalogSubcategory, "bathroom", StringComparison.OrdinalIgnoreCase);
+    [SerializeField] private bool providesTabletopSupport;
+    public bool ProvidesTabletopSupport => providesTabletopSupport;
+
+    [SerializeField, Min(0f)] private float wallMountBottomMeters;
+    public float WallMountBottomMeters => wallMountBottomMeters;
+    public bool RequiresBathroomWall => wallMountBottomMeters > 0f;
 
     public string ItemId => NormalizeIdentifier(itemId);
 
@@ -99,6 +106,21 @@ public sealed class RestaurantPlaceableItemDefinition : ScriptableObject
         string.IsNullOrWhiteSpace(displayName)
             ? name
             : displayName.Trim();
+
+    [Tooltip("Usos permitidos. Vacío conserva la clasificación por categoría y entorno del catálogo.")]
+    [SerializeField] private BistroBuilderRoomUse allowedRoomUses;
+    public BistroBuilderRoomUse AllowedRoomUses
+    {
+        get
+        {
+            if (allowedRoomUses != BistroBuilderRoomUse.None) return allowedRoomUses;
+            if (category == RestaurantPlaceableItemCategory.KitchenEquipment) return BistroBuilderRoomUse.Kitchen;
+            var use = placementScope == RestaurantPlaceableEnvironmentScope.ExteriorOnly
+                ? BistroBuilderRoomUse.None : BistroBuilderRoomUse.Dining | BistroBuilderRoomUse.Bar;
+            if (placementScope != RestaurantPlaceableEnvironmentScope.InteriorOnly) use |= BistroBuilderRoomUse.Terrace;
+            return use;
+        }
+    }
 
     public RestaurantPlaceableItemCategory Category => category;
     public RestaurantPlaceableEnvironmentScope PlacementScope => placementScope;
@@ -109,6 +131,10 @@ public sealed class RestaurantPlaceableItemDefinition : ScriptableObject
     public float WidthCentimeters => Mathf.Max(0f, dimensionsCentimeters.x);
     public float HeightCentimeters => Mathf.Max(0f, dimensionsCentimeters.y);
     public float DepthCentimeters => Mathf.Max(0f, dimensionsCentimeters.z);
+    [SerializeField] private BistroBuilderOriginalAppearance originalAppearance;
+    public BistroBuilderOriginalAppearance OriginalAppearance => originalAppearance;
+    public bool HasFixedOriginalAppearance => originalAppearance != BistroBuilderOriginalAppearance.Editable;
+
     public FurnitureFinishProfile FinishProfile => finishProfile;
     public RestaurantPlaceableInspectorRuleFlags InspectorRules => inspectorRules;
     public RestaurantPlacementSnapProfile SnapProfile => snapProfile;
@@ -217,6 +243,8 @@ public enum RestaurantPlaceableEnvironmentScope
     InteriorOnly = 1,
     ExteriorOnly = 2
 }
+
+public enum BistroBuilderOriginalAppearance { Editable, Textured, Mirror }
 
 public enum RestaurantPlaceableItemCategory
 {

@@ -38,7 +38,7 @@ public sealed partial class BistroBuilderApprovedStartupProbe
                 "EDITOR STYLE: projected floor shadow follows the product frame and draws beneath it · "+width))yield break;
             var sample=root.GetComponentsInChildren<RawImage>().FirstOrDefault(r=>r.name=="Swatch"&&r.transform.parent.parent.name.StartsWith("Material_"));
             if(!ManagementCheck(sample!=null&&sample.material.shader.name=="BistroBuilder/UI/MaterialSwatch"&&sample.material.shader.isSupported,"EDITOR STYLE: material sample uses the native lit finish shader · "+width))yield break;
-            if(!ManagementCheck(GameObject.Find("EditorialDockJoint")?.GetComponent<BistroBuilderEditorialDockJoint>()!=null,"EDITOR STYLE: dock junction is rendered above the panels · "+width))yield break;
+            if(!ManagementCheck(GameObject.Find("IvorySceneFade")?.GetComponent<BistroBuilderEditorialIvoryFooterGraphic>()?.canvas.sortingOrder==215,"EDITOR STYLE: the ivory fade is rendered above the panels · "+width))yield break;
         }
         var current=FindButton("EditorialStyle").transform.parent;
         var originalProduct=current.Find(productPath).GetComponent<Image>().sprite;

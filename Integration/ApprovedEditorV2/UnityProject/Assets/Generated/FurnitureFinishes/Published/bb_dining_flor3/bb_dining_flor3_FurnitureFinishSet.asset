@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f57d025fdf828e042bdd5497a58c8c98, type: 3}
+  m_Name: bb_dining_flor3_FurnitureFinishSet
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishPublishedSet
+  furnitureId: bb_dining_flor3
+  sourceAsset: {fileID: 2360774189751267729, guid: 5aa1027e429af4a498fa9406ebbfb148, type: 3}
+  defaultVariantId: original
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: 16ad8ae85c4c2574eb45c1fd3382dd76, type: 3}
+    bindings:
+    - rendererPath: Product
+      materialIndex: 1
+      material: {fileID: 2100000, guid: e6f709b0e58b726419940cc4c6e93b67, type: 2}
+  - id: petrol
+    displayName: "Azul petr\xF3leo"
+    thumbnail: {fileID: 2800000, guid: d0c1f7e3458af054194ae002140f73b2, type: 3}
+    bindings:
+    - rendererPath: Product
+      materialIndex: 1
+      material: {fileID: 2100000, guid: d5a7bfa32057ea548845dd83d9d5c413, type: 2}
+  - id: terracotta
+    displayName: Terracota
+    thumbnail: {fileID: 2800000, guid: 36c40389298af2748aa00d9bba4cfc44, type: 3}
+    bindings:
+    - rendererPath: Product
+      materialIndex: 1
+      material: {fileID: 2100000, guid: 0ba727fbec0348a43bfe992b1633a816, type: 2}
+  - id: sage
+    displayName: Verde salvia
+    thumbnail: {fileID: 2800000, guid: 19e863fe986d484449f894f2f680e2da, type: 3}
+    bindings:
+    - rendererPath: Product
+      materialIndex: 1
+      material: {fileID: 2100000, guid: efe3af76081034546a25a2ee02106d37, type: 2}

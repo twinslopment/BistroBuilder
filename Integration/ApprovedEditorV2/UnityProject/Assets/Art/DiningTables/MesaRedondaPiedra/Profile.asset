@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: Profile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: bb_table_meshy_mesaredondapiedra
+  displayName: Mesa redonda de piedra
+  sourceAsset: {fileID: 2988138799232418792, guid: 4bf6bd04ad5e1a7489046b06b9dfb2e3, type: 3}
+  defaultVariantId: original
+  zones:
+  - id: surface_0
+    displayName: "Acabado de f\xE1brica"
+    family: 5
+    compatibleFamilies: 05000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Product
+      materialIndex: 0
+    allowedFinishIds:
+    - bb_table_meshy_mesaredondapiedra_surface_0_original
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: 280cfc71b73b2e0478749211777c1223, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 82a70877b09ca874092a9af86e897e64, type: 2}
+  availableFinishes:
+  - {fileID: 11400000, guid: 82a70877b09ca874092a9af86e897e64, type: 2}
+  photographyContext: Dining

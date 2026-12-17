@@ -18,6 +18,7 @@ public sealed class BistroBuilderEditorV2CameraVisibilityContext : MonoBehaviour
         new Dictionary<Renderer, bool>(32);
     private bool subscribed;
     private bool pendingCameraSync;
+    private bool framedEditMode;
     // Explicit, on-demand ray query only. Saturation fails closed instead
     // of silently omitting a nearer obstruction. No per-frame allocations.
     private readonly RaycastHit[] occlusionHits = new RaycastHit[128];
@@ -40,20 +41,22 @@ public sealed class BistroBuilderEditorV2CameraVisibilityContext : MonoBehaviour
         inspection = cameraInspection;
         views = cameraViews;
         Subscribe();
-        pendingCameraSync = editMode != null && editMode.IsEditModeActive;
+        pendingCameraSync = editMode != null;
         SyncCameraContext();
     }
 
     private void OnEnable()
     {
         Subscribe();
-        pendingCameraSync = editMode != null && editMode.IsEditModeActive;
+        pendingCameraSync = editMode != null;
         SyncCameraContext();
     }
 
     private void OnDisable()
     {
         RestoreAllObstructions();
+        if (inspection != null && inspection.Controller != null)
+            inspection.Controller.SetContextAllowsNavigation(true);
         Unsubscribe();
         pendingCameraSync = false;
     }
@@ -105,17 +108,24 @@ public sealed class BistroBuilderEditorV2CameraVisibilityContext : MonoBehaviour
         BistroBuilderCameraContextMode expected =
             editing ? BistroBuilderCameraContextMode.Edit :
                 BistroBuilderCameraContextMode.Service;
-        if (inspection.CurrentMode == expected)
+        if (inspection.CurrentMode != expected)
         {
-            pendingCameraSync = false;
-            return;
+            // End the precision view before restoring the other mode's memory.
+            if (views != null && views.ActiveView != BistroBuilderCameraViewId.None)
+                views.ExitPresetKeepingCurrentView();
+            if (!inspection.TrySwitchMode(expected, true, false))
+                return;
         }
-        // Preset pitch policy belongs to 369B. Remove it before 369C
-        // restores the camera memory for the other operating context.
-        if (views != null &&
-            views.ActiveView != BistroBuilderCameraViewId.None)
-            views.ExitPresetKeepingCurrentView();
-        pendingCameraSync = !inspection.TrySwitchMode(expected, true, false);
+
+        bool framed = views != null && (!editing || !framedEditMode) &&
+            views.TryFrameDiningRoom(immediate: true);
+        if (editing && framed)
+            framedEditMode = true;
+
+        // Service uses a fixed overview. Explicit commands (such as table
+        // inspection) and the existing edit tools still use the same controller.
+        inspection.Controller.SetContextAllowsNavigation(editing || !framed);
+        pendingCameraSync = false;
     }
 
     /// <summary>Use the canonical 369B precision top-down view, without

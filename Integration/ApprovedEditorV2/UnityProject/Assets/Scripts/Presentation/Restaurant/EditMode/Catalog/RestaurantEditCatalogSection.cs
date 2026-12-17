@@ -72,6 +72,7 @@ public static class RestaurantEditCatalogSections
     public static bool Matches(RestaurantEditCatalogSection section, int tab, RestaurantPlaceableItemDefinition item)
     {
         if(item==null||IsArchitecture(section))return false;
+        if(item.IsBathroomFixture)return section==RestaurantEditCatalogSection.Build && tab<0;
         var category=Category(section);
         if(category.HasValue&&item.Category!=category.Value)return false;
         if(section==RestaurantEditCatalogSection.Build)return tab<0||(int)item.Category==tab;

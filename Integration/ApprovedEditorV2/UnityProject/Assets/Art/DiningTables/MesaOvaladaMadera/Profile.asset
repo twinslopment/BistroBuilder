@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: Profile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: bb_table_meshy_mesaovaladamadera
+  displayName: Mesa ovalada de madera
+  sourceAsset: {fileID: 2236982001132470433, guid: 57c5d3162dbea024abba4e8ba7f6d4e8, type: 3}
+  defaultVariantId: original
+  zones:
+  - id: surface_0
+    displayName: Madera
+    family: 1
+    compatibleFamilies: 01000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Product
+      materialIndex: 0
+    allowedFinishIds:
+    - bb_table_meshy_mesaovaladamadera_surface_0_original
+    - bb_table_meshy_mesaovaladamadera_surface_0_petrol
+    - bb_table_meshy_mesaovaladamadera_surface_0_terracotta
+    - bb_table_meshy_mesaovaladamadera_surface_0_sage
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: cd21763092bd7de41869e780463aaf13, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: fd3f12dc67894004a86a323962bef535, type: 2}
+  - id: petrol
+    displayName: Claro
+    thumbnail: {fileID: 2800000, guid: 9965de554ca2c7d439c9949ef8acae4c, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 9b7a58afc60e1344fac22311f12d0ef5, type: 2}
+  - id: terracotta
+    displayName: "C\xE1lido"
+    thumbnail: {fileID: 2800000, guid: a1f70ba3b6126c54491182202e292030, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 0b85642dc7dfeca4daf1953004023253, type: 2}
+  - id: sage
+    displayName: Oscuro
+    thumbnail: {fileID: 2800000, guid: 364cbb2b7c3ba934a81bde3c271b5d1c, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 0f9fd55f671b1594988b3c11cc5fd162, type: 2}
+  availableFinishes:
+  - {fileID: 11400000, guid: fd3f12dc67894004a86a323962bef535, type: 2}
+  - {fileID: 11400000, guid: 9b7a58afc60e1344fac22311f12d0ef5, type: 2}
+  - {fileID: 11400000, guid: 0b85642dc7dfeca4daf1953004023253, type: 2}
+  - {fileID: 11400000, guid: 0f9fd55f671b1594988b3c11cc5fd162, type: 2}
+  photographyContext: Dining

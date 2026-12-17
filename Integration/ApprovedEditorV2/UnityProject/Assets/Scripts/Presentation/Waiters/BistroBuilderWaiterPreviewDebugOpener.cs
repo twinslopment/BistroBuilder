@@ -12,7 +12,7 @@ public static class BistroBuilderWaiterPreviewDebugBootstrap
     static void Install()
     {
         // This helper belongs to the waiter review, not the approved visual review.
-        if (Application.productName == "BistroBuilderEditorEditorialPreview") return;
+        if (Application.productName == "BistroBuilderEditorEditorialPreview" || Application.productName == "BistroBuilderStressQA") return;
         // Ni en la build del suelo Caliza perla: alli hay que poder crear partida con el servicio cerrado.
         if (Application.productName == "BistroBuilderSueloCaliza") return;
         // 20261119w: sin bypass. La cola del pase (Navigation) debe bastar por si sola.

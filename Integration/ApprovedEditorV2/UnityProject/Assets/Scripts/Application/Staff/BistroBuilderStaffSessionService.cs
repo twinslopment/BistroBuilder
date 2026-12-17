@@ -206,9 +206,11 @@ public sealed class BistroBuilderStaffSessionService :
         return true;
     }
 
-    public bool TryCopyServiceAgentIds(List<int> destination, out string error)
+    public bool TryCopyServiceAgentIds(List<int> destination, out string error, int required = 0)
     {
         destination.Clear();
+        if (required > 0 && waiterTaskCoordinator != null &&
+            !waiterTaskCoordinator.TryEnsureShiftCapacity(required, out error)) return false;
         if (!RefreshWaiterIndex(out error)) return false;
         destination.AddRange(waitersById.Keys);
         destination.Sort();
@@ -602,6 +604,7 @@ public sealed class BistroBuilderStaffSessionService :
             return false;
         }
 
+        waiterTaskCoordinator?.ParkUnusedShiftAgents();
         suspendedForRuntimeLoad = true;
         ClearObservedTaskTracking();
         bindingsByEmployeeId.Clear();
@@ -797,6 +800,7 @@ public sealed class BistroBuilderStaffSessionService :
                 released[index].employeeId,
                 released[index].waiterId);
         }
+        waiterTaskCoordinator?.ParkUnusedShiftAgents();
         SessionEnded?.Invoke(endedSessionId);
         error = string.Empty;
         return true;

@@ -1,0 +1,241 @@
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using UnityEngine;
+
+public sealed partial class BistroBuilderRoomUsePlacementRule
+{
+    private const float FaceClearance = .002f;
+    private const float FitClearance = .015f;
+    private const float PoseTolerance = .012f;
+    private readonly List<BathroomWallFace> bathroomWalls = new();
+    private readonly ConditionalWeakTable<RestaurantAreaMember, RestoredFixturePose> legacyWallFixtures = new();
+
+    private sealed class RestoredFixturePose
+    {
+        public Vector3 Position;
+        public Quaternion Rotation;
+    }
+
+    private sealed class BathroomWallFace
+    {
+        public BistroBuilderWallRecord Wall;
+        public IReadOnlyList<Vector2> RoomBoundary;
+        public Vector2 Tangent;
+        public Vector2 Inward;
+        public float Start;
+        public float End;
+        public List<BistroBuilderOpeningRecord> Openings;
+
+        public Vector2 SurfaceStart => Wall.axisStart + Inward * (Wall.thickness * .5f + FaceClearance);
+
+        public Vector3 RootAt(float distance)
+        {
+            Vector2 point = SurfaceStart + Tangent * distance;
+            return new Vector3(point.x, Wall.baseElevation, point.y);
+        }
+
+        public Quaternion Rotation => Quaternion.LookRotation(new Vector3(Inward.x, 0, Inward.y));
+
+        public bool Fits(RestaurantPlaceableItemDefinition item, float distance)
+        {
+            float halfWidth = item.DimensionsCentimeters.x * .005f + FitClearance;
+            float bottom = item.WallMountBottomMeters;
+            float top = bottom + item.HeightCentimeters * .01f;
+            if (distance - halfWidth < Start || distance + halfWidth > End || top > Wall.height)
+                return false;
+            if (Openings != null)
+                foreach (var opening in Openings)
+                    if (Mathf.Abs(opening.axisPosition01 * Wall.Length - distance) < opening.width * .5f + halfWidth &&
+                        bottom < opening.bottomElevation + opening.height && top > opening.bottomElevation)
+                        return false;
+            return true;
+        }
+    }
+
+    private void RefreshBathroomWalls(BistroBuilderEditSession session)
+    {
+        bathroomWalls.Clear();
+        if (session == null) return;
+        var openingsByWall = new Dictionary<BistroBuilderEditId, List<BistroBuilderOpeningRecord>>();
+        IndexOpenings(session.PremisesBoundaryOpenings, openingsByWall);
+        IndexOpenings(session.Draft.openings, openingsByWall);
+        foreach (var room in rooms)
+        {
+            if (!BistroBuilderRoomUses.IsBathroom(room.Use)) continue;
+            AddWallFaces(room.Room.boundary, session.PremisesBoundaryWalls, openingsByWall);
+            AddWallFaces(room.Room.boundary, session.Draft.walls, openingsByWall);
+        }
+    }
+
+    private static void IndexOpenings(IReadOnlyList<BistroBuilderOpeningRecord> openings,
+        Dictionary<BistroBuilderEditId, List<BistroBuilderOpeningRecord>> index)
+    {
+        foreach (var opening in openings)
+        {
+            if (opening == null) continue;
+            if (!index.TryGetValue(opening.hostWallId, out var hostOpenings))
+            {
+                hostOpenings = new List<BistroBuilderOpeningRecord>();
+                index.Add(opening.hostWallId, hostOpenings);
+            }
+            hostOpenings.Add(opening);
+        }
+    }
+
+    private void AddWallFaces(IReadOnlyList<Vector2> boundary, IReadOnlyList<BistroBuilderWallRecord> walls,
+        Dictionary<BistroBuilderEditId, List<BistroBuilderOpeningRecord>> openingsByWall)
+    {
+        for (int i = 0; i < boundary.Count; i++)
+        {
+            Vector2 start = boundary[i], end = boundary[(i + 1) % boundary.Count];
+            Vector2 edge = end - start;
+            if (edge.sqrMagnitude < .0001f) continue;
+            Vector2 inward = new Vector2(-edge.y, edge.x).normalized;
+            if (!BistroBuilderRoomUses.ContainsPoint(boundary, (start + end) * .5f + inward * .025f))
+                inward = -inward;
+            foreach (var wall in walls)
+            {
+                if (wall == null || wall.Length < .01f ||
+                    Mathf.Abs(Vector2.Dot(wall.axisStart - start, inward)) > .01f ||
+                    Mathf.Abs(Vector2.Dot(wall.axisEnd - start, inward)) > .01f)
+                    continue;
+                Vector2 tangent = (wall.axisEnd - wall.axisStart).normalized;
+                float a = Vector2.Dot(start - wall.axisStart, tangent);
+                float b = Vector2.Dot(end - wall.axisStart, tangent);
+                float first = Mathf.Max(0, Mathf.Min(a, b));
+                float last = Mathf.Min(wall.Length, Mathf.Max(a, b));
+                if (last - first < .025f) continue;
+                openingsByWall.TryGetValue(wall.wallId, out var openings);
+                bathroomWalls.Add(new BathroomWallFace
+                {
+                    Wall = wall, Tangent = tangent, Inward = inward,
+                    RoomBoundary = boundary, Start = first, End = last, Openings = openings
+                });
+            }
+        }
+    }
+
+    public bool TryPickWallFixture(RestaurantPlaceableItemDefinition item, Ray ray, float maximumDistance, out Pose pose)
+    {
+        RefreshRoomAreas();
+        pose = default;
+        float nearest = maximumDistance;
+        bool found = false;
+        foreach (var wall in bathroomWalls)
+        {
+            Vector3 normal = new Vector3(wall.Inward.x, 0, wall.Inward.y);
+            if (Vector3.Dot(ray.direction, normal) >= -.0001f) continue;
+            var plane = new Plane(normal, wall.RootAt(0));
+            if (!plane.Raycast(ray, out float distance) || distance >= nearest) continue;
+            Vector3 hit = ray.GetPoint(distance);
+            float along = AlongWall(wall, hit);
+            if (hit.y < wall.Wall.baseElevation || hit.y > wall.Wall.baseElevation + wall.Wall.height ||
+                !wall.Fits(item, along)) continue;
+            nearest = distance;
+            pose = new Pose(wall.RootAt(along), wall.Rotation);
+            found = true;
+        }
+        return found;
+    }
+
+    public bool TryFindWallFixturePose(RestaurantPlaceableItemDefinition item, Vector3 near, bool sameRoomOnly, out Pose pose)
+    {
+        RefreshRoomAreas();
+        float nearest = float.PositiveInfinity;
+        pose = default;
+        bool found = false;
+        foreach (var wall in bathroomWalls)
+        {
+            if (sameRoomOnly && !BistroBuilderRoomUses.ContainsPoint(wall.RoomBoundary, new Vector2(near.x, near.z))) continue;
+            float inset = item.DimensionsCentimeters.x * .005f + FitClearance * 2f;
+            float first = wall.Start + inset, last = wall.End - inset;
+            if (first > last) continue;
+            float center = Mathf.Clamp(AlongWall(wall, near), first, last);
+            ConsiderMount(wall, item, near, center, ref nearest, ref found, ref pose);
+            ConsiderMount(wall, item, near, first, ref nearest, ref found, ref pose);
+            ConsiderMount(wall, item, near, last, ref nearest, ref found, ref pose);
+            if (wall.Openings == null) continue;
+            foreach (var opening in wall.Openings)
+            {
+                float axis = opening.axisPosition01 * wall.Wall.Length;
+                float clearance = opening.width * .5f + inset;
+                ConsiderMount(wall, item, near, axis - clearance, ref nearest, ref found, ref pose);
+                ConsiderMount(wall, item, near, axis + clearance, ref nearest, ref found, ref pose);
+            }
+        }
+        return found;
+    }
+
+    private static void ConsiderMount(BathroomWallFace wall, RestaurantPlaceableItemDefinition item, Vector3 near,
+        float distance, ref float nearest, ref bool found, ref Pose pose)
+    {
+        if (!wall.Fits(item, distance)) return;
+        var position = wall.RootAt(distance);
+        float squareDistance = (position - near).sqrMagnitude;
+        if (squareDistance >= nearest) return;
+        nearest = squareDistance;
+        pose = new Pose(position, wall.Rotation);
+        found = true;
+    }
+
+    public bool HasWallSupport(RestaurantPlaceableItemDefinition item, Vector3 position, Quaternion rotation)
+    {
+        RefreshRoomAreas();
+        foreach (var wall in bathroomWalls)
+        {
+            float along = AlongWall(wall, position);
+            if (wall.Fits(item, along) && (position - wall.RootAt(along)).sqrMagnitude <= PoseTolerance * PoseTolerance &&
+                Quaternion.Angle(rotation, wall.Rotation) <= 1f)
+                return true;
+        }
+        return false;
+    }
+
+    private static float AlongWall(BathroomWallFace wall, Vector3 point) =>
+        Vector2.Dot(new Vector2(point.x, point.z) - wall.SurfaceStart, wall.Tangent);
+
+    public RestaurantPlacementValidationResult ValidateRestoredWallFixture(RestaurantPlacementValidationService validator,
+        RestaurantAreaMember member, RestaurantPlaceableItemDefinition item)
+    {
+        var initial = validator.ValidateCurrentPlacement(member);
+        if (initial.IsValid || HasWallSupport(item, member.transform.position, member.transform.rotation)) return initial;
+
+        // A pre-mounting build could save this fixture as a floor placeable.
+        // Recover in the same bathroom if possible, otherwise keep its saved pose.
+        var transform = member.transform;
+        var original = new Pose(transform.position, transform.rotation);
+        if (TryFindWallFixturePose(item, original.position, true, out var repaired))
+        {
+            transform.SetPositionAndRotation(repaired.position, repaired.rotation);
+            Physics.SyncTransforms();
+            var validated = validator.ValidateCurrentPlacement(member);
+            if (validated.IsValid) return validated;
+            transform.SetPositionAndRotation(original.position, original.rotation);
+            Physics.SyncTransforms();
+        }
+        legacyWallFixtures.Remove(member);
+        legacyWallFixtures.Add(member, new RestoredFixturePose { Position = original.position, Rotation = original.rotation });
+        return validator.ValidateCurrentPlacement(member);
+    }
+
+    private bool IsRestoringPreviouslyPlacedFixture(RestaurantAreaMember member, Vector3 position, Quaternion rotation) =>
+        legacyWallFixtures.TryGetValue(member, out var pose) && (position - pose.Position).sqrMagnitude < .000001f &&
+        Quaternion.Angle(rotation, pose.Rotation) < .1f;
+
+    public bool ValidateWallFixturesInDraft(out string error)
+    {
+        error = string.Empty;
+        var registry = FindFirstObjectByType<RestaurantPlaceableRegistry>();
+        if (registry == null) return true;
+        foreach (var item in registry.RegisteredPlaceables)
+        {
+            if (item == null || item.ItemDefinition == null || !item.ItemDefinition.RequiresBathroomWall ||
+                !item.TryGetComponent(out RestaurantAreaMember member) ||
+                IsRestoringPreviouslyPlacedFixture(member, item.transform.position, item.transform.rotation) ||
+                HasWallSupport(item.ItemDefinition, item.transform.position, item.transform.rotation)) continue;
+            error = "Reubica «" + item.DisplayName + "» en otra pared del baño antes de aplicar estos cambios.";
+            return false;
+        }
+        return true;
+    }
+}

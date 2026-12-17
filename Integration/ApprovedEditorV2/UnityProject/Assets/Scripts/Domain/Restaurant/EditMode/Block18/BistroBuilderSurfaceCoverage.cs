@@ -16,7 +16,10 @@ public static class BistroBuilderSurfaceCoverage
     public readonly struct Face
     {
         public readonly Vector3 a,b,c,d;
-        public Face(Vector3 a,Vector3 b,Vector3 c,Vector3 d) { this.a=a;this.b=b;this.c=c;this.d=d; }
+        public readonly Vector2 textureOrigin;
+        public readonly bool verticalWallFace;
+        public Face(Vector3 a,Vector3 b,Vector3 c,Vector3 d,Vector2 textureOrigin=default,bool verticalWallFace=false)
+        { this.a=a;this.b=b;this.c=c;this.d=d;this.textureOrigin=textureOrigin;this.verticalWallFace=verticalWallFace; }
         public float Area => Vector3.Cross(b-a,d-a).magnitude;
     }
     public static bool IsRole(string role) => role=="floor" || role=="wall" || role=="ceiling" || role=="skirting" || role=="exterior";
@@ -62,7 +65,7 @@ public static class BistroBuilderSurfaceCoverage
                 float p0=Vector2.Dot(wall.axisStart-start,tangent),p1=Vector2.Dot(wall.axisEnd-start,tangent);
                 float lo=Mathf.Max(0,Mathf.Min(p0,p1)),hi=Mathf.Min(length,Mathf.Max(p0,p1));
                 if(hi-lo<.001f)continue;
-                float height=patch.surfaceRole=="skirting"?Mathf.Min(.14f,wall.height):wall.height;
+                float height=patch.surfaceRole=="skirting"?Mathf.Min(patch.SkirtingHeight,wall.height):wall.height;
                 var holes=new List<Rect>();var breaks=new List<float>{lo,hi};
                 foreach(var opening in document.openings)
                 {
@@ -88,7 +91,16 @@ public static class BistroBuilderSurfaceCoverage
                         var a=start+tangent*x0+offset;var b=start+tangent*x1+offset;
                         var av=new Vector3(a.x,wall.baseElevation+y0,a.y);var bv=new Vector3(b.x,wall.baseElevation+y0,b.y);
                         var cv=new Vector3(b.x,wall.baseElevation+y1,b.y);var dv=new Vector3(a.x,wall.baseElevation+y1,a.y);
-                        if((signed>=0)!=exterior)result.Add(new Face(av,bv,cv,dv));else result.Add(new Face(bv,av,dv,cv));
+                        if((signed>=0)!=exterior)result.Add(new Face(av,bv,cv,dv,new Vector2(x0,y0),true));
+                        else result.Add(new Face(bv,av,dv,cv,new Vector2(-x1,y0),true));
+                        if (includeTrim && patch.surfaceRole == "skirting" && patch.skirtingHeightMeters > 0 &&
+                            Mathf.Approximately(y1, height))
+                        {
+                            float depth = IsPremises(patch) ? .005f : .007f;
+                            Vector3 recess = new Vector3(normal.x, 0, normal.y) * depth;
+                            if (signed >= 0) result.Add(new Face(dv, cv, cv - recess, dv - recess, new Vector2(x0, y1)));
+                            else result.Add(new Face(cv, dv, dv - recess, cv - recess, new Vector2(-x1, y1)));
+                        }
                     }
                 }
                 // Visual-only trim (not priced): the finish also wraps the top of the wall and the
@@ -108,7 +120,7 @@ public static class BistroBuilderSurfaceCoverage
                         float y=bottom+height+.003f+(edge%2)*.0008f+visualOffset;
                         Vector2 c0=start+tangent*(lo-extend),c1=start+tangent*(hi+extend);
                         Trim(new Vector3(c0.x+side.x*faceDist,y,c0.y+side.y*faceDist),new Vector3(c1.x+side.x*faceDist,y,c1.y+side.y*faceDist),
-                             new Vector3(c1.x+side.x*far,y,c1.y+side.y*far),new Vector3(c0.x+side.x*far,y,c0.y+side.y*far),Vector3.up);
+                             new Vector3(c1.x+side.x*far,y,c1.y+side.y*far),new Vector3(c0.x+side.x*far,y,c0.y+side.y*far),Vector3.up,new Vector2(lo-extend,height));
                     }
                     const float inset=.004f;
                     foreach(var h in holes)
@@ -118,25 +130,25 @@ public static class BistroBuilderSurfaceCoverage
                         float yb=bottom+h.yMin,yt=bottom+h.yMax-inset;
                         Vector3 t3=new Vector3(tangent.x,0,tangent.y);
                         // jambs
-                        Trim(new Vector3(l0.x,yb,l0.y),new Vector3(lf.x,yb,lf.y),new Vector3(lf.x,yt,lf.y),new Vector3(l0.x,yt,l0.y),t3);
-                        Trim(new Vector3(r0.x,yb,r0.y),new Vector3(rf.x,yb,rf.y),new Vector3(rf.x,yt,rf.y),new Vector3(r0.x,yt,r0.y),-t3);
+                        Trim(new Vector3(l0.x,yb,l0.y),new Vector3(lf.x,yb,lf.y),new Vector3(lf.x,yt,lf.y),new Vector3(l0.x,yt,l0.y),t3,new Vector2(h.xMin,h.yMin));
+                        Trim(new Vector3(r0.x,yb,r0.y),new Vector3(rf.x,yb,rf.y),new Vector3(rf.x,yt,rf.y),new Vector3(r0.x,yt,r0.y),-t3,new Vector2(h.xMax,h.yMin));
                         // head
-                        Trim(new Vector3(l0.x,yt,l0.y),new Vector3(r0.x,yt,r0.y),new Vector3(rf.x,yt,rf.y),new Vector3(lf.x,yt,lf.y),Vector3.down);
+                        Trim(new Vector3(l0.x,yt,l0.y),new Vector3(r0.x,yt,r0.y),new Vector3(rf.x,yt,rf.y),new Vector3(lf.x,yt,lf.y),Vector3.down,new Vector2(h.xMin,h.yMax));
                         // sill (windows only)
                         if(h.yMin>.02f)
                         {
                             float ys=yb+inset;
-                            Trim(new Vector3(l0.x,ys,l0.y),new Vector3(r0.x,ys,r0.y),new Vector3(rf.x,ys,rf.y),new Vector3(lf.x,ys,lf.y),Vector3.up);
+                            Trim(new Vector3(l0.x,ys,l0.y),new Vector3(r0.x,ys,r0.y),new Vector3(rf.x,ys,rf.y),new Vector3(lf.x,ys,lf.y),Vector3.up,new Vector2(h.xMin,h.yMin));
                         }
                     }
                 }
             }
         }
         return result;
-        void Trim(Vector3 a,Vector3 b,Vector3 c,Vector3 d,Vector3 facing)
+        void Trim(Vector3 a,Vector3 b,Vector3 c,Vector3 d,Vector3 facing,Vector2 textureOrigin)
         {
             if(Vector3.Cross(b-a,d-a).sqrMagnitude<.0000001f)return;
-            if(Vector3.Dot(Vector3.Cross(b-a,c-a),facing)<0)result.Add(new Face(d,c,b,a));else result.Add(new Face(a,b,c,d));
+            if(Vector3.Dot(Vector3.Cross(b-a,c-a),facing)<0)result.Add(new Face(d,c,b,a,textureOrigin));else result.Add(new Face(a,b,c,d,textureOrigin));
         }
     }
     static float Cross(Vector2 a,Vector2 b)=>a.x*b.y-a.y*b.x;

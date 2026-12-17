@@ -42,6 +42,15 @@ public sealed class Waiter : MonoBehaviour
 
     public event Action<Waiter, WaiterState> StateChanged;
 
+    // A runtime copy receives its permanent identity before Awake/OnEnable.
+    internal void InitializeShiftAgent(int id)
+    {
+        if (gameObject.activeInHierarchy || id < 1 || currentState != WaiterState.Idle)
+            throw new InvalidOperationException("El agente debe estar inactivo y libre.");
+        waiterId = id;
+        staffServiceEligible = false;
+    }
+
     public int WaiterId => waiterId;
     public int FoodDeliveryCapacity => Mathf.Max(1, foodDeliveryCapacity);
     public WaiterState CurrentState => currentState;

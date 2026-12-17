@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f57d025fdf828e042bdd5497a58c8c98, type: 3}
+  m_Name: bb_table_meshy_mesaredondamadera_FurnitureFinishSet
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishPublishedSet
+  furnitureId: bb_table_meshy_mesaredondamadera
+  sourceAsset: {fileID: 2206777644481057213, guid: 7bcd5fafb12ba92449abd5c2392243db, type: 3}
+  defaultVariantId: original
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: e5aef988eb9830b448d51364decc9fc6, type: 3}
+    bindings:
+    - rendererPath: Product
+      materialIndex: 0
+      material: {fileID: 2100000, guid: c4cd3be857ba2994dae6700febd8c4ee, type: 2}
+    - rendererPath: Product
+      materialIndex: 1
+      material: {fileID: 2100000, guid: c4cd3be857ba2994dae6700febd8c4ee, type: 2}
+  - id: petrol
+    displayName: Claro
+    thumbnail: {fileID: 2800000, guid: a90f02dc753622b4a9c7ce24468fb3b3, type: 3}
+    bindings:
+    - rendererPath: Product
+      materialIndex: 0
+      material: {fileID: 2100000, guid: a9c92f79720b75d45bc2677f33daf296, type: 2}
+    - rendererPath: Product
+      materialIndex: 1
+      material: {fileID: 2100000, guid: a083e58ac65c24948a06f54591518c81, type: 2}
+  - id: terracotta
+    displayName: "C\xE1lido"
+    thumbnail: {fileID: 2800000, guid: 8825eea187417574a9e3418d1b19ddc0, type: 3}
+    bindings:
+    - rendererPath: Product
+      materialIndex: 0
+      material: {fileID: 2100000, guid: 7baccea058071174a9a1384cf9038022, type: 2}
+    - rendererPath: Product
+      materialIndex: 1
+      material: {fileID: 2100000, guid: 6d8438a930aef194f9020e3b8e9184fa, type: 2}
+  - id: sage
+    displayName: Oscuro
+    thumbnail: {fileID: 2800000, guid: a4416bf01423e7b4f9e8b936df76769e, type: 3}
+    bindings:
+    - rendererPath: Product
+      materialIndex: 0
+      material: {fileID: 2100000, guid: ed8ad9d53d586b24bb5bfca19a17b061, type: 2}
+    - rendererPath: Product
+      materialIndex: 1
+      material: {fileID: 2100000, guid: 100c2f8d57f42454cb11dcf975b89019, type: 2}

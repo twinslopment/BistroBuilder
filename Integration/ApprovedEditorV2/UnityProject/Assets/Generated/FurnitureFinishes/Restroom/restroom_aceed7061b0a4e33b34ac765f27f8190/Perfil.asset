@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: Perfil
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: restroom_aceed7061b0a4e33b34ac765f27f8190
+  displayName: "Cabina de ba\xF1o montada"
+  sourceAsset: {fileID: 3108718508320317105, guid: 89721063500e3e743b63391fce4b7520, type: 3}
+  defaultVariantId: original
+  zones:
+  - id: paneles_fijos
+    displayName: Paneles fijos
+    family: 7
+    compatibleFamilies: 07000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-8fca4df151d38b7bc97ee720b0b24240_6a1a9caef3994052b2975e3e51c99144
+      materialIndex: 0
+    allowedFinishIds:
+    - restroom_aceed7061b0a4e33b34ac765f27f8190_paneles_fijos_original
+    - restroom_aceed7061b0a4e33b34ac765f27f8190_paneles_fijos_marfil
+    - restroom_aceed7061b0a4e33b34ac765f27f8190_paneles_fijos_oliva
+    - restroom_aceed7061b0a4e33b34ac765f27f8190_paneles_fijos_pizarra
+  - id: hoja
+    displayName: Hoja de puerta
+    family: 7
+    compatibleFamilies: 07000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-d72c42faaa7b8a4a8e5d2f7d7800a8f5_191b8de6eaf044168d82158e815c4f3e
+      materialIndex: 0
+    allowedFinishIds:
+    - restroom_aceed7061b0a4e33b34ac765f27f8190_hoja_original
+    - restroom_aceed7061b0a4e33b34ac765f27f8190_hoja_marfil
+    - restroom_aceed7061b0a4e33b34ac765f27f8190_hoja_oliva
+    - restroom_aceed7061b0a4e33b34ac765f27f8190_hoja_pizarra
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: a59d1ded5216cda4b880707293462a33, type: 3}
+    bindings:
+    - zoneId: paneles_fijos
+      finish: {fileID: 11400000, guid: b8747627327cb1f429a179f7806f93e0, type: 2}
+    - zoneId: hoja
+      finish: {fileID: 11400000, guid: fc6a96f9f29f3a54c8ee7bd2c38eab2e, type: 2}
+  - id: marfil
+    displayName: "Paneles \xB7 Marfil"
+    thumbnail: {fileID: 2800000, guid: e0793034d1775fc47b54028675765c0b, type: 3}
+    bindings:
+    - zoneId: paneles_fijos
+      finish: {fileID: 11400000, guid: 2737d403cb0ed3d4eac0b082d0810158, type: 2}
+    - zoneId: hoja
+      finish: {fileID: 11400000, guid: fc6a96f9f29f3a54c8ee7bd2c38eab2e, type: 2}
+  - id: oliva
+    displayName: "Hoja \xB7 Verde oliva"
+    thumbnail: {fileID: 2800000, guid: b794dfea0bbf7af40918d6e0b7101a15, type: 3}
+    bindings:
+    - zoneId: paneles_fijos
+      finish: {fileID: 11400000, guid: b8747627327cb1f429a179f7806f93e0, type: 2}
+    - zoneId: hoja
+      finish: {fileID: 11400000, guid: 164d04cdd11e4d844a91ef8850d529e5, type: 2}
+  - id: pizarra
+    displayName: "Paneles \xB7 Azul pizarra"
+    thumbnail: {fileID: 2800000, guid: b85df3cbeac632c4c97c04ae5372618f, type: 3}
+    bindings:
+    - zoneId: paneles_fijos
+      finish: {fileID: 11400000, guid: 1983ff1cd840f434eb11951bf5ed4c51, type: 2}
+    - zoneId: hoja
+      finish: {fileID: 11400000, guid: fc6a96f9f29f3a54c8ee7bd2c38eab2e, type: 2}
+  availableFinishes:
+  - {fileID: 11400000, guid: b8747627327cb1f429a179f7806f93e0, type: 2}
+  - {fileID: 11400000, guid: 2737d403cb0ed3d4eac0b082d0810158, type: 2}
+  - {fileID: 11400000, guid: 1229abf28d3912b4ea025a68485f92ce, type: 2}
+  - {fileID: 11400000, guid: 1983ff1cd840f434eb11951bf5ed4c51, type: 2}
+  - {fileID: 11400000, guid: fc6a96f9f29f3a54c8ee7bd2c38eab2e, type: 2}
+  - {fileID: 11400000, guid: fdfc39a22ba33364ba876af2bafb18ea, type: 2}
+  - {fileID: 11400000, guid: 164d04cdd11e4d844a91ef8850d529e5, type: 2}
+  - {fileID: 11400000, guid: d03496927a1915e46ac854f6cd00feab, type: 2}
+  photographyContext: Dining

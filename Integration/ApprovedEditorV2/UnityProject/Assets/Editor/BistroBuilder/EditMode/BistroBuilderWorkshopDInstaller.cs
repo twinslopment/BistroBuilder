@@ -50,7 +50,6 @@ public static class BistroBuilderWorkshopDInstaller
         Directory.CreateDirectory(Root);AssetDatabase.Refresh();
         var path=Root+"/SurfaceLibrary.asset";var library=AssetDatabase.LoadAssetAtPath<BistroBuilderSurfaceLibrary>(path);
         if(library==null){library=ScriptableObject.CreateInstance<BistroBuilderSurfaceLibrary>();AssetDatabase.CreateAsset(library,path);}
-        library.finishes.Clear();
         var tariffs=Resources.Load<BistroBuilderEditFinanceTariffTable>("BistroBuilder/Finance/BB_EditMode_PlaytestTariffs");
         if(tariffs==null)throw new InvalidOperationException("The canonical Finance tariff table is missing.");
         var finance=new SerializedObject(tariffs);var rates=finance.FindProperty("rates");
@@ -66,7 +65,7 @@ public static class BistroBuilderWorkshopDInstaller
             if(material==null){material=new Material(Shader.Find("Universal Render Pipeline/Lit"));AssetDatabase.CreateAsset(material,matPath);}
             material.SetColor("_BaseColor",Color.white);material.SetTexture("_BaseMap",map);material.SetFloat("_Smoothness",spec.pattern=="tile"?.55f:spec.pattern=="wood"?.33f:authored?(spec.id=="finish.floor.pearlstone"?.38f:.32f):.18f);material.SetFloat("_Metallic",0);
             EditorUtility.SetDirty(material);
-            library.finishes.Add(new BistroBuilderSurfaceLibrary.Finish{id=spec.id,label=spec.label,roles=new[]{spec.role},material=material,swatch=AssetDatabase.LoadAssetAtPath<Sprite>(texturePath),description=Description(spec)});
+            if(library.Find(spec.id)==null)library.finishes.Add(new BistroBuilderSurfaceLibrary.Finish{id=spec.id,label=spec.label,roles=new[]{spec.role},material=material,swatch=AssetDatabase.LoadAssetAtPath<Sprite>(texturePath),description=Description(spec)});
             int index=-1;for(int i=0;i<rates.arraySize;i++)if(rates.GetArrayElementAtIndex(i).FindPropertyRelative("definitionId").stringValue==spec.id){index=i;break;}
             // Existing authored prices are preserved; only new content receives provisional tariffs.
             if(index<0)
@@ -81,9 +80,9 @@ public static class BistroBuilderWorkshopDInstaller
         if(!finance.FindProperty("tariffRevision").stringValue.EndsWith("-workshop-d-20261017",StringComparison.Ordinal))finance.FindProperty("tariffRevision").stringValue+="-workshop-d-20261017";
         finance.ApplyModifiedPropertiesWithoutUndo();EditorUtility.SetDirty(library);AssetDatabase.SaveAssets();
         if(!tariffs.ValidateConfiguration(out string error))throw new InvalidOperationException(error);
-        if(library.finishes.Count!=26 || library.finishes.Any(f=>f.material==null||f.swatch==null))throw new InvalidOperationException("Incomplete architectural finish publication.");
-        Directory.CreateDirectory("Logs/WorkshopD20261017");File.WriteAllText("Logs/WorkshopD20261017/content.txt","PASS\nFINISHES=26\nROLES=5\nPRICES=CANONICAL_FINANCE\n");
-        Debug.Log("WORKSHOP_D_CONTENT=PASS|FINISHES=26|ROLES=5");
+        if(Specs.Any(spec=>library.Find(spec.id)==null) || library.finishes.Any(f=>f.material==null||f.swatch==null))throw new InvalidOperationException("Incomplete architectural finish publication.");
+        Directory.CreateDirectory("Logs/WorkshopD20261017");File.WriteAllText("Logs/WorkshopD20261017/content.txt",$"PASS\nFINISHES={library.finishes.Count}\nROLES=5\nPRICES=CANONICAL_FINANCE\n");
+        Debug.Log($"WORKSHOP_D_CONTENT=PASS|FINISHES={library.finishes.Count}|ROLES=5");
     }
     static string AuthoredDescription(string id)=>id switch{
         "finish.floor.oak_whitewashed"=>"Tablón ancho de roble claro con el poro relleno en blanco y veta en catedral.",

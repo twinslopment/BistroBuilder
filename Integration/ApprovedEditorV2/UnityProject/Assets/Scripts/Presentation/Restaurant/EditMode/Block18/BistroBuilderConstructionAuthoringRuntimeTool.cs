@@ -32,6 +32,20 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
     [SerializeField, Min(0.05f)] private float wallThickness = 0.12f;
     [SerializeField, Min(1f)] private float wallHeight = 2.5f;
     [SerializeField, Min(0.25f)] private float minimumRoomSide = 1f;
+    private string doorAssetId = "door";
+    public string DoorAssetId => doorAssetId;
+
+    public bool SelectDoorAsset(string definitionId)
+    {
+        if (string.IsNullOrEmpty(definitionId)) definitionId = "door";
+        var kit = BistroBuilderConstructionAssetKit.Load();
+        if (definitionId != "door" && (kit == null || !kit.TryResolveOpening("door", definitionId, out _, out _)))
+            return false;
+        doorAssetId = definitionId;
+        SetMode(BistroBuilderConstructionRuntimeMode.Door);
+        hasLastPointerScreen = false;
+        return mode == BistroBuilderConstructionRuntimeMode.Door;
+    }
     [SerializeField, Min(0.05f)] private float selectionRadius = 0.22f;
     [SerializeField, Min(0.05f)] private float handleRadius = 0.28f;
     [SerializeField] private bool showPlaytestPanel = true;
@@ -238,6 +252,15 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
             return;
         }
         observedEditModeActive = true;
+        if (IsRoomPurposePending)
+        {
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+            {
+                InputConsumedFrame = Time.frameCount;
+                CancelRoomPurpose();
+            }
+            return;
+        }
 
         if (HandleHistoryShortcuts()) return;
         if (HandleEscapeOrDelete()) return;
@@ -283,6 +306,9 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
             return;
         }
 
+        if (pressed && mode == BistroBuilderConstructionRuntimeMode.Select && !IsGestureActive() &&
+            catalogPanel != null && catalogPanel.CurrentSection == RestaurantEditCatalogSection.Surfaces &&
+            TryOpenRoomAtSurface(interactionCamera.ScreenPointToRay(pointerScreen))) return;
         UpdateHoverOrGesture(rawPoint);
         if (pressed) HandlePointerPressed(rawPoint);
         if (released && dragGesture) FinishDragGesture();
@@ -698,8 +724,17 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
         Vector2 confirmedPoint = lastGestureRenderPoint;
         ConstructionGestureKind kind = gesture.Kind;
         WallPose[] feedbackWalls = CopyPreviewWalls();
-        if (!gesture.Confirm(coordinator.TryExecute, out string error))
-        { SetStatus(string.IsNullOrWhiteSpace(error) ? "No se pudo confirmar." : error); return; }
+        bool Apply(IReadOnlyList<BistroBuilderFunctionalZoneRecord> zones, out string error) =>
+            ConfirmTwoClickConstruction(confirmedPoint, kind, feedbackWalls, zones, out error);
+        if (gesture.TryBuildCommand(Array.Empty<BistroBuilderFunctionalZoneRecord>(), out var trial, out _) &&
+            AskRoomPurpose(trial, kind == ConstructionGestureKind.Rectangle ? zoneDefinitionId : null, Apply)) return;
+        if (!Apply(null, out string error)) SetStatus(string.IsNullOrWhiteSpace(error) ? "No se pudo confirmar." : error);
+    }
+
+    private bool ConfirmTwoClickConstruction(Vector2 confirmedPoint, ConstructionGestureKind kind, WallPose[] feedbackWalls,
+        IReadOnlyList<BistroBuilderFunctionalZoneRecord> zones, out string error)
+    {
+        if (!gesture.Confirm(coordinator.TryExecute, out error, zones)) return false;
         StartPlacementFeedback(kind == ConstructionGestureKind.Wall
             ? PlacementFeedbackKind.Wall : PlacementFeedbackKind.Room, feedbackWalls, ValidColor,
             kind == ConstructionGestureKind.Wall ? 0.20f : 0.28f);
@@ -718,10 +753,11 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
                 hasLastGestureRenderPoint = false;
                 invalidShakeStartedAt = -1f;
                 SetStatus("Pared creada. Continúa desde el último punto o pulsa Escape.");
-                return;
+                return true;
             }
         }
         ResetGestureState();
+        return true;
     }
 
     private void UpdateGesture(Vector2 rawPoint)
@@ -801,14 +837,25 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
         if (gesture.State == ConstructionGestureState.Ready)
         {
             WallPose[] feedbackWalls = CopyPreviewWalls();
-            if (gesture.Confirm(coordinator.TryExecute, out string error))
+            var kind = gesture.Kind;
+            bool Apply(IReadOnlyList<BistroBuilderFunctionalZoneRecord> zones, out string error)
             {
-                var kind=gesture.Kind;
-                StartPlacementFeedback(kind==ConstructionGestureKind.Wall?PlacementFeedbackKind.Wall:kind==ConstructionGestureKind.Rectangle?PlacementFeedbackKind.Room:PlacementFeedbackKind.Move, feedbackWalls, ValidColor, 0.18f);
-                RefreshAfterDraftMutation(kind==ConstructionGestureKind.Wall?"Pared creada por arrastre.":kind==ConstructionGestureKind.Rectangle?"Habitación creada por arrastre.":"Movimiento aplicado al borrador.");
-                if(kind==ConstructionGestureKind.Wall||kind==ConstructionGestureKind.Rectangle)PlayConstructionEffect(feedbackWalls);
+                if (!gesture.Confirm(coordinator.TryExecute, out error, zones)) return false;
+                StartPlacementFeedback(kind == ConstructionGestureKind.Wall ? PlacementFeedbackKind.Wall :
+                    kind == ConstructionGestureKind.Rectangle ? PlacementFeedbackKind.Room : PlacementFeedbackKind.Move,
+                    feedbackWalls, ValidColor, .18f);
+                RefreshAfterDraftMutation(kind == ConstructionGestureKind.Wall ? "Pared creada por arrastre." :
+                    kind == ConstructionGestureKind.Rectangle ? "Habitación creada por arrastre." : "Movimiento aplicado al borrador.");
+                if (kind == ConstructionGestureKind.Wall || kind == ConstructionGestureKind.Rectangle) PlayConstructionEffect(feedbackWalls);
+                ResetGestureState();
+                RefreshVisuals();
+                return true;
             }
-            else SetStatus(error);
+            if ((kind == ConstructionGestureKind.Wall || kind == ConstructionGestureKind.Rectangle) &&
+                gesture.TryBuildCommand(Array.Empty<BistroBuilderFunctionalZoneRecord>(), out var trial, out _) &&
+                AskRoomPurpose(trial, kind == ConstructionGestureKind.Rectangle ? zoneDefinitionId : null, Apply)) return;
+            if (Apply(null, out string error)) return;
+            SetStatus(error);
         }
         else if (gesture.State == ConstructionGestureState.Invalid && gesture.Diagnostic != "NO_CHANGE")
             SetStatus(TranslateDiagnostic(gesture.Diagnostic));
@@ -848,14 +895,20 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
     private BistroBuilderOpeningRecord CreateOpeningTemplate(BistroBuilderConstructionRuntimeMode openingMode)
     {
         bool window = openingMode == BistroBuilderConstructionRuntimeMode.Window;
+        string openingType = window ? "window" : "door";
+        string assetId = window ? openingType : doorAssetId;
+        Vector3 size = window ? new Vector3(1.2f, 1.2f, .12f) : new Vector3(.9f, 2.1f, .12f);
+        var kit = BistroBuilderConstructionAssetKit.Load();
+        if (kit != null && kit.TryResolveOpening(openingType, assetId, out _, out var nominalSize))
+            size = nominalSize;
         return new BistroBuilderOpeningRecord
         {
             openingId = BistroBuilderEditId.NewId(),
-            openingType = window ? "window" : "door",
-            fillDefinitionId = window ? "window" : "door",
-            width = window ? 1.2f : 0.9f,
+            openingType = openingType,
+            fillDefinitionId = assetId,
+            width = size.x,
             bottomElevation = window ? 1f : 0f,
-            height = window ? 1.2f : 2.1f,
+            height = size.y,
             flipped = false
         };
     }
@@ -883,49 +936,71 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
             template.bottomElevation,
             template.height,
             "default");
-        if (!wallHit.IsValid) { IsPreviewBlocked = true; ClearPreviewLines(); HideSnapMarker(); return; }
-        BistroBuilderWallRecord host = queries.CaptureWall(wallHit.Id);
-        bool ok = ConstructionGeometry.TryOpening(host, point, template.width, template.bottomElevation,
-            template.height, out _, out Vector2 center, out string error);
-        IsPreviewBlocked = !ok;
-        Vector2 direction = (host.axisEnd - host.axisStart).normalized;
-        Vector2 half = direction * (template.width * 0.5f);
+        IsPreviewBlocked = !wallHit.IsValid;
+        var target = wallHit.IsValid ? wallHit : queries.PickWall(point, selectionRadius * 2f);
+        var host = target.IsValid ? queries.Wall(target.Id) : null;
+        Vector2 center = target.IsValid ? target.Position : point;
+        const string blockedMessage = "Acerca el cursor a una pared compatible con el hueco.";
 
         if (universalPreviewService != null)
         {
             universalPreviewSegments.Clear();
-            AddUniversalSegment(
-                center - half,
-                center + half,
-                universalPreviewSegments,
-                0.075f);
+            Vector3 marker = host != null
+                ? AddOpeningOutline(host, template, center)
+                : new Vector3(center.x, 0.075f, center.y);
+            if (host == null)
+            {
+                var radius = Vector2.one * 0.13f;
+                AddUniversalRectangle(center - radius, center + radius, universalPreviewSegments, marker.y);
+            }
 
             universalPreviewService.PublishConstruction(
                 BistroBuilderPreviewDomain.Opening,
-                ok
-                    ? BistroBuilderPreviewValidity.Valid
-                    : BistroBuilderPreviewValidity.Invalid,
-                ok
-                    ? BistroBuilderPreviewPhase.Snapped
-                    : BistroBuilderPreviewPhase.Previewing,
+                wallHit.IsValid ? BistroBuilderPreviewValidity.Valid : BistroBuilderPreviewValidity.Invalid,
+                wallHit.IsValid ? BistroBuilderPreviewPhase.Snapped : BistroBuilderPreviewPhase.Previewing,
                 universalPreviewSegments,
                 null,
                 null,
-                true,
-                new Vector3(center.x, 0.07f, center.y),
-                ok ? string.Empty : TranslateDiagnostic(error));
+                wallHit.IsValid,
+                marker,
+                wallHit.IsValid ? string.Empty : blockedMessage);
 
             HideUnusedPreviewLines(0);
         }
+        else if (host != null)
+        {
+            Vector2 half = (host.axisEnd - host.axisStart).normalized * (template.width * 0.5f);
+            EnsurePreviewLineCount(1);
+            SetLine(previewLines[0], center - half, center + half, wallHit.IsValid ? ValidColor : InvalidColor, 0.075f);
+            HideUnusedPreviewLines(1);
+            if (wallHit.IsValid) ShowSnapMarker(center, SnapKind.Wall);
+            else HideSnapMarker();
+        }
         else
         {
-            EnsurePreviewLineCount(1);
-            SetLine(previewLines[0], center - half, center + half, ok ? ValidColor : InvalidColor, 0.075f);
-            HideUnusedPreviewLines(1);
-            ShowSnapMarker(center, SnapKind.Wall);
+            ClearPreviewLines();
+            HideSnapMarker();
         }
+    }
 
-        if (!ok) SetStatus(TranslateDiagnostic(error));
+    private Vector3 AddOpeningOutline(BistroBuilderWallRecord host, BistroBuilderOpeningRecord opening, Vector2 center)
+    {
+        Vector2 direction = (host.axisEnd - host.axisStart).normalized;
+        Vector2 face = new Vector2(-direction.y, direction.x);
+        Vector3 eye = interactionCamera.transform.position;
+        if (Vector2.Dot(face, new Vector2(eye.x, eye.z) - center) < 0f) face = -face;
+        center += face * (host.thickness * 0.5f + 0.025f);
+        Vector2 half = direction * (opening.width * 0.5f);
+        Vector2 left = center - half, right = center + half;
+        float bottom = host.baseElevation + opening.bottomElevation + 0.035f;
+        float top = host.baseElevation + opening.bottomElevation + opening.height;
+        AddUniversalSegment(left, right, universalPreviewSegments, bottom);
+        AddUniversalSegment(left, right, universalPreviewSegments, top);
+        universalPreviewSegments.Add(new Vector3(left.x, bottom, left.y));
+        universalPreviewSegments.Add(new Vector3(left.x, top, left.y));
+        universalPreviewSegments.Add(new Vector3(right.x, bottom, right.y));
+        universalPreviewSegments.Add(new Vector3(right.x, top, right.y));
+        return new Vector3(center.x, bottom, center.y);
     }
 
     private Vector2 ResolvePoint(Vector2 raw, Vector2? anchor, BistroBuilderEditId excludedWall, Vector2? excludedPoint)
@@ -934,7 +1009,9 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
         bool oldGrid = snapSettings.GridEnabled;
         bool oldAxis = snapSettings.AxisEnabled;
         if (alt) { snapSettings.GridEnabled = false; snapSettings.AxisEnabled = false; }
-        SnapResult result = snapService.Resolve(queries, raw, snapSettings, anchor, "default", excludedWall, excludedPoint);
+        bool building = mode == BistroBuilderConstructionRuntimeMode.Wall || mode == BistroBuilderConstructionRuntimeMode.Room;
+        SnapResult result = snapService.Resolve(queries, raw, snapSettings, anchor, "default", excludedWall, excludedPoint,
+            building ? coordinator.Session.PremisesBoundaryWalls : null, mode == BistroBuilderConstructionRuntimeMode.Wall);
         snapSettings.GridEnabled = oldGrid;
         snapSettings.AxisEnabled = oldAxis;
         lastSnapKind = result.Kind;
@@ -954,8 +1031,9 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
         IsPreviewBlocked = gesture.State != ConstructionGestureState.Ready;
         Color color = gesture.State == ConstructionGestureState.Ready ? ValidColor : InvalidColor;
         Vector2 shake = CurrentInvalidShakeOffset();
-        int count = gesture.PreviewWalls.Count;
-        if (RenderConstructionEffect()) return;
+        var visibleWalls = gesture.PreviewVisibleWalls;
+        int count = visibleWalls.Count;
+        bool hasConstructionEffect = RenderConstructionEffect();
 
         if (universalPreviewService != null)
         {
@@ -966,8 +1044,8 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
             {
                 for (int i = 0; i < count; i++)
                 {
-                    Vector2 start = gesture.PreviewWalls[i].Start + shake;
-                    Vector2 end = gesture.PreviewWalls[i].End + shake;
+                    Vector2 start = visibleWalls[i].Start + shake;
+                    Vector2 end = visibleWalls[i].End + shake;
 
                     AddUniversalSegment(
                         start,
@@ -975,10 +1053,8 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
                         universalPreviewSegments,
                         0.065f);
 
-                    AddUniversalWallVolume(
-                        start,
-                        end,
-                        universalPreviewVolumes);
+                    if (!hasConstructionEffect)
+                        AddUniversalWallVolume(start, end, universalPreviewVolumes);
                 }
             }
             else if (gesture.Kind == ConstructionGestureKind.Wall)
@@ -1052,11 +1128,16 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
             return;
         }
 
+        if (hasConstructionEffect)
+        {
+            HideUnusedPreviewLines(0);
+            return;
+        }
         if (count > 0)
         {
             EnsurePreviewLineCount(count);
             for (int i = 0; i < count; i++)
-                SetLine(previewLines[i], gesture.PreviewWalls[i].Start + shake, gesture.PreviewWalls[i].End + shake, color, 0.055f);
+                SetLine(previewLines[i], visibleWalls[i].Start + shake, visibleWalls[i].End + shake, color, 0.055f);
             HideUnusedPreviewLines(count);
             return;
         }
@@ -1372,10 +1453,9 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
 
     private WallPose[] CopyPreviewWalls()
     {
-        int count = gesture != null ? gesture.PreviewWalls.Count : 0;
-        if (count <= 0) return Array.Empty<WallPose>();
-        var copy = new WallPose[count];
-        for (int i = 0; i < count; i++) copy[i] = gesture.PreviewWalls[i];
+        var poses = gesture.PreviewVisibleWalls;
+        var copy = new WallPose[poses.Count];
+        for (int i = 0; i < poses.Count; i++) copy[i] = poses[i];
         return copy;
     }
 
@@ -1597,6 +1677,15 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
         if (!plane.Raycast(ray, out float distance)) return false;
         Vector3 world = ray.GetPoint(distance);
         point = new Vector2(world.x, world.z);
+        if ((mode == BistroBuilderConstructionRuntimeMode.Wall || mode == BistroBuilderConstructionRuntimeMode.Room) &&
+            TryPickWallSurface(ray, out Vector2 facadePoint, out _, out _, out var facade, true, premisesOnly: true))
+        {
+            Vector2 tangent = facade.axisEnd - facade.axisStart;
+            // A facade face projects onto the exterior ground in the plan ray.
+            // Keep the ground target when the pointer is over the actual interior.
+            if (Vector2.Dot(point - facade.axisStart, new Vector2(-tangent.y, tangent.x)) < 0f)
+                point = facadePoint;
+        }
         return ConstructionGeometry.Finite(point);
     }
 
@@ -1629,6 +1718,7 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
 
     private void CancelGesture(string message)
     {
+        enclosure = null;
         if (gesture != null && IsGestureActive()) gesture.Cancel();
         ResetGestureState();
         if (!string.IsNullOrWhiteSpace(message)) SetStatus(message);
@@ -1895,6 +1985,8 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
             case BistroBuilderWallCrossingPolicy.Code: return BistroBuilderWallCrossingPolicy.Message;
             case "WALL_TOO_SHORT_OR_NONFINITE": return "La pared es demasiado corta.";
             case "RECTANGLE_TOO_SMALL": return "La habitación es demasiado pequeña.";
+            case ConstructionGesture.WallAlreadyCovered: return "Ese tramo ya está cubierto por una pared.";
+            case ConstructionGesture.RoomOutsidePremises: return "La habitación debe quedar dentro del local.";
             case "NO_CHANGE": return "Sin cambios.";
             case "MOVE_WOULD_DETACH_HOSTED_ENDPOINT": return "Ese movimiento rompería una unión existente.";
             case "MOVE_WOULD_LOSE_CROSSING": return "Ese movimiento rompería una intersección.";
@@ -1920,11 +2012,8 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
     }
     private static string ZoneLabel(string id)
     {
-        if (id == "zone.dining") return "Salón";
-        if (id == "zone.kitchen") return "Cocina";
-        if (id == "zone.bathroom") return "Baño";
-        if (id == "zone.bar") return "Barra";
-        if (id == "zone.terrace") return "Terraza";
+        string label = BistroBuilderRoomUses.Label(id);
+        if (!string.IsNullOrEmpty(label)) return label;
         return id ?? string.Empty;
     }
 
@@ -1961,11 +2050,11 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
         CacheDependencies();
         panelRect = CalculateDockRect();
         BistroBuilderRuntimePointerUiGuard.PublishBlockedGuiRect(panelRect);
-        GUI.Box(panelRect, GUIContent.none, panelStyle);
+        GUI.Box(panelRect, BistroBuilderInterfaceLanguage.Content(GUIContent.none), panelStyle);
         GUILayout.BeginArea(new Rect(panelRect.x + 12f, panelRect.y + 7f, panelRect.width - 24f, panelRect.height - 14f));
         GUILayout.BeginHorizontal();
-        GUILayout.Label("CONSTRUCCIÓN", titleStyle, GUILayout.Width(128f));
-        GUILayout.Label(status, statusStyle, GUILayout.ExpandWidth(true));
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content("CONSTRUCCIÓN"), titleStyle, GUILayout.Width(128f));
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content(status), statusStyle, GUILayout.ExpandWidth(true));
         GUILayout.Label("F8", smallLabelStyle, GUILayout.Width(26f));
         GUILayout.EndHorizontal();
         if (editModeService == null || !editModeService.IsEditModeActive) DrawEnterEditMode();
@@ -1975,9 +2064,9 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
 
     private void DrawEnterEditMode()
     {
-        GUILayout.Label("Activa el modo edición para construir y editar el local.", labelStyle);
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content("Activa el modo edición para construir y editar el local."), labelStyle);
         GUILayout.Space(8f);
-        if (GUILayout.Button("ENTRAR EN MODO EDICIÓN", GUILayout.Height(38f)))
+        if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("ENTRAR EN MODO EDICIÓN"), GUILayout.Height(38f)))
         {
             CacheDependencies();
             bool entered = furnitureController != null && furnitureController.TryEnterEditMode();
@@ -1985,7 +2074,7 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
                 entered = editModeService.TryEnterEditMode(out _, out _);
             SetStatus(entered ? "Modo edición activado." : "No se pudo activar el modo edición.");
         }
-        GUILayout.Label(status + " · F8 oculta/muestra este panel.", statusStyle);
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content(status + " · F8 oculta/muestra este panel."), statusStyle);
     }
 
     private void DrawConstructionPanel()
@@ -1998,36 +2087,36 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
         ToolButton("Ventana", BistroBuilderConstructionRuntimeMode.Window);
         GUILayout.FlexibleSpace();
         GUI.enabled = CanUndo;
-        if (GUILayout.Button("Deshacer", GUILayout.Width(86f), GUILayout.Height(28f))) TryUndo(out _);
+        if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("Deshacer"), GUILayout.Width(86f), GUILayout.Height(28f))) TryUndo(out _);
         GUI.enabled = CanRedo;
-        if (GUILayout.Button("Rehacer", GUILayout.Width(86f), GUILayout.Height(28f))) TryRedo(out _);
+        if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("Rehacer"), GUILayout.Width(86f), GUILayout.Height(28f))) TryRedo(out _);
         GUI.enabled = true;
         GUILayout.EndHorizontal();
 
         GUILayout.BeginHorizontal();
         if (mode == BistroBuilderConstructionRuntimeMode.Room)
         {
-            GUILayout.Label("Zona", smallLabelStyle, GUILayout.Width(38f));
+            GUILayout.Label(BistroBuilderInterfaceLanguage.Content("Zona"), smallLabelStyle, GUILayout.Width(38f));
             if (definitions != null) foreach (string zoneId in definitions.ZoneIds) ZoneButton(ZoneLabel(zoneId), zoneId);
         }
         else
         {
-            GUILayout.Label(BuildDimensionText(), labelStyle, GUILayout.ExpandWidth(true));
-            GUILayout.Label("Snap: " + SnapLabel(lastSnapKind), smallLabelStyle, GUILayout.Width(105f));
+            GUILayout.Label(BistroBuilderInterfaceLanguage.Content(BuildDimensionText()), labelStyle, GUILayout.ExpandWidth(true));
+            GUILayout.Label(BistroBuilderInterfaceLanguage.Content("Snap: " + SnapLabel(lastSnapKind)), smallLabelStyle, GUILayout.Width(105f));
         }
         GUILayout.FlexibleSpace();
         Color previous = GUI.backgroundColor;
         GUI.backgroundColor = new Color(0.62f, 0.42f, 0.22f, 1f);
-        if (GUILayout.Button("Cancelar", GUILayout.Width(102f), GUILayout.Height(27f))) TryCancelDraft(out _);
+        if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("Cancelar"), GUILayout.Width(102f), GUILayout.Height(27f))) TryCancelDraft(out _);
         GUI.backgroundColor = new Color(0.25f, 0.58f, 0.34f, 1f);
-        if (GUILayout.Button("APLICAR", GUILayout.Width(112f), GUILayout.Height(27f))) TryCommitDraft(out _);
+        if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("APLICAR"), GUILayout.Width(112f), GUILayout.Height(27f))) TryCommitDraft(out _);
         GUI.backgroundColor = previous;
         GUILayout.EndHorizontal();
 
         GUILayout.BeginHorizontal();
         string selected = selection.Kind == EntityKind.None ? "Sin selección" : SelectionLabel(selection.Kind);
-        GUILayout.Label(selected, smallLabelStyle, GUILayout.Width(130f));
-        GUILayout.Label(ModeHelp(mode), smallLabelStyle, GUILayout.ExpandWidth(true));
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content(selected), smallLabelStyle, GUILayout.Width(130f));
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content(ModeHelp(mode)), smallLabelStyle, GUILayout.ExpandWidth(true));
         GUILayout.EndHorizontal();
     }
 
@@ -2036,7 +2125,7 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
         bool active = mode == target;
         Color previous = GUI.backgroundColor;
         if (active) GUI.backgroundColor = new Color(0.22f, 0.62f, 0.78f, 1f);
-        bool pressed = GUILayout.Toggle(active, label, GUI.skin.button, GUILayout.Width(96f), GUILayout.Height(28f));
+        bool pressed = GUILayout.Toggle(active, BistroBuilderInterfaceLanguage.Content(label), GUI.skin.button, GUILayout.Width(96f), GUILayout.Height(28f));
         GUI.backgroundColor = previous;
         if (pressed && !active) SetMode(target);
     }
@@ -2047,7 +2136,7 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
         bool active = zoneDefinitionId == id;
         Color previous = GUI.backgroundColor;
         if (active) GUI.backgroundColor = new Color(0.22f, 0.62f, 0.78f, 1f);
-        bool pressed = GUILayout.Toggle(active, label, GUI.skin.button, GUILayout.Width(72f), GUILayout.Height(24f));
+        bool pressed = GUILayout.Toggle(active, BistroBuilderInterfaceLanguage.Content(label), GUI.skin.button, GUILayout.Width(72f), GUILayout.Height(24f));
         GUI.backgroundColor = previous;
         if (pressed && !active) SetRoomZone(id);
     }

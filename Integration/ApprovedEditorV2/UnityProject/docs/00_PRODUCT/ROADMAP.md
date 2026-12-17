@@ -281,3 +281,13 @@ La build `BistroBuilder_PersonalRetratosR10_20261118` amplía a 40 ilustraciones
 R11 mejora la lectura de las últimas categorías de Opciones, encuadra la fotografía completa en la ficha de Platos y añade la salida explícita y el plegado independiente en Edición. Las pruebas recorren el arranque normal y esas rutas. 32 comprobaciones, 12 capturas y 0 errores de ejecución.
 
 La build vigente `BistroBuilder_CartaFotoR12_20261118` ajusta el marco de Platos a cada fotografía. Validación acotada al arranque normal y Platos, con 11 comprobaciones y 0 errores de ejecución. [Estado de interfaz](../30_UI_UX/UI_VISUAL_MIGRATION_STATUS_20261112.md).
+
+## Construir · unión estructural con el perímetro — 16/12/2026
+
+El creador aprueba la transición curva del tabique a la fachada. El
+redondeo pertenece a la geometría del muro, se reproduce en borrador y tras
+Aplicar y se reconstruye al cargar. El lanzador local del Editor V2 abre
+la build `0.28.44-editor-v2-uniones.20261216`. La revisión pasó la prueba
+de geometría, 325 comprobaciones del Taller y 26 comprobaciones nativas
+desde Ivory. [Contrato D-050](../20_GAME_SYSTEMS/CONSTRUCTION_AUTHORING.md#encuentro-estructural-con-el-perímetro--d-050)
+· [Evidencia](../../../../../docs/40_TESTING/EDITOR_V2_UNIONES_ESTRUCTURALES_20261216.md).

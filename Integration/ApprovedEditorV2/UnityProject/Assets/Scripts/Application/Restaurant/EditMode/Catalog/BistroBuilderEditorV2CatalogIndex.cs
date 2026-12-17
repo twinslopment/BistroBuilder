@@ -11,6 +11,7 @@ using System.Text;
 /// </summary>
 public sealed class BistroBuilderEditorV2CatalogIndex
 {
+    public const int BathroomGalleryCategory = 2005;
     private sealed class Row
     {
         public RestaurantPlaceableItemDefinition Item;
@@ -91,7 +92,7 @@ public sealed class BistroBuilderEditorV2CatalogIndex
         RestaurantPlaceableEnvironmentScope scope, bool favoritesOnly,
         bool recentsOnly, HashSet<string> favorites, IList<string> recents,
         int sortMode, List<RestaurantPlaceableItemDefinition> destination,
-        int minimumPrice = 0, int maximumPrice = int.MaxValue, bool excludeStructural = false)
+        int minimumPrice = 0, int maximumPrice = int.MaxValue, bool excludeStructural = false, Func<RestaurantPlaceableItemDefinition, string> alternateSearchText = null)
     {
         if (destination == null) return 0;
         destination.Clear();
@@ -131,10 +132,16 @@ public sealed class BistroBuilderEditorV2CatalogIndex
                 continue;
 
             bool searchOk = true;
+            string alternate = null;
             for (int t = 0; t < terms.Count; t++)
             {
                 if (row.SearchText.IndexOf(terms[t], StringComparison.Ordinal) >= 0)
                     continue;
+                if (alternateSearchText != null)
+                {
+                    alternate ??= Normalize(alternateSearchText(row.Item));
+                    if (alternate.IndexOf(terms[t], StringComparison.Ordinal) >= 0) continue;
+                }
                 searchOk = false;
                 break;
             }
@@ -168,6 +175,8 @@ public sealed class BistroBuilderEditorV2CatalogIndex
 
     private static bool MatchesGalleryCategory(int code, RestaurantPlaceableItemDefinition item)
     {
+        if (code == BathroomGalleryCategory) return item.IsBathroomFixture;
+        if (item.IsBathroomFixture) return false;
         string subcategory = item.CatalogSubcategory.Trim().ToLowerInvariant();
         switch (code)
         {

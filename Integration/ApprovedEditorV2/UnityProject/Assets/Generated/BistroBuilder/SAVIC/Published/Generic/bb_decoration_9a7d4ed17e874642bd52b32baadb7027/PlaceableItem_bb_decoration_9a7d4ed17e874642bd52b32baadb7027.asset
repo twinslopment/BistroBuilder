@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03676899ed839945b85f2e453586ea7, type: 3}
+  m_Name: PlaceableItem_bb_decoration_9a7d4ed17e874642bd52b32baadb7027
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
+  itemId: bb_decoration_9a7d4ed17e874642bd52b32baadb7027
+  displayName: Papelera de pedal
+  category: 3
+  placementScope: 0
+  description: "Decoraci\xF3n para tu restaurante."
+  catalogIcon: {fileID: 21300000, guid: 0afd42d06e1708046b00d8fc679b46d6, type: 3}
+  inspectorPreview: {fileID: 21300000, guid: 357d026c53ae9ce40b8126425d447cc8, type: 3}
+  dimensionsCentimeters: {x: 25, y: 40, z: 29.3}
+  finishProfile: {fileID: 11400000, guid: 3b829ee351a7e8040ac555a05aa57e94, type: 2}
+  inspectorRules: 3
+  snapProfile: {fileID: 0}
+  prefab: {fileID: 2216154147320833899, guid: 206fe212f008aeb4791efb11050ba961, type: 3}
+  editableDefinition: {fileID: 11400000, guid: 8d2c506f3c5481a4e98c7534df86cced, type: 2}
+  purchasePrice: 57
+  disposalMode: 0
+  resaleBasisPoints: 5000
+  removalCost: 0
+  demolitionBasisPoints: 1500
+  catalogSubcategory: bathroom
+  allowedRoomUses: 29

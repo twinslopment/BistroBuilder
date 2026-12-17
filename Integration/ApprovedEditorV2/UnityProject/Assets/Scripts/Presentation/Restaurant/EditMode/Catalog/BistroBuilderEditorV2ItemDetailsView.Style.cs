@@ -30,7 +30,7 @@ public sealed partial class BistroBuilderEditorV2ItemDetailsView
             var zone=profile!=null&&profile.Zones.Count>0?profile.Zones[index]:null;
             var finish=zone!=null?finishState.Resolve(profile,zone.Id):null;
             var button=A.Button(materials,"Material_"+index,"",0,n*64,293,60,()=>ToggleFinishMenu(zone));
-            button.interactable=applyFinish!=null&&zone!=null;
+            button.interactable=definition?.HasFixedOriginalAppearance != true && applyFinish!=null && zone!=null;
             AddMaterialSample(button.transform,finish?.Material,8,6,48);
             var name=A.Text(button.transform,"StyleStrongMaterial",finish?.DisplayName??zone?.DisplayName??"Acabado original",68,6,178,26,14);name.font=A.Strong;name.enableAutoSizing=true;name.fontSizeMax=14;name.fontSizeMin=11;name.maxVisibleLines=1;name.overflowMode=TextOverflowModes.Ellipsis;
             var zoneName=A.Text(button.transform,"MaterialZone",zone?.DisplayName??"Material publicado",68,32,178,18,11);zoneName.color=A.Muted;
@@ -44,6 +44,7 @@ public sealed partial class BistroBuilderEditorV2ItemDetailsView
             }
         }
         if(zonePages>1)StylePager(materials,"Materials",editorialMaterialPage,zonePages,delta=>{editorialMaterialPage+=delta;RebuildEditorialStyle();});
+        if (definition?.HasFixedOriginalAppearance == true) return;
         int total=Mathf.Max(1,profile?.Variants.Count??0),pages=Mathf.CeilToInt(total/4f);
         editorialVariantPage=Mathf.Clamp(editorialVariantPage,0,pages-1);
         for(int n=0;n<Mathf.Min(4,total-editorialVariantPage*4);n++)

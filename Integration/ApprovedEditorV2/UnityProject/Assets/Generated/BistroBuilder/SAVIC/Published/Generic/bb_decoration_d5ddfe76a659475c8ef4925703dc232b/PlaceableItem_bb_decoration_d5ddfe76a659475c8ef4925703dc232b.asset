@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03676899ed839945b85f2e453586ea7, type: 3}
+  m_Name: PlaceableItem_bb_decoration_d5ddfe76a659475c8ef4925703dc232b
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
+  itemId: bb_decoration_d5ddfe76a659475c8ef4925703dc232b
+  displayName: "Cabina de ba\xF1o montada"
+  category: 3
+  placementScope: 0
+  description: "Decoraci\xF3n para tu restaurante."
+  catalogIcon: {fileID: 21300000, guid: 8cd542f31fcaf474e846128c712fbb77, type: 3}
+  inspectorPreview: {fileID: 21300000, guid: e8c0429faaa16e84a85b0372f1e838c5, type: 3}
+  dimensionsCentimeters: {x: 90.00001, y: 215.00002, z: 151.7}
+  finishProfile: {fileID: 11400000, guid: 9a2e38ecb5ef53a4193aacb7f782acd5, type: 2}
+  inspectorRules: 3
+  snapProfile: {fileID: 0}
+  prefab: {fileID: 189344188748819320, guid: 89721063500e3e743b63391fce4b7520, type: 3}
+  editableDefinition: {fileID: 11400000, guid: 0a31492115f6761419e16e73d5e0e858, type: 2}
+  purchasePrice: 246
+  disposalMode: 0
+  resaleBasisPoints: 5000
+  removalCost: 0
+  demolitionBasisPoints: 1500
+  catalogSubcategory: bathroom
+  allowedRoomUses: 29

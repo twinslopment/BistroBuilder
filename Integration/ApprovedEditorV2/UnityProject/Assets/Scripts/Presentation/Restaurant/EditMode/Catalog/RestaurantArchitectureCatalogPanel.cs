@@ -77,7 +77,7 @@ public sealed partial class RestaurantArchitectureCatalogPanel : MonoBehaviour
         catalog.SectionChanged+=OpenSection;Build();
     }
     void OnDestroy()
-    {if(catalog!=null)catalog.SectionChanged-=OpenSection;tool?.ClearWorkshopSurfacePreview();if(left!=null)Destroy(left.gameObject);}
+    {if(catalog!=null)catalog.SectionChanged-=OpenSection;tool?.ClearWorkshopSurfacePreview();if(purposeDialog!=null)Destroy(purposeDialog.gameObject);if(roomContext!=null)Destroy(roomContext.gameObject);if(left!=null)Destroy(left.gameObject);}
     void Build()
     {
         var canvas=GetComponentInParent<Canvas>(true);if(canvas==null)return;
@@ -128,6 +128,7 @@ public sealed partial class RestaurantArchitectureCatalogPanel : MonoBehaviour
         thicknessField=Measure(traceBody,"Thickness","Grosor de la pared","cm",12);
         lengthField=Measure(traceBody,"Length","Longitud","m",1);
         helper=Text("Help",traceBody,"Marca el inicio y arrastra.",11);Height(helper.rectTransform,22);helper.color=Muted;
+        BuildDoorVariants();
         var actions=Node("SelectionActions",traceBody);Height(actions,30);
         selectButton=Button("SelectArchitecture",actions,"Editar en escena",()=>{tool.SetMode(BistroBuilderConstructionRuntimeMode.Select);notice=null;nextRefresh=0;});At((RectTransform)selectButton.transform,0,0,171,28);
         var copy=Button("Copy",actions,"Copiar",()=>{tool.TryCopySelection(out var error);notice=error;nextRefresh=0;});At((RectTransform)copy.transform,178,0,92,28);

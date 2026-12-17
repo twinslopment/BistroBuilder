@@ -1,0 +1,1 @@
+PASS: hollow basin MeshCollider 1400 triangles; two hand anchors; bowl access rays; water impact delta 0,000251174 m; URP material Universal Render Pipeline/Lit; open/close PASS; render=False

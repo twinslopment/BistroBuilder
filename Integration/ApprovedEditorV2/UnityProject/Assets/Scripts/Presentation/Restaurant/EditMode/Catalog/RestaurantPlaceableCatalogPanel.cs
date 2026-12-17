@@ -121,12 +121,22 @@ public sealed partial class RestaurantPlaceableCatalogPanel :
         if (virtualList == null || !virtualList.IsReady) return 0;
         catalogIndex.Query(GetComponent<BistroBuilderGalleryViva>() != null && !RestaurantEditCatalogSections.IsArchitecture(CurrentSection) ? RestaurantEditCatalogSection.Build : CurrentSection, selectedCategoryCode, search, scope,
             favoritesOnly, recentsOnly, favorites, recents, sort, queryBuffer, minimumPrice, maximumPrice,
-            excludeStructural: GetComponent<BistroBuilderGalleryViva>() != null && !RestaurantEditCatalogSections.IsArchitecture(CurrentSection));
+            excludeStructural: GetComponent<BistroBuilderGalleryViva>() != null && !RestaurantEditCatalogSections.IsArchitecture(CurrentSection),
+            alternateSearchText: BistroBuilderInterfaceLanguage.Selected != 0 ? LocalizedSearchText : null);
+        if (contextRoomId.IsValid)
+        {
+            var use = BistroBuilderRoomUses.FromZone(contextZoneId);
+            queryBuffer.RemoveAll(item => (item.AllowedRoomUses & use) == 0);
+        }
         if (!virtualList.ResultsMatch(queryBuffer))
             virtualList.SetResults(queryBuffer, false);
         return queryBuffer.Count;
     }
 
+
+    private static string LocalizedSearchText(RestaurantPlaceableItemDefinition item) =>
+        BistroBuilderInterfaceLanguage.Text(item.DisplayName) + " " +
+        BistroBuilderInterfaceLanguage.Text(item.Description);
 
     public IReadOnlyList<RestaurantPlaceableItemDefinition> GalleryResults => queryBuffer;
     public void SelectGalleryCategory(int categoryCode) => HandleCategorySelected(categoryCode);
@@ -574,6 +584,15 @@ public sealed partial class RestaurantPlaceableCatalogPanel :
             return;
         }
 
+        // An explicitly chosen catalog card can replace an unconfirmed purchase.
+        // Leave an in-progress move of a placed object under the normal placement authority.
+        if (interactionController != null && interactionController.HasActivePlacement)
+        {
+            if (!interactionController.CanChooseCatalogItem || interactionController.IsPlacingCatalogItem(definition) ||
+                !interactionController.CancelActivePlacement()) return;
+        }
+
+        GetComponent<BistroBuilderGalleryViva>()?.Remember(definition);
         // A furniture selection turns the next catalog card into a
         // replacement candidate, never an accidental placement/commit.
         // The inspector quotes and explicitly confirms the operation.
@@ -615,8 +634,8 @@ public sealed partial class RestaurantPlaceableCatalogPanel :
                 began
                     ? "Colocando " +
                       definition.DisplayName +
-                      ". Clic para confirmar; Escape para cancelar."
-                    : "No se pudo iniciar la colocación.";
+                      ". Clic para confirmar; clic derecho para cancelar."
+                    : statusText.text;
         }
 
         RefreshInteractivity();
@@ -645,14 +664,16 @@ public sealed partial class RestaurantPlaceableCatalogPanel :
             }
         }
 
+        bool canChooseItem = editModeService != null && editModeService.IsEditModeActive &&
+            interactionController != null && interactionController.CanChooseCatalogItem;
         for (int index = 0;
              index < itemViews.Count;
              index++)
         {
             RestaurantPlaceableCatalogItemView view = itemViews[index];
-            if (view != null) view.SetInteractable(canSelect);
+            if (view != null) view.SetInteractable(canChooseItem);
         }
-        virtualList?.SetInteractable(canSelect);
+        virtualList?.SetInteractable(canChooseItem);
     }
 
     public int SelectedCategoryCode => selectedCategoryCode;

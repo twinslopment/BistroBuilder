@@ -14,6 +14,13 @@ public static partial class BistroBuilderInspectorFinishPhotography
     public static Sprite EditorialProduct(RestaurantPlaceableItemDefinition item,FurnitureFinishConfiguration state=null,bool portrait=false)
         => RenderEditorialProduct(item,state,768,portrait?1024:640).image;
 
+    public static Sprite EditorialCatalogProduct(RestaurantPlaceableItemDefinition item, out Rect footprint)
+    {
+        var photo = RenderEditorialProduct(item, null, 448, 448, catalogCard:true);
+        footprint = photo.footprint;
+        return photo.image;
+    }
+
     public static Sprite EditorialInspectorProduct(RestaurantPlaceableItemDefinition item,FurnitureFinishConfiguration state,out Rect footprint)
     {
         var photo=RenderEditorialProduct(item,state,768,336,true);
@@ -21,7 +28,7 @@ public static partial class BistroBuilderInspectorFinishPhotography
         return photo.image;
     }
 
-    private static (Sprite image,Rect footprint) RenderEditorialProduct(RestaurantPlaceableItemDefinition item,FurnitureFinishConfiguration state,int w,int h,bool inspector=false)
+    private static (Sprite image,Rect footprint) RenderEditorialProduct(RestaurantPlaceableItemDefinition item,FurnitureFinishConfiguration state,int w,int h,bool inspector=false,bool catalogCard=false)
     {
         if(item==null||item.Prefab==null)return default;state??=item.FinishProfile!=null?FurnitureFinishConfiguration.Default(item.FinishProfile):null;string key=item.ItemId+":"+(state?.Key??"default")+":"+h;
         if(editorialPhotos.TryGetValue(key,out var cached)&&cached.image!=null)return cached;
@@ -51,10 +58,44 @@ public static partial class BistroBuilderInspectorFinishPhotography
                 keyLight.transform.rotation=Quaternion.LookRotation(camera.transform.right*.8f+Vector3.down*.9f+camera.transform.forward*.28f);
                 fill.color=new Color(1,.94f,.85f);
             }
-            var footprint=inspector&&HasFloorContact(item)?ProjectFloor(bounds,camera):default;
-            camera.allowMSAA=true;camera.allowDynamicResolution=false;rt=new RenderTexture(w,h,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB){antiAliasing=4};rt.Create();camera.targetTexture=rt;camera.Render();RenderTexture.active=rt;
-            var texture=new Texture2D(w,h,TextureFormat.RGBA32,true){name="Editorial "+item.ItemId,filterMode=FilterMode.Trilinear,anisoLevel=4,wrapMode=TextureWrapMode.Clamp};texture.ReadPixels(new Rect(0,0,w,h),0,0);texture.Apply(true,true);
-            var sprite=Sprite.Create(texture,new Rect(0,0,w,h),Vector2.one*.5f,100);
+            if (catalogCard)
+            {
+                var keyDirection = camera.transform.right * .48f + camera.transform.forward * .32f + Vector3.down;
+                keyLight.transform.rotation = Quaternion.LookRotation(keyDirection);
+                fill.transform.rotation = Quaternion.LookRotation(-camera.transform.right * .55f + Vector3.down * .6f + camera.transform.forward * .35f);
+                fill.intensity = .76f;
+            }
+            var footprint = (inspector || catalogCard) && HasFloorContact(item) ? ProjectFloor(bounds, camera) : default;
+            camera.allowMSAA = true;
+            camera.allowDynamicResolution = false;
+            rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = 4 };
+            rt.Create();
+            camera.targetTexture = rt;
+            camera.Render();
+            RenderTexture.active = rt;
+            var texture = new Texture2D(w, h, TextureFormat.RGBA32, true)
+            {
+                name = (catalogCard ? "Catalog studio " : "Editorial ") + item.ItemId,
+                filterMode = FilterMode.Trilinear,
+                anisoLevel = 4,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            var frame = new Rect(0, 0, w, h);
+            texture.ReadPixels(frame, 0, 0);
+            if (catalogCard)
+            {
+                frame = CatalogSilhouette(texture);
+                if (frame.width <= 0 || frame.height <= 0)
+                {
+                    Object.Destroy(texture);
+                    return (item.CatalogIcon ?? item.InspectorPreview, default);
+                }
+                if (footprint.width > 0) footprint = FootprintInCatalogFrame(footprint, frame, w, h);
+            }
+            texture.Apply(true, true);
+            var sprite = catalogCard ? Sprite.Create(texture, frame, Vector2.one * .5f, 100, 0, SpriteMeshType.FullRect) :
+                Sprite.Create(texture, frame, Vector2.one * .5f, 100);
+
             var photo=(sprite,footprint);editorialPhotos[key]=photo;editorialPhotoOrder.Enqueue(key);
             while(editorialPhotoOrder.Count>64){string oldKey=editorialPhotoOrder.Dequeue();var old=editorialPhotos[oldKey].image;editorialPhotos.Remove(oldKey);if(old!=null){Object.Destroy(old.texture);Object.Destroy(old);}}
             return photo;
@@ -63,6 +104,36 @@ public static partial class BistroBuilderInspectorFinishPhotography
         finally
         {RenderTexture.active=previous;RenderSettings.ambientMode=ambientMode;RenderSettings.ambientLight=ambient;for(int n=0;n<lights.Length;n++)if(lights[n]!=null)lights[n].cullingMask=masks[n];if(rt!=null){rt.Release();Object.DestroyImmediate(rt);}Object.DestroyImmediate(rig);foreach(var baked in bakedMeshes)Object.DestroyImmediate(baked);}
     }
+    private static Rect CatalogSilhouette(Texture2D photo)
+    {
+        int width = photo.width, height = photo.height;
+        var pixels = photo.GetRawTextureData<Color32>();
+        int minX = width, minY = height, maxX = -1, maxY = -1;
+        for (int y = 0; y < height; y++)
+        for (int x = 0; x < width; x++)
+        {
+            if (pixels[y * width + x].a < 12) continue;
+            minX = Mathf.Min(minX, x);
+            minY = Mathf.Min(minY, y);
+            maxX = Mathf.Max(maxX, x);
+            maxY = Mathf.Max(maxY, y);
+        }
+        if (maxX < minX || maxY < minY) return default;
+
+        int pad = Mathf.Max(8, Mathf.CeilToInt(Mathf.Max(maxX - minX, maxY - minY) * .035f));
+        return Rect.MinMaxRect(Mathf.Max(0, minX - pad), Mathf.Max(0, minY - pad),
+            Mathf.Min(width, maxX + pad + 1), Mathf.Min(height, maxY + pad + 1));
+    }
+
+    private static Rect FootprintInCatalogFrame(Rect footprint, Rect frame, int width, int height)
+    {
+        return Rect.MinMaxRect(
+            Mathf.Clamp01((footprint.xMin * width - frame.xMin) / frame.width),
+            Mathf.Clamp01((footprint.yMin * height - frame.yMin) / frame.height),
+            Mathf.Clamp01((footprint.xMax * width - frame.xMin) / frame.width),
+            Mathf.Clamp01((footprint.yMax * height - frame.yMin) / frame.height));
+    }
+
     private static bool HasFloorContact(RestaurantPlaceableItemDefinition item)
     {
         return !string.Equals(item.CatalogSubcategory,"ceiling",StringComparison.OrdinalIgnoreCase)

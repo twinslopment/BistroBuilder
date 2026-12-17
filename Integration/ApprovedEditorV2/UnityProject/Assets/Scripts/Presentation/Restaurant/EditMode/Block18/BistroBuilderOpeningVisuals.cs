@@ -7,16 +7,23 @@ public static class BistroBuilderOpeningVisuals
     public static void Build(Transform parent, BistroBuilderWallRecord wall,
         IReadOnlyList<BistroBuilderOpeningRecord> openings, Material material)
     {
+        var kit = BistroBuilderConstructionAssetKit.Load();
         foreach (var opening in openings)
         {
-            var kit = BistroBuilderConstructionAssetKit.Load();
             bool window = opening.openingType == "window";
-            var prefab = kit != null ? (window ? kit.windowPrefab : kit.doorPrefab) : null;
+            GameObject prefab = null;
+            Vector3 nominalSize = Vector3.one;
+            bool authored = kit != null && !string.IsNullOrEmpty(opening.fillDefinitionId) &&
+                opening.fillDefinitionId != opening.openingType &&
+                kit.TryResolveOpening(opening.openingType, opening.fillDefinitionId, out prefab, out nominalSize);
+            if (!authored && kit != null)
+                kit.TryResolveOpening(opening.openingType, opening.openingType, out prefab, out nominalSize);
             if (prefab != null)
             {
                 var fill = Object.Instantiate(prefab, parent, false);
                 fill.transform.localPosition = new Vector3(wall.Length * opening.axisPosition01, opening.bottomElevation, 0);
-                fill.transform.localScale = new Vector3(opening.width / (window ? 1.2f : 0.9f), opening.height / (window ? 1.2f : 2.1f), Mathf.Max(1,wall.thickness / 0.12f));
+                fill.transform.localScale = new Vector3(opening.width / nominalSize.x, opening.height / nominalSize.y,
+                    authored ? 1f : Mathf.Max(1f, wall.thickness / nominalSize.z));
                 if (opening.flipped) fill.transform.localRotation = Quaternion.Euler(0,180,0);
                 continue;
             }

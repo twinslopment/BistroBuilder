@@ -70,7 +70,7 @@ public sealed class BistroBuilderEditorV2DiagnosisOverlay : MonoBehaviour
         if (!visible)
         {
             Rect launcher = new Rect(Mathf.Max(8, Screen.width - 204), 82, 190, 35);
-            if (GUI.Button(launcher, "Diagnosticar  [F8]"))
+            if (GUI.Button(launcher, BistroBuilderInterfaceLanguage.Content("Diagnosticar  [F8]")))
                 SetVisible(true);
             return;
         }
@@ -81,18 +81,18 @@ public sealed class BistroBuilderEditorV2DiagnosisOverlay : MonoBehaviour
             Mathf.Max(82f, Screen.height - 180f));
         window.height = Mathf.Min(560f, Screen.height - 162f);
         window = GUI.Window(112108, window, DrawWindow,
-            "Diagnóstico del restaurante");
+            BistroBuilderInterfaceLanguage.Content("Diagnóstico del restaurante"));
         DrawWorldIndicators();
     }
 
     private void DrawWindow(int id)
     {
         GUILayout.BeginVertical();
-        GUILayout.Label("Lectura del restaurante • no modifica muebles");
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content("Lectura del restaurante • no modifica muebles"));
         GUILayout.BeginHorizontal();
-        if (GUILayout.Button("Analizar", GUILayout.Height(30)))
+        if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("Analizar"), GUILayout.Height(30)))
             Refresh();
-        if (GUILayout.Button("Cerrar", GUILayout.Width(73),
+        if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("Cerrar"), GUILayout.Width(73),
             GUILayout.Height(30))) SetVisible(false);
         GUILayout.EndHorizontal();
 
@@ -104,7 +104,7 @@ public sealed class BistroBuilderEditorV2DiagnosisOverlay : MonoBehaviour
         GUILayout.BeginHorizontal();
         LayerButton("Uso", BistroBuilderEditorV2DiagnosisLayer.Interaction);
         LayerButton("Diseño", BistroBuilderEditorV2DiagnosisLayer.Layout);
-        if (GUILayout.Button("Todas"))
+        if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("Todas")))
         {
             layers = BistroBuilderEditorV2DiagnosisLayer.All;
             Refresh();
@@ -112,32 +112,32 @@ public sealed class BistroBuilderEditorV2DiagnosisOverlay : MonoBehaviour
         GUILayout.EndHorizontal();
 
         if (!string.IsNullOrWhiteSpace(status))
-            GUILayout.Label(status);
+            GUILayout.Label(BistroBuilderInterfaceLanguage.Content(status));
         var report = diagnosis != null ? diagnosis.LastReport : null;
         if (report != null)
         {
-            GUILayout.Label("Bloqueos: " + report.blocking +
+            GUILayout.Label(BistroBuilderInterfaceLanguage.Content("Bloqueos: " + report.blocking +
                 "    Avisos: " + report.warnings +
                 "    Objetos: " + report.scannedObjects +
-                "    Rutas: " + report.scannedRoutes);
+                "    Rutas: " + report.scannedRoutes));
             if (report.navigationPending)
-                GUILayout.Label("Comprobando rutas en varios pasos; resultados provisionales.");
+                GUILayout.Label(BistroBuilderInterfaceLanguage.Content("Comprobando rutas en varios pasos; resultados provisionales."));
             else if (!report.complete)
-                GUILayout.Label("Diagnóstico parcial: revisa los sistemas no evaluados.");
+                GUILayout.Label(BistroBuilderInterfaceLanguage.Content("Diagnóstico parcial: revisa los sistemas no evaluados."));
             scroll = GUILayout.BeginScrollView(scroll);
             if (report.findings.Count == 0)
-                GUILayout.Label("Sin incidencias detectadas por las capas evaluadas.");
+                GUILayout.Label(BistroBuilderInterfaceLanguage.Content("Sin incidencias detectadas por las capas evaluadas."));
             for (int i = 0; i < report.findings.Count; i++)
             {
                 var finding = report.findings[i];
                 GUILayout.Space(5f);
-                GUILayout.Label("[" + finding.severity + "] " + finding.title);
-                GUILayout.Label(finding.explanation);
-                GUILayout.Label("Sugerencia: " + finding.recommendation);
+                GUILayout.Label(BistroBuilderInterfaceLanguage.Content("[" + finding.severity + "] " + finding.title));
+                GUILayout.Label(BistroBuilderInterfaceLanguage.Content(finding.explanation));
+                GUILayout.Label(BistroBuilderInterfaceLanguage.Content("Sugerencia: " + finding.recommendation));
                 if (finding.hasWorldPosition)
-                    GUILayout.Label("Localización: " +
+                    GUILayout.Label(BistroBuilderInterfaceLanguage.Content("Localización: " +
                         finding.worldPosition.x.ToString("0.0") + " / " +
-                        finding.worldPosition.z.ToString("0.0") + " m");
+                        finding.worldPosition.z.ToString("0.0") + " m"));
             }
             GUILayout.EndScrollView();
         }
@@ -148,7 +148,7 @@ public sealed class BistroBuilderEditorV2DiagnosisOverlay : MonoBehaviour
     private void LayerButton(string label, BistroBuilderEditorV2DiagnosisLayer bit)
     {
         bool selected = (layers & bit) != 0;
-        if (GUILayout.Button((selected ? "✓ " : "○ ") + label))
+        if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content((selected ? "✓ " : "○ ") + label)))
         {
             layers ^= bit;
             if (layers == BistroBuilderEditorV2DiagnosisLayer.None)
@@ -174,8 +174,8 @@ public sealed class BistroBuilderEditorV2DiagnosisOverlay : MonoBehaviour
             if (marker.Overlaps(window) ||
                 screen.x < 0f || screen.x > Screen.width) continue;
             GUI.Label(marker,
-                finding.severity == BistroBuilderEditorV2DiagnosisSeverity.Blocking
-                    ? "!" : "•");
+                BistroBuilderInterfaceLanguage.Content(finding.severity == BistroBuilderEditorV2DiagnosisSeverity.Blocking
+                    ? "!" : "•"));
         }
     }
 }

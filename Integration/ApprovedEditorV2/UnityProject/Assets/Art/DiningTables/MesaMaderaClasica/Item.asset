@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03676899ed839945b85f2e453586ea7, type: 3}
+  m_Name: Item
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
+  itemId: bb_table_meshy_mesamaderaclasica
+  displayName: "Mesa cl\xE1sica de roble"
+  category: 0
+  placementScope: 0
+  description: "Mesa cl\xE1sica de roble"
+  catalogIcon: {fileID: 21300000, guid: af1d9c102ad5cd642a816c6afb333eed, type: 3}
+  inspectorPreview: {fileID: 21300000, guid: af1d9c102ad5cd642a816c6afb333eed, type: 3}
+  dimensionsCentimeters: {x: 97, y: 75, z: 90}
+  finishProfile: {fileID: 11400000, guid: 09309101d7b1c7d409f2190e44432dad, type: 2}
+  inspectorRules: 0
+  snapProfile: {fileID: 0}
+  prefab: {fileID: 4071072558507237338, guid: 2f136a5189d9536499a4ccc60c826a20, type: 3}
+  editableDefinition: {fileID: 11400000, guid: df697cbdac1208341ad467a88b876ab1, type: 2}
+  purchasePrice: 145
+  disposalMode: 0
+  resaleBasisPoints: 5000
+  removalCost: 0
+  demolitionBasisPoints: 1500
+  catalogSubcategory: 
+  wallMountBottomMeters: 0
+  allowedRoomUses: 25
+  originalAppearance: 0

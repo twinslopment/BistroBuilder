@@ -75,8 +75,8 @@ public static class BistroBuilderOpeningIvorySelfTest
                 Assert(Find<BistroBuilderOpeningActionIcon>("Arrow") != null && Find<BistroBuilderOpeningActionIcon>("Bell") != null && Find<RawImage>("Arrow") == null && Find<RawImage>("Bell") == null, "Action icons use native silhouettes without image rectangles");
                 var choices = Enumerable.Range(0,3).Select(i => (RectTransform)Find<Button>("Choice" + i).transform).ToArray();
                 Assert(choices.All(r => r.rect.size == choices[0].rect.size), "Three equal cards");
-                Assert(choices[0].rect.width == 626 && choices[0].rect.height == 222, "Card dimensions");
-                Assert(choices[2].anchoredPosition.x > choices[0].anchoredPosition.x && choices[2].anchoredPosition.x < choices[1].anchoredPosition.x, "Third option centered below");
+                Assert(choices[0].rect.width == 688 && choices[0].rect.height == 133, "Card dimensions");
+                Assert(choices.All(card => card.anchoredPosition.x == choices[0].anchoredPosition.x) && choices[2].anchoredPosition.y < choices[1].anchoredPosition.y, "Three cards stacked");
                 var input = Find<TMP_InputField>("RestaurantName");
                 input.text = ""; SetStage("blank"); return;
             }
@@ -160,7 +160,7 @@ public static class BistroBuilderOpeningIvorySelfTest
             camera.targetTexture = target; camera.cullingMask = 1 << 31;
             camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = Color.black;
             canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera; canvas.planeDistance = 5;
-            canvas.scaleFactor = Mathf.Min(width / 1600f,height / 1000f);
+            canvas.scaleFactor = Mathf.Min(width / 1600f,height / 900f);
             Canvas.ForceUpdateCanvases();
             var corners = new Vector3[4];
             Find<RectTransform>("IvoryFrame").GetWorldCorners(corners);

@@ -152,8 +152,17 @@ public sealed class BistroBuilderRoomIdentityReconciler
             for (int i = 0; i < previous.Count; i++)
             {
                 var old = previous[i]; if (old == null || old.room == null) continue;
+                int best = -1;
+                float closestArea = float.PositiveInfinity;
                 for (int f = 0; f < currentFaces.Count; f++)
-                    if (PointInPolygon(old.room.identityAnchor, currentFaces[f].boundary)) usedByFace[f].Add(old);
+                {
+                    if (!PointInPolygon(old.room.identityAnchor, currentFaces[f].boundary)) continue;
+                    float difference = Mathf.Abs(currentFaces[f].area - old.area);
+                    if (difference >= closestArea) continue;
+                    best = f;
+                    closestArea = difference;
+                }
+                if (best >= 0) usedByFace[best].Add(old);
             }
         }
 

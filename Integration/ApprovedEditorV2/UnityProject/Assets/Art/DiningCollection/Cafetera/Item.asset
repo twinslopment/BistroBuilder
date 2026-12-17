@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03676899ed839945b85f2e453586ea7, type: 3}
+  m_Name: Item
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
+  itemId: bb_dining_cafetera
+  displayName: Cafetera de dos grupos
+  category: 4
+  placementScope: 1
+  description: Sobre una mesa o barra
+  catalogIcon: {fileID: 21300000, guid: 2a0dadd1c3ca2824f900f66d04ce92a2, type: 3}
+  inspectorPreview: {fileID: 21300000, guid: 2a0dadd1c3ca2824f900f66d04ce92a2, type: 3}
+  dimensionsCentimeters: {x: 67, y: 46.84965, z: 57.968384}
+  finishProfile: {fileID: 11400000, guid: 7e80c425385295447a7e1f31480447f5, type: 2}
+  inspectorRules: 0
+  snapProfile: {fileID: 0}
+  prefab: {fileID: 1177735042151621154, guid: 9fcf9ecc9c5fe0d489058a388b4f4b71, type: 3}
+  editableDefinition: {fileID: 11400000, guid: 14444331bc18b514e880d9db28e762bf, type: 2}
+  purchasePrice: 1250
+  disposalMode: 0
+  resaleBasisPoints: 5000
+  removalCost: 0
+  demolitionBasisPoints: 1500
+  catalogSubcategory: support
+  wallMountBottomMeters: 0
+  allowedRoomUses: 11
+  originalAppearance: 1

@@ -12,6 +12,8 @@ public sealed partial class RestaurantEditInteractionController
     }
     public bool TrySetInspectorFinish(RestaurantPlaceableItemDefinition item, RestaurantPlaceableObject instance, FurnitureFinishConfiguration state)
     {
+        if (item?.HasFixedOriginalAppearance == true)
+            return InspectorRejected("Este artículo conserva su acabado original.");
         if (item == null || state == null || !state.Validate(item.FinishProfile, out string error))
             return InspectorRejected("Acabado incompatible con este mueble.");
         state = state.Normalized(item.FinishProfile);

@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f57d025fdf828e042bdd5497a58c8c98, type: 3}
+  m_Name: restroom_43382e7590114d6eacea4d044a552705_FurnitureFinishSet
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishPublishedSet
+  furnitureId: restroom_43382e7590114d6eacea4d044a552705
+  sourceAsset: {fileID: 6869297699734531511, guid: 60c9346a3cde1f84cb442c7b7bebde91, type: 3}
+  defaultVariantId: original
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: f909bd8ecf3821948bcb718d5f9a570a, type: 3}
+    bindings:
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-245e13515976bc1b24fd32fe0a4fd204_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 7668057772895961322, guid: 202c5f257252dc7408b137a9e9f3a916, type: 3}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-61335524a9dd13ba1df57d71d1a29577_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 7668057772895961322, guid: 202c5f257252dc7408b137a9e9f3a916, type: 3}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-67802957fa719fcbe34f65d784e99a64_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 7668057772895961322, guid: 202c5f257252dc7408b137a9e9f3a916, type: 3}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-71c3680df773067658a792cae21c954f_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 7668057772895961322, guid: 202c5f257252dc7408b137a9e9f3a916, type: 3}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-a2307617ad151f2ebef0cf47ede35141_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 7668057772895961322, guid: 202c5f257252dc7408b137a9e9f3a916, type: 3}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-ad3a57bf3576ec280d67a87ed30b2286_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 7668057772895961322, guid: 202c5f257252dc7408b137a9e9f3a916, type: 3}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-caf7a4c60d7542493fba68584213cd99_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 7668057772895961322, guid: 202c5f257252dc7408b137a9e9f3a916, type: 3}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-ecef77c28080d90afe36e200b41eac85_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 7668057772895961322, guid: 202c5f257252dc7408b137a9e9f3a916, type: 3}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-edf5a72e2930d8fbe71e2f21b372c474_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 7668057772895961322, guid: 202c5f257252dc7408b137a9e9f3a916, type: 3}
+  - id: marfil
+    displayName: Marfil
+    thumbnail: {fileID: 2800000, guid: 0dc51c518bde84c49a534fcb3bbae042, type: 3}
+    bindings:
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-245e13515976bc1b24fd32fe0a4fd204_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: bba7733a6f9210d4297b4f1bbee5f620, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-61335524a9dd13ba1df57d71d1a29577_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: bba7733a6f9210d4297b4f1bbee5f620, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-67802957fa719fcbe34f65d784e99a64_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: bba7733a6f9210d4297b4f1bbee5f620, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-71c3680df773067658a792cae21c954f_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: bba7733a6f9210d4297b4f1bbee5f620, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-a2307617ad151f2ebef0cf47ede35141_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: bba7733a6f9210d4297b4f1bbee5f620, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-ad3a57bf3576ec280d67a87ed30b2286_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: bba7733a6f9210d4297b4f1bbee5f620, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-caf7a4c60d7542493fba68584213cd99_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: bba7733a6f9210d4297b4f1bbee5f620, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-ecef77c28080d90afe36e200b41eac85_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: bba7733a6f9210d4297b4f1bbee5f620, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-edf5a72e2930d8fbe71e2f21b372c474_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: bba7733a6f9210d4297b4f1bbee5f620, type: 2}
+  - id: oliva
+    displayName: Verde oliva
+    thumbnail: {fileID: 2800000, guid: 5822f8ed71522c944bd1c74b6d45b289, type: 3}
+    bindings:
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-245e13515976bc1b24fd32fe0a4fd204_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: 4f40522346326204a9114be50a087965, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-61335524a9dd13ba1df57d71d1a29577_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: 4f40522346326204a9114be50a087965, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-67802957fa719fcbe34f65d784e99a64_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: 4f40522346326204a9114be50a087965, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-71c3680df773067658a792cae21c954f_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: 4f40522346326204a9114be50a087965, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-a2307617ad151f2ebef0cf47ede35141_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: 4f40522346326204a9114be50a087965, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-ad3a57bf3576ec280d67a87ed30b2286_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: 4f40522346326204a9114be50a087965, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-caf7a4c60d7542493fba68584213cd99_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: 4f40522346326204a9114be50a087965, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-ecef77c28080d90afe36e200b41eac85_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: 4f40522346326204a9114be50a087965, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-edf5a72e2930d8fbe71e2f21b372c474_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: 4f40522346326204a9114be50a087965, type: 2}
+  - id: pizarra
+    displayName: Azul pizarra
+    thumbnail: {fileID: 2800000, guid: 3d425e92685c25d42bcd7632e26dcd27, type: 3}
+    bindings:
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-245e13515976bc1b24fd32fe0a4fd204_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: e17df7082d84e2041b46b27632d9e5fe, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-61335524a9dd13ba1df57d71d1a29577_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: e17df7082d84e2041b46b27632d9e5fe, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-67802957fa719fcbe34f65d784e99a64_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: e17df7082d84e2041b46b27632d9e5fe, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-71c3680df773067658a792cae21c954f_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: e17df7082d84e2041b46b27632d9e5fe, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-a2307617ad151f2ebef0cf47ede35141_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: e17df7082d84e2041b46b27632d9e5fe, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-ad3a57bf3576ec280d67a87ed30b2286_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: e17df7082d84e2041b46b27632d9e5fe, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-caf7a4c60d7542493fba68584213cd99_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: e17df7082d84e2041b46b27632d9e5fe, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-ecef77c28080d90afe36e200b41eac85_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: e17df7082d84e2041b46b27632d9e5fe, type: 2}
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-edf5a72e2930d8fbe71e2f21b372c474_9f70d1684c08409591dd3bd14775a350
+      materialIndex: 0
+      material: {fileID: 2100000, guid: e17df7082d84e2041b46b27632d9e5fe, type: 2}

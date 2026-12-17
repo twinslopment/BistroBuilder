@@ -55,7 +55,7 @@ public sealed class BistroBuilderUiDesignSystem : MonoBehaviour
 
     private void Update()
     {
-        if (!Application.isPlaying || !styleRuntimeContent || Time.unscaledTime < nextScanAt)
+        if (!Application.isPlaying || !styleRuntimeContent || !BistroBuilderUiReadability.BeginSweep(nextScanAt))
             return;
         ApplyAllNow(false);
     }
@@ -116,7 +116,7 @@ public sealed class BistroBuilderUiDesignSystem : MonoBehaviour
     private void CollectStyleTargets(Transform root)
     {
         // These subtrees own their complete presentation, including future children.
-        if(root.GetComponent<BistroBuilderEditChromeSurface>()!=null||root.GetComponent<ActivityPanelResponsiveLayout>()!=null)return;
+        if(root.TryGetComponent<BistroBuilderEditChromeSurface>(out _) || root.TryGetComponent<ActivityPanelResponsiveLayout>(out _))return;
         scanScratch.Clear();root.GetComponents(scanScratch);
         foreach(var component in scanScratch)
         {

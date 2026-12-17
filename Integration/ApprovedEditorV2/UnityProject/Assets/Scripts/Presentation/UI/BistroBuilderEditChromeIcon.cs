@@ -5,7 +5,7 @@ using TMPro;
 public enum BistroBuilderEditChromeSymbol
 {
     Home, Pencil, Undo, Redo, Hand, Move, Grid, Terrain, Paint,
-    Sun, Play, Plot, Chair, Surfaces, Walls, Plant, Bulb, Settings, More, Delete, Rotate, Duplicate, Cursor, Hammer, Layers, Magnet, Camera, Tools, Down, Spark, Sunset, Moon
+    Sun, Play, Plot, Chair, Surfaces, Walls, Plant, Bulb, Settings, More, Delete, Rotate, Duplicate, Cursor, Hammer, Layers, Magnet, Camera, Tools, Down, Spark, Sunset, Moon, Compass, Inspector, Check
 }
 
 /// <summary>Original, resolution-independent silhouettes from the approved edit-mode reference.
@@ -86,6 +86,22 @@ public sealed class BistroBuilderEditChromeIcon : MaskableGraphic
         switch (Symbol)
         {
             case BistroBuilderEditChromeSymbol.Down: Stroke(6,11,16,21,26,11);break;
+            case BistroBuilderEditChromeSymbol.Compass:
+                Arc(16, 8, 3.2f, 0, 360, 2.2f);
+                Line(16, 0.8f, 16, 4.5f, 2.2f);
+                Stroke(13.7f, 10.1f, 8.5f, 22.5f, 5.5f, 29f);
+                Stroke(18.3f, 10.1f, 23.5f, 22.5f, 26.5f, 29f);
+                Line(10.3f, 18.3f, 22.1f, 18.3f);
+                Line(16, 15.7f, 16, 20.8f);
+                break;
+            case BistroBuilderEditChromeSymbol.Inspector:
+                Stroke(4, 6, 28, 6, 28, 26, 4, 26, 4, 6);
+                Line(19, 6, 19, 26);
+                break;
+            case BistroBuilderEditChromeSymbol.Check:
+                Line(6, 16, 13, 23, 2.5f);
+                Line(13, 23, 26, 10, 2.5f);
+                break;
             case BistroBuilderEditChromeSymbol.Spark: Poly(16,1,21,11,31,16,21,21,16,31,11,21,1,16,11,11);break;
             case BistroBuilderEditChromeSymbol.Cursor:
                 Poly(5,1,28,19,18,20,23,29,17,32,12,23,5,29); break;

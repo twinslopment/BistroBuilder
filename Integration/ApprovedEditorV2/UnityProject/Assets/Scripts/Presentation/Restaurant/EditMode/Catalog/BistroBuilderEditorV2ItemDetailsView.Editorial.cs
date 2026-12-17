@@ -10,7 +10,7 @@ public sealed partial class BistroBuilderEditorV2ItemDetailsView
 {
     private static readonly List<WeakReference<BistroBuilderEditorV2ItemDetailsView>> editorialViews=new();
     private bool editorialBuilt,styleTab;private RestaurantPlaceableObject editorialInstance;
-    private Button propertiesTab,finishesTab,editorialAdd;private RectTransform capacityBacking;
+    private Button propertiesTab,finishesTab,editorialAdd;private RectTransform capacityBacking;private TMP_Text placementHint;
     private BistroBuilderCatalogPreviewStage editorialProductShadow;
     private readonly List<GameObject> propertyWidgets=new();private readonly List<Button> rotationPresets=new();
     private TMP_InputField[] positionFields;private TMP_Text[] optionMarks;private BistroBuilderPersonalSurface[] optionSurfaces;
@@ -39,7 +39,12 @@ public sealed partial class BistroBuilderEditorV2ItemDetailsView
         A.Place(root,0,0,327,761);
         if(!editorialBuilt)BuildEditorialReference();
         foreach(var label in root.GetComponentsInChildren<TMP_Text>(true))if(label!=title)label.font=label.name.StartsWith("EditorialHeading")||label.name.StartsWith("EditorialOptionLabel")||label.name.StartsWith("StyleStrong")||label.name=="EditorialMaterialsTitle"||label.name=="EditorialVariantsTitle"?A.Strong:A.Body;
-        A.Place(title.rectTransform,18,141,245,50);title.alignment=TextAlignmentOptions.MidlineLeft;title.fontSizeMax=30;title.fontSizeMin=15;title.maxVisibleLines=3;title.overflowMode=TextOverflowModes.Ellipsis;title.color=A.Ink;
+        bool isBarStool = definition?.Prefab != null && definition.Prefab.GetComponent<BistroBuilderBarSeatBinding>() != null;
+        var display = definition?.Prefab != null ? definition.Prefab.GetComponent<BistroBuilderDisplayMount>() : null;
+        placementHint.text = display == null ? "Solo para plazas de barra" :
+            display.Tabletop ? "Sobre una mesa o barra" : "Montaje elevado";
+        placementHint.gameObject.SetActive(isBarStool || display != null);
+        A.Place(title.rectTransform,18,141,245,isBarStool || display != null ? 34 : 50);title.alignment=TextAlignmentOptions.MidlineLeft;title.fontSizeMax=30;title.fontSizeMin=15;title.maxVisibleLines=3;title.overflowMode=TextOverflowModes.Ellipsis;title.color=A.Ink;
         if(preview.enabled&&preview.sprite==null)RefreshPreviewImage();
         A.Place(root.Find("Favorite") as RectTransform,279,150,32,32);star.color=A.Ink;star.Kind=BistroBuilderGalleryVivaSymbol.Shape.Heart;star.SetVerticesDirty();
         A.Place(star.rectTransform,1,1,30,30);
@@ -47,10 +52,11 @@ public sealed partial class BistroBuilderEditorV2ItemDetailsView
         var finishSkin=finishesTab.GetComponent<BistroBuilderPersonalSurface>();finishSkin.SetColors(styleTab?A.Dark:A.Paper,styleTab?A.Dark:A.Paper,7,null,0);finishesTab.GetComponentInChildren<TMP_Text>().color=styleTab?A.Paper:A.Ink;
         propertiesTab.GetComponentInChildren<TMP_Text>().fontSize=16;finishesTab.GetComponentInChildren<TMP_Text>().fontSize=16;
         foreach(var item in propertyWidgets)item.SetActive(!styleTab);
-        materials.gameObject.SetActive(styleTab);variants.gameObject.SetActive(styleTab);
+        bool fixedAppearance = definition?.HasFixedOriginalAppearance == true;
+        materials.gameObject.SetActive(styleTab);variants.gameObject.SetActive(styleTab && !fixedAppearance);
         A.Place(materials,17,274,293,editorialMaterialHeight);A.Place(variants,17,editorialVariantY+29,293,274);
         A.Place(root.Find("EditorialVariantsTitle") as RectTransform,17,editorialVariantY,293,24);
-        root.Find("EditorialMaterialsTitle").gameObject.SetActive(styleTab);root.Find("EditorialVariantsTitle").gameObject.SetActive(styleTab);
+        root.Find("EditorialMaterialsTitle").gameObject.SetActive(styleTab);root.Find("EditorialVariantsTitle").gameObject.SetActive(styleTab && !fixedAppearance);
         A.Place(width.GetComponent<RectTransform>(),17,270,136,41);A.Place(depth.GetComponent<RectTransform>(),169,270,141,41);
         SkinNumeric(width,136);SkinNumeric(depth,141);
         A.Place(tableCapacity.rectTransform,55,350,238,41);tableCapacity.fontSize=16;tableCapacity.color=A.Ink;tableCapacity.text=tableCapacity.text.Replace("plazas","comensales");
@@ -58,7 +64,13 @@ public sealed partial class BistroBuilderEditorV2ItemDetailsView
         var angles=readRotation!=null?readRotation():displayedRotation;
         for(int n=0;n<rotationPresets.Count;n++){bool chosen=Mathf.Abs(Mathf.DeltaAngle(angles.y,n*90))<.5f;var r=rotationPresets[n];r.interactable=orient!=null;A.Skin(r.transform as RectTransform,chosen,true);if(!chosen)r.GetComponent<BistroBuilderPersonalSurface>().SetColors(A.Paper,A.Paper,7,null,0);var label=r.GetComponentInChildren<TMP_Text>();label.color=chosen?A.Paper:A.Ink;label.fontSize=16;}
         var position=editorialInstance!=null?editorialInstance.transform.position:Vector3.zero;
-        for(int n=0;n<3;n++){var f=positionFields[n];f.interactable=editorialInstance!=null&&readDimensions!=null&&n!=1&&definition?.EditableDefinition?.CanMove==true;if(!f.isFocused)f.SetTextWithoutNotify(position[n].ToString("0.00",CultureInfo.GetCultureInfo("es-ES")));}
+        for (int i = 0; i < positionFields.Length; i++)
+        {
+            int axis = i * 2;
+            var field = positionFields[i];
+            field.interactable = editorialInstance != null && readDimensions != null && definition?.EditableDefinition?.CanMove == true;
+            if (!field.isFocused) field.SetTextWithoutNotify(position[axis].ToString("0.00", CultureInfo.GetCultureInfo("es-ES")));
+        }
         bool seating=editorialInstance?.GetComponent<RestaurantTable>()!=null||definition?.Prefab?.GetComponent<RestaurantTableSeatingConfiguration>()!=null;
         bool[] values={seating,BistroBuilderEditorEditorialView.CommandSelected("EditSnap"),definition?.EditableDefinition?.CanMove==false};
         for(int n=0;n<3;n++){optionSurfaces[n].SetColors(values[n]?A.Dark:A.Paper,values[n]?A.Dark:A.Paper,5,new Color32(131,110,81,255),.7f);optionMarks[n].text="";optionChecks[n].gameObject.SetActive(values[n]);}
@@ -75,6 +87,8 @@ public sealed partial class BistroBuilderEditorV2ItemDetailsView
         A.Artwork(root,"PaperFoldRight",0,713,327,48);
         foreach(string name in new[]{"Favorite","Title"})root.Find(name).gameObject.SetActive(true);
         BuildEditorialProductStage();
+        placementHint = A.Text(root, "BarStoolPlacementHint", "Solo para plazas de barra", 18, 174, 245, 17, 12);
+        placementHint.color = A.Muted;
         var tabTrack=A.Node(root,"EditorialTabTrack",17,195,293,40);A.Skin(tabTrack,false,false,8,true);
         propertiesTab=A.Button(root,"EditorialProperties","Propiedades",17,195,156,40,()=>styleTab=false,true,true);
         finishesTab=A.Button(root,"EditorialStyle","Estilo",173,195,137,40,()=>styleTab=true);
@@ -86,13 +100,30 @@ public sealed partial class BistroBuilderEditorV2ItemDetailsView
         var arrow=A.Node(capacityBacking,"Arrow",266,12,17,17).gameObject.AddComponent<BistroBuilderEditorialUtilityIcon>();arrow.Utility=6;arrow.color=A.Ink;arrow.raycastTarget=false;
         var reset=A.Button(root,"EditorialRotationReset","",17,433,41,38,()=>SetNumericValue(false,1,"0"));var resetIcon=A.Node(reset.transform,"ResetIcon",7,5,27,27).gameObject.AddComponent<BistroBuilderEditorialUtilityIcon>();resetIcon.HasCommand=true;resetIcon.Command=BistroBuilderEditChromeSymbol.Rotate;resetIcon.color=A.Ink;resetIcon.raycastTarget=false;propertyWidgets.Add(reset.gameObject);
         for(int n=0;n<4;n++){int angle=n*90;var b=A.Button(root,"EditorialRotation"+angle,angle+"°",65+n*62,433,56,38,()=>SetNumericValue(false,1,angle.ToString()));rotationPresets.Add(b);propertyWidgets.Add(b.gameObject);}
-        positionFields=new TMP_InputField[3];
-        for(int n=0;n<3;n++)
+        positionFields = new TMP_InputField[2];
+        for (int i = 0; i < positionFields.Length; i++)
         {
-            int axis=n;var r=A.Node(root,"EditorialPosition"+n,17+n*102,515,94,41);var skin=A.Skin(r,false,false,7,true);var input=r.gameObject.AddComponent<TMP_InputField>();input.targetGraphic=skin;
-            var axisName=A.Text(r,"Axis",new[]{"X","Y","Z"}[n],9,0,18,41,16);var area=A.Node(r,"TextArea",29,0,61,41);area.gameObject.AddComponent<RectMask2D>();var text=A.Text(area,"Value","0,00",0,0,61,41,16);text.alignment=TextAlignmentOptions.Center;input.textViewport=area;input.textComponent=text;input.fontAsset=text.font;input.pointSize=16;input.characterLimit=12;
-            input.onEndEdit.AddListener(value=>EditPosition(axis,value));positionFields[n]=input;propertyWidgets.Add(r.gameObject);
-            var inputColors=input.colors;inputColors.disabledColor=Color.white;input.colors=inputColors;
+            int axis = i * 2;
+            var field = A.Node(root, "EditorialPosition" + axis, 17 + i * 151, 515, 142, 41);
+            var skin = A.Skin(field, false, false, 7, true);
+            var input = field.gameObject.AddComponent<TMP_InputField>();
+            input.targetGraphic = skin;
+            A.Text(field, "Axis", axis == 0 ? "X" : "Z", 9, 0, 18, 41, 16);
+            var area = A.Node(field, "TextArea", 29, 0, 107, 41);
+            area.gameObject.AddComponent<RectMask2D>();
+            var value = A.Text(area, "Value", "0,00", 0, 0, 107, 41, 16);
+            value.alignment = TextAlignmentOptions.Center;
+            input.textViewport = area;
+            input.textComponent = value;
+            input.fontAsset = value.font;
+            input.pointSize = 16;
+            input.characterLimit = 12;
+            input.onEndEdit.AddListener(text => EditPosition(axis, text));
+            positionFields[i] = input;
+            propertyWidgets.Add(field.gameObject);
+            var colors = input.colors;
+            colors.disabledColor = Color.white;
+            input.colors = colors;
         }
         optionMarks=new TMP_Text[3];optionChecks=new BistroBuilderEditorialUtilityIcon[3];optionSurfaces=new BistroBuilderPersonalSurface[3];string[] labels={"Reservable","Alineación a cuadrícula","Bloquear posición"};
         for(int n=0;n<3;n++)

@@ -70,6 +70,24 @@ public sealed class BistroBuilderEditorV2CatalogVirtualizedList : MonoBehaviour
     public int VisibleCount { get; private set; }
     public int RebindCount { get; private set; }
     public float ContentHeight => container != null ? container.rect.height : 0f;
+    public float RequiredContentHeight { get; private set; }
+    public Vector2Int VisibleItemRange
+    {
+        get
+        {
+            if (!IsReady || results.Count == 0) return Vector2Int.zero;
+            if (readablePages) return new Vector2Int(FirstVisibleIndex + 1, FirstVisibleIndex + VisibleCount);
+            float height = viewport.rect.height;
+            float offset = Mathf.Clamp(container.anchoredPosition.y, 0, Mathf.Max(0, RequiredContentHeight - height));
+            float from = offset - topPadding;
+            float center = lastCellHeight * .5f;
+            int lastRow = (results.Count - 1) / columns;
+            int first = Mathf.Clamp(Mathf.CeilToInt((from - center) / rowStride), 0, lastRow);
+            int last = Mathf.Clamp(Mathf.FloorToInt((from + height - center) / rowStride), 0, lastRow);
+            if (first > last) first = last = Mathf.Clamp(RowAt(from + height * .5f), 0, lastRow);
+            return new Vector2Int(first * columns + 1, Mathf.Min(results.Count, (last + 1) * columns));
+        }
+    }
     public int ColumnCount => columns;
     public int FirstVisibleIndex => firstIndex < 0 ? 0 : firstIndex;
 
@@ -252,6 +270,7 @@ public sealed class BistroBuilderEditorV2CatalogVirtualizedList : MonoBehaviour
         int rows = (results.Count + columns - 1) / columns;
         float height = topPadding + bottomPadding +
             (rows > 0 ? RowTop(rows-1)+RowHeight(rows-1) : 0f);
+        RequiredContentHeight = height;
         container.SetSizeWithCurrentAnchors(
             RectTransform.Axis.Vertical, Mathf.Max(height, lastHeight));
         if (container.anchoredPosition.y > Mathf.Max(0f, height - lastHeight))

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03676899ed839945b85f2e453586ea7, type: 3}
+  m_Name: Item
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
+  itemId: bb_dining_fregadero
+  displayName: Fregadero doble
+  category: 4
+  placementScope: 1
+  description: Fregadero doble
+  catalogIcon: {fileID: 21300000, guid: 339193a10ec3302448a3313a1083e9a8, type: 3}
+  inspectorPreview: {fileID: 21300000, guid: 339193a10ec3302448a3313a1083e9a8, type: 3}
+  dimensionsCentimeters: {x: 168, y: 156.94855, z: 68.68682}
+  finishProfile: {fileID: 11400000, guid: ab362a7f02e76c142b29691c1c633f54, type: 2}
+  inspectorRules: 0
+  snapProfile: {fileID: 0}
+  prefab: {fileID: 2419308506614057320, guid: 01e05490856a117449f54d787ba1be1e, type: 3}
+  editableDefinition: {fileID: 11400000, guid: 67425b72626edef4ebdc55e2ba456df4, type: 2}
+  purchasePrice: 460
+  disposalMode: 0
+  resaleBasisPoints: 5000
+  removalCost: 0
+  demolitionBasisPoints: 1500
+  catalogSubcategory: support
+  wallMountBottomMeters: 0
+  allowedRoomUses: 10
+  originalAppearance: 1

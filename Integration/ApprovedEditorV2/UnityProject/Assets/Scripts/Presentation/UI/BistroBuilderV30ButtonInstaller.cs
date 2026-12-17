@@ -29,7 +29,7 @@ public sealed class BistroBuilderV30ButtonInstaller : MonoBehaviour
 
     private void Update()
     {
-        if (Time.unscaledTime < nextScan) return;
+        if (!BistroBuilderUiReadability.BeginSweep(nextScan)) return;
         InstallOnAllCanvases();
         nextScan = Time.unscaledTime + ScanIntervalSeconds;
     }
@@ -40,6 +40,8 @@ public sealed class BistroBuilderV30ButtonInstaller : MonoBehaviour
         var buttons = Object.FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         foreach (var button in buttons)
         {
+            if (button != null && button.TryGetComponent<BistroBuilderV30ButtonMotion>(out _) &&
+                (!button.TryGetComponent<BistroBuilderUiSelectableMotion>(out var prior) || !prior.enabled)) continue;
             if (button == null || !button.gameObject.scene.IsValid() ||
                 button.GetComponentInParent<Canvas>(true) == null ||
                 IsEditorChrome(button.transform) || button.GetComponent<BistroBuilderOpeningButtonFeedback>() != null)

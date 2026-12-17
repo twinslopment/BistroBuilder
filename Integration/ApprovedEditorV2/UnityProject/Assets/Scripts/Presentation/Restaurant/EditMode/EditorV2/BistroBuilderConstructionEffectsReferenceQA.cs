@@ -39,8 +39,9 @@ public sealed class BistroBuilderConstructionEffectsReferenceQA : MonoBehaviour
         yield return Frames(195);QualitySettings.vSyncCount=0;Application.targetFrameRate=60;
         FindFirstObjectByType<BistroBuilderNewGameOpeningPlayerScreen>(FindObjectsInactive.Include)?.Hide();
         var editing=FindFirstObjectByType<RestaurantEditModeService>();Check(editing.IsEditModeActive||editing.TryEnterEditMode(out _,out _),"Canonical editing enabled");
-        var catalog=FindFirstObjectByType<RestaurantPlaceableCatalogPanel>();var panel=catalog.GetComponent<RestaurantArchitectureCatalogPanel>();var tool=FindFirstObjectByType<BistroBuilderConstructionAuthoringRuntimeTool>();var effects=tool.ConstructionEffects;
+        var catalog=FindFirstObjectByType<RestaurantPlaceableCatalogPanel>();var panel=catalog.GetComponent<RestaurantArchitectureCatalogPanel>();var tool=FindFirstObjectByType<BistroBuilderConstructionAuthoringRuntimeTool>();
         catalog.SelectSection(RestaurantEditCatalogSection.Walls);yield return Frames(5);panel.SelectById("wall-interior");yield return Frames(5);tool.SetMode(BistroBuilderConstructionRuntimeMode.Select);
+        var effects = tool.ConstructionEffects;
         Check(effects.Ready&&BistroBuilderConstructionEffects.VisualRevision==10,"Reference-quality shaders and revision initialized");
         var finance=FindFirstObjectByType<BistroBuilderFinanceService>();long balance=finance.CurrentBalanceCents;int ledger=finance.TransactionCount;
         var runtime=FindFirstObjectByType<BistroBuilderEditRuntimeCoordinator>();

@@ -25,7 +25,9 @@ public sealed class BistroBuilderPagedViewport:MonoBehaviour
     public static BistroBuilderPagedViewport Install(ScrollRect value)
     {
         if(value==null||value.content==null||value.viewport==null||value.horizontal&&!value.vertical||value.GetComponentInParent<TMP_Dropdown>()!=null||value.GetComponentInParent<TMP_InputField>()!=null)return null;
-        var pager=value.GetComponent<BistroBuilderPagedViewport>()??value.gameObject.AddComponent<BistroBuilderPagedViewport>();
+        if(value.GetComponent<BistroBuilderGalleryVivaScrollChrome>()!=null ||
+           value.GetComponent<BistroBuilderManagementDropdown.PopupLayout>()!=null)return null;
+        var pager=value.TryGetComponent<BistroBuilderPagedViewport>(out var existing) ? existing : value.gameObject.AddComponent<BistroBuilderPagedViewport>();
         if(value.GetComponent<BistroBuilderCustomScrollLayout>()==null)value.gameObject.AddComponent<BistroBuilderCustomScrollLayout>();
         var legacy=value.GetComponent<BistroBuilderUiScrollRegion>();if(legacy!=null)legacy.enabled=false;
         value.StopMovement();value.enabled=false;
@@ -37,7 +39,7 @@ public sealed class BistroBuilderPagedViewport:MonoBehaviour
     private void OnEnable(){dirty=true;TMPro_EventManager.TEXT_CHANGED_EVENT.Add(TextChanged);}
     private void OnDisable(){TMPro_EventManager.TEXT_CHANGED_EVENT.Remove(TextChanged);}
     private void TextChanged(UnityEngine.Object value)
-    {if(building||content==null||!(value is TMP_Text t)||!t.transform.IsChildOf(content))return;int id=t.GetInstanceID(),hash=t.text.GetHashCode();if(!textVersions.TryGetValue(id,out int previous)||previous!=hash){textVersions[id]=hash;dirty=true;}}
+    {if(bindFeed!=null||building||content==null||!(value is TMP_Text t)||!t.transform.IsChildOf(content))return;int id=t.GetInstanceID(),hash=t.text.GetHashCode();if(!textVersions.TryGetValue(id,out int previous)||previous!=hash){textVersions[id]=hash;dirty=true;}}
     private static string Path(Transform value){var names=new List<string>();for(var t=value;t!=null;t=t.parent)names.Add(t.name);names.Reverse();return string.Join("/",names);}
     private void LateUpdate()
     {
@@ -68,14 +70,44 @@ public sealed class BistroBuilderPagedViewport:MonoBehaviour
         if(!interactive&&text==null&&rect.childCount==0&&rect.rect.height>height&&rect.rect.width>=content.rect.width*.9f)return;
         var corners=new Vector3[4];rect.GetWorldCorners(corners);float top=float.PositiveInfinity,bottom=float.NegativeInfinity;
         foreach(var point in corners){float y=content.rect.yMax-content.InverseTransformPoint(point).y;top=Mathf.Min(top,y);bottom=Mathf.Max(bottom,y);}
-        var group=rect.GetComponent<CanvasGroup>()??rect.gameObject.AddComponent<CanvasGroup>();
+        var group=rect.TryGetComponent<CanvasGroup>(out var existing) ? existing : rect.gameObject.AddComponent<CanvasGroup>();
         items.Add(new Item{rect=rect,group=group,top=top,bottom=bottom,alpha=group.alpha,interactable=group.interactable,blocks=group.blocksRaycasts});
     }
     public void RefreshPages(){dirty=true;}
+    // A fixed-height feed owns only a single page of pooled views. Page
+    // controls and clipping remain the same as for other HUD lists.
+    private Action<int, int> bindFeed;
+    private int feedCount, feedCapacity;
+    private float feedStride;
+
+    public void SetFeed(int count, float stride, Action<int, int> bind)
+    {
+        if (bindFeed == null || feedCount != count || feedStride != stride) dirty = true;
+        feedCount = count;
+        feedStride = stride;
+        bindFeed = bind;
+        if (!dirty) bindFeed(page * feedCapacity, feedCapacity);
+    }
+
     private void Rebuild()
     {
         building=true;dirty=false;RestoreItems();content.anchoredPosition=basePosition;
         float pixels=PixelScale(),bar=32*UiScale()/pixels,full=originalViewport.rect.height;
+        if (bindFeed != null)
+        {
+            bool multiple = feedCount * feedStride > full + .5f;
+            float inset = multiple ? bar + 4 / pixels : 0f;
+            if (multiple && (footer == null || !Mathf.Approximately(footer.sizeDelta.y, bar))) EnsureControls(bar);
+            if (footer != null) footer.gameObject.SetActive(multiple);
+            if (clip != null) clip.offsetMin = new Vector2(0, inset);
+            feedCapacity = Mathf.Max(1, Mathf.FloorToInt((full - inset + .5f) / feedStride));
+            int total = Mathf.Max(1, (feedCount + feedCapacity - 1) / feedCapacity);
+            for (int i = 0; i < total; ++i) pages.Add(new Page());
+            page = Mathf.Clamp(page, 0, total - 1);
+            Apply();
+            building = false;
+            return;
+        }
         if(virtualized==null)virtualized=FindObjectsByType<BistroBuilderEditorV2CatalogVirtualizedList>(FindObjectsSortMode.None).FirstOrDefault(v=>v.OwnsScroll(scroll));
         if(virtualized!=null)
         {
@@ -171,6 +203,7 @@ public sealed class BistroBuilderPagedViewport:MonoBehaviour
         foreach(var i in items)if(i.group!=null){bool show=visible.items.Contains(i);i.group.alpha=show?i.alpha:0;i.group.interactable=show&&i.interactable;i.group.blocksRaycasts=show&&i.blocks;}
         if(visible.reader!=null)visible.reader.pageToDisplay=visible.textPage;
         if(virtualized!=null)virtualized.ShowReadablePage(page);
+        bindFeed?.Invoke(page * feedCapacity, feedCapacity);
         content.anchoredPosition=basePosition+Vector2.up*visible.top;
         if(previous!=null){previous.interactable=page>0;next.interactable=page+1<pages.Count;counter.text="Página "+(page+1)+" de "+pages.Count;}
         if(bookmarks.Count>256)bookmarks.Clear();bookmarks[key]=new Bookmark{signature=signature,page=page};

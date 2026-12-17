@@ -161,7 +161,9 @@ public sealed class BistroBuilderAdvancedKitchenService : MonoBehaviour
         return true;
     }
 
-    public bool ValidateConfiguration(out string error)
+    public bool ValidateConfiguration(out string error) => CheckConfiguration(true, out error);
+
+    private bool CheckConfiguration(bool full, out string error)
     {
         CacheDependencies();
         if (kitchenSystem == null || lineExecutionService == null ||
@@ -172,7 +174,8 @@ public sealed class BistroBuilderAdvancedKitchenService : MonoBehaviour
         }
         if (!stationCatalog.TryValidate(out error) ||
             !staffService.ValidateConfiguration(out error) ||
-            !lineExecutionService.ValidateConfiguration(out error))
+            !(full ? lineExecutionService.ValidateConfiguration(out error)
+                   : lineExecutionService.EnsureExecutionReady(out error)))
             return false;
         if (equipmentRepairSeconds < 2f || equipmentRepairSeconds > 60f)
         {
@@ -190,7 +193,7 @@ public sealed class BistroBuilderAdvancedKitchenService : MonoBehaviour
         float baseDurationSeconds,
         out string error)
     {
-        if (!ValidateConfiguration(out error)) return false;
+        if (!CheckConfiguration(false, out error)) return false;
         if (order == null || line == null || order.IsFinished ||
             line.State != BistroBuilderCanonicalOrderLineState.Queued)
         {
@@ -784,16 +787,7 @@ public sealed class BistroBuilderAdvancedKitchenService : MonoBehaviour
     private bool CanStillProcess(WorkItem work)
     {
         if (work == null || work.Order == null || work.Order.IsFinished) return false;
-        if (!lineExecutionService.TryGetLineSnapshot(
-                work.Order,
-                work.LineId,
-                out _,
-                out BistroBuilderCanonicalOrderLine line,
-                out _))
-            return false;
-        return line != null &&
-               (line.State == BistroBuilderCanonicalOrderLineState.Queued ||
-                line.State == BistroBuilderCanonicalOrderLineState.Preparing);
+        return lineExecutionService.IsKitchenLinePending(work.Order, work.LineId);
     }
 
     private void ReleaseWork(WorkItem work, bool interrupt)

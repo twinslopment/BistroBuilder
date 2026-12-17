@@ -436,9 +436,10 @@ public sealed class BistroBuilderMenuOfferService : MonoBehaviour
         );
     }
 
-    private bool EnsureReady(out string error)
+    internal bool EnsureReady(out string error)
     {
-        if (!initialized && !ValidateConfiguration(out error))
+        if ((!initialized || menuService == null || collectionService == null || catalogService == null ||
+             orderIntegration == null || availabilityService == null) && !ValidateConfiguration(out error))
         {
             return false;
         }
@@ -450,7 +451,7 @@ public sealed class BistroBuilderMenuOfferService : MonoBehaviour
             return false;
         }
 
-        return availabilityService.ValidateRuntimeReadiness(out error);
+        return availabilityService.EnsureReadyForRead(out error);
     }
 
     private void HandleMenuChanged(BistroBuilderMenuChangedEvent change)

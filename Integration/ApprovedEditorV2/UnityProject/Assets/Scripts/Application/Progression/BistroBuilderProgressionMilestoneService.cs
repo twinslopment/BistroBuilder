@@ -37,14 +37,17 @@ public sealed class BistroBuilderProgressionMilestoneService : MonoBehaviour
 
     private void OnDisable()
     {
+        dependenciesChecked = false;
         if (upgradeService != null) upgradeService.UpgradePurchased -= HandleUpgradePurchased;
         if (reputationService != null) reputationService.ReputationChanged -= HandleReputationChanged;
         if (financialResultsService != null) financialResultsService.ResultsChanged -= HandleResultsChanged;
         if (generalGameStateService != null) generalGameStateService.ProgressionChanged -= HandleProgressionChanged;
     }
 
+    private bool dependenciesChecked;
     public bool ValidateConfiguration(out string error)
     {
+        dependenciesChecked = false;
         if (milestoneCatalog == null || generalGameStateService == null ||
             upgradeService == null || reputationService == null || financialResultsService == null)
         {
@@ -57,6 +60,7 @@ public sealed class BistroBuilderProgressionMilestoneService : MonoBehaviour
             !reputationService.ValidateConfiguration(out error) ||
             !financialResultsService.ValidateConfiguration(out error))
             return false;
+        dependenciesChecked = true;
         error = string.Empty;
         return true;
     }
@@ -74,11 +78,19 @@ public sealed class BistroBuilderProgressionMilestoneService : MonoBehaviour
         return true;
     }
 
-    public bool TryAdvanceProgression(out string error)
+    public bool TryAdvanceProgression(out string error) => Advance(true, out error);
+
+    private bool Advance(bool explicitRequest, out string error)
     {
         error = string.Empty;
         if (evaluating) return true;
-        if (!ValidateConfiguration(out error)) return false;
+        // A sale, a review or a consumed line changes the live context, not
+        // the dependency graph. Always evaluate current values synchronously.
+        if (explicitRequest || !dependenciesChecked || milestoneCatalog == null ||
+            generalGameStateService == null || upgradeService == null ||
+            reputationService == null || financialResultsService == null ||
+            BistroBuilderActiveServiceRuntimeLoadScope.IsRestoring)
+            if (!ValidateConfiguration(out error)) return false;
         evaluating = true;
         try
         {
@@ -142,7 +154,7 @@ public sealed class BistroBuilderProgressionMilestoneService : MonoBehaviour
     }
 
     private void HandleUpgradePurchased(string upgradeId) => TryAdvanceProgression(out _);
-    private void HandleReputationChanged(long revision) => TryAdvanceProgression(out _);
-    private void HandleResultsChanged() => TryAdvanceProgression(out _);
+    private void HandleReputationChanged(long revision) => Advance(false, out _);
+    private void HandleResultsChanged() => Advance(false, out _);
     private void HandleProgressionChanged() => ProgressionEvaluationChanged?.Invoke();
 }

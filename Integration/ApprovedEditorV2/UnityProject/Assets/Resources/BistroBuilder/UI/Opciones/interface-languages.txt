@@ -1,0 +1,226 @@
+Opciones	Options	Options	Optionen
+Partida	Game	Partie	Spielstand
+Audio	Audio	Audio	Audio
+Vídeo	Video	Vidéo	Video
+Jugabilidad	Gameplay	Gameplay	Spielablauf
+Interfaz	Interface	Interface	Oberfläche
+Controles	Controls	Commandes	Steuerung
+Accesibilidad	Accessibility	Accessibilité	Barrierefreiheit
+Idioma	Language	Langue	Sprache
+Créditos / Legal	Credits / Legal	Crédits / Mentions	Mitwirkende / Rechtliches
+Menú de pausa	Pause menu	Menu pause	Pausenmenü
+Continuar · Esc	Resume · Esc	Reprendre · Échap	Fortsetzen · Esc
+Continuar jugando	Resume game	Reprendre la partie	Weiterspielen
+Salir del juego	Quit game	Quitter le jeu	Spiel beenden
+¿Quieres realmente salir del juego?	Do you really want to quit the game?	Voulez-vous vraiment quitter le jeu ?	Möchtest du das Spiel wirklich beenden?
+Guarda tu partida antes de salir si quieres conservar los últimos avances.	Save before quitting to keep your latest progress.	Enregistrez avant de quitter pour conserver votre progression.	Speichere vor dem Beenden, um deinen Fortschritt zu behalten.
+Si sales sin guardar, perderás los avances desde el último guardado.	If you quit without saving, you’ll lose progress since the last save.	Si vous quittez sans enregistrer, votre progression depuis la dernière sauvegarde sera perdue.	Wenn du ohne Speichern beendest, geht der Fortschritt seit dem letzten Speichern verloren.
+Seguir jugando	Keep playing	Continuer à jouer	Weiterspielen
+Salir sin guardar	Quit without saving	Quitter sans enregistrer	Ohne Speichern beenden
+Guardar partida	Save game	Sauvegarder	Spiel speichern
+Cargar partida	Load game	Charger une partie	Spiel laden
+Buscar partida	Find save	Trouver une partie	Spielstand suchen
+Tu restaurante	Your restaurant	Votre restaurant	Dein Restaurant
+Mi restaurante	My restaurant	Mon restaurant	Mein Restaurant
+Día {0}	Day {0}	Jour {0}	Tag {0}
+Ranura {0}	Slot {0}	Emplacement {0}	Speicherplatz {0}
+Último guardado manual	Last manual save	Dernière sauvegarde manuelle	Zuletzt manuell gespeichert
+Consultando…	Checking…	Vérification…	Wird geprüft…
+Sin guardados	No saves	Aucune sauvegarde	Keine Spielstände
+Guardados manuales	Manual saves	Sauvegardes manuelles	Manuelle Spielstände
+Autoguardado disponible	Autosave available	Sauvegarde auto disponible	Autospeicherung verfügbar
+Sí · independiente	Yes · separate slot	Oui · emplacement dédié	Ja · eigener Speicherplatz
+Todavía no	Not yet	Pas encore	Noch nicht
+Autoguardado	Autosave	Sauvegarde automatique	Autospeicherung
+Cada cinco minutos reales	Every five real minutes	Toutes les cinq minutes réelles	Alle fünf Echtzeitminuten
+Se suspende al abrir Opciones, durante la apertura o si ya se está guardando o cargando.	Paused in Options, during startup, or while saving or loading.	Suspendue dans les options, au lancement ou pendant la sauvegarde et le chargement.	Pausiert in den Optionen, beim Start sowie beim Speichern oder Laden.
+Ranura 999 · independiente de las manuales.\nEl intervalo es real; no se mide por días.	Slot 999 · separate from manual saves.\nThe interval uses real time.	Emplacement 999 · distinct des sauvegardes manuelles.\nL’intervalle est en temps réel.	Speicherplatz 999 · getrennt von manuellen Spielständen.\nDas Intervall läuft in Echtzeit.
+Ver autoguardado →	View autosave →	Voir la sauvegarde auto →	Autospeicherung ansehen →
+Volver a la partida	Back to the game	Retour à la partie	Zurück zum Spiel
+Abrir menú de pausa	Open pause menu	Ouvrir le menu pause	Pausenmenü öffnen
+Los ajustes se conservan automáticamente.	Settings are saved automatically.	Les réglages sont enregistrés automatiquement.	Einstellungen werden automatisch gespeichert.
+Preferencia actualizada.	Preference updated.	Préférence mise à jour.	Einstellung aktualisiert.
+Reloj no disponible	Clock unavailable	Horloge indisponible	Uhr nicht verfügbar
+Simulación en marcha	Simulation running	Simulation en cours	Simulation läuft
+Pausa del jugador	Paused by player	Pause du joueur	Vom Spieler pausiert
+Partida en pausa	Game paused	Partie en pause	Spiel pausiert
+Otra pausa activa	Another pause is active	Autre pause active	Weitere Pause aktiv
+Activado	On	Activé	Ein
+Desactivado	Off	Désactivé	Aus
+Activa	Active	Active	Aktiv
+Desactivada	Off	Désactivée	Aus
+Sin activar	Inactive	Inactive	Inaktiv
+Volumen general	Master volume	Volume général	Gesamtlautstärke
+Todos los sonidos del juego	All game audio	Tous les sons du jeu	Alle Spielgeräusche
+Cambio inmediato · un único volumen maestro	Changes immediately · one master volume	Effet immédiat · un seul volume général	Sofort wirksam · eine Gesamtlautstärke
+En silencio	Muted	Muet	Stumm
+Volumen activo	Audio on	Son activé	Ton an
+Silencio · 0 %	Mute · 0%	Muet · 0 %	Stumm · 0 %
+Arrastra el deslizador o selecciónalo con Tab y usa las flechas.	Drag the slider or select it with Tab and use the arrow keys.	Faites glisser le curseur ou sélectionnez-le avec Tab, puis utilisez les flèches.	Ziehe den Regler oder wähle ihn mit Tab und nutze die Pfeiltasten.
+Un control, todo el sonido	One control for all audio	Un réglage pour tous les sons	Ein Regler für den gesamten Ton
+Un volumen maestro para el sonido del juego.\n\nAl 0 % queda en silencio; súbelo de nuevo para escucharlo.	One master volume for all game audio.\n\nSet it to 0% to mute the game.	Un réglage pour l’ensemble des sons du jeu.\n\nRéglez-le sur 0 % pour couper le son.	Ein Regler für den gesamten Spielton.\n\nBei 0 % ist das Spiel stumm.
+El dispositivo y el volumen de Windows se gestionan en el sistema operativo.	Manage your Windows device and volume in system settings.	Gérez le périphérique et le volume de Windows dans les paramètres système.	Windows-Gerät und -Lautstärke stellst du in den Systemeinstellungen ein.
+Pantalla y rendimiento	Display and performance	Affichage et performances	Anzeige und Leistung
+Modo de pantalla	Display mode	Mode d’affichage	Anzeigemodus
+Elige cómo se presenta el juego en tu monitor.	Choose how the game appears on your monitor.	Choisissez comment le jeu s’affiche sur votre écran.	Wähle, wie das Spiel auf deinem Monitor angezeigt wird.
+Completa sin bordes	Borderless fullscreen	Plein écran sans bordure	Randloses Vollbild
+Ventana	Windowed	Fenêtré	Fenster
+Sincronización vertical	Vertical sync	Synchronisation verticale	Vertikale Synchronisation
+Sincroniza la presentación con la frecuencia del monitor.	Sync rendering with your monitor’s refresh rate.	Synchronise l’affichage avec la fréquence de l’écran.	Synchronisiert die Ausgabe mit der Bildwiederholrate.
+Límite solicitado de FPS	Target frame-rate cap	Limite d’images par seconde	Gewünschtes FPS-Limit
+El rendimiento efectivo depende del equipo y del modo de juego.	Actual performance depends on your hardware and game mode.	Les performances dépendent du matériel et du mode de jeu.	Die tatsächliche Leistung hängt von Hardware und Spielmodus ab.
+Con VSync activado, el monitor puede determinar los FPS efectivos aunque elijas otro límite.	With VSync enabled, your display can determine the actual frame rate.	Avec VSync, l’écran peut déterminer la fréquence réelle des images.	Mit VSync kann der Monitor die tatsächliche Bildrate bestimmen.
+El límite elegido es una solicitud. Otros límites internos pueden seguir aplicándose.	The chosen cap is a target. Internal limits can still apply.	La limite choisie est indicative. Des limites internes peuvent s’appliquer.	Das gewählte Limit ist ein Zielwert. Interne Grenzen können weiterhin gelten.
+Configuración actual	Current settings	Réglages actuels	Aktuelle Einstellungen
+Pantalla	Display	Affichage	Anzeige
+Límite solicitado	Target frame rate	Fréquence visée	Gewünschte Bildrate
+Cambios directos	Immediate changes	Changements immédiats	Sofortige Änderungen
+Las selecciones quedan identificadas y se conservan para este equipo.\n\nNo se garantiza una frecuencia de fotogramas concreta.	Your selections are saved on this device. The actual frame rate can vary.	Vos choix sont enregistrés sur cet appareil. La fréquence réelle peut varier.	Deine Auswahl wird auf diesem Gerät gespeichert. Die tatsächliche Bildrate kann variieren.
+Ritmo del juego	Game pace	Rythme du jeu	Spieltempo
+Pausar al abrir Opciones	Pause when opening Options	Mettre en pause à l’ouverture des options	Beim Öffnen der Optionen pausieren
+Al cerrar se libera esta pausa, respetando las que mantengan otros sistemas.	Closing Options releases its pause and respects other active pauses.	Fermer les options lève leur pause et respecte les autres pauses actives.	Beim Schließen endet die Optionspause. Weitere Pausen bleiben aktiv.
+Velocidad de simulación	Simulation speed	Vitesse de simulation	Simulationsgeschwindigkeit
+Es la misma velocidad que seleccionas en la barra inferior.	This is the speed shown in the bottom bar.	C’est la vitesse affichée dans la barre du bas.	Dieses Tempo wird auch unten in der Leiste angezeigt.
+Elegir una velocidad no elimina una pausa. El multiplicador se guarda con la partida.	The speed setting is saved with the game. Paused gameplay stays paused.	La vitesse est sauvegardée avec la partie. Les pauses restent actives.	Das Tempo wird mit dem Spiel gespeichert. Aktive Pausen bleiben bestehen.
+Estado del tiempo	Simulation status	État de la simulation	Simulationsstatus
+Velocidad	Speed	Vitesse	Tempo
+Pausa de Opciones	Options pause	Pause des options	Optionspause
+Cerrar Opciones libera su bloqueo, sin forzar la reanudación de otros sistemas.	Closing Options releases its own pause.	Fermer les options lève leur propre pause.	Das Schließen der Optionen hebt die Optionspause auf.
+Comodidad visual	Visual comfort	Confort visuel	Visueller Komfort
+Movimiento de la interfaz	Interface motion	Animations de l’interface	Oberflächenanimationen
+Movimiento reducido	Reduced motion	Animations réduites	Weniger Bewegung
+Reduce los movimientos y cambios de escala decorativos de botones e iconos.	Reduce decorative motion and scaling on buttons and icons.	Réduisez les mouvements et le redimensionnement décoratifs des boutons et icônes.	Reduziert dekorative Bewegungen und Größenänderungen von Schaltflächen und Symbolen.
+Este ajuste se comparte entre Interfaz y Accesibilidad.	This setting is shared by Interface and Accessibility.	Ce réglage est commun à Interface et Accessibilité.	Diese Einstellung gilt unter Oberfläche und Barrierefreiheit.
+La selección, el foco y los avisos siguen siendo visibles sin animación.	Selection, focus, and notices stay visible with reduced motion.	La sélection, le focus et les alertes restent visibles sans animation.	Auswahl, Fokus und Hinweise bleiben ohne Animation sichtbar.
+Texto de las barras	Bar text	Texte des barres	Leistentext
+Tamaño del texto de las barras	Text size in the bars	Taille du texte des barres	Textgröße in den Leisten
+Información visible	Visible information	Informations visibles	Sichtbare Informationen
+El mismo sistema visual	Interface indicators	Repères de l’interface	Hinweise in der Oberfläche
+Los estados combinan texto, iconos y contraste. El movimiento no es la única señal.	Statuses use text, icons, and contrast.	Les états combinent texte, icônes et contraste.	Zustände werden mit Text, Symbolen und Kontrast angezeigt.
+✓ Seleccionado	✓ Selected	✓ Sélectionné	✓ Ausgewählt
+Foco azul de teclado	Blue keyboard focus	Focus clavier bleu	Blauer Tastaturfokus
+Tab y Mayús + Tab recorren controles. Intro activa botones y Esc vuelve.	Tab and Shift+Tab move focus. Enter activates buttons and Esc goes back.	Tab et Maj+Tab déplacent le focus. Entrée active les boutons et Échap revient en arrière.	Tab und Umschalt+Tab wechseln den Fokus. Eingabe aktiviert Schaltflächen, Esc geht zurück.
+Modo Juego	Play mode	Mode Jeu	Spielmodus
+Modo Edición	Edit mode	Mode Édition	Baumodus
+Seleccionar	Select	Sélectionner	Auswählen
+Acercar / alejar	Zoom in / out	Zoom avant / arrière	Vergrößern / verkleinern
+Desplazar cámara	Pan camera	Déplacer la caméra	Kamera verschieben
+Girar cámara	Rotate camera	Tourner la caméra	Kamera drehen
+Clic izquierdo	Left click	Clic gauche	Linksklick
+Rueda	Scroll wheel	Molette	Mausrad
+Central + arrastrar	Middle button + drag	Bouton du milieu + glisser	Mittlere Taste + ziehen
+Derecho + arrastrar	Right button + drag	Bouton droit + glisser	Rechte Taste + ziehen
+Seleccionar / colocar	Select / place	Sélectionner / placer	Auswählen / platzieren
+Con la herramienta y el modo adecuados.	Use the matching tool and mode.	Utilisez l’outil et le mode adaptés.	Nutze das passende Werkzeug im jeweiligen Modus.
+Mover un elemento	Move an item	Déplacer un objet	Objekt verschieben
+Clic + arrastrar	Click + drag	Cliquer + glisser	Klicken + ziehen
+Cuando la herramienta lo permita.	When the tool supports it.	Lorsque l’outil le permet.	Wenn das Werkzeug es erlaubt.
+Navegación de interfaz	Interface navigation	Navigation dans l’interface	Navigation in der Oberfläche
+Siguiente control	Next control	Commande suivante	Nächstes Bedienelement
+Control anterior	Previous control	Commande précédente	Vorheriges Bedienelement
+Activar botón	Activate button	Activer le bouton	Schaltfläche aktivieren
+Cerrar Opciones	Close Options	Fermer les options	Optionen schließen
+Mayús + Tab	Shift + Tab	Maj + Tab	Umschalt + Tab
+Intro	Enter	Entrée	Eingabe
+Guía informativa. La herramienta activa concreta las acciones disponibles en cada modo.	The active tool determines which actions are available.	L’outil actif détermine les actions disponibles.	Das aktive Werkzeug bestimmt die verfügbaren Aktionen.
+Idioma de la interfaz	Interface language	Langue de l’interface	Sprache der Oberfläche
+Idioma activo	Active language	Langue active	Aktive Sprache
+Elige en qué idioma se muestran el inicio y las opciones.	Choose the language for the start screen and options.	Choisissez la langue de l’écran d’accueil et des options.	Wähle die Sprache für den Startbildschirm und die Optionen.
+Se guarda para este equipo.	Saved on this device.	Enregistrée sur cet appareil.	Wird auf diesem Gerät gespeichert.
+Traducción disponible	Available translation	Traduction disponible	Verfügbare Übersetzung
+Inicio Ivory y Opciones.\n\nLa gestión, el catálogo y el resto del juego siguen en español.	Ivory start screen and Options.\n\nManagement, the catalogue, and the rest of the game are in Spanish.	Accueil Ivory et options.\n\nLa gestion, le catalogue et le reste du jeu sont en espagnol.	Ivory-Startbildschirm und Optionen.\n\nVerwaltung, Katalog und das übrige Spiel sind auf Spanisch.
+Interfaz en español.	Interface in Spanish.	Interface en espagnol.	Oberfläche auf Spanisch.
+Diseña, gestiona y haz crecer tu restaurante.	Design, manage, and grow your restaurant.	Créez, gérez et développez votre restaurant.	Gestalte, führe und erweitere dein Restaurant.
+Versión {0}	Version {0}	Version {0}	Version {0}
+Motor del videojuego	Game engine	Moteur du jeu	Spiel-Engine
+Iconos de Opciones	Options icons	Icônes des options	Optionssymbole
+Iconografía base · ISC / MIT	Base icons · ISC / MIT	Icônes de base · ISC / MIT	Grundsymbole · ISC / MIT
+Trazos locales para Bistro Builder	Artwork for Bistro Builder	Illustrations pour Bistro Builder	Grafiken für Bistro Builder
+Ver licencia	View license	Voir la licence	Lizenz ansehen
+Créditos y documentación	Credits and documentation	Crédits et documentation	Mitwirkende und Dokumentation
+Referencia tipográfica	Font information	Informations typographiques	Schriftinformationen
+Recoleta Regular DEMO — Latinotype aparece en el material heredado del proyecto.\n\nLa autorización comercial de ese recurso no está acreditada por esta pantalla.	Recoleta Regular DEMO by Latinotype appears in legacy project assets.\n\nCommercial rights for that font are separate.	Recoleta Regular DEMO de Latinotype figure dans les ressources historiques du projet.\n\nLes droits commerciaux de cette police sont distincts.	Recoleta Regular DEMO von Latinotype ist in älteren Projektmaterialien enthalten.\n\nDie kommerziellen Rechte an dieser Schrift sind separat geregelt.
+Las licencias incluidas se consultan sin conexión.	The included licenses can be read offline.	Les licences incluses sont consultables hors ligne.	Die enthaltenen Lizenzen können offline gelesen werden.
+Tu restaurante, a tu manera	Your restaurant, your way	Votre restaurant, à votre façon	Dein Restaurant, deine Regeln
+Volver a tu partida	Return to your game	Retour à votre partie	Zu deinem Spiel zurückkehren
+Continúa cuando quieras. Este menú se muestra dentro de Opciones y conserva la partida actual.\n\nLa salida siempre requiere confirmación.	Resume whenever you like. Quitting always asks for confirmation.	Reprenez quand vous voulez. Quitter demande toujours une confirmation.	Spiele jederzeit weiter. Beim Beenden wird immer nachgefragt.
+Consultar partidas	Browse saves	Consulter les sauvegardes	Spielstände durchsuchen
+Consultando partidas guardadas…	Checking saved games…	Vérification des sauvegardes…	Spielstände werden geprüft…
+Elige dónde guardar	Choose a save slot	Choisissez un emplacement	Speicherplatz wählen
+Autoguardado independiente	Separate autosave	Sauvegarde auto indépendante	Separater Autospeicherstand
+Elige una partida	Choose a save	Choisissez une sauvegarde	Spielstand auswählen
+Tu primer guardado	Your first save	Votre première sauvegarde	Dein erster Spielstand
+Todavía no hay partidas guardadas	No saved games yet	Aucune partie sauvegardée	Noch keine Spielstände
+Crea una ranura nueva para conservar tu restaurante.	Create a save slot to keep your restaurant.	Créez un emplacement pour sauvegarder votre restaurant.	Erstelle einen Speicherplatz für dein Restaurant.
+Podrás volver aquí después de guardar tu restaurante.	Return here after saving your restaurant.	Revenez ici après avoir sauvegardé votre restaurant.	Kehre hierher zurück, nachdem du dein Restaurant gespeichert hast.
+Sobrescribir	Overwrite	Écraser	Überschreiben
+Cargar	Load	Charger	Laden
+Crear nuevo guardado	Create new save	Créer une sauvegarde	Neuen Spielstand erstellen
+Las ranuras manuales nunca utilizan la 999.	Manual saves use slots other than 999.	Les sauvegardes manuelles utilisent d’autres emplacements que le 999.	Manuelle Spielstände verwenden andere Plätze als 999.
+Cargar reemplaza el progreso actual sin guardar.	Loading replaces your current unsaved progress.	Charger remplace votre progression actuelle non sauvegardée.	Laden ersetzt deinen aktuellen ungespeicherten Fortschritt.
+Volver	Back	Retour	Zurück
+¿Sobrescribir esta partida?	Overwrite this save?	Écraser cette sauvegarde ?	Diesen Spielstand überschreiben?
+¿Cargar esta partida?	Load this save?	Charger cette sauvegarde ?	Diesen Spielstand laden?
+Cancelar	Cancel	Annuler	Abbrechen
+Guardando partida	Saving game	Sauvegarde en cours	Spiel wird gespeichert
+Cargando partida	Loading game	Chargement en cours	Spiel wird geladen
+Partida cargada	Game loaded	Partie chargée	Spiel geladen
+Partida guardada	Game saved	Partie sauvegardée	Spiel gespeichert
+La operación no ha terminado	Operation incomplete	Opération inachevée	Vorgang nicht abgeschlossen
+Entendido	OK	Compris	Verstanden
+No se pudo completar la solicitud	Could not complete the request	Impossible de terminer la demande	Die Anfrage konnte nicht abgeschlossen werden
+Volver a Créditos	Back to Credits	Retour aux crédits	Zurück zu den Mitwirkenden
+Fecha no disponible	Date unavailable	Date indisponible	Datum nicht verfügbar
+Nueva partida	New game	Nouvelle partie	Neues Spiel
+Nombre del restaurante	Restaurant name	Nom du restaurant	Name des Restaurants
+Desde cero	From scratch	À partir de zéro	Von Grund auf
+Local vacío	Empty premises	Local vide	Leerstehendes Lokal
+Lo esencial	The essentials	L’essentiel	Grundausstattung
+Distribución y equipo básicos	Basic layout and equipment	Aménagement et équipement de base	Einfacher Grundriss und Basisausstattung
+Últimos retoques	Finishing touches	Dernières retouches	Letzter Feinschliff
+Casi listo para abrir	Nearly ready to open	Presque prêt à ouvrir	Fast bereit zur Eröffnung
+Atrás	Back	Retour	Zurück
+Crear restaurante	Create restaurant	Créer le restaurant	Restaurant erstellen
+Continuar partida	Continue game	Continuer la partie	Spiel fortsetzen
+Salir	Quit	Quitter	Beenden
+Preparando tu restaurante…	Preparing your restaurant…	Préparation de votre restaurant…	Dein Restaurant wird vorbereitet…
+Cubo de basura	Pedal bin	Poubelle à pédale	Treteimer
+Fregadero doble	Double sink	Évier double	Doppelspüle
+Campana extractora	Extractor hood	Hotte aspirante	Dunstabzugshaube
+Cafetera de dos grupos	Two-group espresso machine	Machine à espresso à deux groupes	Zweigruppige Espressomaschine
+Cubitera con pie	Wine cooler on stand	Seau à vin sur pied	Weinkühler mit Ständer
+Grifo de cerveza	Beer tap	Tireuse à bière	Zapfhahn
+Cesta de pan	Bread basket	Corbeille à pain	Brotkorb
+Cuchara de mesa	Tablespoon	Cuillère à soupe	Esslöffel
+Cucharilla de café	Coffee spoon	Cuillère à café	Kaffeelöffel
+Taza de café	Coffee cup	Tasse à café	Kaffeetasse
+Flor 1 · Solitario	Flower 1 · Bud vase	Fleur 1 · Soliflore	Blume 1 · Einzelvase
+Flor 2 · Centro de mesa	Flowers 2 · Centrepiece	Fleurs 2 · Centre de table	Blumen 2 · Tischgesteck
+Flor 3 · Lirios	Flowers 3 · Lilies	Fleurs 3 · Lys	Blumen 3 · Lilien
+Pizarra de menú	Menu chalkboard	Ardoise du menu	Menütafel
+Cuerpo	Body	Corps	Behälter
+Tapa	Lid	Couvercle	Deckel
+Taza	Cup	Tasse	Tasse
+Jarrón	Vase	Vase	Vase
+Macetero	Planter	Cache-pot	Pflanzgefäß
+Marco	Frame	Cadre	Rahmen
+Azul petróleo	Petrol blue	Bleu pétrole	Petrolblau
+Terracota	Terracotta	Terre cuite	Terrakotta
+Verde salvia	Sage green	Vert sauge	Salbeigrün
+Acabado de fábrica	Factory finish	Finition d’origine	Originalausführung
+Sobre una mesa o barra	On a table or counter	Sur une table ou un comptoir	Auf einem Tisch oder Tresen
+Montaje elevado	Overhead mounting	Montage en hauteur	Erhöhte Montage
+Mesa redonda de piedra	Round stone table	Table ronde en pierre	Runder Steintisch
+Mesa redonda de mármol	Round marble table	Table ronde en marbre	Runder Marmortisch
+Mesa clásica de roble	Classic oak table	Table classique en chêne	Klassischer Eichentisch
+Mesa redonda de nogal	Round walnut table	Table ronde en noyer	Runder Walnusstisch
+Mesa rectangular de roble	Rectangular oak table	Table rectangulaire en chêne	Rechteckiger Eichentisch
+Mesa rectangular de madera y acero	Rectangular wood and steel table	Table rectangulaire en bois et acier	Rechteckiger Tisch aus Holz und Stahl
+Mesa ovalada de madera	Oval wooden table	Table ovale en bois	Ovaler Holztisch
+Pedestal	Pedestal	Pied central	Mittelfuß
+Estructura	Frame	Structure	Gestell
+Roble claro	Light oak	Chêne clair	Helle Eiche
+Nogal cálido	Warm walnut	Noyer chaud	Warmer Walnuss
+Madera ahumada	Smoked wood	Bois fumé	Geräuchertes Holz
+Claro	Light	Clair	Hell
+Oscuro	Dark	Foncé	Dunkel

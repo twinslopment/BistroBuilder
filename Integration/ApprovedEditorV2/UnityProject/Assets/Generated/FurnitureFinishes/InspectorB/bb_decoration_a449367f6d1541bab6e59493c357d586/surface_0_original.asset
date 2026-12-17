@@ -15,7 +15,7 @@ MonoBehaviour:
   finishId: bb_decoration_a449367f6d1541bab6e59493c357d586_surface_0_original
   displayName: Original
   family: 10
-  material: {fileID: 2100000, guid: 78eb75f780b5d654a9b1d74cb93bdaab, type: 2}
+  material: {fileID: 2100000, guid: 38f030213ec878e49a4911d5c77821dc, type: 2}
   providedChannels: 0
   tags:
   - InspectorB

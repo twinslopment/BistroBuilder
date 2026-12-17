@@ -1,0 +1,11 @@
+{
+    "success": true,
+    "errors": 0,
+    "warnings": 12,
+    "bytes": 1971949117,
+    "version": "0.28.44-editor-v2-uniones.20261216",
+    "scenePath": "Assets/UIReviewSnapshot/Prototype_Restaurant.unity",
+    "sceneSha256": "6a30bae258c21d638d09c972051584b52514a359e55b700dadd7d3d22b556cf4",
+    "source": "The structural wall mesh curves tangentially into the premises perimeter.",
+    "normalStartup": "Approved Ivory opening menu. No review/skip-opening flags. Separate preview saves."
+}

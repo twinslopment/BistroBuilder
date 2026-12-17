@@ -82,7 +82,8 @@ public sealed partial class BistroBuilderOpcionesView
         label.textWrappingMode = TextWrappingModes.NoWrap;
         label.overflowMode = TextOverflowModes.Ellipsis;
         label.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
-        label.text = text;
+        label.text = name == "Restaurante" || name == "Partida" || name == "Nombre de guardado" || name == "Licencia"
+            ? text : BistroBuilderInterfaceLanguage.Text(text);
         return label;
     }
 
@@ -196,7 +197,7 @@ public sealed partial class BistroBuilderOpcionesView
         var rect=Box(parent,"Estado "+text,x,y,width,24,12,
             positive?new Color32(120,155,60,255):Cream,
             positive?Green:new Color32(234,213,174,255),positive?Green:Brass);
-        Label(rect,"Etiqueta",positive?"✓ "+text:text,3,0,width-6,24,14,positive?Ivory:GoldInk,TextAlignmentOptions.Center);
+        Label(rect,"Etiqueta",positive?"✓ "+BistroBuilderInterfaceLanguage.Text(text):text,3,0,width-6,24,14,positive?Ivory:GoldInk,TextAlignmentOptions.Center);
     }
 
 }

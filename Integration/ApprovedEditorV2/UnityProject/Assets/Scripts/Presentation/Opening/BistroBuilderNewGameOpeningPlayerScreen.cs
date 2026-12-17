@@ -99,13 +99,13 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen : MonoBehavi
         float width = Mathf.Min(640f, Screen.width - 40f);
         float height = Mathf.Min(720f, Screen.height - 40f);
         Rect panel = new Rect((Screen.width - width) * 0.5f, (Screen.height - height) * 0.5f, width, height);
-        GUI.Box(panel, GUIContent.none, boxStyle);
+        GUI.Box(panel, BistroBuilderInterfaceLanguage.Content(GUIContent.none), boxStyle);
         GUILayout.BeginArea(new Rect(panel.x + 24f, panel.y + 20f, panel.width - 48f, panel.height - 40f));
         scroll = GUILayout.BeginScrollView(scroll);
 
-        GUILayout.Label("BISTRO BUILDER", titleStyle);
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content("BISTRO BUILDER"), titleStyle);
         GUILayout.Space(4f);
-        GUILayout.Label(PhaseTitle(), titleStyle);
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content(PhaseTitle()), titleStyle);
         GUILayout.Space(14f);
 
         switch (openingService.Phase)
@@ -127,7 +127,7 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen : MonoBehavi
         if (!string.IsNullOrWhiteSpace(statusMessage))
         {
             GUILayout.Space(14f);
-            GUILayout.Label(statusMessage, textStyle);
+            GUILayout.Label(BistroBuilderInterfaceLanguage.Content(statusMessage), textStyle);
         }
         GUILayout.EndScrollView();
         GUILayout.EndArea();
@@ -135,21 +135,21 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen : MonoBehavi
 
     private void DrawStartMenu()
     {
-        GUILayout.Label("Empieza una nueva historia o continua tu ultima partida.", textStyle);
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content("Empieza una nueva historia o continua tu ultima partida."), textStyle);
         GUILayout.Space(14f);
-        GUILayout.Label("Nombre del restaurante", textStyle);
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content("Nombre del restaurante"), textStyle);
         restaurantName = GUILayout.TextField(restaurantName, 80, GUILayout.Height(32f));
         GUILayout.Space(8f);
-        GUILayout.Label("Tipo de local inicial: " + PremisesLabel(premises), textStyle);
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content("Tipo de local inicial: " + PremisesLabel(premises)), textStyle);
         GUILayout.BeginHorizontal();
-        if (GUILayout.Button("Vacío", GUILayout.Height(34f))) premises = BistroBuilderStartingPremisesProfile.Empty;
-        if (GUILayout.Button("Compacto", GUILayout.Height(34f))) premises = BistroBuilderStartingPremisesProfile.Compact;
-        if (GUILayout.Button("Equilibrado", GUILayout.Height(34f))) premises = BistroBuilderStartingPremisesProfile.Balanced;
-        if (GUILayout.Button("Amplio", GUILayout.Height(34f))) premises = BistroBuilderStartingPremisesProfile.Spacious;
+        if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("Vacío"), GUILayout.Height(34f))) premises = BistroBuilderStartingPremisesProfile.Empty;
+        if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("Compacto"), GUILayout.Height(34f))) premises = BistroBuilderStartingPremisesProfile.Compact;
+        if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("Equilibrado"), GUILayout.Height(34f))) premises = BistroBuilderStartingPremisesProfile.Balanced;
+        if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("Amplio"), GUILayout.Height(34f))) premises = BistroBuilderStartingPremisesProfile.Spacious;
         GUILayout.EndHorizontal();
-        GUILayout.Label(PremisesDescription(premises), textStyle);
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content(PremisesDescription(premises)), textStyle);
         GUILayout.Space(16f);
-        if (GUILayout.Button("CREAR NUEVA PARTIDA", GUILayout.Height(46f)))
+        if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("CREAR NUEVA PARTIDA"), GUILayout.Height(46f)))
         {
             if (!openingService.TryCreateNewGame(restaurantName, premises, out statusMessage))
                 return;
@@ -157,7 +157,7 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen : MonoBehavi
             Hide();
         }
         GUI.enabled = openingService.CanContinue;
-        if (GUILayout.Button("CONTINUAR", GUILayout.Height(42f)))
+        if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("CONTINUAR"), GUILayout.Height(42f)))
         {
             if (openingService.TryContinue(out statusMessage)) statusMessage = "Cargando partida...";
         }
@@ -173,14 +173,14 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen : MonoBehavi
         float height = 176f;
         Rect panel = new Rect(Screen.width - width - 12f, 88f, width, height);
         BistroBuilderRuntimePointerUiGuard.PublishBlockedGuiRect(panel);
-        GUI.Box(panel, GUIContent.none, boxStyle);
+        GUI.Box(panel, BistroBuilderInterfaceLanguage.Content(GUIContent.none), boxStyle);
         GUILayout.BeginArea(new Rect(panel.x + 14f, panel.y + 10f, panel.width - 28f, panel.height - 20f));
-        GUILayout.Label("DISEÑO INICIAL", titleStyle);
-        GUILayout.Label(openingService.RestaurantName + " - " + PremisesLabel(openingService.PremisesProfile), textStyle);
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content("DISEÑO INICIAL"), titleStyle);
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content(openingService.RestaurantName + " - " + PremisesLabel(openingService.PremisesProfile)), textStyle);
 
         if (!openingService.IsInitialEditModeActive)
         {
-            if (GUILayout.Button("ACTIVAR MODO EDICION", GUILayout.Height(32f)))
+            if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("ACTIVAR MODO EDICION"), GUILayout.Height(32f)))
             {
                 initialEditEntryAttempted = false;
                 if (openingService.TryEnterInitialEditMode(out statusMessage)) statusMessage = string.Empty;
@@ -189,16 +189,16 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen : MonoBehavi
         else
         {
             string liveStatus = ResolveLiveStatus();
-            if (!string.IsNullOrWhiteSpace(liveStatus)) GUILayout.Label(liveStatus, textStyle);
+            if (!string.IsNullOrWhiteSpace(liveStatus)) GUILayout.Label(BistroBuilderInterfaceLanguage.Content(liveStatus), textStyle);
             GUILayout.BeginHorizontal();
             GUI.enabled = !openingService.IsSaveBusy;
-            if (GUILayout.Button("GUARDAR", GUILayout.Height(34f)))
+            if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("GUARDAR"), GUILayout.Height(34f)))
             {
                 if (!TryCommitArchitectureBeforeTransition(out string e)) statusMessage = "BLOQUEO - " + e;
                 else statusMessage = openingService.TryRequestInitialSave(out e) ? "Guardado iniciado..." : "ERROR - " + e;
             }
             GUI.enabled = true;
-            if (GUILayout.Button("VALIDAR Y CONTINUAR", GUILayout.Height(34f)))
+            if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("VALIDAR Y CONTINUAR"), GUILayout.Height(34f)))
             {
                 if (!TryCommitArchitectureBeforeTransition(out string e)) statusMessage = "BLOQUEO - " + e;
                 else if (TryValidateAndEnterGame(out e))
@@ -257,11 +257,11 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen : MonoBehavi
 
     private void DrawBriefing()
     {
-        GUILayout.Label(openingService.Briefing, textStyle);
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content(openingService.Briefing), textStyle);
         GUILayout.Space(12f);
         DrawChecks();
         GUILayout.Space(14f);
-        if (GUILayout.Button("ENTENDIDO - PREPARAR APERTURA", GUILayout.Height(44f)))
+        if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("ENTENDIDO - PREPARAR APERTURA"), GUILayout.Height(44f)))
         {
             if (openingService.TryAcknowledgeBriefing(out statusMessage))
                 statusMessage = "Validacion superada. Ya puedes abrir.";
@@ -270,11 +270,11 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen : MonoBehavi
 
     private void DrawReadyToOpen()
     {
-        GUILayout.Label("El restaurante esta preparado. La primera apertura iniciara el servicio real.", textStyle);
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content("El restaurante esta preparado. La primera apertura iniciara el servicio real."), textStyle);
         GUILayout.Space(12f);
         DrawChecks();
         GUILayout.Space(14f);
-        if (GUILayout.Button("ABRIR RESTAURANTE", GUILayout.Height(52f)))
+        if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("ABRIR RESTAURANTE"), GUILayout.Height(52f)))
         {
             if (openingService.TryOpenFirstService(out statusMessage))
                 statusMessage = "Primer servicio abierto correctamente.";
@@ -283,9 +283,9 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen : MonoBehavi
 
     private void DrawFirstService()
     {
-        GUILayout.Label("Tu primer servicio ya esta en marcha. A partir de aqui funcionan los sistemas normales del restaurante.", textStyle);
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content("Tu primer servicio ya esta en marcha. A partir de aqui funcionan los sistemas normales del restaurante."), textStyle);
         GUILayout.Space(16f);
-        if (GUILayout.Button("ENTRAR AL JUEGO", GUILayout.Height(52f)))
+        if (GUILayout.Button(BistroBuilderInterfaceLanguage.Content("ENTRAR AL JUEGO"), GUILayout.Height(52f)))
         {
             if (openingService.TryTransitionToNormalPlay(out statusMessage)) Hide();
         }
@@ -298,11 +298,11 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen : MonoBehavi
         BistroBuilderOpeningPreflightReport report = openingService.LastPreflight;
         if (report == null || report.checks == null || report.checks.Count == 0)
         {
-            GUILayout.Label("Validacion previa pendiente. Se comprobara al continuar.", textStyle);
+            GUILayout.Label(BistroBuilderInterfaceLanguage.Content("Validacion previa pendiente. Se comprobara al continuar."), textStyle);
             return;
         }
-        GUILayout.Label("Validacion previa: " + report.passedCount + " OK / " +
-                        report.warningCount + " avisos / " + report.blockerCount + " bloqueos", textStyle);
+        GUILayout.Label(BistroBuilderInterfaceLanguage.Content("Validacion previa: " + report.passedCount + " OK / " +
+                        report.warningCount + " avisos / " + report.blockerCount + " bloqueos"), textStyle);
         if (report.checks == null) return;
         for (int i = 0; i < report.checks.Count; i++)
         {
@@ -310,7 +310,7 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen : MonoBehavi
             if (check == null) continue;
             string prefix = check.level == BistroBuilderOpeningCheckLevel.Passed ? "[OK] " :
                 check.level == BistroBuilderOpeningCheckLevel.Warning ? "[AVISO] " : "[BLOQUEO] ";
-            GUILayout.Label(prefix + check.label + " - " + check.message, textStyle);
+            GUILayout.Label(BistroBuilderInterfaceLanguage.Content(prefix + check.label + " - " + check.message), textStyle);
         }
     }
 

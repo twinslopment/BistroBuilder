@@ -301,7 +301,7 @@ public sealed partial class BistroBuilderPersonalView
         int days = Mathf.Max(0, observedDay - row.hiredDayIndex);
         Label(card, "Antigüedad", days == 0 ? "Incorporación de hoy" : "Antigüedad · " + days + " días",
             19, 153, 564, 25, 16, Ink);
-        string performance = row.performance.hasData ? (row.performance.completionRateBasisPoints / 100f).ToString("0.#", Spanish) +
+        string performance = row.performance.hasData ? (row.performance.completionRateBasisPoints / 100f).ToString("0.#", BistroBuilderInterfaceLanguage.Culture) +
             " %  ·  " + row.performance.completedServices + " servicios registrados" : "Sin servicios registrados";
         Label(card, "Rendimiento", "Rendimiento  ·  " + performance, 19, 312, 564, 27, 16, Ink);
         Button(card, "Formar", "Formar", 19, 349, 94, 35, () => Training(row), ButtonStyle.Gold);

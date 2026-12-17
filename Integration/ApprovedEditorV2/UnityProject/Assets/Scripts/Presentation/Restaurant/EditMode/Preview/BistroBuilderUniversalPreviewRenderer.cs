@@ -11,13 +11,13 @@ using UnityEngine.Rendering;
 public sealed class BistroBuilderUniversalPreviewRenderer : MonoBehaviour
 {
     [SerializeField] private BistroBuilderUniversalPreviewService previewService;
-    [SerializeField, Min(0.004f)] private float candidateWidth = 0.024f;
+    [SerializeField, Min(0.004f)] private float candidateWidth = 0.035f;
     [SerializeField, Min(0.004f)] private float ghostWidth = 0.012f;
     [SerializeField, Min(0.004f)] private float conflictWidth = 0.032f;
 
     [SerializeField] private Color neutralColor = new Color(0.90f, 0.89f, 0.84f, 0.70f);
     [SerializeField] private Color validColor = new Color(0.36f, 0.72f, 0.64f, 0.92f);
-    [SerializeField] private Color invalidColor = new Color(0.88f, 0.43f, 0.36f, 0.92f);
+    [SerializeField] private Color invalidColor = new Color(0.97f, 0.54f, 0.23f, 0.96f);
     [SerializeField] private Color ghostColor = new Color(0.66f, 0.73f, 0.79f, 0.22f);
     [SerializeField] private Color conflictColor = new Color(0.94f, 0.48f, 0.36f, 0.86f);
     [SerializeField] private Color snapColor = new Color(0.46f, 0.69f, 0.90f, 0.90f);
@@ -137,13 +137,16 @@ public sealed class BistroBuilderUniversalPreviewRenderer : MonoBehaviour
             return;
         }
 
-        Color candidateColor = ResolveCandidateColor(state.Validity);
+        bool showSnap = state.HasSnapPoint && state.Validity != BistroBuilderPreviewValidity.Invalid;
+        Color candidateColor = showSnap && state.Validity == BistroBuilderPreviewValidity.Valid
+            ? snapColor
+            : ResolveCandidateColor(state.Validity);
         RenderSegments(state.CandidateSegments, candidateLines, candidateColor, candidateWidth, "Candidate");
         RenderSegments(state.GhostSegments, ghostLines, ghostColor, ghostWidth, "Ghost");
         RenderSegments(state.ConflictSegments, conflictLines, conflictColor, conflictWidth, "Conflict");
         RenderVolumes(state.Volumes, state.Validity);
 
-        if (state.HasSnapPoint)
+        if (showSnap)
         {
             bool snapChanged =
                 !hadSnapPoint ||

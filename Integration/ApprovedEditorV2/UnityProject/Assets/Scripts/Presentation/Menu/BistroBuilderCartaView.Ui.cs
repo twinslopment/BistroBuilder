@@ -183,51 +183,23 @@ public sealed partial class BistroBuilderCartaView
     private void Choices(RectTransform parent, string name, IList<string> options, int selected,
         float x, float y, float width, Action<int> change, bool enabled = true)
     {
-        Button(parent, name, options[Mathf.Clamp(selected,0,options.Count-1)], x,y,width,38, () =>
+        var rect = Box(parent, name, x, y, width, 38, 6, Stone, Coal, Edge);
+        var caption = Label(rect, "Selección", "", 12, 0, width - 43, 38, 16, Ivory);
+        Icon(rect, "chevron", width - 22, 12, 12, Ivory);
+        BistroBuilderManagementDropdown.Attach(rect, caption, options, selected, index =>
         {
-            var card = Dialog(name, 430, Mathf.Min(430, 100+options.Count*39));
-            var list = Scroll(card, "Opciones", 19,54,392,Mathf.Min(318,options.Count*39),options.Count*39);
-            for (int index=0;index<options.Count;index++)
-            {
-                int choice=index;
-                Button(list, "Opción "+index, options[index],0,index*39,392,36,()=>
-                { DismissModal(); change(choice); Invalidate(); }, choice==selected?ButtonStyle.Gold:ButtonStyle.Paper);
-            }
-        }, enabled:enabled, textSize:16);
-        Icon(parent,"chevron",x+width-20,y+12,12,Ivory);
+            change(index);
+            Invalidate();
+        }, enabled);
     }
 
-    private TMP_Dropdown Dropdown(RectTransform parent,string name,IList<string> options,int selected,
-        float x,float y,float width,Action<int> change,bool enabled=true)
+    private TMP_Dropdown Dropdown(RectTransform parent, string name, IList<string> options, int selected,
+        float x, float y, float width, Action<int> change, bool enabled = true)
     {
-        var rect=Box(parent,name,x,y,width,34,5,Cream,Paper,Brass);
-        var background=rect.GetComponent<BistroBuilderPersonalSurface>();
-        background.raycastTarget=true;
-        var caption=Label(rect,"Selección","",10,0,width-35,34,17,Ink);
-        Icon(rect,"chevron",width-24,10,14,GoldInk);
-        var dropdown=rect.gameObject.AddComponent<TMP_Dropdown>();
-        dropdown.targetGraphic=background;
-        dropdown.captionText=caption;
-        dropdown.alphaFadeSpeed=BistroBuilderOptionsScreen.ReducedMotion?0:.08f;
-        var template=Box(rect,"Plantilla",0,36,width,170,5,Cream,Paper,Brass);
-        var viewport=Place(template,"Viewport",2,2,width-4,166);
-        var hit=viewport.gameObject.AddComponent<Image>();hit.color=Color.clear;
-        viewport.gameObject.AddComponent<RectMask2D>();
-        var scroll=viewport.gameObject.AddComponent<ScrollRect>();
-        scroll.horizontal=false;scroll.movementType=ScrollRect.MovementType.Clamped;scroll.viewport=viewport;
-        var content=Place(viewport,"Contenido",0,0,width-4,34);
-        scroll.content=content;
-        var item=Box(content,"Item",0,0,width-4,34,0,Cream,Paper);
-        var itemSurface=item.GetComponent<BistroBuilderPersonalSurface>();itemSurface.raycastTarget=true;
-        var toggle=item.gameObject.AddComponent<Toggle>();toggle.targetGraphic=itemSurface;
-        var itemText=Label(item,"Etiqueta","",10,0,width-24,34,17,Ink);
-        dropdown.template=template;dropdown.itemText=itemText;
-        dropdown.AddOptions(new List<string>(options));
-        dropdown.SetValueWithoutNotify(selected);dropdown.RefreshShownValue();
-        dropdown.interactable=enabled;
-        dropdown.onValueChanged.AddListener(index=>change(index));
-        template.gameObject.SetActive(false);
-        return dropdown;
+        var rect = Box(parent, name, x, y, width, 34, 5, Cream, Paper, Brass);
+        var caption = Label(rect, "Selección", "", 10, 0, width - 42, 34, 17, Ink);
+        Icon(rect, "chevron", width - 24, 10, 14, GoldInk);
+        return BistroBuilderManagementDropdown.Attach(rect, caption, options, selected, change, enabled);
     }
 
     private RectTransform Scroll(RectTransform parent, string name, float x, float y, float width, float height, float contentHeight)
@@ -259,5 +231,5 @@ public sealed partial class BistroBuilderCartaView
         Label(rect,"Etiqueta",positive?"✓ "+text:text,3,0,width-6,24,14,positive?Ivory:GoldInk,TextAlignmentOptions.Center);
     }
 
-    private static string Money(long cents) => (cents/100m).ToString("0.##",Spanish)+" €";
+    private static string Money(long cents) => (cents/100m).ToString("0.##",BistroBuilderInterfaceLanguage.Culture)+" €";
 }

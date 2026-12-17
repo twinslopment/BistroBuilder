@@ -584,6 +584,7 @@ public sealed class BistroBuilderCustomerExperienceTrackingService : MonoBehavio
                 out CustomerGroup trackedGroup
             ))
         {
+            if (ReferenceEquals(trackedGroup, group) && visitsByGroup.ContainsKey(group.GroupId)) return;
             if (!ReferenceEquals(trackedGroup, group))
             {
                 if (trackedGroup != null)

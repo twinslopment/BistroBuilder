@@ -1,0 +1,1843 @@
+{
+    "schemaVersion": 1,
+    "savicVersion": "0.1.0",
+    "pipelineVersion": "intake-v1",
+    "savicId": "9a7d4ed17e874642bd52b32baadb7027",
+    "canonicalContentId": "bb_decoration_9a7d4ed17e874642bd52b32baadb7027",
+    "status": "PUBLISHED",
+    "family": "Placeable",
+    "type": "Decoration",
+    "category": "Decoration",
+    "createdUtc": "2026-12-03T10:27:17.8906350Z",
+    "updatedUtc": "2026-12-03T10:27:53.6876050Z",
+    "source": {
+        "sourceHash": "8ce85075d74ce01de64c6e5c3a2bc3a4c3ace98c42fdb22e08d5dc4458078e06",
+        "originalFileName": "8c91c751562b4efba9f74900d81ef503.glb",
+        "extension": ".glb",
+        "sourceKind": "Model3D",
+        "archivedRelativePath": "ContentSource/SHA256/8c/8ce85075d74ce01de64c6e5c3a2bc3a4c3ace98c42fdb22e08d5dc4458078e06/8c91c751562b4efba9f74900d81ef503.glb",
+        "byteLength": 63864,
+        "originalLastWriteUtcTicks": 0,
+        "ingestedUtc": "2026-12-03T10:27:47.1887638Z",
+        "providerMetadataRelativePath": "",
+        "providerMetadataHash": ""
+    },
+    "sourceRevisions": [
+        {
+            "sourceHash": "77314de5191907e82b19a959f4dee30da8821c8a2acaec85627c5753886bb01c",
+            "originalFileName": "8c91c751562b4efba9f74900d81ef503.glb",
+            "extension": ".glb",
+            "sourceKind": "Model3D",
+            "archivedRelativePath": "ContentSource/SHA256/77/77314de5191907e82b19a959f4dee30da8821c8a2acaec85627c5753886bb01c/8c91c751562b4efba9f74900d81ef503.glb",
+            "byteLength": 62888,
+            "originalLastWriteUtcTicks": 0,
+            "ingestedUtc": "2026-12-03T10:27:17.9470094Z",
+            "providerMetadataRelativePath": "",
+            "providerMetadataHash": ""
+        }
+    ],
+    "assets4All": {
+        "packageRelativePath": "ContentSource/Assets4All/8c91c751562b4efba9f74900d81ef503/r2_a2a56bf6afee74ef440905f02ef5b2644b8627cc88be2ebd446736056edeef56",
+        "deliveryHash": "e4581e7e363813641c4cfef5bfff149c06f07f1da79d07dd3ee87c6439010d03",
+        "delivery": {
+            "schemaId": "assets4all.savic-delivery",
+            "schemaVersion": 1,
+            "generatorVersion": "0.1.29",
+            "assetUuid": "8c91c751562b4efba9f74900d81ef503",
+            "revision": 2,
+            "parentFingerprint": "b68a6be57bb8ad5dd3b387aa7ded0b41e3a87dfc9ea44e1cae2dd76fc605804d",
+            "fingerprint": "a2a56bf6afee74ef440905f02ef5b2644b8627cc88be2ebd446736056edeef56",
+            "displayName": "Papelera de pedal · floor decor",
+            "profile": "AUTO_UNIVERSAL",
+            "modelSha256": "8ce85075d74ce01de64c6e5c3a2bc3a4c3ace98c42fdb22e08d5dc4458078e06",
+            "manifestSha256": "31a056d5859ee8174c031166abb035b2073a6545b316c6d0da75d6d045c8dc82",
+            "partGraphSha256": "e70ff57d2aa8b52d39f2b82e15c63c6f3af0b5f207d5bb9e9a54053575158644",
+            "graphRevision": 1,
+            "authorityGeneration": 0,
+            "workGeometryHash": "9ffcaefe8282f341e6b48a9b8d27c1e5576e8461ce88c58ac5b8280f54a36eda",
+            "coordinateSystem": "GLTF2_METERS_Y_UP",
+            "parts": [
+                {
+                    "partKey": "A4A-PK1-2ba78257936cb8ea2ffa2a44f6408ef8",
+                    "membershipDigest": "9d36eb8b2f3eacb5c94e0dc00c2fc8c32f39a945f9d60144eefe74d991115f2c",
+                    "role": "INTERNAL",
+                    "confidence": 0.8080881237983704,
+                    "provenance": "RCE4_RCE5",
+                    "nodes": [
+                        {
+                            "nodeName": "A4A_A4A-PK1-2ba78257936cb8ea2ffa2a44f6408ef8_77ed5acaea1244978fda56d37d59aac6",
+                            "triangleCount": 64,
+                            "sourceUid": "77ed5acaea1244978fda56d37d59aac6"
+                        }
+                    ]
+                },
+                {
+                    "partKey": "A4A-PK1-383c2b6047c4152882968acb39a02b96",
+                    "membershipDigest": "95feaf707d02af8b3785b601e3a96a0ca463b5817034a6722a902e6f86b4d419",
+                    "role": "INTERNAL",
+                    "confidence": 0.7660259008407593,
+                    "provenance": "RCE4_RCE5",
+                    "nodes": [
+                        {
+                            "nodeName": "A4A_A4A-PK1-383c2b6047c4152882968acb39a02b96_77ed5acaea1244978fda56d37d59aac6",
+                            "triangleCount": 14,
+                            "sourceUid": "77ed5acaea1244978fda56d37d59aac6"
+                        }
+                    ]
+                },
+                {
+                    "partKey": "A4A-PK1-3ffccc6ef7962c9e41d933bceabd92d4",
+                    "membershipDigest": "ba32dd012560ec7085ba1f64ede2ab95b50bf5ec9f10c60c4f1da10a5cb3ec1c",
+                    "role": "INTERNAL",
+                    "confidence": 0.7911220192909241,
+                    "provenance": "RCE4_RCE5",
+                    "nodes": [
+                        {
+                            "nodeName": "A4A_A4A-PK1-3ffccc6ef7962c9e41d933bceabd92d4_77ed5acaea1244978fda56d37d59aac6",
+                            "triangleCount": 12,
+                            "sourceUid": "77ed5acaea1244978fda56d37d59aac6"
+                        }
+                    ]
+                },
+                {
+                    "partKey": "A4A-PK1-58b3832556cc37a8345f0e7d528ebce4",
+                    "membershipDigest": "094148980490ed8071f989cc7bd3d2bf6125086c00ba39e4137a5727f8f87fd4",
+                    "role": "ENCLOSURE",
+                    "confidence": 0.7944762110710144,
+                    "provenance": "RCE4_RCE5",
+                    "nodes": [
+                        {
+                            "nodeName": "A4A_A4A-PK1-58b3832556cc37a8345f0e7d528ebce4_77ed5acaea1244978fda56d37d59aac6",
+                            "triangleCount": 806,
+                            "sourceUid": "77ed5acaea1244978fda56d37d59aac6"
+                        }
+                    ]
+                },
+                {
+                    "partKey": "A4A-PK1-a22048c3a7e6983145f107d1c1f6f5ed",
+                    "membershipDigest": "b0a57faabf42f7918f959f697b4cef3cc44b027166496bf92c4752ea8835e122",
+                    "role": "INTERNAL",
+                    "confidence": 0.7728468179702759,
+                    "provenance": "RCE4_RCE5",
+                    "nodes": [
+                        {
+                            "nodeName": "A4A_A4A-PK1-a22048c3a7e6983145f107d1c1f6f5ed_77ed5acaea1244978fda56d37d59aac6",
+                            "triangleCount": 34,
+                            "sourceUid": "77ed5acaea1244978fda56d37d59aac6"
+                        }
+                    ]
+                },
+                {
+                    "partKey": "A4A-PK1-ae76f1f02a012caf104a949376614916",
+                    "membershipDigest": "bcca345e6b95bcec969f242a462f520fb46d38c06010c2ebd3fedd0c40c8f619",
+                    "role": "INTERNAL",
+                    "confidence": 0.784050703048706,
+                    "provenance": "RCE4_RCE5",
+                    "nodes": [
+                        {
+                            "nodeName": "A4A_A4A-PK1-ae76f1f02a012caf104a949376614916_77ed5acaea1244978fda56d37d59aac6",
+                            "triangleCount": 28,
+                            "sourceUid": "77ed5acaea1244978fda56d37d59aac6"
+                        }
+                    ]
+                },
+                {
+                    "partKey": "A4A-PK1-f2f9c23502eddd4a52964f4753fd5aa0",
+                    "membershipDigest": "fb335376d4de96ca43d68490a8ed4a2aded38f02fbbbe8107f038ec7410bf3f3",
+                    "role": "INTERNAL",
+                    "confidence": 0.7866001725196838,
+                    "provenance": "RCE4_RCE5",
+                    "nodes": [
+                        {
+                            "nodeName": "A4A_A4A-PK1-f2f9c23502eddd4a52964f4753fd5aa0_77ed5acaea1244978fda56d37d59aac6",
+                            "triangleCount": 30,
+                            "sourceUid": "77ed5acaea1244978fda56d37d59aac6"
+                        }
+                    ]
+                },
+                {
+                    "partKey": "A4A-PK1-fdfca48655ad4d6bcd694a556350970a",
+                    "membershipDigest": "bc6209a714a66e7f2123f3c3f7f7c999fe94b4313e48b29491e2142d9b3ef69d",
+                    "role": "INTERNAL",
+                    "confidence": 0.7879175543785095,
+                    "provenance": "RCE4_RCE5",
+                    "nodes": [
+                        {
+                            "nodeName": "A4A_A4A-PK1-fdfca48655ad4d6bcd694a556350970a_77ed5acaea1244978fda56d37d59aac6",
+                            "triangleCount": 20,
+                            "sourceUid": "77ed5acaea1244978fda56d37d59aac6"
+                        }
+                    ]
+                }
+            ]
+        },
+        "semanticName": "Papelera de pedal · floor decor",
+        "boundClassification": {
+            "classified": true,
+            "classifierVersion": "4.7.0",
+            "family": "Placeable",
+            "type": "Decoration",
+            "category": "Decoration",
+            "confidence": "HIGH",
+            "score": 0.8400000333786011,
+            "explicitTypeToken": true,
+            "nameBacked": true,
+            "geometryBacked": false,
+            "evidence": "name contains explicit decoration token; bounds are plausible for a static placeable",
+            "classifiedUtc": "2026-12-03T10:27:19.0010079Z"
+        },
+        "materialBaseline": [
+            {
+                "field": "material:A4A_A4A-PK1-2ba78257936cb8ea2ffa2a44f6408ef8_77ed5acaea1244978fda56d37d59aac6:0",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-716787935744758667-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-2ba78257936cb8ea2ffa2a44f6408ef8_77ed5acaea1244978fda56d37d59aac6:1",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-15136352300901218180-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-2ba78257936cb8ea2ffa2a44f6408ef8_77ed5acaea1244978fda56d37d59aac6:2",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-17508589341140431508-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-2ba78257936cb8ea2ffa2a44f6408ef8_77ed5acaea1244978fda56d37d59aac6:3",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-6871240370366986562-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-383c2b6047c4152882968acb39a02b96_77ed5acaea1244978fda56d37d59aac6:0",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-716787935744758667-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-3ffccc6ef7962c9e41d933bceabd92d4_77ed5acaea1244978fda56d37d59aac6:0",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-716787935744758667-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-3ffccc6ef7962c9e41d933bceabd92d4_77ed5acaea1244978fda56d37d59aac6:1",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-6871240370366986562-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-58b3832556cc37a8345f0e7d528ebce4_77ed5acaea1244978fda56d37d59aac6:0",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-716787935744758667-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-58b3832556cc37a8345f0e7d528ebce4_77ed5acaea1244978fda56d37d59aac6:1",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-15136352300901218180-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-58b3832556cc37a8345f0e7d528ebce4_77ed5acaea1244978fda56d37d59aac6:2",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-17508589341140431508-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-58b3832556cc37a8345f0e7d528ebce4_77ed5acaea1244978fda56d37d59aac6:3",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-6871240370366986562-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-58b3832556cc37a8345f0e7d528ebce4_77ed5acaea1244978fda56d37d59aac6:4",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-12430719458654843168-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-a22048c3a7e6983145f107d1c1f6f5ed_77ed5acaea1244978fda56d37d59aac6:0",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-716787935744758667-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-ae76f1f02a012caf104a949376614916_77ed5acaea1244978fda56d37d59aac6:0",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-716787935744758667-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-ae76f1f02a012caf104a949376614916_77ed5acaea1244978fda56d37d59aac6:1",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-15136352300901218180-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-ae76f1f02a012caf104a949376614916_77ed5acaea1244978fda56d37d59aac6:2",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-12430719458654843168-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-f2f9c23502eddd4a52964f4753fd5aa0_77ed5acaea1244978fda56d37d59aac6:0",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-716787935744758667-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-f2f9c23502eddd4a52964f4753fd5aa0_77ed5acaea1244978fda56d37d59aac6:1",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-15136352300901218180-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-f2f9c23502eddd4a52964f4753fd5aa0_77ed5acaea1244978fda56d37d59aac6:2",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-17508589341140431508-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-fdfca48655ad4d6bcd694a556350970a_77ed5acaea1244978fda56d37d59aac6:0",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-17508589341140431508-0",
+                "reason": "",
+                "createdUtc": ""
+            },
+            {
+                "field": "material:A4A_A4A-PK1-fdfca48655ad4d6bcd694a556350970a_77ed5acaea1244978fda56d37d59aac6:1",
+                "value": "GlobalObjectId_V1-1-e78e7edadd4b39047949377ed65a9720-6871240370366986562-0",
+                "reason": "",
+                "createdUtc": ""
+            }
+        ]
+    },
+    "assets4AllRevisions": [
+        {
+            "source": {
+                "sourceHash": "77314de5191907e82b19a959f4dee30da8821c8a2acaec85627c5753886bb01c",
+                "originalFileName": "8c91c751562b4efba9f74900d81ef503.glb",
+                "extension": ".glb",
+                "sourceKind": "Model3D",
+                "archivedRelativePath": "ContentSource/SHA256/77/77314de5191907e82b19a959f4dee30da8821c8a2acaec85627c5753886bb01c/8c91c751562b4efba9f74900d81ef503.glb",
+                "byteLength": 62888,
+                "originalLastWriteUtcTicks": 0,
+                "ingestedUtc": "2026-12-03T10:27:17.9470094Z",
+                "providerMetadataRelativePath": "",
+                "providerMetadataHash": ""
+            },
+            "assets4All": {
+                "packageRelativePath": "ContentSource/Assets4All/8c91c751562b4efba9f74900d81ef503/r1_b68a6be57bb8ad5dd3b387aa7ded0b41e3a87dfc9ea44e1cae2dd76fc605804d",
+                "deliveryHash": "30103c4ad25705360082f7ff343a12e9b0dc64ca592864aaa60c0b55fee11dda",
+                "delivery": {
+                    "schemaId": "assets4all.savic-delivery",
+                    "schemaVersion": 1,
+                    "generatorVersion": "0.1.29",
+                    "assetUuid": "8c91c751562b4efba9f74900d81ef503",
+                    "revision": 1,
+                    "parentFingerprint": "",
+                    "fingerprint": "b68a6be57bb8ad5dd3b387aa7ded0b41e3a87dfc9ea44e1cae2dd76fc605804d",
+                    "displayName": "Papelera de pedal · floor decor",
+                    "profile": "AUTO_UNIVERSAL",
+                    "modelSha256": "77314de5191907e82b19a959f4dee30da8821c8a2acaec85627c5753886bb01c",
+                    "manifestSha256": "5721d5eb1e439f115704ea3ad84484e6c636d9a37010138e0ebaaf3e02d3cab1",
+                    "partGraphSha256": "e70ff57d2aa8b52d39f2b82e15c63c6f3af0b5f207d5bb9e9a54053575158644",
+                    "graphRevision": 1,
+                    "authorityGeneration": 0,
+                    "workGeometryHash": "9ffcaefe8282f341e6b48a9b8d27c1e5576e8461ce88c58ac5b8280f54a36eda",
+                    "coordinateSystem": "GLTF2_METERS_Y_UP",
+                    "parts": [
+                        {
+                            "partKey": "A4A-PK1-2ba78257936cb8ea2ffa2a44f6408ef8",
+                            "membershipDigest": "9d36eb8b2f3eacb5c94e0dc00c2fc8c32f39a945f9d60144eefe74d991115f2c",
+                            "role": "INTERNAL",
+                            "confidence": 0.8080881237983704,
+                            "provenance": "RCE4_RCE5",
+                            "nodes": [
+                                {
+                                    "nodeName": "A4A_A4A-PK1-2ba78257936cb8ea2ffa2a44f6408ef8_77ed5acaea1244978fda56d37d59aac6",
+                                    "triangleCount": 64,
+                                    "sourceUid": "77ed5acaea1244978fda56d37d59aac6"
+                                }
+                            ]
+                        },
+                        {
+                            "partKey": "A4A-PK1-383c2b6047c4152882968acb39a02b96",
+                            "membershipDigest": "95feaf707d02af8b3785b601e3a96a0ca463b5817034a6722a902e6f86b4d419",
+                            "role": "INTERNAL",
+                            "confidence": 0.7660259008407593,
+                            "provenance": "RCE4_RCE5",
+                            "nodes": [
+                                {
+                                    "nodeName": "A4A_A4A-PK1-383c2b6047c4152882968acb39a02b96_77ed5acaea1244978fda56d37d59aac6",
+                                    "triangleCount": 14,
+                                    "sourceUid": "77ed5acaea1244978fda56d37d59aac6"
+                                }
+                            ]
+                        },
+                        {
+                            "partKey": "A4A-PK1-3ffccc6ef7962c9e41d933bceabd92d4",
+                            "membershipDigest": "ba32dd012560ec7085ba1f64ede2ab95b50bf5ec9f10c60c4f1da10a5cb3ec1c",
+                            "role": "INTERNAL",
+                            "confidence": 0.7911220192909241,
+                            "provenance": "RCE4_RCE5",
+                            "nodes": [
+                                {
+                                    "nodeName": "A4A_A4A-PK1-3ffccc6ef7962c9e41d933bceabd92d4_77ed5acaea1244978fda56d37d59aac6",
+                                    "triangleCount": 12,
+                                    "sourceUid": "77ed5acaea1244978fda56d37d59aac6"
+                                }
+                            ]
+                        },
+                        {
+                            "partKey": "A4A-PK1-58b3832556cc37a8345f0e7d528ebce4",
+                            "membershipDigest": "094148980490ed8071f989cc7bd3d2bf6125086c00ba39e4137a5727f8f87fd4",
+                            "role": "ENCLOSURE",
+                            "confidence": 0.7944762110710144,
+                            "provenance": "RCE4_RCE5",
+                            "nodes": [
+                                {
+                                    "nodeName": "A4A_A4A-PK1-58b3832556cc37a8345f0e7d528ebce4_77ed5acaea1244978fda56d37d59aac6",
+                                    "triangleCount": 806,
+                                    "sourceUid": "77ed5acaea1244978fda56d37d59aac6"
+                                }
+                            ]
+                        },
+                        {
+                            "partKey": "A4A-PK1-a22048c3a7e6983145f107d1c1f6f5ed",
+                            "membershipDigest": "b0a57faabf42f7918f959f697b4cef3cc44b027166496bf92c4752ea8835e122",
+                            "role": "INTERNAL",
+                            "confidence": 0.7728468179702759,
+                            "provenance": "RCE4_RCE5",
+                            "nodes": [
+                                {
+                                    "nodeName": "A4A_A4A-PK1-a22048c3a7e6983145f107d1c1f6f5ed_77ed5acaea1244978fda56d37d59aac6",
+                                    "triangleCount": 34,
+                                    "sourceUid": "77ed5acaea1244978fda56d37d59aac6"
+                                }
+                            ]
+                        },
+                        {
+                            "partKey": "A4A-PK1-ae76f1f02a012caf104a949376614916",
+                            "membershipDigest": "bcca345e6b95bcec969f242a462f520fb46d38c06010c2ebd3fedd0c40c8f619",
+                            "role": "INTERNAL",
+                            "confidence": 0.784050703048706,
+                            "provenance": "RCE4_RCE5",
+                            "nodes": [
+                                {
+                                    "nodeName": "A4A_A4A-PK1-ae76f1f02a012caf104a949376614916_77ed5acaea1244978fda56d37d59aac6",
+                                    "triangleCount": 28,
+                                    "sourceUid": "77ed5acaea1244978fda56d37d59aac6"
+                                }
+                            ]
+                        },
+                        {
+                            "partKey": "A4A-PK1-f2f9c23502eddd4a52964f4753fd5aa0",
+                            "membershipDigest": "fb335376d4de96ca43d68490a8ed4a2aded38f02fbbbe8107f038ec7410bf3f3",
+                            "role": "INTERNAL",
+                            "confidence": 0.7866001725196838,
+                            "provenance": "RCE4_RCE5",
+                            "nodes": [
+                                {
+                                    "nodeName": "A4A_A4A-PK1-f2f9c23502eddd4a52964f4753fd5aa0_77ed5acaea1244978fda56d37d59aac6",
+                                    "triangleCount": 30,
+                                    "sourceUid": "77ed5acaea1244978fda56d37d59aac6"
+                                }
+                            ]
+                        },
+                        {
+                            "partKey": "A4A-PK1-fdfca48655ad4d6bcd694a556350970a",
+                            "membershipDigest": "bc6209a714a66e7f2123f3c3f7f7c999fe94b4313e48b29491e2142d9b3ef69d",
+                            "role": "INTERNAL",
+                            "confidence": 0.7879175543785095,
+                            "provenance": "RCE4_RCE5",
+                            "nodes": [
+                                {
+                                    "nodeName": "A4A_A4A-PK1-fdfca48655ad4d6bcd694a556350970a_77ed5acaea1244978fda56d37d59aac6",
+                                    "triangleCount": 20,
+                                    "sourceUid": "77ed5acaea1244978fda56d37d59aac6"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "semanticName": "Papelera de pedal · floor decor",
+                "boundClassification": {
+                    "classified": false,
+                    "classifierVersion": "",
+                    "family": "Unknown",
+                    "type": "Unknown",
+                    "category": "Unknown",
+                    "confidence": "UNKNOWN",
+                    "score": 0.0,
+                    "explicitTypeToken": false,
+                    "nameBacked": false,
+                    "geometryBacked": false,
+                    "evidence": "",
+                    "classifiedUtc": ""
+                },
+                "materialBaseline": [
+                    {
+                        "field": "material:A4A_A4A-PK1-2ba78257936cb8ea2ffa2a44f6408ef8_77ed5acaea1244978fda56d37d59aac6:0",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-716787935744758667-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-2ba78257936cb8ea2ffa2a44f6408ef8_77ed5acaea1244978fda56d37d59aac6:1",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-15136352300901218180-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-2ba78257936cb8ea2ffa2a44f6408ef8_77ed5acaea1244978fda56d37d59aac6:2",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-17508589341140431508-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-2ba78257936cb8ea2ffa2a44f6408ef8_77ed5acaea1244978fda56d37d59aac6:3",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-6871240370366986562-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-383c2b6047c4152882968acb39a02b96_77ed5acaea1244978fda56d37d59aac6:0",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-716787935744758667-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-3ffccc6ef7962c9e41d933bceabd92d4_77ed5acaea1244978fda56d37d59aac6:0",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-716787935744758667-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-3ffccc6ef7962c9e41d933bceabd92d4_77ed5acaea1244978fda56d37d59aac6:1",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-6871240370366986562-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-58b3832556cc37a8345f0e7d528ebce4_77ed5acaea1244978fda56d37d59aac6:0",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-716787935744758667-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-58b3832556cc37a8345f0e7d528ebce4_77ed5acaea1244978fda56d37d59aac6:1",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-15136352300901218180-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-58b3832556cc37a8345f0e7d528ebce4_77ed5acaea1244978fda56d37d59aac6:2",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-17508589341140431508-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-58b3832556cc37a8345f0e7d528ebce4_77ed5acaea1244978fda56d37d59aac6:3",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-6871240370366986562-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-a22048c3a7e6983145f107d1c1f6f5ed_77ed5acaea1244978fda56d37d59aac6:0",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-716787935744758667-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-ae76f1f02a012caf104a949376614916_77ed5acaea1244978fda56d37d59aac6:0",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-716787935744758667-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-ae76f1f02a012caf104a949376614916_77ed5acaea1244978fda56d37d59aac6:1",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-15136352300901218180-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-ae76f1f02a012caf104a949376614916_77ed5acaea1244978fda56d37d59aac6:2",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-17508589341140431508-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-f2f9c23502eddd4a52964f4753fd5aa0_77ed5acaea1244978fda56d37d59aac6:0",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-716787935744758667-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-f2f9c23502eddd4a52964f4753fd5aa0_77ed5acaea1244978fda56d37d59aac6:1",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-15136352300901218180-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-f2f9c23502eddd4a52964f4753fd5aa0_77ed5acaea1244978fda56d37d59aac6:2",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-17508589341140431508-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-fdfca48655ad4d6bcd694a556350970a_77ed5acaea1244978fda56d37d59aac6:0",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-17508589341140431508-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    },
+                    {
+                        "field": "material:A4A_A4A-PK1-fdfca48655ad4d6bcd694a556350970a_77ed5acaea1244978fda56d37d59aac6:1",
+                        "value": "GlobalObjectId_V1-1-b06f323321b70144e9017b2bf4aa1d8d-6871240370366986562-0",
+                        "reason": "",
+                        "createdUtc": ""
+                    }
+                ]
+            }
+        }
+    ],
+    "model3D": {
+        "analyzed": true,
+        "analyzerVersion": "3.0.0",
+        "hasUsableBounds": true,
+        "boundsCenterX": 0.0,
+        "boundsCenterY": 0.20000000298023225,
+        "boundsCenterZ": 0.021499991416931154,
+        "widthMeters": 0.25,
+        "heightMeters": 0.4000000059604645,
+        "depthMeters": 0.2929999828338623,
+        "rendererCount": 8,
+        "meshInstanceCount": 8,
+        "uniqueMeshCount": 8,
+        "vertexCount": 1238,
+        "triangleCount": 1008,
+        "materialSlotCount": 21,
+        "uniqueMaterialCount": 5,
+        "missingMaterialSlots": 0,
+        "texturedMaterialCount": 0,
+        "hasVertexColors": false,
+        "hasUv0": true,
+        "hasNonDefaultBaseColor": false,
+        "appearanceDataCompleteness": "NONE",
+        "hasSkinnedMeshes": false,
+        "hasNegativeScale": false,
+        "geometry": {
+            "analyzed": true,
+            "analyzerVersion": "2.0.0",
+            "usable": true,
+            "meshInstanceCount": 8,
+            "sourceTriangleCount": 1008,
+            "sampledTriangleCount": 1008,
+            "invalidTriangleCount": 0,
+            "degenerateTriangleCount": 0,
+            "maximumSamplingStride": 1,
+            "estimatedSurfaceAreaSquareMeters": 0.4145781695842743,
+            "upwardFacingAreaRatio": 0.12853161990642548,
+            "horizontalAreaRatio": 0.24269239604473115,
+            "verticalAreaRatio": 0.730149507522583,
+            "upperBandAreaRatio": 0.47714951634407046,
+            "lowerBandAreaRatio": 0.522850513458252,
+            "surfaceAreaCentroidHeight01": 0.49931561946868899,
+            "upperUpwardProjectedCoverage": 0.6694393754005432,
+            "lowerHorizontalProjectedCoverage": 0.6810705065727234,
+            "evidence": "upward area 0.129; upper-band area 0.477; lower-band area 0.523; surface centroid height 0.499; upper projected coverage 0.669."
+        },
+        "chairGeometry": {
+            "analyzed": true,
+            "analyzerVersion": "2.0.0",
+            "usable": false,
+            "sourceTriangleCount": 1008,
+            "sampledTriangleCount": 1008,
+            "invalidTriangleCount": 0,
+            "degenerateTriangleCount": 0,
+            "maximumSamplingStride": 1,
+            "seatHeight01": 0.0,
+            "seatHeightMeters": 0.0,
+            "seatUpwardAreaRatio": 0.0,
+            "seatProjectedCoverage": 0.0,
+            "upperVerticalAreaRatio": 0.0,
+            "upperVerticalCentroidX01": 0.5,
+            "upperVerticalCentroidZ01": 0.5,
+            "backAxis": "UNKNOWN",
+            "backSide": "UNKNOWN",
+            "backEdgeBias": 0.0,
+            "frontDirectionLocalX": 0.0,
+            "frontDirectionLocalZ": 0.0,
+            "lowerSupportAreaRatio": 0.0,
+            "confidenceScore": 0.0,
+            "evidence": "No upward-facing seat candidate was found in the usable chair height band."
+        },
+        "semanticParts": {
+            "analyzed": true,
+            "analyzerVersion": "Assets4ALL/1.0.0",
+            "automationReady": false,
+            "rawRegionCount": 8,
+            "regionDetailMode": "FULL",
+            "rawRegionDetailTruncated": false,
+            "semanticPartCount": 8,
+            "semanticCoverage": 0.0,
+            "unresolvedAreaRatio": 1.0,
+            "supportPattern": {
+                "analyzed": false,
+                "mode": "UNASSESSED",
+                "confidence": "UNKNOWN",
+                "confidenceScore": 0.0,
+                "zoneCount": 0,
+                "supportSpanXRatio": 0.0,
+                "supportSpanZRatio": 0.0,
+                "supportPolygonAreaRatio": 0.0,
+                "centerSupported": false,
+                "broadBaseAreaRatio": 0.0,
+                "zones": [],
+                "evidence": ""
+            },
+            "parts": [
+                {
+                    "partId": "A4A-PK1-2ba78257936cb8ea2ffa2a44f6408ef8",
+                    "role": "Unresolved",
+                    "confidence": "UNKNOWN",
+                    "confidenceScore": 0.8080881237983704,
+                    "syntheticZone": false,
+                    "movableCandidate": false,
+                    "sourceRegionCount": 1,
+                    "sourceRegionKeys": "A4A_A4A-PK1-2ba78257936cb8ea2ffa2a44f6408ef8_77ed5acaea1244978fda56d37d59aac6",
+                    "triangleCount": 64,
+                    "areaFraction": 0.007667407859116793,
+                    "centerX": 0.027841266244649888,
+                    "centerY": 0.3844999670982361,
+                    "centerZ": -0.09583421051502228,
+                    "sizeX": 0.1513533890247345,
+                    "sizeY": 0.03100001811981201,
+                    "sizeZ": 0.058331578969955447,
+                    "normalizedCenterX": 0.0,
+                    "normalizedCenterY": 0.0,
+                    "normalizedCenterZ": 0.0,
+                    "normalizedSizeX": 0.0,
+                    "normalizedSizeY": 0.0,
+                    "normalizedSizeZ": 0.0,
+                    "meanAbsoluteNormalX": 0.0,
+                    "meanAbsoluteNormalY": 0.0,
+                    "meanAbsoluteNormalZ": 0.0,
+                    "evidence": "Assets4ALL membership=9d36eb8b2f3eacb5c94e0dc00c2fc8c32f39a945f9d60144eefe74d991115f2c; hypothesis=INTERNAL; provider=RCE4_RCE5"
+                },
+                {
+                    "partId": "A4A-PK1-383c2b6047c4152882968acb39a02b96",
+                    "role": "Unresolved",
+                    "confidence": "UNKNOWN",
+                    "confidenceScore": 0.7660259008407593,
+                    "syntheticZone": false,
+                    "movableCandidate": false,
+                    "sourceRegionCount": 1,
+                    "sourceRegionKeys": "A4A_A4A-PK1-383c2b6047c4152882968acb39a02b96_77ed5acaea1244978fda56d37d59aac6",
+                    "triangleCount": 14,
+                    "areaFraction": 0.003214667085558176,
+                    "centerX": 0.04474765434861183,
+                    "centerY": 0.005749999545514584,
+                    "centerZ": -0.0839783251285553,
+                    "sizeX": 0.1374094933271408,
+                    "sizeY": 0.006500000134110451,
+                    "sizeZ": 0.07764334976673126,
+                    "normalizedCenterX": 0.0,
+                    "normalizedCenterY": 0.0,
+                    "normalizedCenterZ": 0.0,
+                    "normalizedSizeX": 0.0,
+                    "normalizedSizeY": 0.0,
+                    "normalizedSizeZ": 0.0,
+                    "meanAbsoluteNormalX": 0.0,
+                    "meanAbsoluteNormalY": 0.0,
+                    "meanAbsoluteNormalZ": 0.0,
+                    "evidence": "Assets4ALL membership=95feaf707d02af8b3785b601e3a96a0ca463b5817034a6722a902e6f86b4d419; hypothesis=INTERNAL; provider=RCE4_RCE5"
+                },
+                {
+                    "partId": "A4A-PK1-3ffccc6ef7962c9e41d933bceabd92d4",
+                    "role": "Unresolved",
+                    "confidence": "UNKNOWN",
+                    "confidenceScore": 0.7911220192909241,
+                    "syntheticZone": false,
+                    "movableCandidate": false,
+                    "sourceRegionCount": 1,
+                    "sourceRegionKeys": "A4A_A4A-PK1-3ffccc6ef7962c9e41d933bceabd92d4_77ed5acaea1244978fda56d37d59aac6",
+                    "triangleCount": 12,
+                    "areaFraction": 0.0005848324508406222,
+                    "centerX": -0.023414213210344316,
+                    "centerY": 0.3790000081062317,
+                    "centerZ": -0.11699999868869782,
+                    "sizeX": 0.0011715739965438843,
+                    "sizeY": 0.019999980926513673,
+                    "sizeZ": 0.011656850576400757,
+                    "normalizedCenterX": 0.0,
+                    "normalizedCenterY": 0.0,
+                    "normalizedCenterZ": 0.0,
+                    "normalizedSizeX": 0.0,
+                    "normalizedSizeY": 0.0,
+                    "normalizedSizeZ": 0.0,
+                    "meanAbsoluteNormalX": 0.0,
+                    "meanAbsoluteNormalY": 0.0,
+                    "meanAbsoluteNormalZ": 0.0,
+                    "evidence": "Assets4ALL membership=ba32dd012560ec7085ba1f64ede2ab95b50bf5ec9f10c60c4f1da10a5cb3ec1c; hypothesis=INTERNAL; provider=RCE4_RCE5"
+                },
+                {
+                    "partId": "A4A-PK1-58b3832556cc37a8345f0e7d528ebce4",
+                    "role": "Unresolved",
+                    "confidence": "UNKNOWN",
+                    "confidenceScore": 0.7944762110710144,
+                    "syntheticZone": false,
+                    "movableCandidate": false,
+                    "sourceRegionCount": 1,
+                    "sourceRegionKeys": "A4A_A4A-PK1-58b3832556cc37a8345f0e7d528ebce4_77ed5acaea1244978fda56d37d59aac6",
+                    "triangleCount": 806,
+                    "areaFraction": 0.9306233525276184,
+                    "centerX": 0.0,
+                    "centerY": 0.20000000298023225,
+                    "centerZ": 0.021499991416931154,
+                    "sizeX": 0.25,
+                    "sizeY": 0.4000000059604645,
+                    "sizeZ": 0.2929999828338623,
+                    "normalizedCenterX": 0.0,
+                    "normalizedCenterY": 0.0,
+                    "normalizedCenterZ": 0.0,
+                    "normalizedSizeX": 0.0,
+                    "normalizedSizeY": 0.0,
+                    "normalizedSizeZ": 0.0,
+                    "meanAbsoluteNormalX": 0.0,
+                    "meanAbsoluteNormalY": 0.0,
+                    "meanAbsoluteNormalZ": 0.0,
+                    "evidence": "Assets4ALL membership=094148980490ed8071f989cc7bd3d2bf6125086c00ba39e4137a5727f8f87fd4; hypothesis=ENCLOSURE; provider=RCE4_RCE5"
+                },
+                {
+                    "partId": "A4A-PK1-a22048c3a7e6983145f107d1c1f6f5ed",
+                    "role": "Unresolved",
+                    "confidence": "UNKNOWN",
+                    "confidenceScore": 0.7728468179702759,
+                    "syntheticZone": false,
+                    "movableCandidate": false,
+                    "sourceRegionCount": 1,
+                    "sourceRegionKeys": "A4A_A4A-PK1-a22048c3a7e6983145f107d1c1f6f5ed_77ed5acaea1244978fda56d37d59aac6",
+                    "triangleCount": 34,
+                    "areaFraction": 0.006513100583106279,
+                    "centerX": 0.07316777110099793,
+                    "centerY": 0.006500000134110451,
+                    "centerZ": 0.05947811156511307,
+                    "sizeX": 0.0992644727230072,
+                    "sizeY": 0.013000000268220902,
+                    "sizeZ": 0.21294327080249787,
+                    "normalizedCenterX": 0.0,
+                    "normalizedCenterY": 0.0,
+                    "normalizedCenterZ": 0.0,
+                    "normalizedSizeX": 0.0,
+                    "normalizedSizeY": 0.0,
+                    "normalizedSizeZ": 0.0,
+                    "meanAbsoluteNormalX": 0.0,
+                    "meanAbsoluteNormalY": 0.0,
+                    "meanAbsoluteNormalZ": 0.0,
+                    "evidence": "Assets4ALL membership=b0a57faabf42f7918f959f697b4cef3cc44b027166496bf92c4752ea8835e122; hypothesis=INTERNAL; provider=RCE4_RCE5"
+                },
+                {
+                    "partId": "A4A-PK1-ae76f1f02a012caf104a949376614916",
+                    "role": "Unresolved",
+                    "confidence": "UNKNOWN",
+                    "confidenceScore": 0.784050703048706,
+                    "syntheticZone": false,
+                    "movableCandidate": false,
+                    "sourceRegionCount": 1,
+                    "sourceRegionKeys": "A4A_A4A-PK1-ae76f1f02a012caf104a949376614916_77ed5acaea1244978fda56d37d59aac6",
+                    "triangleCount": 28,
+                    "areaFraction": 0.047271598130464557,
+                    "centerX": 0.11305223405361176,
+                    "centerY": 0.19750002026557923,
+                    "centerZ": -0.022349752485752107,
+                    "sizeX": 0.021895527839660646,
+                    "sizeY": 0.37700003385543826,
+                    "sizeZ": 0.09308190643787384,
+                    "normalizedCenterX": 0.0,
+                    "normalizedCenterY": 0.0,
+                    "normalizedCenterZ": 0.0,
+                    "normalizedSizeX": 0.0,
+                    "normalizedSizeY": 0.0,
+                    "normalizedSizeZ": 0.0,
+                    "meanAbsoluteNormalX": 0.0,
+                    "meanAbsoluteNormalY": 0.0,
+                    "meanAbsoluteNormalZ": 0.0,
+                    "evidence": "Assets4ALL membership=bcca345e6b95bcec969f242a462f520fb46d38c06010c2ebd3fedd0c40c8f619; hypothesis=INTERNAL; provider=RCE4_RCE5"
+                },
+                {
+                    "partId": "A4A-PK1-f2f9c23502eddd4a52964f4753fd5aa0",
+                    "role": "Unresolved",
+                    "confidence": "UNKNOWN",
+                    "confidenceScore": 0.7866001725196838,
+                    "syntheticZone": false,
+                    "movableCandidate": false,
+                    "sourceRegionCount": 1,
+                    "sourceRegionKeys": "A4A_A4A-PK1-f2f9c23502eddd4a52964f4753fd5aa0_77ed5acaea1244978fda56d37d59aac6",
+                    "triangleCount": 30,
+                    "areaFraction": 0.0024483343586325647,
+                    "centerX": 0.04554932191967964,
+                    "centerY": 0.39374998211860659,
+                    "centerZ": 0.08599676191806793,
+                    "sizeX": 0.13987122476100923,
+                    "sizeY": 0.007499992847442627,
+                    "sizeZ": 0.07800647616386414,
+                    "normalizedCenterX": 0.0,
+                    "normalizedCenterY": 0.0,
+                    "normalizedCenterZ": 0.0,
+                    "normalizedSizeX": 0.0,
+                    "normalizedSizeY": 0.0,
+                    "normalizedSizeZ": 0.0,
+                    "meanAbsoluteNormalX": 0.0,
+                    "meanAbsoluteNormalY": 0.0,
+                    "meanAbsoluteNormalZ": 0.0,
+                    "evidence": "Assets4ALL membership=fb335376d4de96ca43d68490a8ed4a2aded38f02fbbbe8107f038ec7410bf3f3; hypothesis=INTERNAL; provider=RCE4_RCE5"
+                },
+                {
+                    "partId": "A4A-PK1-fdfca48655ad4d6bcd694a556350970a",
+                    "role": "Unresolved",
+                    "confidence": "UNKNOWN",
+                    "confidenceScore": 0.7879175543785095,
+                    "syntheticZone": false,
+                    "movableCandidate": false,
+                    "sourceRegionCount": 1,
+                    "sourceRegionKeys": "A4A_A4A-PK1-fdfca48655ad4d6bcd694a556350970a_77ed5acaea1244978fda56d37d59aac6",
+                    "triangleCount": 20,
+                    "areaFraction": 0.001676707761362195,
+                    "centerX": 0.0,
+                    "centerY": 0.019825000315904619,
+                    "centerZ": 0.11969999969005585,
+                    "sizeX": 0.0573137067258358,
+                    "sizeY": 0.013650000095367432,
+                    "sizeZ": 0.0153999924659729,
+                    "normalizedCenterX": 0.0,
+                    "normalizedCenterY": 0.0,
+                    "normalizedCenterZ": 0.0,
+                    "normalizedSizeX": 0.0,
+                    "normalizedSizeY": 0.0,
+                    "normalizedSizeZ": 0.0,
+                    "meanAbsoluteNormalX": 0.0,
+                    "meanAbsoluteNormalY": 0.0,
+                    "meanAbsoluteNormalZ": 0.0,
+                    "evidence": "Assets4ALL membership=bc6209a714a66e7f2123f3c3f7f7c999fe94b4313e48b29491e2142d9b3ef69d; hypothesis=INTERNAL; provider=RCE4_RCE5"
+                }
+            ],
+            "relations": [],
+            "evidence": "Verified Assets4ALL part identities and complete exported surface membership. Roles remain hypotheses; gameplay validators retain authority.",
+            "analyzedUtc": "2026-12-03T10:27:48.7314646Z"
+        },
+        "dominantMaterialSemantic": "Unknown",
+        "dominantMaterialConfidence": "UNKNOWN",
+        "materials": [
+            {
+                "materialName": "BB_Papelera_Zona_Cuerpo",
+                "shaderName": "Shader Graphs/glTF-pbrMetallicRoughness",
+                "semantic": "Unknown",
+                "semanticConfidence": "UNKNOWN",
+                "semanticScore": 0.0,
+                "metallic": 0.0,
+                "smoothness": 0.0,
+                "baseColorR": 1.0,
+                "baseColorG": 1.0,
+                "baseColorB": 1.0,
+                "baseColorA": 1.0,
+                "transparent": false,
+                "textureCount": 0,
+                "textureNames": "",
+                "evidence": "No conservative material semantic evidence."
+            },
+            {
+                "materialName": "BB_Round_Pedal_Bin_Acero_Canto",
+                "shaderName": "Shader Graphs/glTF-pbrMetallicRoughness",
+                "semantic": "Unknown",
+                "semanticConfidence": "UNKNOWN",
+                "semanticScore": 0.0,
+                "metallic": 0.0,
+                "smoothness": 0.0,
+                "baseColorR": 1.0,
+                "baseColorG": 1.0,
+                "baseColorB": 1.0,
+                "baseColorA": 1.0,
+                "transparent": false,
+                "textureCount": 0,
+                "textureNames": "",
+                "evidence": "No conservative material semantic evidence."
+            },
+            {
+                "materialName": "BB_Round_Pedal_Bin_Acero_Satinado",
+                "shaderName": "Shader Graphs/glTF-pbrMetallicRoughness",
+                "semantic": "Unknown",
+                "semanticConfidence": "UNKNOWN",
+                "semanticScore": 0.0,
+                "metallic": 0.0,
+                "smoothness": 0.0,
+                "baseColorR": 1.0,
+                "baseColorG": 1.0,
+                "baseColorB": 1.0,
+                "baseColorA": 1.0,
+                "transparent": false,
+                "textureCount": 0,
+                "textureNames": "",
+                "evidence": "No conservative material semantic evidence."
+            },
+            {
+                "materialName": "BB_Round_Pedal_Bin_Polimero_Negro",
+                "shaderName": "Shader Graphs/glTF-pbrMetallicRoughness",
+                "semantic": "Unknown",
+                "semanticConfidence": "UNKNOWN",
+                "semanticScore": 0.0,
+                "metallic": 0.0,
+                "smoothness": 0.0,
+                "baseColorR": 1.0,
+                "baseColorG": 1.0,
+                "baseColorB": 1.0,
+                "baseColorA": 1.0,
+                "transparent": false,
+                "textureCount": 0,
+                "textureNames": "",
+                "evidence": "No conservative material semantic evidence."
+            },
+            {
+                "materialName": "BB_Round_Pedal_Bin_Sombra",
+                "shaderName": "Shader Graphs/glTF-pbrMetallicRoughness",
+                "semantic": "Unknown",
+                "semanticConfidence": "UNKNOWN",
+                "semanticScore": 0.0,
+                "metallic": 0.0,
+                "smoothness": 0.0,
+                "baseColorR": 1.0,
+                "baseColorG": 1.0,
+                "baseColorB": 1.0,
+                "baseColorA": 1.0,
+                "transparent": false,
+                "textureCount": 0,
+                "textureNames": "",
+                "evidence": "No conservative material semantic evidence."
+            }
+        ],
+        "analyzedUtc": "2026-12-03T10:27:48.7027626Z"
+    },
+    "classification": {
+        "classified": true,
+        "classifierVersion": "4.7.0",
+        "family": "Placeable",
+        "type": "Decoration",
+        "category": "Decoration",
+        "confidence": "HIGH",
+        "score": 0.8400000333786011,
+        "explicitTypeToken": true,
+        "nameBacked": true,
+        "geometryBacked": false,
+        "evidence": "Existing SAVIC family retained for verified Assets4ALL revision. Current geometry and family publication gates remain mandatory. name contains explicit decoration token; bounds are plausible for a static placeable",
+        "classifiedUtc": "2026-12-03T10:27:48.7169026Z"
+    },
+    "materialSemantic": {
+        "resolved": false,
+        "resolverVersion": "1.0.0",
+        "semantic": "Unknown",
+        "confidence": "UNKNOWN",
+        "score": 0.0,
+        "source": "NONE",
+        "evidence": "No reliable material semantic exists and source-name fallback is restricted to geometry-backed furniture classification.",
+        "resolvedUtc": "2026-12-03T10:27:48.7339803Z"
+    },
+    "incremental": {
+        "evaluatorVersion": "1.1.0",
+        "geometryFingerprint": "66ef7dc1055d3fdbf6163ada58cabe0a67b1a025d65de0aa3f452b20bd8307c7",
+        "appearanceFingerprint": "0a717b6ed4694a592c52910856015776a75f173b42b15f66deb8e224df18135b",
+        "lastAction": "FullRebuild",
+        "reason": "No compatible published baseline exists.",
+        "reusedGeometry": false,
+        "reusedSemanticParts": false,
+        "reusedClassification": false,
+        "reusedColliders": false,
+        "appearanceOnlyRefresh": false,
+        "reuseCount": 0,
+        "fullRebuildCount": 1,
+        "appearanceRefreshCount": 0,
+        "evaluatedUtc": "2026-12-03T10:27:48.7073167Z"
+    },
+    "tableAuthoring": {
+        "planned": false,
+        "plannerVersion": "",
+        "uniformScale": 1.0,
+        "visualYawDegrees": 0.0,
+        "finalWidthMeters": 0.0,
+        "finalHeightMeters": 0.0,
+        "finalDepthMeters": 0.0,
+        "capacity": 0,
+        "suggestedPurchasePriceEuro": 0,
+        "scaleCorrectionApplied": false,
+        "templatePrefabAssetPath": "",
+        "seatingDefinitionAssetPath": "",
+        "prefabAssetPath": "",
+        "itemDefinitionAssetPath": "",
+        "planReason": "",
+        "plannedUtc": ""
+    },
+    "tableColliders": {
+        "generated": false,
+        "builderVersion": "",
+        "strategy": "UNSET",
+        "colliderCount": 0,
+        "supportColliderCount": 0,
+        "semanticBacked": false,
+        "evidence": "",
+        "generatedUtc": ""
+    },
+    "tableSpatial": {
+        "validated": false,
+        "validatorVersion": "",
+        "contractAssetPath": "",
+        "contractId": "",
+        "familyId": "",
+        "configurationId": "",
+        "seatBayPortCount": 0,
+        "emittedSeatBayCount": 0,
+        "runtimeBindingValidated": false,
+        "evidence": "",
+        "validatedUtc": ""
+    },
+    "tableNavigation": {
+        "validated": false,
+        "validatorVersion": "",
+        "footprintBlocksNavigation": false,
+        "footprintWidthMeters": 0.0,
+        "footprintDepthMeters": 0.0,
+        "defaultAgentRadiusMeters": 0.0,
+        "requiredEndpointClearanceMeters": 0.0,
+        "customerEndpointClearanceMeters": 0.0,
+        "waiterEndpointClearanceMeters": 0.0,
+        "solidColliderCount": 0,
+        "usesCanonicalFootprintTopology": false,
+        "evidence": "",
+        "validatedUtc": ""
+    },
+    "tablePersistence": {
+        "validated": false,
+        "validatorVersion": "",
+        "sourceCatalogAssetPath": "",
+        "canonicalContentId": "",
+        "itemDefinitionAssetPath": "",
+        "prefabAssetPath": "",
+        "catalogResolvable": false,
+        "prefabResolvable": false,
+        "functionalTableIdValid": false,
+        "evidence": "",
+        "validatedUtc": ""
+    },
+    "chairAuthoring": {
+        "planned": false,
+        "plannerVersion": "",
+        "uniformScale": 1.0,
+        "visualYawDegrees": 0.0,
+        "finalWidthMeters": 0.0,
+        "finalHeightMeters": 0.0,
+        "finalDepthMeters": 0.0,
+        "finalSeatHeightMeters": 0.0,
+        "sourceFrontLocalX": 0.0,
+        "sourceFrontLocalZ": 0.0,
+        "canonicalFrontLocalX": 0.0,
+        "canonicalFrontLocalZ": 1.0,
+        "suggestedPurchasePriceEuro": 0,
+        "scaleCorrectionApplied": false,
+        "templatePrefabAssetPath": "",
+        "seatUseProfileAssetPath": "",
+        "editableDefinitionAssetPath": "",
+        "prefabAssetPath": "",
+        "itemDefinitionAssetPath": "",
+        "planReason": "",
+        "plannedUtc": ""
+    },
+    "chairColliders": {
+        "generated": false,
+        "builderVersion": "",
+        "strategy": "UNSET",
+        "colliderCount": 0,
+        "seatColliderCount": 0,
+        "backColliderCount": 0,
+        "supportColliderCount": 0,
+        "armColliderCount": 0,
+        "semanticBacked": false,
+        "evidence": "",
+        "generatedUtc": ""
+    },
+    "chairSpatial": {
+        "validated": false,
+        "validatorVersion": "",
+        "contractAssetPath": "",
+        "contractId": "",
+        "familyId": "",
+        "configurationId": "",
+        "runtimeBindingValidated": false,
+        "staticVolumeCount": 0,
+        "operationalVolumeCount": 0,
+        "dynamicVolumeCount": 0,
+        "semanticVolumeCount": 0,
+        "evidence": "",
+        "validatedUtc": ""
+    },
+    "chairNavigation": {
+        "validated": false,
+        "validatorVersion": "",
+        "footprintBlocksNavigation": false,
+        "footprintWidthMeters": 0.0,
+        "footprintDepthMeters": 0.0,
+        "seatHeightMeters": 0.0,
+        "approachDistanceMeters": 0.0,
+        "approachRadiusMeters": 0.0,
+        "solidColliderCount": 0,
+        "canonicalFrontPositiveZ": false,
+        "evidence": "",
+        "validatedUtc": ""
+    },
+    "chairPersistence": {
+        "validated": false,
+        "validatorVersion": "",
+        "sourceCatalogAssetPath": "",
+        "canonicalContentId": "",
+        "itemDefinitionAssetPath": "",
+        "prefabAssetPath": "",
+        "catalogResolvable": false,
+        "prefabResolvable": false,
+        "seatComponentValid": false,
+        "evidence": "",
+        "validatedUtc": ""
+    },
+    "genericPlaceable": {
+        "planned": true,
+        "plannerVersion": "2.2.0",
+        "placementMode": "FLOOR",
+        "category": "Decoration",
+        "finalWidthMeters": 0.25,
+        "finalHeightMeters": 0.4000000059604645,
+        "finalDepthMeters": 0.2929999828338623,
+        "rotationStepDegrees": 15.0,
+        "minimumClearanceMeters": 0.019999999552965165,
+        "suggestedPurchasePriceEuro": 57,
+        "requiresFunctionalAdapter": false,
+        "integrationMode": "NONE",
+        "requiredAreaCapabilityId": "",
+        "prefabAssetPath": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_decoration_9a7d4ed17e874642bd52b32baadb7027/Placeable_bb_decoration_9a7d4ed17e874642bd52b32baadb7027.prefab",
+        "editableDefinitionAssetPath": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_decoration_9a7d4ed17e874642bd52b32baadb7027/Editable_bb_decoration_9a7d4ed17e874642bd52b32baadb7027.asset",
+        "itemDefinitionAssetPath": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_decoration_9a7d4ed17e874642bd52b32baadb7027/PlaceableItem_bb_decoration_9a7d4ed17e874642bd52b32baadb7027.asset",
+        "planReason": "High-confidence static floor decoration; generic non-interactive placeable is safe.",
+        "plannedUtc": "2026-12-03T10:27:48.7533381Z"
+    },
+    "genericPlaceableReadiness": {
+        "validated": true,
+        "validatorVersion": "2.3.0",
+        "floorPlacementReady": true,
+        "colliderReady": true,
+        "footprintReady": true,
+        "catalogResolvable": true,
+        "persistenceReady": true,
+        "navigationReady": true,
+        "spatialContractRequired": false,
+        "areaCapabilityReady": true,
+        "functionalAdapterReady": true,
+        "requiredAreaCapabilityId": "",
+        "integrationMode": "NONE",
+        "prefabAssetPath": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_decoration_9a7d4ed17e874642bd52b32baadb7027/Placeable_bb_decoration_9a7d4ed17e874642bd52b32baadb7027.prefab",
+        "itemDefinitionAssetPath": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_decoration_9a7d4ed17e874642bd52b32baadb7027/PlaceableItem_bb_decoration_9a7d4ed17e874642bd52b32baadb7027.asset",
+        "evidence": "Static generic placeable has canonical floor anchor, footprint, collider, catalog identity and persistence-ready prefab. No interactive BBSIS contract is required.",
+        "validatedUtc": "2026-12-03T10:27:53.5608320Z"
+    },
+    "floorLamp": {
+        "planned": false,
+        "plannerVersion": "",
+        "profileVersion": "",
+        "profileFingerprint": "",
+        "sourceHash": "",
+        "providerMetadataHash": "",
+        "emitterLocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "shadeCenter": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "shadeSize": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "intensity": 0.0,
+        "rangeMeters": 0.0,
+        "colorTemperatureKelvin": 0.0,
+        "inputFingerprint": "",
+        "evidence": ""
+    },
+    "barCounter": {
+        "planned": false,
+        "plannerVersion": "",
+        "geometryVersion": "",
+        "profileVersion": "",
+        "profileFingerprint": "",
+        "sourceHash": "",
+        "providerMetadataHash": "",
+        "inputFingerprint": "",
+        "uniformScale": 0.0,
+        "sourceCounterHeightMeters": 0.0,
+        "counterHeightMeters": 0.0,
+        "upperSurfaceCoverage": 0.0,
+        "finalSizeMeters": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "waiterLocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "customerLocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "openingDirection": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "waiterClearanceMeters": 0.0,
+        "physicalBoxes": [],
+        "evidence": ""
+    },
+    "barCounterRuntime": {
+        "verifierVersion": "",
+        "planFingerprint": "",
+        "prefabDependencyHash": "",
+        "sourceHash": "",
+        "reportRelativePath": "",
+        "reportHash": "",
+        "verifiedUtc": "",
+        "creationPassed": false,
+        "nativeBindingPassed": false,
+        "routePassed": false,
+        "leasePassed": false,
+        "saveLoadPassed": false,
+        "cleanupPassed": false,
+        "consoleClean": false
+    },
+    "barStool": {
+        "planned": false,
+        "plannerVersion": "",
+        "geometryVersion": "",
+        "profileVersion": "",
+        "profileFingerprint": "",
+        "sourceHash": "",
+        "providerMetadataHash": "",
+        "inputFingerprint": "",
+        "facingEvidence": "",
+        "sourceSeatHeightMeters": 0.0,
+        "seatHeightMeters": 0.0,
+        "counterHeightMeters": 0.0,
+        "uniformScale": 0.0,
+        "visualYawDegrees": 0.0,
+        "hasBackrest": false,
+        "finalSizeMeters": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "seatLocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "sourceFacingMetric": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "approachLocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "approachRadiusMeters": 0.0,
+        "spotPositionToleranceMeters": 0.0,
+        "maximumFacingAngleDegrees": 0.0
+    },
+    "barStoolRuntime": {
+        "verifierVersion": "",
+        "sourceHash": "",
+        "planFingerprint": "",
+        "prefabDependencyHash": "",
+        "customerPrefabDependencyHash": "",
+        "animationCatalogDependencyHash": "",
+        "reportRelativePath": "",
+        "reportHash": "",
+        "verifiedUtc": "",
+        "creationPassed": false,
+        "associationPassed": false,
+        "routePassed": false,
+        "leasePassed": false,
+        "seatedAnimationPassed": false,
+        "saveLoadPassed": false,
+        "repeatedLoadPassed": false,
+        "cleanupPassed": false,
+        "consoleClean": false
+    },
+    "overheadEquipment": {
+        "planned": false,
+        "plannerVersion": "",
+        "profileVersion": "",
+        "profileFingerprint": "",
+        "sourceHash": "",
+        "providerMetadataHash": "",
+        "inputFingerprint": "",
+        "uniformScale": 0.0,
+        "installationBottomMeters": 0.0,
+        "finalSizeMeters": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "evidence": ""
+    },
+    "overheadEquipmentRuntime": {
+        "verifierVersion": "",
+        "sourceHash": "",
+        "planFingerprint": "",
+        "prefabDependencyHash": "",
+        "reportRelativePath": "",
+        "reportHash": "",
+        "verifiedUtc": "",
+        "catalogMode": "",
+        "creationPassed": false,
+        "provisionalIsolationPassed": false,
+        "nativeBindingPassed": false,
+        "areaCapabilityPassed": false,
+        "routePassed": false,
+        "leasePassed": false,
+        "saveLoadPassed": false,
+        "repeatedLoadPassed": false,
+        "cleanupPassed": false,
+        "consoleClean": false
+    },
+    "construction": {
+        "planned": false,
+        "plannerVersion": "",
+        "role": "UNSET",
+        "definitionId": "",
+        "openingType": "",
+        "nominalWidthMeters": 0.0,
+        "nominalHeightMeters": 0.0,
+        "nominalDepthMeters": 0.0,
+        "visualYawDegrees": 0.0,
+        "prefabAssetPath": "",
+        "planReason": "",
+        "plannedUtc": ""
+    },
+    "constructionReadiness": {
+        "validated": false,
+        "validatorVersion": "",
+        "prefabResolvable": false,
+        "constructionKitResolvable": false,
+        "definitionResolvable": false,
+        "passageColliderSafe": false,
+        "wallVisualOnly": false,
+        "definitionId": "",
+        "role": "UNSET",
+        "prefabAssetPath": "",
+        "evidence": "",
+        "validatedUtc": ""
+    },
+    "imageAuthoring": {
+        "planned": false,
+        "plannerVersion": "",
+        "role": "UNSET",
+        "mapType": "GENERIC",
+        "targetIconId": "",
+        "importAsSprite": false,
+        "sRgb": true,
+        "mipmaps": false,
+        "maximumTextureSize": 2048,
+        "publishedAssetPath": "",
+        "planReason": "",
+        "plannedUtc": ""
+    },
+    "imageReadiness": {
+        "validated": false,
+        "validatorVersion": "",
+        "textureResolvable": false,
+        "spriteResolvable": false,
+        "importerProfileValid": false,
+        "catalogBindingValid": false,
+        "widthPixels": 0,
+        "heightPixels": 0,
+        "sourceHasAlpha": false,
+        "role": "UNSET",
+        "mapType": "GENERIC",
+        "targetIconId": "",
+        "publishedAssetPath": "",
+        "evidence": "",
+        "validatedUtc": ""
+    },
+    "contentBundle": {
+        "planned": false,
+        "plannerVersion": "",
+        "schemaId": "",
+        "schemaVersion": 0,
+        "bundleId": "",
+        "ingredientCount": 0,
+        "dishCount": 0,
+        "recipeCount": 0,
+        "supplierCount": 0,
+        "planReason": "",
+        "plannedUtc": ""
+    },
+    "contentBundleReadiness": {
+        "validated": false,
+        "validatorVersion": "",
+        "ingredientCatalogValid": false,
+        "dishCatalogValid": false,
+        "recipeCatalogValid": false,
+        "supplierAuthoringValid": false,
+        "ingredientsPublished": 0,
+        "dishesPublished": 0,
+        "recipesPublished": 0,
+        "suppliersPublished": 0,
+        "evidence": "",
+        "validatedUtc": ""
+    },
+    "decisions": [
+        {
+            "key": "semantic.part.A4A-PK1-2ba78257936cb8ea2ffa2a44f6408ef8",
+            "value": "Unresolved",
+            "confidence": "UNKNOWN",
+            "evidence": "Assets4ALL membership=9d36eb8b2f3eacb5c94e0dc00c2fc8c32f39a945f9d60144eefe74d991115f2c; hypothesis=INTERNAL; provider=RCE4_RCE5",
+            "ruleId": "semantic.parts.v1"
+        },
+        {
+            "key": "semantic.part.A4A-PK1-383c2b6047c4152882968acb39a02b96",
+            "value": "Unresolved",
+            "confidence": "UNKNOWN",
+            "evidence": "Assets4ALL membership=95feaf707d02af8b3785b601e3a96a0ca463b5817034a6722a902e6f86b4d419; hypothesis=INTERNAL; provider=RCE4_RCE5",
+            "ruleId": "semantic.parts.v1"
+        },
+        {
+            "key": "semantic.part.A4A-PK1-3ffccc6ef7962c9e41d933bceabd92d4",
+            "value": "Unresolved",
+            "confidence": "UNKNOWN",
+            "evidence": "Assets4ALL membership=ba32dd012560ec7085ba1f64ede2ab95b50bf5ec9f10c60c4f1da10a5cb3ec1c; hypothesis=INTERNAL; provider=RCE4_RCE5",
+            "ruleId": "semantic.parts.v1"
+        },
+        {
+            "key": "semantic.part.A4A-PK1-58b3832556cc37a8345f0e7d528ebce4",
+            "value": "Unresolved",
+            "confidence": "UNKNOWN",
+            "evidence": "Assets4ALL membership=094148980490ed8071f989cc7bd3d2bf6125086c00ba39e4137a5727f8f87fd4; hypothesis=ENCLOSURE; provider=RCE4_RCE5",
+            "ruleId": "semantic.parts.v1"
+        },
+        {
+            "key": "semantic.part.A4A-PK1-a22048c3a7e6983145f107d1c1f6f5ed",
+            "value": "Unresolved",
+            "confidence": "UNKNOWN",
+            "evidence": "Assets4ALL membership=b0a57faabf42f7918f959f697b4cef3cc44b027166496bf92c4752ea8835e122; hypothesis=INTERNAL; provider=RCE4_RCE5",
+            "ruleId": "semantic.parts.v1"
+        },
+        {
+            "key": "semantic.part.A4A-PK1-ae76f1f02a012caf104a949376614916",
+            "value": "Unresolved",
+            "confidence": "UNKNOWN",
+            "evidence": "Assets4ALL membership=bcca345e6b95bcec969f242a462f520fb46d38c06010c2ebd3fedd0c40c8f619; hypothesis=INTERNAL; provider=RCE4_RCE5",
+            "ruleId": "semantic.parts.v1"
+        },
+        {
+            "key": "semantic.part.A4A-PK1-f2f9c23502eddd4a52964f4753fd5aa0",
+            "value": "Unresolved",
+            "confidence": "UNKNOWN",
+            "evidence": "Assets4ALL membership=fb335376d4de96ca43d68490a8ed4a2aded38f02fbbbe8107f038ec7410bf3f3; hypothesis=INTERNAL; provider=RCE4_RCE5",
+            "ruleId": "semantic.parts.v1"
+        },
+        {
+            "key": "semantic.part.A4A-PK1-fdfca48655ad4d6bcd694a556350970a",
+            "value": "Unresolved",
+            "confidence": "UNKNOWN",
+            "evidence": "Assets4ALL membership=bc6209a714a66e7f2123f3c3f7f7c999fe94b4313e48b29491e2142d9b3ef69d; hypothesis=INTERNAL; provider=RCE4_RCE5",
+            "ruleId": "semantic.parts.v1"
+        },
+        {
+            "key": "content.type",
+            "value": "Decoration",
+            "confidence": "HIGH",
+            "evidence": "Existing SAVIC family retained for verified Assets4ALL revision. Current geometry and family publication gates remain mandatory. name contains explicit decoration token; bounds are plausible for a static placeable",
+            "ruleId": "content.classification.v2"
+        },
+        {
+            "key": "material.semantic",
+            "value": "Unknown",
+            "confidence": "UNKNOWN",
+            "evidence": "No reliable material semantic exists and source-name fallback is restricted to geometry-backed furniture classification.",
+            "ruleId": "material.semantic.resolve.v1"
+        },
+        {
+            "key": "generic.placement",
+            "value": "FLOOR",
+            "confidence": "HIGH",
+            "evidence": "High-confidence static floor decoration; generic non-interactive placeable is safe.",
+            "ruleId": "generic.placeable.plan.v1"
+        }
+    ],
+    "artifacts": [
+        {
+            "role": "unity.source_mirror",
+            "projectRelativePath": "Assets/Generated/BistroBuilder/SAVIC/SourceMirror/8c/8ce85075d74ce01de64c6e5c3a2bc3a4c3ace98c42fdb22e08d5dc4458078e06/8c91c751562b4efba9f74900d81ef503.glb",
+            "builderId": "savic.source-import.unity-model",
+            "builderVersion": "1.1.0",
+            "inputFingerprint": ""
+        },
+        {
+            "role": "published.generic.prefab",
+            "projectRelativePath": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_decoration_9a7d4ed17e874642bd52b32baadb7027/Placeable_bb_decoration_9a7d4ed17e874642bd52b32baadb7027.prefab",
+            "builderId": "savic.generic-placeable-publisher",
+            "builderVersion": "2.3.0",
+            "inputFingerprint": "1f418dc0a983ed1815c996ff794dfc1a7e20d723b4c51d77b5a26363c9e97abb"
+        },
+        {
+            "role": "catalog.item_definition",
+            "projectRelativePath": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_decoration_9a7d4ed17e874642bd52b32baadb7027/PlaceableItem_bb_decoration_9a7d4ed17e874642bd52b32baadb7027.asset",
+            "builderId": "savic.generic-placeable-publisher",
+            "builderVersion": "2.3.0",
+            "inputFingerprint": "1f418dc0a983ed1815c996ff794dfc1a7e20d723b4c51d77b5a26363c9e97abb"
+        },
+        {
+            "role": "editmode.editable_definition",
+            "projectRelativePath": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_decoration_9a7d4ed17e874642bd52b32baadb7027/Editable_bb_decoration_9a7d4ed17e874642bd52b32baadb7027.asset",
+            "builderId": "savic.generic-placeable-publisher",
+            "builderVersion": "2.3.0",
+            "inputFingerprint": "1f418dc0a983ed1815c996ff794dfc1a7e20d723b4c51d77b5a26363c9e97abb"
+        },
+        {
+            "role": "preview.large",
+            "projectRelativePath": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_decoration_9a7d4ed17e874642bd52b32baadb7027/Preview_Large.png",
+            "builderId": "savic.preview-renderer",
+            "builderVersion": "3.0.0-photographic",
+            "inputFingerprint": "12d5d23d4957326f1509ce04cd177a8017945e3a3b72dd69547492198a3f67b6"
+        },
+        {
+            "role": "preview.catalog",
+            "projectRelativePath": "Assets/Generated/BistroBuilder/SAVIC/Published/Generic/bb_decoration_9a7d4ed17e874642bd52b32baadb7027/Preview_Catalog.png",
+            "builderId": "savic.preview-renderer",
+            "builderVersion": "3.0.0-photographic",
+            "inputFingerprint": "12d5d23d4957326f1509ce04cd177a8017945e3a3b72dd69547492198a3f67b6"
+        }
+    ],
+    "validations": [
+        {
+            "validationId": "Source.ArchiveIntegrity",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "Archived source passed SHA-256 integrity validation.",
+            "validatorVersion": "1.1.0"
+        },
+        {
+            "validationId": "Source.UnityImport",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "Prepared Unity source mirror imported successfully.",
+            "validatorVersion": "1.1.0"
+        },
+        {
+            "validationId": "Geometry.ValidBounds",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "Model bounds are finite and usable.",
+            "validatorVersion": "3.0.0"
+        },
+        {
+            "validationId": "Geometry.MeshData",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "Model contains usable mesh geometry.",
+            "validatorVersion": "3.0.0"
+        },
+        {
+            "validationId": "Materials.ReferenceIntegrity",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "All renderer material slots have references.",
+            "validatorVersion": "3.0.0"
+        },
+        {
+            "validationId": "Geometry.StructuralProfile",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "Mesh surface distribution analyzed successfully: upward area 0.129; upper-band area 0.477; lower-band area 0.523; surface centroid height 0.499; upper projected coverage 0.669.",
+            "validatorVersion": "2.0.0"
+        },
+        {
+            "validationId": "Materials.AppearanceData",
+            "result": "WARNING",
+            "severity": "WARNING",
+            "message": "Source contains no texture, vertex-color or non-default base-color appearance data; SAVIC will keep this explicit instead of inventing visual material detail.",
+            "validatorVersion": "3.0.0"
+        },
+        {
+            "validationId": "Pipeline.IncrementalInvalidation",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "FullRebuild: No compatible published baseline exists.",
+            "validatorVersion": "1.1.0"
+        },
+        {
+            "validationId": "Assets4ALL.Delivery",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "Archive hashes, source identity, imported node identities and triangle counts verified.",
+            "validatorVersion": "1.0.0"
+        },
+        {
+            "validationId": "Geometry.SemanticParts",
+            "result": "REVIEW",
+            "severity": "WARNING",
+            "message": "Verified Assets4ALL part identities and complete exported surface membership. Roles remain hypotheses; gameplay validators retain authority.",
+            "validatorVersion": "3.0.0"
+        },
+        {
+            "validationId": "Materials.SemanticProfile",
+            "result": "WARNING",
+            "severity": "WARNING",
+            "message": "Material semantic remains Unknown: No reliable material semantic exists and source-name fallback is restricted to geometry-backed furniture classification.",
+            "validatorVersion": "1.0.0"
+        },
+        {
+            "validationId": "Classification.ContentType",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "Model classified as Decoration and matched a registered SAVIC family module.",
+            "validatorVersion": "4.7.0"
+        },
+        {
+            "validationId": "GenericPlaceable.AuthoringPlan",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "High-confidence static floor decoration; generic non-interactive placeable is safe.",
+            "validatorVersion": "2.2.0"
+        },
+        {
+            "validationId": "Presentation.GenericMaterials",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "Source materials are usable.",
+            "validatorVersion": "2.3.0"
+        },
+        {
+            "validationId": "GenericPlaceable.FunctionAdapter",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "Required native function adapter matches the canonical authoring plan.",
+            "validatorVersion": "2.3.0"
+        },
+        {
+            "validationId": "GenericPlaceable.FloorPlacement",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "Floor anchor and canonical footprint are valid.",
+            "validatorVersion": "2.3.0"
+        },
+        {
+            "validationId": "GenericPlaceable.Collider",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "Canonical static collider geometry is valid.",
+            "validatorVersion": "2.3.0"
+        },
+        {
+            "validationId": "GenericPlaceable.Catalog",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "Canonical catalog resolves exactly one item definition.",
+            "validatorVersion": "2.3.0"
+        },
+        {
+            "validationId": "GenericPlaceable.Persistence",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "Canonical ItemId and prefab are persistence-resolvable.",
+            "validatorVersion": "2.3.0"
+        },
+        {
+            "validationId": "GenericPlaceable.Navigation",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "Canonical blocking footprint supplies static navigation topology.",
+            "validatorVersion": "2.3.0"
+        },
+        {
+            "validationId": "GenericPlaceable.AreaCapability",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "No area capability is required for this generic placeable.",
+            "validatorVersion": "2.3.0"
+        },
+        {
+            "validationId": "GenericPlaceable.BBSIS",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "No interactive BBSIS contract is required for this passive generic placeable.",
+            "validatorVersion": "2.3.0"
+        },
+        {
+            "validationId": "Presentation.Previews",
+            "result": "PASS",
+            "severity": "INFO",
+            "message": "Photographic plate=Dining|ForegroundPixels=240140|ActualShadowPixels=63868|MeanLuminanceSeparation=0.213|Calidad Good 0,94 (ocupación 22,9%, luminosidad 0,40).",
+            "validatorVersion": "3.0.0-photographic"
+        }
+    ],
+    "developerOverrides": [
+        {
+            "field": "displayName",
+            "value": "Papelera de pedal · floor decor",
+            "reason": "Conservar ajuste del contenido publicado al actualizar desde Assets4ALL",
+            "createdUtc": "2026-12-03T10:27:47.1902749Z"
+        },
+        {
+            "field": "description",
+            "value": "Decoración para tu restaurante.",
+            "reason": "Conservar ajuste del contenido publicado al actualizar desde Assets4ALL",
+            "createdUtc": "2026-12-03T10:27:47.1912805Z"
+        },
+        {
+            "field": "purchasePrice",
+            "value": "57",
+            "reason": "Conservar ajuste del contenido publicado al actualizar desde Assets4ALL",
+            "createdUtc": "2026-12-03T10:27:47.1917843Z"
+        },
+        {
+            "field": "resaleBasisPoints",
+            "value": "5000",
+            "reason": "Conservar ajuste del contenido publicado al actualizar desde Assets4ALL",
+            "createdUtc": "2026-12-03T10:27:47.1917843Z"
+        },
+        {
+            "field": "removalCost",
+            "value": "0",
+            "reason": "Conservar ajuste del contenido publicado al actualizar desde Assets4ALL",
+            "createdUtc": "2026-12-03T10:27:47.1917843Z"
+        },
+        {
+            "field": "demolitionBasisPoints",
+            "value": "1500",
+            "reason": "Conservar ajuste del contenido publicado al actualizar desde Assets4ALL",
+            "createdUtc": "2026-12-03T10:27:47.1917843Z"
+        },
+        {
+            "field": "disposalMode",
+            "value": "0",
+            "reason": "Conservar ajuste del contenido publicado al actualizar desde Assets4ALL",
+            "createdUtc": "2026-12-03T10:27:47.1917843Z"
+        }
+    ]
+}

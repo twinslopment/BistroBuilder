@@ -4,12 +4,14 @@ using System.Globalization;
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 [DisallowMultipleComponent]
 public sealed class BistroBuilderInventarioView : BistroBuilderManagementView
 {
     private BistroBuilderInventoryWarehouseService warehouse;
     private BistroBuilderSupplierAuthoringDatabase supplierNames;
+    private BistroBuilderIngredientAuthoringDatabase ingredientArt;
     private readonly List<BistroBuilderPurchaseOrderRecord> receiptOrders=new();
     private readonly List<BistroBuilderInventoryWarehouseIngredientSnapshot> ingredients=new();
     private readonly List<BistroBuilderInventoryAlertSnapshot> alerts=new();
@@ -55,7 +57,11 @@ public sealed class BistroBuilderInventarioView : BistroBuilderManagementView
         Stat(stats,"Ingredientes",summary.IngredientCount.ToString(),15);Stat(stats,"Stock bajo",summary.LowStockCount.ToString(),220);
         Stat(stats,"Críticos / agotados",(summary.CriticalCount+summary.OutOfStockCount).ToString(),430);Stat(stats,"Próxima caducidad",summary.NearExpiryCount.ToString(),665);
         Button(stats,"Comprobar apertura","Comprobar",860,15,124,31,Opening,ButtonStyle.Paper,textSize:16);
-        warehouse.CopyIngredientsTo(ingredients,(BistroBuilderInventoryWarehouseFilter)filter,(BistroBuilderInventoryWarehouseSort)sort,query,out _);
+        bool localizedSearch = BistroBuilderInterfaceLanguage.Selected != 0 && !string.IsNullOrWhiteSpace(query);
+        warehouse.CopyIngredientsTo(ingredients,(BistroBuilderInventoryWarehouseFilter)filter,
+            (BistroBuilderInventoryWarehouseSort)sort,localizedSearch ? "" : query,out _);
+        if (localizedSearch)
+            ingredients.RemoveAll(i => !BistroBuilderInterfaceLanguage.Matches(query, i.DisplayName, i.IngredientId));
         warehouse.CopyAlertsTo(alerts,out _);
         var rows=section==1?ingredients.Where(i=>alerts.Any(a=>a.IngredientId==i.IngredientId)).ToList():ingredients.ToList();
         if(!rows.Any(r=>r.IngredientId==selected))selected=rows.FirstOrDefault().IngredientId??"";
@@ -64,6 +70,11 @@ public sealed class BistroBuilderInventarioView : BistroBuilderManagementView
         Dropdown(sheet,"Estado de existencias",new[]{"Todos","Stock bajo","Críticos / agotados","Próxima caducidad"},filter,302,10,184,SetFilter);
         Dropdown(sheet,"Orden de ingredientes",new[]{"Nombre","Disponible","Estado","Caducidad"},sort,495,10,157,SetSort);
         TableHeader(sheet,new[]{"Ingrediente","Físico","Reservado","Disponible","Estado"},new float[]{0,219,309,403,503},52,664);
+        if (showIngredient)
+        {
+            showIngredient = false;
+            page = Mathf.Max(0, rows.FindIndex(row => row.IngredientId == selected)) / 3;
+        }
         page=Mathf.Clamp(page,0,Math.Max(0,(rows.Count-1)/3));var visible=rows.Skip(page*3).Take(3).ToList();VisibleRowCount=visible.Count;
         var list=Scroll(sheet,"Lista de ingredientes",2,84,661,196,Math.Max(196,visible.Count*58));
         if(rows.Count==0)Para(list,"Sin resultados",section==1?"No hay alertas activas con estos filtros.":"No hay ingredientes con estos filtros.",22,36,615,90,23,Ink);
@@ -81,7 +92,8 @@ public sealed class BistroBuilderInventarioView : BistroBuilderManagementView
         var detail=Tray(body,"Ficha del ingrediente",942,155,318,369,"rules");
         if(selected==""||!warehouse.TryGetIngredient(selected,out var item,out _)){Para(detail,"Elige un ingrediente","Selecciona un ingrediente para consultar su disponibilidad y previsión.",20,30,275,110,22,Ink);return;}
         var content=Scroll(detail,"Detalle del ingrediente",2,3,311,225,section==1?470:380);
-        Para(content,"Nombre",item.DisplayName,18,9,269,64,26,Ink,true);
+        bool hasPhoto = IngredientPhoto(content, item.IngredientId, 17, 7, 62);
+        Para(content,"Nombre",item.DisplayName,hasPhoto?90:18,9,hasPhoto?197:269,64,26,Ink,true);
         Para(content,"Balance","Físico: "+Quantity(item.OnHandCanonicalMilliUnits,item.IngredientId)+"\nReservado: "+Quantity(item.ReservedCanonicalMilliUnits,item.IngredientId)+"\nDisponible: "+Quantity(item.AvailableCanonicalMilliUnits,item.IngredientId),18,80,269,87,20,Ink);
         Para(content,"Mínimo","Mínimo: "+Quantity(item.MinimumStockCanonicalMilliUnits,item.IngredientId)+(item.MinimumStockCanonicalMilliUnits==0?" · desactivado":""),18,177,269,48,17);
         Para(content,"Previsión",Forecast(item),18,232,269,70,18);
@@ -97,7 +109,7 @@ public sealed class BistroBuilderInventarioView : BistroBuilderManagementView
     private void DrawMovements()
     {
         warehouse.CopyMovementsTo(movements,1000,reservationNoise,out _);
-        var rows=movements.Where(r=>(r.IngredientDisplayName+" "+r.SourceId+" "+r.Reason).IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0&&(movementReceiptId==""||r.OperationId==movementReceiptId)&&(movementKind==0||(int)r.TransactionType==movementKind-1)).ToList();
+        var rows=movements.Where(r=>BistroBuilderInterfaceLanguage.Matches(query,r.IngredientDisplayName,MovementName(r.TransactionType),MovementOrigin(r),r.Reason)&&(movementReceiptId==""||r.OperationId==movementReceiptId)&&(movementKind==0||(int)r.TransactionType==movementKind-1)).ToList();
         var sheet=Tray(body,"Historial de movimientos",260,82,1000,442,"history");
         Input(sheet,"Buscar movimiento",query,14,12,435,s=>{query=s;page=0;Invalidate();});
         Dropdown(sheet,"Tipo de movimiento",new[]{"Todos"}.Concat(Enum.GetValues(typeof(BistroBuilderInventoryTransactionType)).Cast<BistroBuilderInventoryTransactionType>().Select(MovementName)).ToArray(),movementKind,460,12,210,i=>{movementKind=i;page=0;Invalidate();});
@@ -107,12 +119,70 @@ public sealed class BistroBuilderInventarioView : BistroBuilderManagementView
         page=Mathf.Clamp(page,0,Math.Max(0,(rows.Count-1)/4));var visible=rows.Skip(page*4).Take(4).ToList();VisibleRowCount=visible.Count;
         var list=Scroll(sheet,"Movimientos canónicos",2,89,991,264,Math.Max(264,visible.Count*65));
         for(int i=0;i<visible.Count;i++){var r=visible[i];var b=Button(list,"Movimiento "+r.Sequence,"",0,i*65,984,64,()=>{sequence=r.Sequence;Movement(r);},ButtonStyle.Paper);
-        Label(b,"Movimiento","#"+r.Sequence+" · "+MovementName(r.TransactionType),13,4,245,28,18,Ink,bold:true);Label(b,"Origen",ShortId(r.SourceId),13,32,245,24,14,GoldInk);Label(b,"Ingrediente",r.IngredientDisplayName,273,0,240,64,19,Ink);Label(b,"Cambio",Signed(r.OnHandDeltaCanonicalMilliUnits,r.IngredientId),518,0,155,64,18,Ink);Label(b,"Motivo",r.Reason,678,0,290,64,16,GoldInk);}
+        Label(b,"Movimiento","#"+r.Sequence+" · "+MovementName(r.TransactionType),13,4,245,28,18,Ink,bold:true);Label(b,"Origen",MovementOrigin(r),13,32,245,24,14,GoldInk);Label(b,"Ingrediente",r.IngredientDisplayName,273,0,240,64,19,Ink);Label(b,"Cambio",Signed(r.OnHandDeltaCanonicalMilliUnits,r.IngredientId),518,0,155,64,18,Ink);Label(b,"Motivo",r.Reason,678,0,290,64,16,GoldInk);}
         if(rows.Count==0)Para(list,"Sin movimientos","No hay movimientos con estos filtros.",25,50,930,90,24,Ink);
         Pager(sheet,rows.Count,4,359,990);
     }
-    private void Movement(BistroBuilderInventoryWarehouseMovementSnapshot r)
-    {var card=Dialog("Detalle del movimiento",670,365);Para(card,"Datos","#"+r.Sequence+" · "+MovementName(r.TransactionType)+"\n"+r.IngredientDisplayName+" · "+Signed(r.OnHandDeltaCanonicalMilliUnits,r.IngredientId)+"\nReservado: "+Signed(r.ReservedDeltaCanonicalMilliUnits,r.IngredientId)+"\nOrigen: "+r.SourceId+"\nOperación: "+r.OperationId+"\nMotivo: "+r.Reason,24,59,620,226,20,Ink);Button(card,"Ver ingrediente","Ver ingrediente",24,305,250,36,()=>{DismissModal();SelectIngredient(r.IngredientId,out _);},ButtonStyle.Gold);}
+    private void Movement(BistroBuilderInventoryWarehouseMovementSnapshot movement)
+    {
+        var card = Dialog("Detalle del movimiento", 670, 334);
+        bool hasPhoto = IngredientPhoto(card, movement.IngredientId, 24, 63, 94);
+        float left = hasPhoto ? 137 : 24;
+        Label(card, "Tipo", MovementName(movement.TransactionType), left, 58, 640 - left, 25, 16, GoldInk);
+        Para(card, "Ingrediente", movement.IngredientDisplayName, left, 85, 640 - left, 42, 26, Ink, true);
+        string delta = movement.OnHandDeltaCanonicalMilliUnits == 0 ? "" : "Existencias · " +
+            Signed(movement.OnHandDeltaCanonicalMilliUnits, movement.IngredientId);
+        if (movement.ReservedDeltaCanonicalMilliUnits != 0)
+            delta += (delta.Length == 0 ? "" : "     ") + "Reservado · " +
+                Signed(movement.ReservedDeltaCanonicalMilliUnits, movement.IngredientId);
+        Label(card, "Cantidad", delta, left, 128, 640 - left, 30, 20, Ink);
+        string origin = MovementOrigin(movement);
+        string reason = string.IsNullOrWhiteSpace(movement.Reason) || movement.Reason == origin
+            ? origin : origin + "\n" + movement.Reason;
+        Para(card, "Motivo", reason, 24, 184, 622, 70, 18, GoldInk);
+        Button(card, "Ver ingrediente", "Ver ingrediente", 406, 276, 240, 36, () =>
+        {
+            DismissModal();
+            filter = 0;
+            if (SelectIngredient(movement.IngredientId, out _))
+            {
+                query = "";
+                showIngredient = true;
+            }
+        }, ButtonStyle.Gold);
+    }
+
+    private bool IngredientPhoto(RectTransform parent, string id, float x, float y, float side)
+    {
+        if (ingredientArt == null)
+            ingredientArt = Resources.Load<BistroBuilderIngredientAuthoringDatabase>(
+                BistroBuilderSupplierCommercialIntelligenceService.IngredientAuthoringResourcePath);
+        if (ingredientArt == null || !ingredientArt.TryGetIngredient(id, out var item) || item?.displayImage == null)
+            return false;
+        var frame = Box(parent, "Marco del ingrediente", x, y, side, side, 5, Cream, Paper, Brass);
+        var photo = Place(frame, "Foto del ingrediente", 3, 3, side - 6, side - 6).gameObject.AddComponent<Image>();
+        photo.sprite = item.displayImage;
+        photo.preserveAspect = true;
+        photo.raycastTarget = false;
+        return true;
+    }
+
+    private bool showIngredient;
+
+    private string MovementOrigin(BistroBuilderInventoryWarehouseMovementSnapshot movement)
+    {
+        if (supplierNames != null && supplierNames.TryGetSupplier(movement.SourceId, out var supplier))
+            return supplier.displayName;
+        return movement.TransactionType switch
+        {
+            BistroBuilderInventoryTransactionType.InitialStock => "Existencias iniciales",
+            BistroBuilderInventoryTransactionType.Purchase => "Entrega de proveedor",
+            BistroBuilderInventoryTransactionType.Correction => "Ajuste de almacén",
+            BistroBuilderInventoryTransactionType.Expiration => "Caducidad en almacén",
+            _ => "Cocina y servicio"
+        };
+    }
+
     private void DrawReceipts()
     {
         receiptOrders.Clear();Find<BistroBuilderSupplierPurchaseOrderService>()?.CopyOrders(receiptOrders);
@@ -190,6 +260,6 @@ public sealed class BistroBuilderInventarioView : BistroBuilderManagementView
         return true;
     }
     private static string StockState(BistroBuilderInventoryStockLevelState s)=>s==BistroBuilderInventoryStockLevelState.Low?"Bajo":s==BistroBuilderInventoryStockLevelState.Critical?"Crítico":s==BistroBuilderInventoryStockLevelState.OutOfStock?"Agotado":"Normal";
-    private static string Forecast(BistroBuilderInventoryWarehouseIngredientSnapshot i)=>i.ForecastState==BistroBuilderInventoryForecastState.Available?"Cobertura: "+i.CoverageDays.ToString("0.0",CultureInfo.GetCultureInfo("es-ES"))+" días":i.ForecastState==BistroBuilderInventoryForecastState.NoConsumption?"Sin consumo registrado en "+i.ConsumptionHistoryDays+" días.":"Sin historial suficiente para prever consumo.";
+    private static string Forecast(BistroBuilderInventoryWarehouseIngredientSnapshot i)=>i.ForecastState==BistroBuilderInventoryForecastState.Available?"Cobertura: "+i.CoverageDays.ToString("0.0",BistroBuilderInterfaceLanguage.Culture)+" días":i.ForecastState==BistroBuilderInventoryForecastState.NoConsumption?"Sin consumo registrado en "+i.ConsumptionHistoryDays+" días.":"Sin historial suficiente para prever consumo.";
     private static string MovementName(BistroBuilderInventoryTransactionType type)=>type switch {BistroBuilderInventoryTransactionType.Purchase=>"Recepción",BistroBuilderInventoryTransactionType.Consumption=>"Consumo",BistroBuilderInventoryTransactionType.Correction=>"Corrección",BistroBuilderInventoryTransactionType.InitialStock=>"Stock inicial",BistroBuilderInventoryTransactionType.Waste=>"Merma",BistroBuilderInventoryTransactionType.Expiration=>"Caducidad",BistroBuilderInventoryTransactionType.Reservation=>"Reserva",_=>"Liberación"};
 }

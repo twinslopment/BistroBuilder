@@ -82,7 +82,9 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
         }
     }
 
-    public bool ValidateConfiguration(out string error)
+    public bool ValidateConfiguration(out string error) => CheckConfiguration(true, out error);
+
+    private bool CheckConfiguration(bool full, out string error)
     {
         ResolveDependencies();
 
@@ -92,7 +94,7 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
             return false;
         }
 
-        if (!menuService.ValidateConfiguration(out error))
+        if ((full || offerService == null) && !menuService.ValidateConfiguration(out error))
         {
             return false;
         }
@@ -106,7 +108,7 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
 
         if (selectionService != null)
         {
-            if (!selectionService.ValidateConfiguration(out error))
+            if (full && !selectionService.ValidateConfiguration(out error))
             {
                 return false;
             }
@@ -122,6 +124,7 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
             }
         }
 
+        if (!full && offerService != null && !offerService.EnsureReady(out error)) return false;
         if (compositionProfile == null)
         {
             error = "Falta el perfil de composición de comandas 367F.";
@@ -143,7 +146,7 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
     {
         request = null;
 
-        if (!ValidateConfiguration(out error))
+        if (!CheckConfiguration(false, out error))
         {
             return false;
         }

@@ -50,8 +50,21 @@ public sealed class BistroBuilderOrderLineExecutionService : MonoBehaviour
         }
     }
 
+    private bool configured;
+
+    internal bool EnsureExecutionReady(out string error)
+    {
+        // Explicit validation at startup/load remains exhaustive. During
+        // service the integration owns invalidation when the meal changes.
+        if (!configured || canonicalOrderService == null || integrationService == null ||
+            !integrationService.IndividualLineExecutionEnabled)
+            return ValidateConfiguration(out error);
+        return integrationService.EnsureReady(out error);
+    }
+
     public bool ValidateConfiguration(out string error)
     {
+        configured = false;
         CacheDependenciesIfNeeded();
 
         if (canonicalOrderService == null)
@@ -89,8 +102,17 @@ public sealed class BistroBuilderOrderLineExecutionService : MonoBehaviour
             return false;
         }
 
+        configured = true;
         error = string.Empty;
         return true;
+    }
+
+    internal bool IsKitchenLinePending(RestaurantOrder order, string lineId)
+    {
+        return TryValidateLinkedOrder(order, out _) &&
+            canonicalOrderService.TryReadLineState(order.CanonicalOrderId, lineId, out var state) &&
+            (state == BistroBuilderCanonicalOrderLineState.Queued ||
+             state == BistroBuilderCanonicalOrderLineState.Preparing);
     }
 
     public bool TryGetLineSnapshot(
@@ -1029,7 +1051,7 @@ public sealed class BistroBuilderOrderLineExecutionService : MonoBehaviour
         out string error
     )
     {
-        if (!ValidateConfiguration(out error))
+        if (!EnsureExecutionReady(out error))
         {
             return false;
         }

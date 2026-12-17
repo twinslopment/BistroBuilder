@@ -34,6 +34,7 @@ namespace BistroBuilder.CameraSystem
         [SerializeField] private float fallbackGroundHeight = 0.0f;
 
         private bool initialized;
+        private bool contextAllowsNavigation = true;
         private Vector3 targetFocusPoint;
         private Vector3 currentFocusPoint;
         private Vector3 focusSmoothVelocity;
@@ -98,6 +99,7 @@ namespace BistroBuilder.CameraSystem
         public BistroBuilderCameraNavigationSettings Settings { get { return settings; } }
         public BistroBuilderCameraBounds NavigationBounds { get { return navigationBounds; } }
         public bool InputEnabled { get { return inputEnabled; } }
+        public bool ContextAllowsNavigation { get { return contextAllowsNavigation; } }
         public bool IsInitialized { get { return initialized; } }
         public bool IsDirectManipulationActive { get { return middleDragActive || rightDragActive || keyboardOrbitActive; } }
         public bool HadNavigationInputThisFrame { get; private set; }
@@ -175,18 +177,28 @@ namespace BistroBuilder.CameraSystem
         {
             inputEnabled = enabled;
             if (!enabled)
-            {
-                CancelDirectManipulation();
-                currentPanVelocity = Vector3.zero;
-                panVelocitySmoothReference = Vector3.zero;
-                currentYawVelocity = 0.0f;
-                yawVelocitySmoothReference = 0.0f;
-                currentElevationVelocity = 0.0f;
-                elevationVelocitySmoothReference = 0.0f;
-                verticalElevationGestureActive = false;
-                InvalidateElevatorReference();
-                StopZoomImmediately();
-            }
+                ResetInputMotion();
+        }
+
+        public void SetContextAllowsNavigation(bool allowed)
+        {
+            contextAllowsNavigation = allowed;
+            if (!allowed)
+                ResetInputMotion();
+        }
+
+        private void ResetInputMotion()
+        {
+            CancelDirectManipulation();
+            currentPanVelocity = Vector3.zero;
+            panVelocitySmoothReference = Vector3.zero;
+            currentYawVelocity = 0.0f;
+            yawVelocitySmoothReference = 0.0f;
+            currentElevationVelocity = 0.0f;
+            elevationVelocitySmoothReference = 0.0f;
+            verticalElevationGestureActive = false;
+            InvalidateElevatorReference();
+            StopZoomImmediately();
         }
 
         public void SetNavigationBounds(BistroBuilderCameraBounds bounds)
@@ -389,7 +401,7 @@ namespace BistroBuilder.CameraSystem
             BistroBuilderCameraInputFrame input = BistroBuilderProfessionalCameraInput.Read();
             bool applicationBlocked = settings.RequireApplicationFocus && !input.ApplicationFocused;
 
-            if (!inputEnabled || applicationBlocked)
+            if (!inputEnabled || !contextAllowsNavigation || applicationBlocked)
             {
                 CancelDirectManipulation();
                 SmoothKeyboardVelocity(Vector2.zero, 0.0f, 0.0f, false, deltaTime);

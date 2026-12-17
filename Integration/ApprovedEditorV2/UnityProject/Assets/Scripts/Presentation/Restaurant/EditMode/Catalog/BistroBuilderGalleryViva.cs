@@ -13,8 +13,8 @@ using UnityEngine.UI;
 public sealed partial class BistroBuilderGalleryViva : MonoBehaviour
 {
     private const float Width = 557, Height = 750;
-    private static readonly string[] CategoryNames = { "Todos", "Mesas", "Asientos", "Barra", "Cocina", "Almacenamiento", "Iluminación", "Decoración", "Exterior" };
-    private static readonly int[] CategoryCodes = { -1, 2004, 1, 2001, 4, 2002, 2, 3, 2003 };
+    private static readonly string[] CategoryNames = { "Todos", "Mesas", "Asientos", "Barra", "Cocina", "Baño", "Almacenamiento", "Iluminación", "Decoración", "Exterior" };
+    private static readonly int[] CategoryCodes = { -1, 2004, 1, 2001, 4, BistroBuilderEditorV2CatalogIndex.BathroomGalleryCategory, 2002, 2, 3, 2003 };
     private static readonly string[] SortNames = { "relevancia", "precio menor", "precio mayor", "nombre" };
     private readonly HashSet<string> favorites = new HashSet<string>(StringComparer.Ordinal);
     private readonly List<string> recents = new List<string>(12);
@@ -135,7 +135,7 @@ public sealed partial class BistroBuilderGalleryViva : MonoBehaviour
 
         categoryImages = new Image[CategoryNames.Length];
         string[] categoryKeys = { "category-all", "category-tables", "category-seating", "category-bar", "category-kitchen",
-            "category-storage", "category-lighting", "category-decoration", "category-exterior" };
+            "category-decoration", "category-storage", "category-lighting", "category-decoration", "category-exterior" };
         for (int i = 0; i < CategoryNames.Length; i++)
         {
             int captured = i; float y = 155 + i * 46;
@@ -301,7 +301,6 @@ public sealed partial class BistroBuilderGalleryViva : MonoBehaviour
         {
             lastPlacement = placement;
             foreach (var button in placementButtons) button.interactable = !placement;
-            panel.VirtualList?.SetInteractable(!placement);
         }
         bool detailsAllowed = !placement && (worldSelection == null || worldSelection.SelectionCount == 0);
         detailsButton.interactable = detailsAllowed && featured != null;
@@ -413,12 +412,24 @@ public sealed partial class BistroBuilderGalleryViva : MonoBehaviour
     }
     private void ToggleFilters() { filterPopup.gameObject.SetActive(!filterPopup.gameObject.activeSelf); orderPopup.gameObject.SetActive(false); }
 
+    public void ResetRoomContextFilters()
+    {
+        tab = 0;
+        scope = RestaurantPlaceableEnvironmentScope.InteriorAndExterior;
+        minPrice = 0;
+        maxPrice = int.MaxValue;
+        if (search != null) search.SetTextWithoutNotify(string.Empty);
+    }
+
     public void ApplyQuery()
     {
         if (!IsReady || panel.VirtualList == null || !panel.VirtualList.IsReady || !OwnsPresentation) return;
         panel.ApplyB9Query(search.text, scope, tab == 1, tab == 2, favorites, recents, sort, minPrice, maxPrice);
         var matches = panel.GalleryResults;
         resultNote.text = matches.Count == 0 ? (tab == 1 ? "Todavía no hay favoritos en esta selección.\nMarca un corazón para añadir un artículo." : tab == 2 ? "Todavía no has consultado artículos en esta selección." : "No hay artículos con estos filtros.\nPrueba otra búsqueda o limpia los filtros.") : "";
+        if (matches.Count == 0 && panel.ContextRoomId.IsValid && tab == 0 &&
+            string.IsNullOrEmpty(search.text) && panel.SelectedCategoryCode == CategoryCodes[0])
+            resultNote.text = "No hay artículos compatibles publicados para " + panel.ContextRoomLabel + ".";
         resultNote.gameObject.SetActive(matches.Count == 0);
         int categoryIndex = Array.IndexOf(CategoryCodes, panel.SelectedCategoryCode);
         string category = categoryIndex > 0 ? CategoryNames[categoryIndex] : "";
@@ -429,7 +440,7 @@ public sealed partial class BistroBuilderGalleryViva : MonoBehaviour
             tabImages[i].sprite = BistroBuilderGalleryVivaArt.Surface(i == tab);
             BistroBuilderCatalogOptionStyle.SetSelected(tabImages[i].transform, i == tab);
         }
-        for (int i = 0; i < categoryImages.Length; i++)
+        for (int i = 0; !EditorialReferenceEnabled && i < categoryImages.Length; i++)
         {
             categoryImages[i].enabled = true;
             categoryImages[i].GetComponent<BistroBuilderGalleryVivaCategoryFocus>().SetSelected(i == categoryIndex);
@@ -494,6 +505,7 @@ public sealed partial class BistroBuilderGalleryViva : MonoBehaviour
     }
     private static int RelatedGroup(RestaurantPlaceableItemDefinition item)
     {
+        if (item.IsBathroomFixture) return BistroBuilderEditorV2CatalogIndex.BathroomGalleryCategory;
         string subcategory=item.CatalogSubcategory.Trim().ToLowerInvariant();
         if(subcategory=="storage" || subcategory=="shelving")return 2002;
         if(subcategory=="bar" || subcategory=="counter")return 2001;
@@ -592,6 +604,7 @@ public sealed class BistroBuilderGalleryVivaCard : MonoBehaviour
     private BistroBuilderGalleryViva owner;
     private Image image, background;
     private RectTransform thumbnailStage, editorialRule;
+    private BistroBuilderCatalogPreviewStage editorialPhotoShadow;
     private TMP_Text nameLabel, priceLabel;
     private BistroBuilderGalleryVivaSymbol heart;
     private bool gridCard;
@@ -624,14 +637,12 @@ public sealed class BistroBuilderGalleryVivaCard : MonoBehaviour
     private void LayoutCard()
     {
         if (image == null) return;
+        if (thumbnailStage == null) thumbnailStage = transform.Find("ThumbnailStage") as RectTransform;
+        if (editorialRule == null) editorialRule = transform.Find("EditorialRule") as RectTransform;
         float w = ((RectTransform)transform).rect.width;
         if(owner!=null&&owner.EditorialReferenceEnabled&&gridCard)
         {
-            if(Definition!=null){image.sprite=BistroBuilderInspectorFinishPhotography.EditorialProduct(Definition);image.enabled=image.sprite!=null;}
-            BistroBuilderGalleryViva.Place(thumbnailStage,2,2,w-4,87);
-            var photoPlate=BistroBuilderEditorEditorialArt.Skin(thumbnailStage,false,false,6);photoPlate.SetColors(new Color32(226,209,187,255),new Color32(240,226,207,255),6,null,0);photoPlate.raycastTarget=false;photoPlate.GetComponent<BistroBuilderEditorialRelief>().Profile(BistroBuilderEditorialRelief.Finish.Flat);
-            BistroBuilderGalleryViva.Place(image.rectTransform,3,3,w-6,85);
-            image.rectTransform.pivot=Vector2.up;
+            LayoutEditorialPhoto(w);
             BistroBuilderGalleryViva.Place(nameLabel.rectTransform,6,92,w-12,31);nameLabel.font=BistroBuilderEditorEditorialArt.Strong;nameLabel.fontSize=11;nameLabel.enableAutoSizing=true;nameLabel.fontSizeMax=11;nameLabel.fontSizeMin=8.5f;nameLabel.color=BistroBuilderEditorEditorialArt.Ink;nameLabel.alignment=TextAlignmentOptions.TopLeft;nameLabel.textWrappingMode=TextWrappingModes.Normal;
             BistroBuilderGalleryViva.Place(priceLabel.rectTransform,6,124,w-12,16);priceLabel.font=BistroBuilderEditorEditorialArt.Strong;priceLabel.fontSize=priceLabel.fontSizeMax=14;priceLabel.fontSizeMin=12;priceLabel.color=BistroBuilderEditorEditorialArt.Ink;priceLabel.alignment=TextAlignmentOptions.MidlineLeft;
             if(editorialRule!=null)editorialRule.gameObject.SetActive(false);
@@ -640,8 +651,6 @@ public sealed class BistroBuilderGalleryVivaCard : MonoBehaviour
             BistroBuilderEditorEditorialArt.Quiet(transform.Find("Favorite").GetComponent<Button>(),heart);
             var skin=BistroBuilderEditorEditorialArt.Skin((RectTransform)transform,false,false,7,true);skin.GetComponent<BistroBuilderEditorialRelief>().Profile(BistroBuilderEditorialRelief.Finish.Card);Button.targetGraphic=skin;return;
         }
-        if (thumbnailStage == null) thumbnailStage = transform.Find("ThumbnailStage") as RectTransform;
-        if (editorialRule == null) editorialRule = transform.Find("EditorialRule") as RectTransform;
         BistroBuilderGalleryViva.Place(thumbnailStage, 4, 4, w-8, gridCard ? 84 : 47);
         float imageHeight = gridCard ? 82 : 45;
         BistroBuilderGalleryViva.Place(image.rectTransform, 5, 5, w-10, imageHeight);
@@ -665,6 +674,36 @@ public sealed class BistroBuilderGalleryVivaCard : MonoBehaviour
         BistroBuilderGalleryViva.Place(transform.Find("Favorite") as RectTransform, w-25, 3, 22, 22);
         BistroBuilderGalleryViva.Place(heart.rectTransform, 4, 4, 15, 15);
     }
+    private void LayoutEditorialPhoto(float cardWidth)
+    {
+        var sprite = BistroBuilderInspectorFinishPhotography.EditorialCatalogProduct(Definition, out var footprint);
+        image.sprite = sprite ?? Definition?.CatalogIcon;
+        image.enabled = image.sprite != null;
+        BistroBuilderGalleryViva.Place(thumbnailStage, 2, 2, cardWidth - 4, 87);
+        var photoPlate = BistroBuilderEditorEditorialArt.Skin(thumbnailStage, false, false, 6);
+        photoPlate.SetColors(new Color32(226, 209, 187, 255), new Color32(240, 226, 207, 255), 6, null, 0);
+        photoPlate.raycastTarget = false;
+        photoPlate.GetComponent<BistroBuilderEditorialRelief>().Profile(BistroBuilderEditorialRelief.Finish.Flat);
+
+        if (editorialPhotoShadow == null)
+        {
+            var shadow = BistroBuilderGalleryViva.Node("CatalogContactShadow", thumbnailStage, 0, 0, 0, 0);
+            editorialPhotoShadow = shadow.gameObject.AddComponent<BistroBuilderCatalogPreviewStage>();
+            editorialPhotoShadow.raycastTarget = false;
+            if (thumbnailStage.GetComponent<RectMask2D>() == null) thumbnailStage.gameObject.AddComponent<RectMask2D>();
+        }
+        editorialPhotoShadow.SetProductFootprint(footprint);
+        editorialPhotoShadow.enabled = footprint.width > 0 && footprint.height > 0;
+        if (!image.enabled) return;
+
+        var source = image.sprite.rect.size;
+        float scale = Mathf.Min(Mathf.Max(1, cardWidth - 12) / source.x, 79 / source.y);
+        float w = source.x * scale, h = source.y * scale;
+        float x = (cardWidth - w) * .5f, y = 86 - h;
+        BistroBuilderGalleryViva.Place(image.rectTransform, x, y, w, h);
+        BistroBuilderGalleryViva.Place(editorialPhotoShadow.rectTransform, x - 2, y - 2, w, h);
+    }
+
     public void Bind(RestaurantPlaceableItemDefinition item, BistroBuilderGalleryViva gallery, bool selected)
     {
         if (nameLabel == null)
@@ -678,10 +717,11 @@ public sealed class BistroBuilderGalleryVivaCard : MonoBehaviour
             favorite.onClick.RemoveAllListeners();
             favorite.onClick.AddListener(() => owner.ToggleFavorite(Definition));
         }
-        owner = gallery; Definition = item; gridCard = GetComponent<RestaurantPlaceableCatalogItemView>() != null; LayoutCard();
+        owner = gallery; Definition = item; gridCard = GetComponent<RestaurantPlaceableCatalogItemView>() != null;
         string cardName = item != null ? item.DisplayName : "";
         // The rail identifies Asientos already; retain the full published name in the inspector.
-        if(item != null && item.Category == RestaurantPlaceableItemCategory.Seating && cardName.StartsWith("Silla ", StringComparison.OrdinalIgnoreCase))
+        if (BistroBuilderInterfaceLanguage.Selected == 0 && item != null &&
+            item.Category == RestaurantPlaceableItemCategory.Seating && cardName.StartsWith("Silla ", StringComparison.OrdinalIgnoreCase))
         {
             cardName = cardName.Substring(6).Replace(" — ", "\n");
             if(cardName.Length>0)cardName=char.ToUpperInvariant(cardName[0])+cardName.Substring(1);
@@ -692,6 +732,6 @@ public sealed class BistroBuilderGalleryVivaCard : MonoBehaviour
         heart.Filled = gallery.IsFavorite(item);
         heart.color = heart.Filled ? new Color32(255, 207, 99, 255) : new Color32(255, 252, 241, 255);
         heart.SetVerticesDirty();
-        if (owner.EditorialReferenceEnabled) LayoutCard();
+        LayoutCard();
     }
 }

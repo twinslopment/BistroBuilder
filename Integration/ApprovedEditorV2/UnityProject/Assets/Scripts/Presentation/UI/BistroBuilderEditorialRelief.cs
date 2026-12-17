@@ -70,6 +70,11 @@ public sealed class BistroBuilderEditorialRelief:BaseMeshEffect
         BistroBuilderUiSharpGeometry.Rounded(mesh,edge,radius,lower,lower,Color.white,pixels);
         Color rimTop=dark?new Color32(106,86,61,255):Color.Lerp(top,Color.white,toolbar ? .28f : .58f);
         Color rimBottom=dark?new Color32(37,29,20,255):Color.Lerp(bottom,new Color32(156,119,75,255),hover ? .35f : .22f);
+        if (toolbar && surface.BorderColor is Color outline)
+        {
+            rimTop = Color.Lerp(outline, Color.white, .13f);
+            rimBottom = outline;
+        }
         BistroBuilderUiSharpGeometry.Rounded(mesh,rect,radius,rimTop,rimBottom,Color.white,pixels);
         float inset=Mathf.Max(.65f,.8f/pixels);
         var face=rect;face.xMin+=inset;face.xMax-=inset;face.yMin+=inset;face.yMax-=inset;

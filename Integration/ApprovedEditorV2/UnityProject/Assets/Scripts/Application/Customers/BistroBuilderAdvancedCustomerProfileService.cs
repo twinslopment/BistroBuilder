@@ -23,8 +23,8 @@ public sealed class BistroBuilderAdvancedCustomerProfileService : MonoBehaviour
         profilesByGroupId = new Dictionary<int, BistroBuilderAdvancedCustomerGroupProfile>();
     private readonly Dictionary<int, CustomerGroup> groupReferences =
         new Dictionary<int, CustomerGroup>();
-    private readonly Dictionary<int, string> acquisitionFingerprints =
-        new Dictionary<int, string>();
+    private readonly Dictionary<int, (string segment, bool returning, string guest, string source, int size)> inputs = new();
+    private readonly HashSet<int> liveIds = new();
     private readonly List<int> staleGroupIds = new List<int>(16);
 
     public event Action ProfilesChanged;
@@ -72,7 +72,15 @@ public sealed class BistroBuilderAdvancedCustomerProfileService : MonoBehaviour
     {
         profile = null;
         if (groupId < 1) return false;
-        SynchronizeGroups();
+        // A single profile lookup must not rebuild the fingerprints of the entire room.
+        if (tableAssignmentSystem == null) CacheDependencies();
+        if (tableAssignmentSystem == null) return false;
+        var groups = tableAssignmentSystem.RegisteredGroups;
+        CustomerGroup current = null;
+        for (int i = 0; i < groups.Count; i++)
+            if (groups[i] != null && groups[i].GroupId == groupId) { current = groups[i]; break; }
+        if (current == null) { RemoveGroup(groupId); return false; }
+        SynchronizeGroup(current);
         if (!profilesByGroupId.TryGetValue(groupId, out var stored) || stored == null)
             return false;
         profile = stored.DeepClone();
@@ -121,7 +129,7 @@ public sealed class BistroBuilderAdvancedCustomerProfileService : MonoBehaviour
 
         profilesByGroupId[group.GroupId] = profile;
         groupReferences[group.GroupId] = group;
-        acquisitionFingerprints[group.GroupId] = BuildFingerprint(acquisition);
+        inputs[group.GroupId] = Inputs(group, tag);
         ProfilesChanged?.Invoke();
         return true;
     }
@@ -134,31 +142,18 @@ public sealed class BistroBuilderAdvancedCustomerProfileService : MonoBehaviour
             return;
 
         IReadOnlyList<CustomerGroup> groups = tableAssignmentSystem.RegisteredGroups;
+        liveIds.Clear();
         for (int i = 0; i < groups.Count; i++)
         {
             CustomerGroup group = groups[i];
             if (group == null || group.GroupId < 1) continue;
-
-            BistroBuilderCustomerAcquisitionTag tag =
-                group.GetComponent<BistroBuilderCustomerAcquisitionTag>();
-            BistroBuilderCustomerAcquisitionProfile acquisition = tag != null
-                ? tag.CreateSnapshot()
-                : BistroBuilderCustomerAcquisitionProfile.CreateBaseline();
-            string fingerprint = BuildFingerprint(acquisition);
-
-            bool needsRefresh =
-                !profilesByGroupId.ContainsKey(group.GroupId) ||
-                !groupReferences.TryGetValue(group.GroupId, out CustomerGroup known) ||
-                !ReferenceEquals(known, group) ||
-                !acquisitionFingerprints.TryGetValue(group.GroupId, out string knownFingerprint) ||
-                !string.Equals(knownFingerprint, fingerprint, StringComparison.Ordinal);
-            if (needsRefresh)
-                TryRefreshGroupProfile(group, out _);
+            liveIds.Add(group.GroupId);
+            SynchronizeGroup(group);
         }
 
         staleGroupIds.Clear();
         foreach (int groupId in profilesByGroupId.Keys)
-            if (!ContainsGroup(groups, groupId)) staleGroupIds.Add(groupId);
+            if (!liveIds.Contains(groupId)) staleGroupIds.Add(groupId);
         for (int i = 0; i < staleGroupIds.Count; i++)
             RemoveGroup(staleGroupIds[i]);
     }
@@ -167,30 +162,21 @@ public sealed class BistroBuilderAdvancedCustomerProfileService : MonoBehaviour
     {
         bool removed = profilesByGroupId.Remove(groupId);
         groupReferences.Remove(groupId);
-        acquisitionFingerprints.Remove(groupId);
+        inputs.Remove(groupId);
         if (removed) ProfilesChanged?.Invoke();
     }
 
-    private static bool ContainsGroup(
-        IReadOnlyList<CustomerGroup> groups,
-        int groupId)
-    {
-        for (int i = 0; i < groups.Count; i++)
-            if (groups[i] != null && groups[i].GroupId == groupId)
-                return true;
-        return false;
-    }
+    private static (string, bool, string, string, int) Inputs(
+        CustomerGroup group, BistroBuilderCustomerAcquisitionTag tag) =>
+        (tag?.SegmentId, tag?.ReturningVisit ?? false, tag?.GuestRelationsReferenceId,
+            tag?.SourceReferenceId, group.GroupSize);
 
-    private static string BuildFingerprint(
-        BistroBuilderCustomerAcquisitionProfile acquisition)
+    private void SynchronizeGroup(CustomerGroup group)
     {
-        if (acquisition == null) return "baseline";
-        return BistroBuilderAdvancedCustomerProfileEngine.NormalizeId(acquisition.segmentId) + "|" +
-               (acquisition.returningVisit ? "1" : "0") + "|" +
-               BistroBuilderAdvancedCustomerProfileEngine.NormalizeId(
-                   acquisition.guestRelationsReferenceId) + "|" +
-               BistroBuilderAdvancedCustomerProfileEngine.NormalizeId(
-                   acquisition.sourceReferenceId);
+        if (!groupReferences.TryGetValue(group.GroupId, out var known) || !ReferenceEquals(known, group) ||
+            !inputs.TryGetValue(group.GroupId, out var previous) ||
+            previous != Inputs(group, group.GetComponent<BistroBuilderCustomerAcquisitionTag>()))
+            TryRefreshGroupProfile(group, out _);
     }
 
     private void CacheDependencies()

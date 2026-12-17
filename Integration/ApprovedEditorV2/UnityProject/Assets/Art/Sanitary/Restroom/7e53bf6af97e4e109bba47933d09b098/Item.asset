@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03676899ed839945b85f2e453586ea7, type: 3}
+  m_Name: Item
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
+  itemId: bb_bathroom_7e53bf6af97e4e109bba47933d09b098
+  displayName: "Secamanos el\xE9ctrico mural"
+  category: 3
+  placementScope: 1
+  description: "Accesorio mural. Col\xF3calo junto a la pared. Altura inferior 120
+    cm."
+  catalogIcon: {fileID: 21300000, guid: ac48719f24853544c8eabca1cd408a0c, type: 3}
+  inspectorPreview: {fileID: 21300000, guid: ac48719f24853544c8eabca1cd408a0c, type: 3}
+  dimensionsCentimeters: {x: 25, y: 30.000002, z: 16}
+  finishProfile: {fileID: 0}
+  inspectorRules: 0
+  snapProfile: {fileID: 0}
+  prefab: {fileID: 4559138162887435002, guid: 83f13de3f43b8b840a57e0bded7cc51c, type: 3}
+  editableDefinition: {fileID: 11400000, guid: 1ee27a1e76503d24a8ad806647c999fa, type: 2}
+  purchasePrice: 150
+  disposalMode: 0
+  resaleBasisPoints: 5000
+  removalCost: 0
+  demolitionBasisPoints: 1500
+  catalogSubcategory: bathroom
+  wallMountBottomMeters: 1.20
+  allowedRoomUses: 4

@@ -24,7 +24,13 @@ public sealed partial class RestaurantArchitectureCatalogPanel
         traceBody.parent.gameObject.SetActive(!IsSurfaces);spaceBody.parent.gameObject.SetActive(!IsSurfaces);settingsBody.parent.gameObject.SetActive(!IsSurfaces);
         finishBody.parent.gameObject.SetActive(IsSurfaces);destinationBody.parent.gameObject.SetActive(IsSurfaces);detailBody.parent.gameObject.SetActive(IsSurfaces);
         RebuildTools();
-        if(IsSurfaces){tool.SetMode(BistroBuilderConstructionRuntimeMode.Select);SelectSurfaceRole(roleIndex);}
+        if (IsSurfaces)
+        {
+            destinationOpen = true;
+            destinationBody.gameObject.SetActive(true);
+            tool.SetMode(BistroBuilderConstructionRuntimeMode.Select);
+            SelectSurfaceRole(roleIndex);
+        }
         else SelectById("wall-interior");
         scroll.verticalNormalizedPosition=1;nextRefresh=0;
     }
@@ -73,11 +79,26 @@ public sealed partial class RestaurantArchitectureCatalogPanel
     }
     public void SelectSurfaceRole(int index)
     {
-        roleIndex=Mathf.Clamp(index,0,Roles.Length-1);notice=null;previewKey=null;stageKey=null;roomKey=null;surfacePreviewAllowed=true;
+        roleIndex=Mathf.Clamp(index,0,catalog.ContextRoomId.IsValid ? Roles.Length-2 : Roles.Length-1);notice=null;previewKey=null;stageKey=null;roomKey=null;surfacePreviewAllowed=true;
         AcknowledgeRevision();
-        visibleFinishes.Clear();if(library!=null)visibleFinishes.AddRange(library.ForRole(Roles[roleIndex]));
-        selectedFinish=visibleFinishes.FirstOrDefault();finishPage=0;RebuildFinishes();nextRefresh=nextCostRefresh=0;
+        RefreshFinishChoices(true);
+        nextRefresh=nextCostRefresh=0;
     }
+    private string finishContext;
+    private void RefreshFinishChoices(bool force = false)
+    {
+        var zone = roleIndex != 4 && tool.SelectedKind == EntityKind.Room ? tool.WorkshopRoomZone(tool.SelectedId) : string.Empty;
+        string context = Roles[roleIndex] + "|" + zone;
+        if (!force && finishContext == context) return;
+        finishContext = context;
+        var use = BistroBuilderRoomUses.FromZone(zone);
+        visibleFinishes.Clear();
+        if (library != null) visibleFinishes.AddRange(library.ForRole(Roles[roleIndex]).Where(finish => finish.SupportsRoom(use)));
+        if (!visibleFinishes.Contains(selectedFinish) || force) selectedFinish = visibleFinishes.FirstOrDefault();
+        finishPage = 0;
+        RebuildFinishes();
+    }
+
     public void SelectFinish(string id)
     {var finish=visibleFinishes.Find(f=>f.id==id);if(finish==null)return;selectedFinish=finish;surfacePreviewAllowed=true;AcknowledgeRevision();notice=null;previewKey=null;stageKey=null;nextRefresh=nextCostRefresh=0;}
     void AcknowledgeRevision(){observedRevision=tool.DraftRevision;observedSession=string.IsNullOrEmpty(tool.WorkshopSessionId)?null:tool.WorkshopSessionId;}
@@ -125,22 +146,40 @@ public sealed partial class RestaurantArchitectureCatalogPanel
         if(destinationBody==null || tool==null)return;
         foreach(Transform child in destinationBody){child.gameObject.SetActive(false);Destroy(child.gameObject);}
         var rooms=tool.WorkshopRooms();
+        if (roleIndex != 4)
+        {
+            var instructions = Text("RoomDestinationHint", destinationBody,
+                "Elige una habitación aquí o pulsa su suelo en la escena.", 12);
+            Height(instructions.rectTransform, 30);
+            instructions.color = Muted;
+        }
         if(roleIndex==4){var hint=Text("Perimeter",destinationBody,"Caras exteriores del perímetro del local. Se respetan sus puertas y ventanas.",12);Height(hint.rectTransform,40);}
         else
         {
-            var all=Button("PremisesDestination",destinationBody,BaseDestination()+" · "+tool.WorkshopPremisesArea().ToString("0.##")+" m²",()=>{tool.ClearArchitectureSelection();surfacePreviewAllowed=true;notice=null;previewKey=null;roomKey=null;nextRefresh=0;});Height((RectTransform)all.transform,29);State(all,tool.SelectedKind!=EntityKind.Room);
-            var hint=Text("BaseHint",destinationBody,"El acabado base del local conserva los acabados propios de cada habitación.",10);Height(hint.rectTransform,30);hint.color=Muted;
+            if (!catalog.ContextRoomId.IsValid)
+            {
+                var all=Button("PremisesDestination",destinationBody,BaseDestination()+" · "+tool.WorkshopPremisesArea().ToString("0.##")+" m²",()=>{tool.ClearArchitectureSelection();surfacePreviewAllowed=true;notice=null;previewKey=null;roomKey=null;nextRefresh=0;});Height((RectTransform)all.transform,29);State(all,tool.SelectedKind!=EntityKind.Room);
+                var hint=Text("BaseHint",destinationBody,"El acabado base del local conserva los acabados propios de cada habitación.",10);Height(hint.rectTransform,30);hint.color=Muted;
+            }
         }
         for(int i=0;roleIndex!=4 && i<rooms.Count;i++)
         {
             var room=rooms[i];var id=room.room.roomId;int index=i;
+            if (catalog.ContextRoomId.IsValid && catalog.ContextRoomId != id) continue;
             var b=Button("Room_"+id.Value,destinationBody,RoomLabel(room,index),()=>{tool.TrySelectArchitecture(EntityKind.Room,id,out var error);surfacePreviewAllowed=true;notice=error;previewKey=null;nextRefresh=0;});Height((RectTransform)b.transform,29);State(b,tool.SelectedKind==EntityKind.Room&&tool.SelectedId==id);
         }
-        prepareButton=Button("PrepareFinish",destinationBody,"Preparar acabado en el borrador",()=>{if(selectedFinish!=null){tool.ClearWorkshopSurfacePreview();tool.TryApplyWorkshopSurface(Roles[roleIndex],selectedFinish.id,out var error);notice=string.IsNullOrEmpty(error)?"Acabado preparado en el borrador.":error;previewKey=null;nextRefresh=0;}},true);Height((RectTransform)prepareButton.transform,30);prepareButton.interactable=surfaceValid&&surfacePreviewAllowed;
+        string applyLabel = roleIndex != 4 && tool.SelectedKind == EntityKind.Room
+            ? "Preparar acabado de esta habitación" : "Preparar acabado del local";
+        prepareButton=Button("PrepareFinish",destinationBody,applyLabel,()=>{if(selectedFinish!=null){tool.ClearWorkshopSurfacePreview();tool.TryApplyWorkshopSurface(Roles[roleIndex],selectedFinish.id,out var error);notice=string.IsNullOrEmpty(error)?"Acabado preparado en el borrador.":error;previewKey=null;nextRefresh=0;}},true);Height((RectTransform)prepareButton.transform,30);prepareButton.interactable=surfaceValid&&surfacePreviewAllowed;
     }
-    static string RoomLabel(BistroBuilderRoomProjection room,int index)=>"Habitación "+(index+1)+" · "+BistroBuilderSurfaceCoverage.PolygonArea(room.boundary).ToString("0.##",CultureInfo.CurrentCulture)+" m²";
+    string RoomLabel(BistroBuilderRoomProjection room,int index)
+    {
+        string name = BistroBuilderRoomUses.Label(tool.WorkshopRoomZone(room.room.roomId));
+        if (string.IsNullOrEmpty(name)) name = "Habitación " + (index + 1);
+        return name + " · " + room.area.ToString("0.##", CultureInfo.CurrentCulture) + " m²";
+    }
     string BaseDestination()=>roleIndex==0?"Suelo base del local":roleIndex==2?"Techo del local":roleIndex==4?"Fachada del local":"Perímetro del local";
-    string SurfaceMeasure(float area)=>(roleIndex==3?area/.14f:area).ToString("0.##",CultureInfo.CurrentCulture)+(roleIndex==3?" m":" m²");
+    string SurfaceMeasure(float area)=>(roleIndex==3?area/(selectedFinish?.SkirtingHeight ?? BistroBuilderSurfaceFinishPatchRecord.DefaultSkirtingHeight):area).ToString("0.##",CultureInfo.CurrentCulture)+(roleIndex==3?" m":" m²");
     void ChangeMeasures()
     {
         if(refreshing || tool==null)return;
@@ -161,6 +200,8 @@ public sealed partial class RestaurantArchitectureCatalogPanel
     {tool.ClearWorkshopSurfacePreview();if(!tool.TryCancelDraft(out var error))notice=error;else notice="Cambios descartados.";surfacePreviewAllowed=false;observedSession=null;observedRevision=-2;previewKey=null;roomKey=null;nextRefresh=0;}
     void LateUpdate()
     {
+        RefreshRoomPurposeDialog();
+        RefreshRoomContext();
         if(left==null)return;BistroBuilderEditorV2ReferenceLayout.Panel(left,false,510);
         bool visible=catalog!=null && RestaurantEditCatalogSections.IsArchitecture(catalog.CurrentSection) && mode!=null && mode.IsEditModeActive && (shell==null || !shell.HasManagementScreenOpen) && !closed;
         if(left.gameObject.activeSelf!=visible){left.gameObject.SetActive(visible);if(!visible){tool?.ClearWorkshopSurfacePreview();tool?.ClearSurfacePreview();}}
@@ -173,6 +214,7 @@ public sealed partial class RestaurantArchitectureCatalogPanel
     }
     void RefreshConstruction()
     {
+        RefreshDoorVariants();
         var wall=tool.Mode==BistroBuilderConstructionRuntimeMode.Select?tool.WorkshopSelectedWall():null;
         float h=wall!=null?wall.height:tool.WallHeight,t=wall!=null?wall.thickness:tool.WallThickness,length=wall!=null?wall.Length:tool.ModuleLength;
         Set(heightField,h*100);Set(thicknessField,t*100);Set(lengthField,length);
@@ -181,8 +223,9 @@ public sealed partial class RestaurantArchitectureCatalogPanel
         traceBody.Find("OpeningActions").gameObject.SetActive(tool.SelectedKind==EntityKind.Opening);
         traceBody.Find("SelectionActions/Copy").GetComponent<Button>().interactable=tool.SelectedKind==EntityKind.Wall||tool.SelectedKind==EntityKind.Opening;
         traceBody.Find("SelectionActions/Remove").GetComponent<Button>().interactable=tool.SelectedKind==EntityKind.Wall||tool.SelectedKind==EntityKind.Opening;
-        helper.text=tool.Mode==BistroBuilderConstructionRuntimeMode.Room?"Marca dos esquinas opuestas para crear la habitación.":opening?"Haz clic sobre una pared. Editar en escena permite seleccionar el hueco.":tool.Mode==BistroBuilderConstructionRuntimeMode.Select?"Selecciona una pared o un hueco en el restaurante.":tool.Mode==BistroBuilderConstructionRuntimeMode.WallModule?"Haz clic para colocar el módulo; puedes girarlo 90°.":"Marca el inicio y arrastra para trazar la pared.";
-        Height(helper.rectTransform,opening?37:28);
+        bool drawingRoom=tool.Mode==BistroBuilderConstructionRuntimeMode.Room;
+        helper.text=drawingRoom?"Marca dos esquinas. Al cerrar la habitación, elige Cocina, Baño Hombres o Baño Mujeres.":opening?"Haz clic sobre una pared. Editar en escena permite seleccionar el hueco.":tool.Mode==BistroBuilderConstructionRuntimeMode.Select?"Selecciona una pared o un hueco en el restaurante.":tool.Mode==BistroBuilderConstructionRuntimeMode.WallModule?"Haz clic para colocar el módulo; puedes girarlo 90°.":"Marca el inicio y arrastra para trazar la pared.";
+        Height(helper.rectTransform,opening||drawingRoom?37:28);
         gridButton.GetComponentInChildren<TMP_Text>().text=tool.WorkshopGridEnabled?"Activado":"Desactivado";State(gridButton,tool.WorkshopGridEnabled);
         for(int i=0;i<stepButtons.Count;i++)State(stepButtons[i],Mathf.Approximately(tool.WorkshopGridSize,new[]{.05f,.1f,.25f,.5f}[i]));
         rotateButton.interactable=tool.CanRotateArchitecture;
@@ -197,9 +240,14 @@ public sealed partial class RestaurantArchitectureCatalogPanel
     }
     void RefreshSurfaces()
     {
+        RefreshFinishChoices();
         string refreshKey=SurfaceRefreshKey();
         if(lastSurfaceRefreshKey==refreshKey)return;
-        for(int i=0;i<toolButtons.Count;i++)State(toolButtons[i],i==roleIndex);
+        for(int i=0;i<toolButtons.Count;i++)
+        {
+            State(toolButtons[i],i==roleIndex);
+            toolButtons[i].interactable = i != 4 || !catalog.ContextRoomId.IsValid;
+        }
         string error="No hay acabados publicados.";float area=0;long cents=0;
         BistroBuilderSurfaceFinishPatchRecord candidate=null;
         surfaceValid=selectedFinish!=null && tool.TryGetWorkshopSurface(Roles[roleIndex],selectedFinish.id,out candidate,out area,out cents,out error);
@@ -211,7 +259,7 @@ public sealed partial class RestaurantArchitectureCatalogPanel
             var runtime=FindFirstObjectByType<BistroBuilderEditRuntimeCoordinator>();
             var actual=runtime!=null && runtime.HasSession?runtime.Session.Draft.surfaces.Find(p=>p.surfacePatchId==candidate.surfacePatchId):null;
             var actualFinish=actual!=null?library.Find(actual.finishDefinitionId):null;
-            selectedFinish=actualFinish!=null && actualFinish.Supports(Roles[roleIndex])?actualFinish:visibleFinishes.FirstOrDefault();
+            selectedFinish=actualFinish!=null && visibleFinishes.Contains(actualFinish)?actualFinish:visibleFinishes.FirstOrDefault();
             RevealFinish(selectedFinish);
             surfacePreviewAllowed=false;stageKey=null;previewKey=null;
             if(selectedFinish!=null)surfaceValid=tool.TryGetWorkshopSurface(Roles[roleIndex],selectedFinish.id,out candidate,out area,out cents,out error);
@@ -219,7 +267,7 @@ public sealed partial class RestaurantArchitectureCatalogPanel
         for(int i=0;i<finishButtons.Count;i++)State(finishButtons[i],finishButtonFinishes[i]==selectedFinish);
         var rooms=tool.WorkshopRooms();int selectedIndex=rooms.FindIndex(r=>r.room.roomId==tool.SelectedId&&tool.SelectedKind==EntityKind.Room);
         destinationHeader.text=roleIndex==4?"Destino · Fachada del local":selectedIndex>=0?"Destino · "+RoomLabel(rooms[selectedIndex],selectedIndex):"Destino · "+BaseDestination();destinationHeader.fontSize=15;
-        string currentRooms=string.Join("|",rooms.Select(r=>r.room.roomId.Value+":"+BistroBuilderSurfaceCoverage.PolygonArea(r.boundary)))+"|"+tool.SelectedId.Value;
+        string currentRooms=string.Join("|",rooms.Select(r=>r.room.roomId.Value+":"+r.area+":"+tool.WorkshopRoomZone(r.room.roomId)))+"|"+tool.SelectedId.Value;
         if(roomKey!=currentRooms){roomKey=currentRooms;RebuildRooms();}
         if(prepareButton!=null)prepareButton.interactable=surfaceValid&&surfacePreviewAllowed;
         string key=tool.WorkshopSessionId+"|"+tool.DraftRevision+"|"+tool.SelectedId.Value+"|"+SelectedSurfaceRole+"|"+SelectedFinishId+"|"+surfacePreviewAllowed;

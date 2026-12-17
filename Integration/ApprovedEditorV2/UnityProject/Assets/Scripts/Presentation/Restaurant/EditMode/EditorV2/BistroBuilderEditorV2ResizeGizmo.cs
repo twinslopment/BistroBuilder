@@ -107,6 +107,7 @@ public sealed class BistroBuilderEditorV2ResizeGizmo : MonoBehaviour
     {
         if (interaction == null) interaction = FindFirstObjectByType<RestaurantEditInteractionController>();
         if (mode == null) mode = FindFirstObjectByType<RestaurantEditModeService>();
+        if (mode != null && !mode.IsEditModeActive && service?.IsActive != true) return;
         if (selection == null) selection = FindFirstObjectByType<BistroBuilderEditorV2SelectionCoordinator>();
         if (view == null) view = interaction != null ? interaction.ResizeInteractionCamera : Camera.main;
         if (navigation == null) navigation = FindFirstObjectByType<BistroBuilder.CameraSystem.BistroBuilderProfessionalCameraController>();
@@ -121,7 +122,8 @@ public sealed class BistroBuilderEditorV2ResizeGizmo : MonoBehaviour
     private void Update()
     {
         Resolve();
-        if (service == null || interaction == null || view == null) return;
+        if (service == null || interaction == null || view == null ||
+            (!service.IsActive && mode != null && !mode.IsEditModeActive)) return;
         if (service.IsActive)
         {
             BistroBuilderEditorV2ResizeService.ConsumedFrame = Time.frameCount;

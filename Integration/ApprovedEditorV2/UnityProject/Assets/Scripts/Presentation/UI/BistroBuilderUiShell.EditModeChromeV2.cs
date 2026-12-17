@@ -31,9 +31,7 @@ public sealed partial class BistroBuilderUiShell
         root.GetComponent<HorizontalLayoutGroup>().enabled = false;
         var logo = ChromeBlock(root, "OfficialLogo", 202, 74);
         ChromeBox(logo, 11, 0, 202, 74);
-        var brand = logo.gameObject.AddComponent<Image>();
-        brand.sprite = BistroBuilderEditorV2BrassArt.Brand;
-        brand.preserveAspect = true; brand.raycastTarget = false;
+        BistroBuilderBrandLockup.Add(logo, "CompactEditorOfficialBrand", false);
 
         var badge = ChromeBlock(root, "EditorV2ModeIdentity", 213, 59);
         ChromeBox(badge, 230, 9, 212, 58);

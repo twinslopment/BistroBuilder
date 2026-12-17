@@ -93,7 +93,7 @@ public sealed class BistroBuilderAdvancedCustomerMemberVisualGroup : MonoBehavio
         for (int i = 0; i < visuals.Count; i++)
         {
             GameObject visual = visuals[i];
-            if (visual == null || visual.GetComponent<BistroBuilderCustomerBarSeatPresenter>() != null) continue;
+            if (visual == null || visual.TryGetComponent<BistroBuilderCustomerBarSeatPresenter>(out _)) continue;
             Transform member = visual.transform;
             RestaurantSeat seat = seated && i < tableSeats.Count ? tableSeats[i] : null;
             Vector3 targetScale = memberScale;
@@ -106,8 +106,12 @@ public sealed class BistroBuilderAdvancedCustomerMemberVisualGroup : MonoBehavio
                 Vector3 world = seat.SeatPoint.position + Vector3.up * (targetScale.y * parentScaleY);
                 targetLocal = transform.InverseTransformPoint(world);
             }
-            member.localPosition = Vector3.Lerp(member.localPosition, targetLocal, blend);
-            member.localScale = Vector3.Lerp(member.localScale, targetScale, blend);
+            // Avoid waking physics and dirtying the hierarchy for every
+            // stationary member of the queue or already seated party.
+            var position = member.localPosition;
+            var scale = member.localScale;
+            if (position != targetLocal) member.localPosition = Vector3.Lerp(position, targetLocal, blend);
+            if (scale != targetScale) member.localScale = Vector3.Lerp(scale, targetScale, blend);
         }
     }
 

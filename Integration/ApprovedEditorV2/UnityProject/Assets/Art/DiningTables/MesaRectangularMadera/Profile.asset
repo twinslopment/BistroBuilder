@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: Profile
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: bb_table_meshy_mesarectangularmadera
+  displayName: Mesa rectangular de roble
+  sourceAsset: {fileID: 8396583650102018849, guid: 75898cf68e1ccdd489c8626114fb19b5, type: 3}
+  defaultVariantId: original
+  zones:
+  - id: surface_0
+    displayName: Madera
+    family: 1
+    compatibleFamilies: 01000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Product
+      materialIndex: 0
+    allowedFinishIds:
+    - bb_table_meshy_mesarectangularmadera_surface_0_original
+    - bb_table_meshy_mesarectangularmadera_surface_0_petrol
+    - bb_table_meshy_mesarectangularmadera_surface_0_terracotta
+    - bb_table_meshy_mesarectangularmadera_surface_0_sage
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: ca946f5da79566e4eb18ffa3d07f56bf, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: fd6c1c0576445b741a3301d145bfc6e0, type: 2}
+  - id: petrol
+    displayName: Claro
+    thumbnail: {fileID: 2800000, guid: ca58ead76b5100e498ab839967a1dd85, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 78dbe368613c3e5438f6eb426bf56ddc, type: 2}
+  - id: terracotta
+    displayName: "C\xE1lido"
+    thumbnail: {fileID: 2800000, guid: 216974b915f82524494ae1ef3e24fed1, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: 44f6ed823ab267541b9565d604e8fc37, type: 2}
+  - id: sage
+    displayName: Oscuro
+    thumbnail: {fileID: 2800000, guid: 212feaaa0c7289946ac911168d93cd21, type: 3}
+    bindings:
+    - zoneId: surface_0
+      finish: {fileID: 11400000, guid: f268111408f51474482cdf1cfc1b7253, type: 2}
+  availableFinishes:
+  - {fileID: 11400000, guid: fd6c1c0576445b741a3301d145bfc6e0, type: 2}
+  - {fileID: 11400000, guid: 78dbe368613c3e5438f6eb426bf56ddc, type: 2}
+  - {fileID: 11400000, guid: 44f6ed823ab267541b9565d604e8fc37, type: 2}
+  - {fileID: 11400000, guid: f268111408f51474482cdf1cfc1b7253, type: 2}
+  photographyContext: Dining

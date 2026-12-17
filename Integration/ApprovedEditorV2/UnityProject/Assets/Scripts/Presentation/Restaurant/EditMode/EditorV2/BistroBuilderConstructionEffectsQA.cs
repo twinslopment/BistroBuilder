@@ -37,9 +37,10 @@ public sealed class BistroBuilderConstructionEffectsQA : MonoBehaviour
     {
         yield return Frames(190);FindFirstObjectByType<BistroBuilderNewGameOpeningPlayerScreen>(FindObjectsInactive.Include)?.Hide();
         var editing=FindFirstObjectByType<RestaurantEditModeService>();Check(editing.IsEditModeActive||editing.TryEnterEditMode(out _,out _),"Canonical edit mode active");
-        var catalog=FindFirstObjectByType<RestaurantPlaceableCatalogPanel>();var panel=catalog.GetComponent<RestaurantArchitectureCatalogPanel>();var tool=FindFirstObjectByType<BistroBuilderConstructionAuthoringRuntimeTool>();var effects=tool.ConstructionEffects;
+        var catalog=FindFirstObjectByType<RestaurantPlaceableCatalogPanel>();var panel=catalog.GetComponent<RestaurantArchitectureCatalogPanel>();var tool=FindFirstObjectByType<BistroBuilderConstructionAuthoringRuntimeTool>();
         var runtime=FindFirstObjectByType<BistroBuilderEditRuntimeCoordinator>();var history=FindFirstObjectByType<BistroBuilderEditorV2GlobalHistory>();var finance=FindFirstObjectByType<BistroBuilderFinanceService>();
         catalog.SelectSection(RestaurantEditCatalogSection.Walls);yield return Frames(8);panel.SelectById("room");yield return Frames(8);
+        var effects = tool.ConstructionEffects;
         Check(effects!=null&&effects.Ready,"Shared presentation shader and native selector initialized");
         var selector=GameObject.Find("BB_ConstructionEffectsSelector").transform;
         var registry=FindFirstObjectByType<RestaurantPlaceableRegistry>();var renderers=registry.RegisteredPlaceables.Where(p=>p!=null).SelectMany(p=>p.GetComponentsInChildren<MeshRenderer>()).Where(r=>r.enabled).ToArray();

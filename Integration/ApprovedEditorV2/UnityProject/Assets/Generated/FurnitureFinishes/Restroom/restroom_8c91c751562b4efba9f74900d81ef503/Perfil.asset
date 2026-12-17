@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0e1a5b3f89e8545b6a8a75726b029c, type: 3}
+  m_Name: Perfil
+  m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
+  furnitureId: restroom_8c91c751562b4efba9f74900d81ef503
+  displayName: Papelera de pedal
+  sourceAsset: {fileID: 1883444161727351337, guid: 206fe212f008aeb4791efb11050ba961, type: 3}
+  defaultVariantId: original
+  zones:
+  - id: cuerpo
+    displayName: Cuerpo de la papelera
+    family: 4
+    compatibleFamilies: 04000000
+    classificationConfirmed: 1
+    requiredChannels: 0
+    slots:
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-58b3832556cc37a8345f0e7d528ebce4_77ed5acaea1244978fda56d37d59aac6
+      materialIndex: 4
+    - rendererPath: Visual/SourceModel/A4A_A4A-PK1-ae76f1f02a012caf104a949376614916_77ed5acaea1244978fda56d37d59aac6
+      materialIndex: 2
+    allowedFinishIds:
+    - restroom_8c91c751562b4efba9f74900d81ef503_cuerpo_original
+    - restroom_8c91c751562b4efba9f74900d81ef503_cuerpo_marfil
+    - restroom_8c91c751562b4efba9f74900d81ef503_cuerpo_oliva
+    - restroom_8c91c751562b4efba9f74900d81ef503_cuerpo_pizarra
+  variants:
+  - id: original
+    displayName: Original
+    thumbnail: {fileID: 2800000, guid: 6df0a677487535e48a0d72954f882148, type: 3}
+    bindings:
+    - zoneId: cuerpo
+      finish: {fileID: 11400000, guid: 6edbda609523db049ad96229ab47ce04, type: 2}
+  - id: marfil
+    displayName: Marfil
+    thumbnail: {fileID: 2800000, guid: 6c5d9d4e63cc3924d8d8b388f9df45ac, type: 3}
+    bindings:
+    - zoneId: cuerpo
+      finish: {fileID: 11400000, guid: 7cff6045c3860d34d92b19f86e99403c, type: 2}
+  - id: oliva
+    displayName: Verde oliva
+    thumbnail: {fileID: 2800000, guid: 37f1d6fd852bab94ebe901f79c974500, type: 3}
+    bindings:
+    - zoneId: cuerpo
+      finish: {fileID: 11400000, guid: 566debccbd74ced468e8722320b0da90, type: 2}
+  - id: pizarra
+    displayName: Azul pizarra
+    thumbnail: {fileID: 2800000, guid: cc11464a99ed70c4ab25ac0a90563b71, type: 3}
+    bindings:
+    - zoneId: cuerpo
+      finish: {fileID: 11400000, guid: cbdf2aebb1a6ba64eaa98208fd1b1fa4, type: 2}
+  availableFinishes:
+  - {fileID: 11400000, guid: 6edbda609523db049ad96229ab47ce04, type: 2}
+  - {fileID: 11400000, guid: 7cff6045c3860d34d92b19f86e99403c, type: 2}
+  - {fileID: 11400000, guid: 566debccbd74ced468e8722320b0da90, type: 2}
+  - {fileID: 11400000, guid: cbdf2aebb1a6ba64eaa98208fd1b1fa4, type: 2}
+  photographyContext: Dining

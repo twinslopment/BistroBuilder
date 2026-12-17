@@ -8,6 +8,7 @@ internal sealed partial class BistroBuilderNeighborhoodAuthoring
 {
     private const string PhotoFolder = "Assets/Art/TilosMaterials";
     private const string DaylightPath = PhotoFolder + "/daylight.hdr";
+    private const string DaylightReflectionPath = PhotoFolder + "/daylight_reflection.hdr";
     private const string GreenBranches = "Tilo · hojas verdes";
     private const string GoldenBranches = "Tilo · hojas doradas";
     private readonly Dictionary<string, (Texture2D Color, Texture2D Normal, Texture2D Surface)> photography = new();
@@ -183,13 +184,14 @@ internal sealed partial class BistroBuilderNeighborhoodAuthoring
     private (Material Sky, Texture Reflection) CreatePhotoSky()
     {
         var texture = AssetDatabase.LoadAssetAtPath<Cubemap>(DaylightPath);
+        var reflection = AssetDatabase.LoadAssetAtPath<Cubemap>(DaylightReflectionPath);
         var shader = Shader.Find("Skybox/Cubemap");
-        if (texture == null || shader == null)
+        if (texture == null || reflection == null || shader == null)
             throw new InvalidOperationException("El HDRI del barrio requiere una textura cúbica.");
         var sky = new Material(shader);
         sky.SetTexture("_Tex",texture);
         sky.SetFloat("_Exposure",.88f);
         sky.SetFloat("_Rotation",124f);
-        return (SaveAsset(sky,"Cielo de los Tilos"),texture);
+        return (SaveAsset(sky,"Cielo de los Tilos"),reflection);
     }
 }

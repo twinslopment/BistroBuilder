@@ -1,0 +1,571 @@
++  Contratar	+ Hire	+ Recruter	+ Einstellen
++  Nueva carta	+ New menu	+ Nouvelle carte	+ Neue Speisekarte
++ Nueva carta	+ New menu	+ Nouvelle carte	+ Neue Speisekarte
++ Nueva reserva	+ New reservation	+ Nouvelle réservation	+ Neue Reservierung
+2x1 seleccionado	Two for one on selected items	Deux pour un sur une sélection	Zwei zum Preis von einem
+Abrir servicio	Start service	Ouvrir le service	Service starten
+Acabado	Finish	Finition	Oberfläche
+Acabado del borrador · selecciona una muestra para previsualizar cambios.	Draft finish · select a swatch to preview changes.	Finition en préparation · sélectionnez un échantillon pour prévisualiser les changements.	Oberflächenentwurf · wähle ein Muster für die Vorschau.
+Acabado general	Overall finish	Finition générale	Gesamtoberfläche
+Acciones	Actions	Actions	Aktionen
+Acciones para {0}	Actions for {0}	Actions pour {0}	Aktionen für {0}
+Acción orientada a público exigente y reputación gastronómica.	An event aimed at discerning guests and building culinary reputation.	Une opération destinée à un public exigeant, pour renforcer votre réputation culinaire.	Eine Aktion für anspruchsvolle Gäste, die den kulinarischen Ruf stärkt.
+Aceite de oliva	Olive oil	Huile d’olive	Olivenöl
+Aceitunas aliñadas	Marinated olives	Olives marinées	Marinierte Oliven
+Aceitunas verdes	Green olives	Olives vertes	Grüne Oliven
+Activa la repetición de clientes recientes a corto plazo.	Encourages recent guests to return soon.	Encourage les clients venus récemment à revenir rapidement.	Ermuntert Gäste, die kürzlich da waren, bald wiederzukommen.
+Actividad	Activity	Activité	Aktivität
+Actividad reciente	Recent activity	Activité récente	Letzte Aktivitäten
+Aforo	Capacity	Capacité d’accueil	Platzkapazität
+Aforo {0}	Capacity {0}	Capacité {0}	Kapazität {0}
+Agenda	Calendar	Agenda	Kalender
+Agenda y gestión	Reservation calendar	Agenda des réservations	Reservierungskalender
+Agotado	Out of stock	Épuisé	Ausverkauft
+Agua de cocina	Cooking water	Eau de cuisson	Kochwasser
+Agua mineral	Mineral water	Eau minérale	Mineralwasser
+Ajuste de almacén	Stockroom adjustment	Ajustement des stocks	Lagerkorrektur
+Albóndigas en salsa	Meatballs in sauce	Boulettes de viande en sauce	Fleischbällchen in Soße
+Alertas de stock	Stock alerts	Alertes de stock	Bestandswarnungen
+Almacenamiento	Storage	Rangement	Stauraum
+Almacén del restaurante	Restaurant stockroom	Réserve du restaurant	Restaurantlager
+Almeja	Clam	Palourde	Venusmuschel
+Ambiente	Atmosphere	Ambiance	Ambiente
+Anchoas	Anchovies	Anchois	Sardellen
+Anterior página	Previous page	Page précédente	Vorherige Seite
+Antigüedad	Tenure	Ancienneté	Betriebszugehörigkeit
+Anuncio geolocalizado	Location-targeted ad	Annonce géociblée	Standortbasierte Anzeige
+Anuncio local orientado a público adulto y tradicional.	A local ad aimed at an adult, traditional audience.	Une annonce locale destinée à un public adulte et traditionnel.	Eine lokale Anzeige für ein erwachsenes, traditionelles Publikum.
+Anuncios sociales de proximidad con coste contenido.	Low-cost social media ads targeting the local area.	Des annonces locales à coût modéré sur les réseaux sociaux.	Günstige Werbung in sozialen Medien für die Umgebung.
+Aplicar cambios	Apply changes	Appliquer les modifications	Änderungen übernehmen
+Arctic Curve Bar	Arctic Curve bar	Bar Arctic Curve	Arctic-Curve-Theke
+Arroz con leche	Rice pudding	Riz au lait	Milchreis
+Asiento para la barra de tu restaurante.	A seat for your restaurant bar.	Une assise pour le bar de votre restaurant.	Ein Sitzplatz für die Theke deines Restaurants.
+Asientos	Seating	Assises	Sitzmöbel
+Asistencia	Attendance	Présence	Anwesenheit
+Atento	Attentive	Attentif	Aufmerksam
+Aumenta tráfico joven y social en una franja concreta.	Attracts more younger and social guests at a set time.	Attire davantage de jeunes clients et de groupes sur un créneau précis.	Lockt zu einer bestimmten Zeit mehr junge und gesellige Gäste an.
+Ayuda a rellenar jornadas de baja demanda.	Helps fill tables on quieter days.	Aide à remplir les tables les jours creux.	Hilft, an ruhigen Tagen mehr Tische zu besetzen.
+Añadir	Add	Ajouter	Hinzufügen
+Añadir  +	Add +	Ajouter +	Hinzufügen +
+Añadir +	Add +	Ajouter +	Hinzufügen +
+Añadir turno	Add shift	Ajouter un service	Schicht hinzufügen
+Añadir · {0}	Add · {0}	Ajouter · {0}	Hinzufügen · {0}
+Aún no hay reseñas registradas. Las experiencias del restaurante darán forma a esta lista.	There are no reviews yet. Guest experiences will shape this list.	Il n’y a pas encore d’avis. Les expériences des clients alimenteront cette liste.	Es gibt noch keine Rezensionen. Hier erscheinen die Erfahrungen deiner Gäste.
+BISTRO	BISTRO	BISTRO	BISTRO
+BISTRO BUILDER	BISTRO BUILDER	BISTRO BUILDER	BISTRO BUILDER
+BISTRO BUILDER\nEDITOR V2	BISTRO BUILDER\nEDITOR V2	BISTRO BUILDER\nÉDITEUR V2	BISTRO BUILDER\nEDITOR V2
+BUILDER	BUILDER	BUILDER	BUILDER
+Barra	Bar	Bar	Theke
+Barras	Bar counters	Comptoirs	Theken
+Barras y mostradores	Bars and counters	Bars et comptoirs	Theken und Tresen
+Baño	Restroom	Toilettes	Toilette
+Baño accesible	Accessible restroom	Toilettes accessibles	Barrierefreie Toilette
+Baño hombres	Men’s restroom	Toilettes hommes	Herrentoilette
+Baño mujeres	Women’s restroom	Toilettes femmes	Damentoilette
+Baños	Restrooms	Toilettes	Toiletten
+Bebida	Drink	Boisson	Getränk
+Bebidas	Drinks	Boissons	Getränke
+Black Cushioned Bar Stool	Black cushioned bar stool	Tabouret de bar noir rembourré	Schwarzer gepolsterter Barhocker
+Black Framed Floor Mi 0922102652	Black-framed floor mirror	Miroir sur pied à cadre noir	Standspiegel mit schwarzem Rahmen
+Blue Quilted Bar Stool	Blue quilted bar stool	Tabouret de bar bleu matelassé	Blauer gesteppter Barhocker
+Boca a boca	Word of mouth	Bouche-à-oreille	Mundpropaganda
+Borrador	Draft	Brouillon	Entwurf
+Borradores	Drafts	Brouillons	Entwürfe
+Botellero para el salón o la zona de barra.	Wine cooler for the dining room or bar.	Cave à vin pour la salle ou le bar.	Weinkühlschrank für den Gastraum oder die Theke.
+Buscar artículos…	Search items…	Rechercher des articles…	Artikel suchen…
+Buscar campaña, objetivo o efecto…	Search campaigns, targets or effects…	Rechercher une campagne, une cible ou un effet…	Kampagne, Ziel oder Effekt suchen…
+Buscar catálogo	Search catalogue	Rechercher dans le catalogue	Katalog durchsuchen
+Buscar en el catálogo…	Search the catalogue…	Rechercher dans le catalogue…	Im Katalog suchen…
+Buscar ingrediente…	Search for an ingredient…	Rechercher un ingrédient…	Zutat suchen…
+Buscar plato…	Search for a dish…	Rechercher un plat…	Gericht suchen…
+Buscar...	Search…	Rechercher…	Suchen…
+Buscar…	Search…	Rechercher…	Suchen…
+CAJA	CASH	TRÉSORERIE	KASSE
+CARTA EN USO	CURRENT MENU	CARTE EN SERVICE	AKTIVE SPEISEKARTE
+CONSTRUCCIÓN Y ACABADOS	CONSTRUCTION AND FINISHES	CONSTRUCTION ET FINITIONS	BAU UND OBERFLÄCHEN
+CREACIÓN	CREATION	CRÉATION	KREATION
+Cabina de baño montada · floor decor	Assembled restroom cubicle	Cabine de toilettes montée	Montierte WC-Kabine
+Cada mesa tiene su momento	Every table has its time	À chaque table son moment	Jeder Tisch hat seine Zeit
+Caducidad	Expiry	Date de péremption	Haltbarkeit
+Caducidad en almacén	Stock expired	Produit périmé en réserve	Lagerware abgelaufen
+Caja	Cash	Trésorerie	Kasse
+Caja neta	Net cash flow	Flux de trésorerie net	Netto-Cashflow
+Caja y movimientos	Cash and transactions	Trésorerie et mouvements	Kasse und Buchungen
+Calendario de juego	In-game calendar	Calendrier du jeu	Spielkalender
+Calidad de la comida	Food quality	Qualité des plats	Qualität der Speisen
+Caliza avena	Oat limestone	Calcaire avoine	Haferfarbener Kalkstein
+Caliza cálida	Warm limestone	Calcaire chaud	Warmer Kalkstein
+Caliza tono avena	Oat-toned limestone	Calcaire ton avoine	Haferfarbener Kalkstein
+Camarero/a	Server	Serveur / serveuse	Servicekraft
+Cambiar mínimos	Change minimum stock levels	Modifier les stocks minimums	Mindestbestände ändern
+Campaña con varios creadores locales	Multi-creator local campaign	Campagne avec plusieurs créateurs locaux	Kampagne mit mehreren lokalen Creatorn
+Campaña de alcance alto cuyo aprovechamiento dependerá de sistemas posteriores.	A high-reach campaign whose impact depends on follow-up systems.	Une campagne à forte portée dont l’efficacité dépend des dispositifs qui suivent.	Eine Kampagne mit hoher Reichweite, deren Wirkung von nachgelagerten Abläufen abhängt.
+Campaña de notoriedad amplia para un restaurante consolidado.	A broad awareness campaign for an established restaurant.	Une campagne de notoriété à grande échelle pour un restaurant bien établi.	Eine breit angelegte Kampagne für ein etabliertes Restaurant.
+Campaña de radio local	Local radio campaign	Campagne de radio locale	Lokale Radiokampagne
+Campaña de reservas online	Online booking campaign	Campagne de réservation en ligne	Kampagne für Online-Reservierungen
+Campaña fotográfica de la carta	Menu photography campaign	Campagne de photos de la carte	Fotokampagne für die Speisekarte
+Campaña viral de marca	Viral brand campaign	Campagne virale de marque	Virale Markenkampagne
+Campañas activas	Active campaigns	Campagnes actives	Aktive Kampagnen
+Campañas del restaurante	Restaurant campaigns	Campagnes du restaurant	Kampagnen des Restaurants
+Campañas vigentes	Active campaigns	Campagnes en cours	Laufende Kampagnen
+Campañas\nactivas	Active campaigns	Campagnes actives	Aktive Kampagnen
+Cancelada	Cancelled	Annulée	Storniert
+Candidatos	Applicants	Candidats	Bewerber
+Candidatos disponibles	Available applicants	Candidats disponibles	Verfügbare Bewerber
+Candidatos disponibles ({0})	Available candidates ({0})	Candidats disponibles ({0})	Verfügbare Bewerber ({0})
+Cantidad	Quantity	Quantité	Menge
+Capital inicial	Starting capital	Capital de départ	Startkapital
+Captación inmediata de personas próximas al restaurante.	Attracts people who are already near the restaurant.	Attire immédiatement les personnes qui se trouvent près du restaurant.	Spricht direkt Personen in der Nähe des Restaurants an.
+Cargados	Loaded	Chargés	Geladen
+Carta	Menu	Carte	Speisekarte
+Carta base	Default menu	Carte par défaut	Standardkarte
+Carta base.	Default menu.	Carte par défaut.	Standardkarte.
+Carta en uso	Current menu	Carte en service	Aktive Speisekarte
+Carta principal	Main menu	Carte principale	Hauptspeisekarte
+Carta que quieres promocionar	Menu to promote	Carte à promouvoir	Zu bewerbende Speisekarte
+Cartas del restaurante	Restaurant menus	Cartes du restaurant	Speisekarten des Restaurants
+Cartas y reglas de activación	Menus and activation rules	Cartes et règles d’activation	Speisekarten und Aktivierungsregeln
+Cartas y reglas\nde activación	Menus and activation rules	Cartes et règles d’activation	Speisekarten und Aktivierungsregeln
+Cartelería por la zona	Local poster campaign	Campagne d’affichage de proximité	Plakatwerbung im Viertel
+Categoría	Category	Catégorie	Kategorie
+Catálogo	Catalogue	Catalogue	Katalog
+Catálogo de campañas	Campaign catalogue	Catalogue des campagnes	Kampagnenkatalog
+Catálogo de mobiliario	Furniture catalogue	Catalogue du mobilier	Möbelkatalog
+Catálogo de\ncampañas	Campaign catalogue	Catalogue des campagnes	Kampagnenkatalog
+Cena	Dinner	Dîner	Abendessen
+Cena romántica	Romantic dinner	Dîner romantique	Romantisches Abendessen
+Cerrar servicio	End service	Fermer le service	Service beenden
+Club de clientes	Loyalty club	Club de fidélité	Treueclub
+Cobertura amplia con segmentación limitada.	Broad reach with limited audience targeting.	Une large portée, avec un ciblage limité.	Große Reichweite bei begrenzter Zielgruppenauswahl.
+Cocina	Kitchen	Cuisine	Küche
+Cocina ({0})	Kitchen ({0})	Cuisine ({0})	Küche ({0})
+Cocina y servicio	Kitchen and service	Cuisine et service	Küche und Service
+Cocinas	Kitchens	Cuisines	Küchen
+Cocinero/a	Cook	Cuisinier / cuisinière	Küchenkraft
+Colaboración con creador gastronómico	Food creator collaboration	Collaboration avec un créateur culinaire	Kooperation mit einem Food-Creator
+Colaboración pequeña con alcance local creíble.	A small partnership with a credible local audience.	Une petite collaboration auprès d’un public local réceptif.	Eine kleine Kooperation mit glaubwürdiger lokaler Reichweite.
+Colocar	Place	Placer	Platzieren
+Comanda · Mesa	Order · Table	Commande · Table	Bestellung · Tisch
+Comensales	Guests	Convives	Gäste
+Comida	Lunch	Déjeuner	Mittagessen
+Commercial Kitchen Exhaust Hood	Commercial extractor hood	Hotte aspirante professionnelle	Gewerbliche Dunstabzugshaube
+Completada	Completed	Terminée	Abgeschlossen
+Compra inteligente	Smart purchasing	Achats optimisés	Intelligenter Einkauf
+Comprobar	Check	Vérifier	Prüfen
+Comprobar apertura	Check readiness to open	Vérifier la préparation de l’ouverture	Öffnungsbereitschaft prüfen
+Comprobar disponibilidad	Check availability	Vérifier la disponibilité	Verfügbarkeit prüfen
+Comprobar programación	Check schedule	Vérifier la programmation	Zeitplan prüfen
+Comunica una novedad para atraer de nuevo a clientes habituales.	Announces a new dish to bring regular guests back.	Annonce une nouveauté pour faire revenir les habitués.	Kündigt ein neues Gericht an, damit Stammgäste wiederkommen.
+Confirmar contratación	Confirm hiring	Confirmer le recrutement	Einstellung bestätigen
+Construir	Build	Construire	Bauen
+Consumo	Consumption	Consommation	Verbrauch
+Contemporary Restaura	Contemporary restaurant chair	Chaise de restaurant contemporaine	Moderner Restaurantstuhl
+Contenido de un creador centrado en un plato concreto.	A creator makes content about a specific dish.	Un créateur met en avant un plat précis.	Ein Creator stellt ein bestimmtes Gericht vor.
+Contenido visual patrocinado centrado en una carta concreta.	Sponsored photos featuring a specific menu.	Du contenu visuel sponsorisé consacré à une carte précise.	Gesponserte Bilder zu einer bestimmten Speisekarte.
+Contratación de campaña	Campaign booking	Réservation de campagne	Kampagnenbuchung
+Contratar	Hire	Recruter	Einstellen
+Convierte clientes satisfechos en nuevos acompañantes.	Encourages satisfied guests to bring someone new.	Encourage les clients satisfaits à venir accompagnés de quelqu’un de nouveau.	Ermuntert zufriedene Gäste, neue Begleitung mitzubringen.
+Convierte planificación digital en reservas futuras.	Turns online planning into future bookings.	Transforme les recherches en ligne en réservations à venir.	Macht aus der Online-Planung künftige Reservierungen.
+Convierte un plato elegido en reclamo distintivo del restaurante.	Turns a chosen dish into a distinctive draw for the restaurant.	Fait du plat choisi un attrait distinctif du restaurant.	Macht das ausgewählte Gericht zum Aushängeschild des Restaurants.
+Corrección de inventario	Stock adjustment	Ajustement de stock	Bestandskorrektur
+Corregir	Adjust	Ajuster	Korrigieren
+Coste de apertura	Opening costs	Coûts d’ouverture	Eröffnungskosten
+Coste de personal	Staff costs	Coût du personnel	Personalkosten
+Coste de producto	Product cost	Coût des produits	Wareneinsatz
+Coste previsto	Estimated cost	Coût estimé	Voraussichtliche Kosten
+Coste único	One-time cost	Coût unique	Einmalige Kosten
+Coste único · días de juego	One-off cost · in-game days	Coût unique · jours de jeu	Einmalkosten · Spieltage
+Creación	Creation	Création	Kreation
+Cuadrícula	Grid	Grille	Raster
+Cuotas	Instalments	Échéances	Raten
+Cálido	Warm	Chaud	Warm
+Cómo perciben tu restaurante	How guests see your restaurant	Comment les clients voient votre restaurant	So sehen Gäste dein Restaurant
+Cómo se generan	How reviews are generated	Comment les avis sont générés	Wie Bewertungen entstehen
+DISEÑO	DESIGN	CONCEPTION	GESTALTUNG
+Da visibilidad temporal a un plato elegido por el jugador.	Temporarily highlights a dish of your choice.	Met temporairement en avant le plat de votre choix.	Hebt vorübergehend ein Gericht deiner Wahl hervor.
+Decoración	Décor	Décoration	Dekoration
+Decoración para tu restaurante.	Décor for your restaurant.	Une décoration pour votre restaurant.	Dekoration für dein Restaurant.
+Demanda del objetivo	Demand for the target	Demande pour la cible	Nachfrage nach dem beworbenen Angebot
+Demanda persistente	Sustained demand	Demande durable	Anhaltende Nachfrage
+Desayuno	Breakfast	Petit-déjeuner	Frühstück
+Descartar	Discard	Abandonner	Verwerfen
+Descuento entre semana	Weekday discount	Remise en semaine	Werktagsrabatt
+Deshabilitada	Disabled	Désactivée	Deaktiviert
+Deshacer	Undo	Annuler	Rückgängig
+Desplazar	Pan	Déplacer	Verschieben
+Destino	Target	Zone d’application	Ziel
+Destinos	Targets	Zones d’application	Ziele
+Detalle del movimiento	Transaction details	Détail du mouvement	Buchungsdetails
+Detalles	Details	Détails	Details
+Deuda vencida	Overdue debt	Dette échue	Überfällige Schulden
+Deuda y capacidad	Debt and borrowing capacity	Dette et capacité d’emprunt	Schulden und Kreditspielraum
+Deutsch	Deutsch	Deutsch	Deutsch
+Diseño	Design	Conception	Gestaltung
+Disponible	Available	Disponible	Verfügbar
+Divisorio de cabina de baño · floor decor	Restroom cubicle divider	Cloison pour cabine de toilettes	WC-Kabinentrennwand
+Duplicar	Duplicate	Dupliquer	Duplizieren
+Duración	Duration	Durée	Dauer
+DÍA {0} · {1}/{2}	DAY {0} · {1}/{2}	JOUR {0} · {1}/{2}	TAG {0} · {1}/{2}
+Día	Day	Jour	Tag
+Día anterior	Previous day	Jour précédent	Vorheriger Tag
+Día siguiente	Next day	Jour suivant	Nächster Tag
+Día {0}	Day {0}	Jour {0}	Tag {0}
+Días {0}–{1} · acumulado	Days {0}–{1} · total	Jours {0}–{1} · cumul	Tage {0}–{1} · Gesamtwert
+Economía	Finances	Finances	Finanzen
+Efecto de la reputación en el negocio	How reputation affects business	Effet de la réputation sur l’activité	Auswirkung des Rufs auf den Betrieb
+Efecto en el negocio	Business impact	Effet sur l’activité	Auswirkung auf den Betrieb
+Efectos publicados	Campaign effects	Effets de la campagne	Kampagneneffekte
+El historial del día se conserva	The day’s history is saved	L’historique de la journée est conservé	Der Tagesverlauf bleibt erhalten
+Elige el idioma de la interfaz del juego.	Choose the game interface language.	Choisissez la langue de l’interface du jeu.	Wähle die Sprache der Spieloberfläche.
+Elige en qué idioma se muestran el inicio y las opciones.	Choose the game interface language.	Choisissez la langue de l’interface du jeu.	Wähle die Sprache der Spieloberfläche.
+Elige una habitación aquí o pulsa su suelo en la escena.	Choose a room here or click its floor in the scene.	Choisissez une pièce ici ou cliquez sur son sol dans la scène.	Wähle hier einen Raum oder klicke in der Szene auf seinen Boden.
+Eliminar	Delete	Supprimer	Entfernen
+Empleado	Employee	Employé	Mitarbeiter
+En hora	On time	À l’heure	Pünktlich
+En reparto	Out for delivery	En cours de livraison	In Zustellung
+English	English	English	English
+Entender las valoraciones	Understanding your ratings	Comprendre les notes	Bewertungen verstehen
+Entradas	Money in	Entrées	Einnahmen
+Entradas y salidas	Money in and out	Entrées et sorties	Einnahmen und Ausgaben
+Entrante	Starter	Entrée	Vorspeise
+Entrantes	Starters	Entrées	Vorspeisen
+Entrega de proveedor	Supplier delivery	Livraison fournisseur	Lieferantenzustellung
+Equilibrado	Well-rounded	Polyvalent	Ausgewogen
+Escandallo	Cost breakdown	Coût détaillé	Kostenkalkulation
+Español	Español	Español	Español
+Especialidad de la casa	House speciality	Spécialité de la maison	Spezialität des Hauses
+Estación	Station	Poste	Station
+Estantería	Shelving	Étagère	Regal
+Estantes del almacén	Stockroom shelves	Étagères de réserve	Lagerregale
+Estilo	Style	Style	Stil
+Evento de gran alcance con demanda y visibilidad elevadas.	A major event with high demand and visibility.	Un événement de grande ampleur, très visible et très demandé.	Eine große Veranstaltung mit hoher Sichtbarkeit und Nachfrage.
+Evento nocturno social con mayor permanencia y demanda.	A social evening that increases demand and makes guests stay longer.	Une soirée conviviale qui stimule la demande et prolonge les visites.	Ein geselliger Abend, der die Nachfrage erhöht und Gäste länger bleiben lässt.
+Evento puntual atractivo para grupos y clientes sociales.	A one-off event that appeals to groups and social guests.	Un événement ponctuel qui attire les groupes et les clients sociables.	Eine einmalige Veranstaltung für Gruppen und gesellige Gäste.
+Evento requerido	Required event	Événement requis	Erforderliches Ereignis
+Existencias	Stock	Stocks	Bestände
+Existencias iniciales	Opening stock	Stock initial	Anfangsbestand
+Existencias iniciales de partida.	Stock available at the start of the game.	Stock disponible au début de la partie.	Bestand zu Beginn des Spiels.
+Existencias · {0}	Stock · {0}	Stock · {0}	Bestand · {0}
+Experiencia gastronómica temporal asociada a una carta concreta.	A limited-time dining experience tied to a specific menu.	Une expérience gastronomique temporaire liée à une carte précise.	Ein zeitlich begrenztes kulinarisches Angebot zu einer bestimmten Speisekarte.
+Experiencia nocturna para parejas con mayor predisposición a reservar.	An evening for couples who are more likely to book.	Une soirée pour les couples, plus enclins à réserver.	Ein Abendangebot für Paare, die eher reservieren.
+Experiencias y orígenes	Guest experiences and sources	Expériences et origines	Gästeerfahrungen und Herkunft
+Exterior	Outdoor	Extérieur	Außenbereich
+Favoritos	Favourites	Favoris	Favoriten
+Fecha	Date	Date	Datum
+Fecha de juego	In-game date	Date dans le jeu	Spieldatum
+Festival gastronómico del restaurante	Restaurant food festival	Festival gastronomique du restaurant	Kulinarisches Festival des Restaurants
+Ficha de campaña	Campaign details	Fiche de campagne	Kampagnendetails
+Ficha de la reserva	Reservation details	Fiche de réservation	Reservierungsdetails
+Ficha del ingrediente	Ingredient details	Fiche de l’ingrédient	Zutatendetails
+Financiación	Financing	Financement	Finanzierung
+Formato	Pack format	Conditionnement	Gebindeformat
+Formato de compra	Pack size	Conditionnement d’achat	Gebindegröße
+Forzar	Use now	Activer	Aktivieren
+Français	Français	Français	Français
+Frontal de cabina de baño · floor decor	Restroom cubicle front	Façade de cabine de toilettes	Front einer WC-Kabine
+Físico	On hand	En stock	Istbestand
+Físico: {0}\nReservado: {1}\nDisponible: {2}	On hand: {0}\nReserved: {1}\nAvailable: {2}	En stock : {0}\nRéservé : {1}\nDisponible : {2}	Istbestand: {0}\nReserviert: {1}\nVerfügbar: {2}
+GESTIÓN	MANAGEMENT	GESTION	VERWALTUNG
+GESTIÓN\nDISEÑO\nCREACIÓN	MANAGEMENT\nDESIGN\nCREATION	GESTION\nCONCEPTION\nCRÉATION	VERWALTUNG\nGESTALTUNG\nKREATION
+Garrafa 5 L	5 L jug	Bidon de 5 L	5-Liter-Kanister
+Gastos	Expenses	Dépenses	Ausgaben
+Gestión	Management	Gestion	Verwaltung
+Gestión de campañas	Campaign management	Gestion des campagnes	Kampagnenverwaltung
+Girar	Rotate	Faire pivoter	Drehen
+Grafito	Graphite	Graphite	Graphit
+Gran campaña de ciudad	Major citywide campaign	Grande campagne à l’échelle de la ville	Große stadtweite Kampagne
+Gran influencer gastronómico	Major food influencer	Influenceur culinaire de premier plan	Bekannter Food-Influencer
+Guardar cambios	Save changes	Enregistrer les modifications	Änderungen speichern
+Guardar regla	Save rule	Enregistrer la règle	Regel speichern
+HERRAMIENTAS DE EDICIÓN	EDITING TOOLS	OUTILS D’ÉDITION	BAUWERKZEUGE
+HERRAMIENTAS\nDE EDICIÓN	EDITING\nTOOLS	OUTILS\nD’ÉDITION	BAUWERKZEUGE
+Habilidad	Skill	Compétence	Fähigkeit
+Habilitada	Enabled	Activée	Aktiviert
+Habitación	Room	Pièce	Raum
+Habitación {0}	Room {0}	Pièce {0}	Raum {0}
+Hacer base	Set default	Par défaut	Als Standard
+Happy Hour	Happy Hour	Happy Hour	Happy Hour
+Harina de trigo	Wheat flour	Farine de blé	Weizenmehl
+Herramientas de edición	Editing tools	Outils d’édition	Bauwerkzeuge
+Historial de movimientos	Transaction history	Historique des mouvements	Buchungsverlauf
+Históricos	History	Historique	Verlauf
+Hora	Time	Heure	Uhrzeit
+Horario	Schedule	Horaire	Zeitplan
+Horarios	Schedules	Plannings	Dienstpläne
+Hoy	Today	Aujourd’hui	Heute
+IVA	VAT	TVA	MwSt.
+Iluminación	Lighting	Éclairage	Beleuchtung
+Incentivo sencillo para aumentar la frecuencia de retorno.	A simple incentive to bring guests back more often.	Une incitation simple pour faire revenir les clients plus souvent.	Ein einfacher Anreiz für häufigere Besuche.
+Incluidos	Included	Inclus	Enthalten
+Incluye	Includes	Comprend	Enthält
+Ingrediente	Ingredient	Ingrédient	Zutat
+Ingredientes	Ingredients	Ingrédients	Zutaten
+Ingresos	Revenue	Recettes	Einnahmen
+Inicio, modo Edición, catálogo y pantallas de gestión.	Start screen, Edit mode, catalogue and management screens.	Accueil, mode Édition, catalogue et écrans de gestion.	Startbildschirm, Baumodus, Katalog und Verwaltung.
+Inspector	Inspector	Inspecteur	Inspektor
+Inventario	Inventory	Inventaire	Lager
+Invitar a microinfluencer local	Invite a local micro-influencer	Inviter un micro-influenceur local	Lokalen Mikro-Influencer einladen
+Jornada	Day	Journée	Tag
+Jornada del intervalo	Day in range	Jour de la période	Tag im Zeitraum
+Jornadas	Days	Journées	Tage
+LLUVIA	RAIN	PLUIE	REGEN
+La agenda está libre para este día.	There are no reservations for this day.	Aucune réservation pour cette journée.	An diesem Tag gibt es keine Reservierungen.
+La gestión, el catálogo y el resto del juego siguen en español.	Management, the catalogue and gameplay.	Gestion, catalogue et jeu.	Verwaltung, Katalog und Spiel.
+Las opiniones llegarán con las visitas	Reviews will appear as guests visit	Les avis arriveront avec les visites	Nach den ersten Besuchen erscheinen Rezensionen
+Liberación	Reservation released	Réservation de stock libérée	Bestandsreservierung freigegeben
+Light Wooden Spindle	Light wood spindle-back chair	Chaise à dossier à barreaux en bois clair	Spindelstuhl aus hellem Holz
+Llegada	Arrived	Arrivée	Eingetroffen
+Lote	Batch	Lot	Charge
+MEJORAS Y PROGRESIÓN	UPGRADES AND PROGRESSION	AMÉLIORATIONS ET PROGRESSION	VERBESSERUNGEN UND FORTSCHRITT
+MOBILIARIO Y EQUIPAMIENTO	FURNITURE AND EQUIPMENT	MOBILIER ET ÉQUIPEMENT	MÖBEL UND AUSRÜSTUNG
+MODO EDICIÓN	EDIT MODE	MODE ÉDITION	BAUMODUS
+Margen bruto	Gross margin	Marge brute	Bruttomarge
+Marketing	Marketing	Marketing	Marketing
+Materiales	Materials	Matériaux	Materialien
+Menú degustación especial	Special tasting menu	Menu dégustation spécial	Besonderes Degustationsmenü
+Menú del día promocionado	Lunch special promotion	Promotion du menu du jour	Werbung für das Tagesmenü
+Menú estrella promocionado	Featured menu promotion	Mise en avant d’un menu phare	Werbung für ein Highlight-Menü
+Merma	Waste	Pertes	Schwund
+Mermas	Waste	Pertes	Schwund
+Mesa	Table	Table	Tisch
+Mesa asignada	Assigned table	Table attribuée	Zugewiesener Tisch
+Mesa para tu restaurante.	A table for your restaurant.	Une table pour votre restaurant.	Ein Tisch für dein Restaurant.
+Mesas	Tables	Tables	Tische
+Mi restaurante	My restaurant	Mon restaurant	Mein Restaurant
+Modern Black Dining C	Modern black dining chair	Chaise de salle noire moderne	Moderner schwarzer Esszimmerstuhl
+Modificadores, no promesas de ventas	Modifiers, not sales guarantees	Modificateurs, pas des garanties de ventes	Modifikatoren, keine Umsatzgarantien
+Modo Edición	Edit mode	Mode Édition	Baumodus
+Modo edición	Edit mode	Mode Édition	Baumodus
+Modo gestión	Management mode	Mode Gestion	Verwaltungsmodus
+Modo normal	Play mode	Mode Jeu	Spielmodus
+Mostrar: {0}	Show: {0}	Afficher : {0}	Anzeigen: {0}
+Mover	Move	Déplacer	Verschieben
+Movimiento	Transaction	Mouvement	Buchung
+Movimientos	Transactions	Mouvements	Buchungen
+Muebles auxiliares	Auxiliary furniture	Mobilier d’appoint	Ergänzungsmöbel
+Mínimo	Minimum	Minimum	Mindestbestand
+NIEVE	SNOW	NEIGE	SCHNEE
+NUBLADO	CLOUDY	NUAGEUX	BEWÖLKT
+Ninguno	None	Aucun	Keines
+Nivel	Level	Niveau	Stufe
+Nivel {0}	Level {0}	Niveau {0}	Stufe {0}
+Nivel {0} · Disponible {1} · Día {2}	Level {0} · Available {1} · Day {2}	Niveau {0} · Disponible {1} · Jour {2}	Stufe {0} · Verfügbar {1} · Tag {2}
+No disponibles	Unavailable	Indisponibles	Nicht verfügbar
+No hay artículos con estos filtros.\nPrueba otra búsqueda o limpia los filtros.	No items match these filters.\nTry another search or clear the filters.	Aucun article ne correspond à ces filtres.\nEssayez une autre recherche ou effacez les filtres.	Keine Artikel passen zu diesen Filtern.\nSuche erneut oder setze die Filter zurück.
+No incluidos	Not included	Non inclus	Nicht enthalten
+No presentada	No-show	Non honorée	Nicht erschienen
+Noche de música en directo	Live music night	Soirée de musique live	Abend mit Livemusik
+Noche temática	Themed night	Soirée à thème	Themenabend
+Nogal	Walnut	Noyer	Walnuss
+Nombre	Name	Nom	Name
+Nombre de la reserva	Reservation name	Nom de la réservation	Name der Reservierung
+Nombre del restaurante	Restaurant name	Nom du restaurant	Name des Restaurants
+Nuboso	Cloudy	Nuageux	Bewölkt
+Nueva carta	New menu	Nouvelle carte	Neue Speisekarte
+Nueva regla	New rule	Nouvelle règle	Neue Regel
+Nueva reserva	New reservation	Nouvelle réservation	Neue Reservierung
+Nuevo pedido	New order	Nouvelle commande	Neue Bestellung
+Nuevo plato en carta	New dish on the menu	Nouveau plat à la carte	Neues Gericht auf der Karte
+Nuevo turno	New shift	Nouveau service	Neue Schicht
+Nómina	Payroll	Masse salariale	Lohnabrechnung
+Oliva	Olive	Olive	Oliv
+Opiniones recientes	Recent reviews	Avis récents	Neueste Rezensionen
+Organizado	Organised	Organisé	Organisiert
+Original	Original	Original	Original
+Ornate Wooden Pedesta	Ornate wooden pedestal table	Table en bois à pied sculpté	Verzierter Holztisch mit Mittelfuß
+Pago inmediato y no reembolsable.	Payment is immediate and non-refundable.	Paiement immédiat et non remboursable.	Die Zahlung erfolgt sofort und ist nicht erstattungsfähig.
+Pan rallado	Breadcrumbs	Chapelure	Paniermehl
+Papelera de pedal	Pedal bin	Poubelle à pédale	Treteimer
+Papelera de pedal · floor decor	Pedal bin	Poubelle à pédale	Treteimer
+Paquetes	Packs	Colis	Gebinde
+Parcialmente nuboso	Partly cloudy	Partiellement nuageux	Wolkig
+Pared con zócalo salvia	Wall with sage panelling	Mur avec lambris sauge	Wand mit salbeigrüner Vertäfelung
+Paredes	Walls	Murs	Wände
+Paso	Step	Étape	Schritt
+Pedidos	Orders	Commandes	Bestellungen
+Percepción del restaurante	How guests see your restaurant	Perception du restaurant	So nehmen Gäste dein Restaurant wahr
+Perfil del candidato	Applicant profile	Profil du candidat	Bewerberprofil
+Personal	Staff	Personnel	Personal
+Personal de sala	Front-of-house staff	Personnel de salle	Servicepersonal
+Pico de exposición capaz de saturar un restaurante no preparado.	A spike in publicity that can overwhelm an unprepared restaurant.	Un pic de visibilité qui peut déborder un restaurant mal préparé.	Ein plötzlicher Bekanntheitsschub, der ein unvorbereitetes Restaurant überlasten kann.
+Planificar turnos	Schedule shifts	Planifier les services	Schichten planen
+Plantilla	Staff roster	Équipe	Belegschaft
+Plantilla activa	Active staff	Équipe active	Aktives Personal
+Plantilla del restaurante	Restaurant staff	Équipe du restaurant	Restaurantteam
+Plantilla del restaurante ({0})	Restaurant staff ({0})	Personnel du restaurant ({0})	Restaurantpersonal ({0})
+Plato	Dish	Plat	Gericht
+Plato de la semana	Dish of the week	Plat de la semaine	Gericht der Woche
+Plato de temporada	Seasonal dish	Plat de saison	Saisonales Gericht
+Plato que quieres promocionar	Dish to promote	Plat à promouvoir	Zu bewerbendes Gericht
+Platos	Dishes	Plats	Gerichte
+Plegar catálogo	Collapse catalogue	Replier le catalogue	Katalog einklappen
+Plegar inspector	Collapse inspector	Replier l’inspecteur	Inspektor einklappen
+Por servicio	Per service	Par service	Pro Service
+Por turno	Per shift	Par service	Pro Schicht
+Posiciona un plato como referencia gastronómica del local.	Establishes a dish as the restaurant’s signature speciality.	Fait d’un plat la spécialité emblématique du restaurant.	Macht ein Gericht zum kulinarischen Aushängeschild des Restaurants.
+Postre	Dessert	Dessert	Dessert
+Postres	Desserts	Desserts	Desserts
+Precio	Price	Prix	Preis
+Preparar acabado de esta habitación	Stage finish for this room	Préparer la finition de cette pièce	Oberfläche für diesen Raum vorbereiten
+Preparar acabado del local	Stage finish for the premises	Préparer la finition du local	Oberfläche für das Lokal vorbereiten
+Presencia sostenida en calles cercanas al restaurante.	Keep the restaurant visible on surrounding streets.	Augmente durablement la visibilité du restaurant dans les rues voisines.	Sorgt für dauerhafte Sichtbarkeit in den Straßen rund um das Restaurant.
+Presentación para prensa gastronómica	Food press preview	Présentation à la presse gastronomique	Vorschau für die Gastronomiepresse
+Primero	Starter	Entrée	Vorspeise
+Principales	Main courses	Plats principaux	Hauptgerichte
+Producto	Product cost	Coût des produits	Wareneinsatz
+Producto insignia	Signature dish	Plat signature	Aushängeschild der Küche
+Programa VIP	VIP programme	Programme VIP	VIP-Programm
+Programa Vuelve esta semana	Come back this week	Revenez cette semaine	Diese Woche wiederkommen
+Programa estable que favorece retorno y planificación.	An ongoing programme that encourages repeat visits and advance planning.	Un programme permanent qui favorise le retour des clients et l’anticipation des visites.	Ein dauerhaftes Programm, das weitere Besuche und frühzeitige Planung fördert.
+Promociona una carta o menú concreto como oferta principal.	Promotes a specific menu as the main attraction.	Présente une carte ou un menu précis comme offre principale.	Bewirbt eine bestimmte Speisekarte oder ein Menü als Hauptangebot.
+Promoción agresiva para clientes sensibles al precio.	A deep discount for price-conscious guests.	Une offre importante pour les clients sensibles au prix.	Ein hoher Rabatt für preisbewusste Gäste.
+Promoción de cartas y platos	Menu and dish promotion	Promotion des cartes et plats	Bewerbung von Speisekarten und Gerichten
+Promoción física de corto alcance para captar vecinos cercanos.	A small local promotion to attract people who live nearby.	Une promotion de proximité pour attirer les habitants du quartier.	Eine kleine Werbeaktion, um Anwohner zu gewinnen.
+Promoción intensa de varios días con fuerte presión operativa.	An intensive multi-day promotion that puts pressure on operations.	Une promotion soutenue sur plusieurs jours qui sollicite fortement les équipes.	Eine mehrtägige Werbeaktion, die den Betrieb stark beansprucht.
+Promoción requerida	Required promotion	Promotion requise	Erforderliche Aktion
+Propiedades	Properties	Propriétés	Eigenschaften
+Proveedores	Suppliers	Fournisseurs	Lieferanten
+Préstamos	Loans	Prêts	Darlehen
+Próxima caducidad	Expiring soon	Péremption prochaine	Läuft bald ab
+Publicaciones patrocinadas locales	Local sponsored posts	Publications locales sponsorisées	Lokale gesponserte Beiträge
+Publicidad en prensa local	Local newspaper advertising	Publicité dans la presse locale	Werbung in der Lokalpresse
+Puerta de baño accesible	Accessible restroom door	Porte des toilettes accessibles	Tür zur barrierefreien Toilette
+Puerta de baño para hombres	Men’s restroom door	Porte des toilettes hommes	Tür zur Herrentoilette
+Puerta de baño para mujeres	Women’s restroom door	Porte des toilettes femmes	Tür zur Damentoilette
+Puesto	Role	Poste	Position
+Puestos	Roles	Postes	Positionen
+Página {0} de {1}	Page {0} of {1}	Page {0} sur {1}	Seite {0} von {1}
+Realistic Contemporar	Contemporary dining table	Table de salle contemporaine	Moderner Esstisch
+Realistic contemporary floor lamp with a clearly readable modular	Contemporary floor lamp	Lampadaire contemporain	Moderne Stehleuchte
+Realistic freestanding contemporary storage cabinet	Contemporary freestanding cabinet	Meuble de rangement contemporain autoportant	Moderner freistehender Schrank
+Recepciones	Deliveries received	Réceptions	Wareneingänge
+Recepción	Receipt	Réception	Wareneingang
+Receta y escandallo	Recipe and cost breakdown	Recette et coût détaillé	Rezept und Kostenkalkulation
+Recibir pedido	Receive order	Réceptionner la commande	Bestellung annehmen
+Recientes	Recent	Récents	Zuletzt verwendet
+Reducir ritmo	Slow down	Ralentir	Tempo senken
+Refuerza la captación de trabajadores durante el servicio de comida.	Attracts more workers during lunch service.	Attire davantage d’actifs pendant le service du midi.	Lockt mehr Berufstätige zum Mittagstisch.
+Reglas de activación	Activation rules	Règles d’activation	Aktivierungsregeln
+Rehacer	Redo	Rétablir	Wiederholen
+Relación calidad/precio	Value for money	Rapport qualité-prix	Preis-Leistungs-Verhältnis
+Rentabilidad	Profitability	Rentabilité	Rentabilität
+Reparto	Delivery	Livraison	Lieferung
+Reparto de flyers en el barrio	Neighbourhood leaflet drop	Distribution de prospectus dans le quartier	Flyerverteilung im Viertel
+Repetición de visitas	Repeat visits	Visites répétées	Wiederbesuche
+Repetición orgánica	Organic return visits	Retours spontanés	Spontane Wiederbesuche
+Reputación	Reputation	Réputation	Reputation
+Requiere nivel {0}.	Requires level {0}.	Niveau {0} requis.	Erfordert Stufe {0}.
+Reserva	Reservation	Réservation	Reservierung
+Reservada	Booked	Réservée	Reserviert
+Reservado	Reserved	Réservé	Reserviert
+Reservado ·	Reserved · 	Réservé · 	Reserviert · 
+Reservado · {0}	Reserved · {0}	Réservé · {0}	Reserviert · {0}
+Reservas	Reservations	Réservations	Reservierungen
+Reservas de cocina	Kitchen stock reservations	Réservations de stock en cuisine	Bestandsreservierungen der Küche
+Resolutivo	Resourceful	Débrouillard	Lösungsorientiert
+Restaurante abierto	Restaurant open	Restaurant ouvert	Restaurant geöffnet
+Restaurante cerrado	Restaurant closed	Restaurant fermé	Restaurant geschlossen
+Resultado operativo	Operating profit	Résultat d’exploitation	Betriebsergebnis
+Resumen	Overview	Vue d’ensemble	Übersicht
+Resumen económico	Financial overview	Vue d’ensemble financière	Finanzübersicht
+Resumen y siguiente día	Summary and next day	Bilan et jour suivant	Übersicht und nächster Tag
+Retención de clientes de alto valor con mayor gasto potencial.	Keeps high-value guests who are likely to spend more.	Fidélise les clients à forte valeur, susceptibles de dépenser davantage.	Bindet umsatzstarke Gäste, die voraussichtlich mehr ausgeben.
+Revisar contratación	Review campaign booking	Vérifier la réservation	Kampagnenbuchung prüfen
+Revisar contratación →	Review campaign booking →	Vérifier la réservation →	Kampagnenbuchung prüfen →
+Revisar pedido	Review order	Vérifier la commande	Bestellung prüfen
+Revisión {0} de {1}	Review {0} of {1}	Vérification {0} sur {1}	Prüfung {0} von {1}
+Ritmo	Pace	Rythme	Tempo
+Roble encalado	Limed oak	Chêne blanchi	Gekalkte Eiche
+Roble natural	Natural oak	Chêne naturel	Natureiche
+Rotación	Rotation	Rotation	Rotation
+Rápido	Fast	Rapide	Schnell
+SATISFACCIÓN	SATISFACTION	SATISFACTION	ZUFRIEDENHEIT
+SIN VALORACIONES	NO RATINGS	AUCUNE NOTE	OHNE BEWERTUNG
+SOLEADO	SUNNY	ENSOLEILLÉ	SONNIG
+Sala	Front of house	Service en salle	Servicebereich
+Sala ({0})	Front of house ({0})	Salle ({0})	Service ({0})
+Salario por servicio	Pay per service	Rémunération par service	Lohn pro Service
+Saldo	Balance	Solde	Saldo
+Saldo global	Total balance	Solde total	Gesamtsaldo
+Salidas	Money out	Sorties	Ausgaben
+Salón	Dining room	Salle de restaurant	Gastraum
+Satisfacción global	Overall satisfaction	Satisfaction globale	Gesamtzufriedenheit
+Se aplica la regla de mayor prioridad. En caso de empate, gana la más específica.	The highest-priority rule applies. If two rules have the same priority, the more specific one wins.	La règle la plus prioritaire s’applique. À priorité égale, la plus précise l’emporte.	Die Regel mit der höchsten Priorität gilt. Bei Gleichstand gilt die spezifischere Regel.
+Segundo	Main course	Plat principal	Hauptgericht
+Selecciona una reserva para consultar su ficha o crea la primera.	Select a reservation to view its details, or create your first one.	Sélectionnez une réservation pour voir sa fiche, ou créez la première.	Wähle eine Reservierung aus, um ihre Details anzuzeigen, oder lege die erste an.
+Semana de celebración	Celebration week	Semaine festive	Festwoche
+Sentados	Seated	Installés	Platz genommen
+Servicio	Service	Service	Service
+Servicio de sala	Front-of-house service	Service en salle	Service im Gastraum
+Siguiente página	Next page	Page suivante	Nächste Seite
+Silla integrada automáticamente por SAVIC.	Chair integrated automatically by SAVIC.	Chaise intégrée automatiquement par SAVIC.	Von SAVIC automatisch integrierter Stuhl.
+Sillas	Chairs	Chaises	Stühle
+Silver Ring Bar Stool	Bar stool with a silver ring	Tabouret de bar à anneau argenté	Barhocker mit silberfarbenem Ring
+Sin datos suficientes	Insufficient data	Données insuffisantes	Zu wenig Daten
+Sin fecha	No date	Sans date	Kein Datum
+Sin notas	No notes	Aucune note	Keine Notizen
+Sin opiniones	No reviews	Aucun avis	Keine Rezensionen
+Sin valoraciones	No ratings	Aucune note	Ohne Bewertung
+Snapping	Snapping	Alignement automatique	Einrasten
+Solo para plazas de barra	For bar seating only	Pour les places au bar uniquement	Nur für Plätze an der Theke
+Stock bajo	Low stock	Stock faible	Niedriger Bestand
+Stock inicial	Opening stock	Stock initial	Anfangsbestand
+Suelo base del local	Base flooring for the premises	Sol de base du local	Grundboden des Lokals
+Suelos	Floors	Sols	Böden
+Superficies	Surfaces	Surfaces	Oberflächen
+Tarjeta de cliente habitual	Loyalty card	Carte de fidélité	Treuekarte
+Tasa	Rate	Taux	Satz
+Tasa de interés	Interest rate	Taux d’intérêt	Zinssatz
+Techos	Ceilings	Plafonds	Decken
+Terraza	Terrace	Terrasse	Terrasse
+Textos del juego	Game text	Textes du jeu	Spieltexte
+Ticket medio	Average check	Addition moyenne	Durchschnittsbon
+Tickets medios	Average spend	Dépense moyenne	Durchschnittsausgaben
+Tiempos de espera	Waiting times	Temps d’attente	Wartezeiten
+Todas	All	Toutes	Alle
+Todas las categorías	All categories	Toutes les catégories	Alle Kategorien
+Todas las familias	All campaign types	Tous les types de campagne	Alle Kampagnentypen
+Todo el día	All day	Toute la journée	Den ganzen Tag
+Todos	All	Tous	Alle
+Todos los estados	All statuses	Tous les statuts	Alle Status
+Todos los públicos	All audiences	Tous les publics	Alle Zielgruppen
+Todos los servicios	All services	Tous les services	Alle Servicezeiten
+Trae a un amigo	Bring a friend	Venez avec un ami	Bring einen Freund mit
+Turno	Shift	Service	Schicht
+Turno seleccionado	Selected shift	Service sélectionné	Ausgewählte Schicht
+Turnos	Shifts	Services	Schichten
+Tus nombres y partidas conservan su contenido.	The names you enter and your saved games keep their content.	Les noms saisis et vos sauvegardes conservent leur contenu.	Deine eingegebenen Namen und Spielstände behalten ihren Inhalt.
+Unidades	Units	Unités	Einheiten
+Unidades de cocina	Kitchen units	Unités de cuisine	Kücheneinheiten
+Validar y continuar	Validate and continue	Valider et continuer	Prüfen und fortfahren
+Valoración global	Overall rating	Note globale	Gesamtbewertung
+Valoración y opiniones	Rating and reviews	Note et avis	Bewertung und Rezensionen
+Valoración\ny opiniones	Rating and reviews	Note et avis	Bewertung und Rezensionen
+Variantes	Variants	Variantes	Varianten
+Varios perfiles coordinados amplifican la notoriedad social.	Several creators work together to increase visibility on social media.	Plusieurs créateurs coordonnent leurs publications pour accroître la visibilité.	Mehrere Creator erhöhen gemeinsam die Sichtbarkeit in sozialen Medien.
+Ver carta →	View menu →	Voir la carte →	Speisekarte anzeigen →
+Ver ingrediente	View ingredient	Voir l’ingrédient	Zutat anzeigen
+Ver platos	View dishes	Voir les plats	Gerichte anzeigen
+Ver proveedores →	View suppliers →	Voir les fournisseurs →	Lieferanten anzeigen →
+Versión {0}	Version {0}	Version {0}	Version {0}
+Vistas	Views	Vues	Ansichten
+Wine Cooler Cabinet 0922115804	Wine cooler cabinet · model 0922	Cave à vin · modèle 0922	Weinkühlschrank · Modell 0922
+Wine Cooler Cabinet 1001081746	Wine cooler cabinet · model 1001	Cave à vin · modèle 1001	Weinkühlschrank · Modell 1001
+Wooden Bistro Table	Wooden bistro table	Table de bistrot en bois	Bistrotisch aus Holz
+Zócalos	Skirting boards	Plinthes	Sockelleisten
+u.	units	u.	Stk.
+ud.	units	u.	Stk.
+{0} acabados	{0} finishes	{0} finitions	{0} Oberflächen
+{0} carta	{0} menu	{0} carte	{0} Speisekarte
+{0} cartas	{0} menus	{0} cartes	{0} Speisekarten
+{0} de {1}	{0} of {1}	{0} sur {1}	{0} von {1}
+{0} día	{0} day	{0} jour	{0} Tag
+{0} días	{0} days	{0} jours	{0} Tage
+{0} platos	{0} dishes	{0} plats	{0} Gerichte
+{0} registro · {1} / {2}	{0} entry · {1} / {2}	{0} entrée · {1} / {2}	{0} Eintrag · {1} / {2}
+{0} registros · {1} / {2}	{0} entries · {1} / {2}	{0} entrées · {1} / {2}	{0} Einträge · {1} / {2}
+{0} reservas · {1} activas	Reservations: {0} · Active: {1}	Réservations : {0} · Actives : {1}	Reservierungen: {0} · Aktiv: {1}
+{0} ud.	{0} units	{0} u.	{0} Stk.
+€/servicio	€/service	€/service	€/Schicht
+€/ud	€/unit	€/u	€/Stk.
+✓ Habilitada	✓ Enabled	✓ Activée	✓ Aktiviert

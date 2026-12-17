@@ -15,14 +15,14 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen
     private TMP_Text ivoryStatus;
     private Button createButton, continueButton;
     private Button[] choiceButtons;
-    private GameObject[] choiceChecks;
-    private Texture2D referenceArt;
-    private Sprite roundedIvory;
+    private BistroBuilderIvoryCardSurface[] ivoryCards;
+    private Texture2D ivoryNight, ivoryHouse, ivoryFork, ivoryPlate, ivoryPlateSelected, ivoryShade;
+    private Sprite roundedIvory, ivoryGold;
     private bool creating, returningHome;
     private int lastWidth, lastHeight;
     private static readonly Color Ink = new Color32(37, 37, 30, 255);
     private static readonly Color Ivory = new Color32(248, 239, 222, 255);
-    private static readonly Color Brass = new Color32(176, 129, 61, 255);
+
 
     private void Update()
     {
@@ -36,7 +36,7 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen
         if (lastWidth != Screen.width || lastHeight != Screen.height)
         {
             lastWidth = Screen.width; lastHeight = Screen.height;
-            ivoryCanvas.scaleFactor = Mathf.Min(Screen.width / 1600f, Screen.height / 1000f);
+            ivoryCanvas.scaleFactor = Mathf.Min(Screen.width / 1600f, Screen.height / 900f);
         }
         continueButton.interactable = openingService.CanContinue && !openingService.IsSaveBusy;
         createButton.interactable = !creating && !openingService.IsSaveBusy && !string.IsNullOrWhiteSpace(nameField.text);
@@ -48,109 +48,227 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen
     {
         if (EventSystem.current == null)
             new GameObject("OpeningEventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
-        var root = new GameObject("NewGameIvoryCanvas", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster));
+        var root = new GameObject("NewGameIvoryCanvas", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster), typeof(BistroBuilderUiThemeScope));
         ivoryCanvas = root.GetComponent<Canvas>();
         ivoryCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
         ivoryCanvas.sortingOrder = 30000;
-        roundedIvory = CreateIvoryRound();
-        referenceArt = Resources.Load<Texture2D>("BistroBuilder/UI/Opening/ApprovedReference");
-        Image backdrop = Surface(root.transform, "Backdrop", new Color32(28, 38, 40, 255), false);
-        Stretch(backdrop.rectTransform);
-        Image border = Surface(root.transform, "IvoryFrame", Brass);
-        ivoryPanel = border.rectTransform;
-        ivoryPanel.anchorMin = ivoryPanel.anchorMax = new Vector2(.5f, .5f);
-        ivoryPanel.pivot = new Vector2(.5f, .5f);
-        ivoryPanel.sizeDelta = new Vector2(1480, 930);
-        Image inside = Surface(ivoryPanel, "OpaquePanel", Ivory);
-        Place(inside.rectTransform, 5, 5, 1470, 920);
-        Art(ivoryPanel, "Logo", new Rect(700, 54, 186, 78), 644, 10, 192, 85);
-        Line(ivoryPanel, 8, 98, 1464);
-        newGamePage = new GameObject("NewGamePage", typeof(RectTransform));
-        newGamePage.transform.SetParent(ivoryPanel, false); Stretch((RectTransform)newGamePage.transform);
+        if (roundedIvory == null) roundedIvory = CreateIvoryRound();
+        ivoryGold = CreateIvoryRound(true);
+        ivoryNight = IvoryAsset("Night");
+        ivoryHouse = BistroBuilderBrandLockup.House;
+        ivoryFork = IvoryAsset("ForkLight");
+        ivoryPlate = IvoryAsset("Plate");
+        ivoryPlateSelected = IvoryAsset("PlateActive");
+        ivoryShade = CreateIvoryShade();
+        Stretch(Surface(root.transform, "Backdrop", new Color32(15, 25, 23, 255), false).rectTransform);
+        ivoryPanel = Surface(root.transform, "IvoryFrame", new Color32(28, 47, 43, 255), false).rectTransform;
+        ivoryPanel.anchorMin = ivoryPanel.anchorMax = ivoryPanel.pivot = new Vector2(.5f, .5f);
+        ivoryPanel.sizeDelta = new Vector2(1600, 900);
+        newGamePage = IvoryPage("NewGamePage");
         var page = newGamePage.transform;
-        Label(page, "NewGameTitle", "Nueva partida", 70, 124, 665, 76, 62, true);
-        Label(page, "Subtitle", "Empieza una nueva historia.", 74, 200, 650, 42, 26);
-        Image divider = Surface(page, "HeadingDivider", new Color32(177, 158, 128, 255), false);
-        Place(divider.rectTransform, 750, 140, 1, 102);
-        Label(page, "NameLabel", "Nombre del restaurante", 828, 143, 570, 35, 26, true);
-        Image field = Surface(page, "RestaurantName", new Color32(255, 251, 243, 255));
-        Place(field.rectTransform, 826, 186, 575, 58);
+        IvoryPicture(page, "DiningRoom", ivoryNight, 736, 0, 864, 900);
+        Place(Surface(page, "PhotoDivider", new Color32(173, 149, 111, 105), false).rectTransform, 736, 0, 1, 900);
+        BuildIvoryBrand(page, 25, 22, .45f);
+        Place(Surface(page, "Divider", new Color32(184, 162, 127, 54), false).rectTransform, 25, 119, 687, 1);
+        IvoryText(page, "NewGameTitle", "Nueva partida", 25, 169, 223, 47, BistroBuilderInterfaceLanguage.Selected >= 2 ? 28 : 33, true);
+        IvoryText(page, "NameLabel", "Nombre del restaurante", 250, 133, 462, 27, 18);
+        Image field = Surface(page, "RestaurantName", new Color32(15, 26, 24, 255));
+        Place(field.rectTransform, 250, 164, 462, 58);
+        var border = field.gameObject.AddComponent<Outline>();
+        border.effectColor = new Color32(118, 137, 121, 160);
+        border.effectDistance = new Vector2(1, -1);
         nameField = field.gameObject.AddComponent<TMP_InputField>();
         var viewport = new GameObject("TextArea", typeof(RectTransform), typeof(RectMask2D));
-        viewport.transform.SetParent(field.transform, false); Place((RectTransform)viewport.transform, 17, 5, 541, 48);
-        TMP_Text nameText = Label(viewport.transform, "Text", restaurantName, 0, 0, 541, 48, 26);
+        viewport.transform.SetParent(field.transform, false);
+        Place((RectTransform)viewport.transform, 16, 5, 430, 48);
+        TMP_Text nameText = IvoryText(viewport.transform, "Text", restaurantName, 0, 0, 430, 48, 25);
+        nameText.alignment = TextAlignmentOptions.MidlineLeft;
         nameField.textViewport = (RectTransform)viewport.transform;
         nameField.textComponent = (TextMeshProUGUI)nameText;
         nameField.text = restaurantName;
         nameField.characterLimit = 80;
         nameField.lineType = TMP_InputField.LineType.SingleLine;
-        nameField.caretColor = Ink;
-        nameField.selectionColor = new Color(0.75f, .59f, .34f, .3f);
+        nameField.caretColor = Ivory;
+        nameField.selectionColor = new Color(0.75f, .59f, .34f, .42f);
         nameField.onValueChanged.AddListener(value => restaurantName = value);
-        Label(page, "ChooseTitle", "Elige cómo empezar", 472, 277, 536, 50, 36, true, TextAlignmentOptions.Center);
-        Line(page, 70, 303, 386); Line(page, 1024, 303, 386);
 
-        choiceButtons = new Button[3]; choiceChecks = new GameObject[3];
-        Choice(0, "Desde cero", "Un local vacío.\nDiseña todo a tu gusto.", new Rect(147, 399, 272, 196), 70, 348);
-        Choice(1, "Lo esencial", "Distribución y equipo básicos.\nUna base para empezar.", new Rect(838, 398, 278, 203), 784, 348);
-        Choice(2, "Últimos retoques", "Un restaurante casi terminado.\nDale tu toque y prepárate para abrir.", new Rect(478, 640, 291, 196), 427, 595);
-        Line(page, 48, 827, 1384);
-        var back = ActionButton(page, "Back", "Atrás", 48, 841, 244, 56, () => SetHome(true));
-        ActionIcon(back.transform, "Arrow", BistroBuilderOpeningActionIcon.Shape.BackArrow, 18, 2, 52, 50);
-        ((RectTransform)back.GetComponentInChildren<TMP_Text>().transform).anchoredPosition = new Vector2(62, 0);
-        ((RectTransform)back.GetComponentInChildren<TMP_Text>().transform).sizeDelta = new Vector2(160, 56);
+        choiceButtons = new Button[3];
+        ivoryCards = new BistroBuilderIvoryCardSurface[3];
+        Choice(0, "Desde cero", "Local vacío");
+        Choice(1, "Lo esencial", "Distribución y equipo básicos");
+        Choice(2, "Últimos retoques", "Casi listo para abrir");
+
+        var back = IvoryAction(page, "Back", "Atrás", 24, 810, 150, 66, false, () => SetHome(true));
+        ActionIcon(back.transform, "Arrow", BistroBuilderOpeningActionIcon.Shape.BackArrow, 20, 24, 24, 18);
+        Place(back.transform.Find("Label").GetComponent<RectTransform>(), 48, 0, 85, 66);
         back.GetComponent<BistroBuilderOpeningButtonFeedback>().Icon = back.transform.Find("Arrow") as RectTransform;
-        createButton = ActionButton(page, "CreateRestaurant", "Crear restaurante", 1058, 841, 374, 56, BeginCreate);
-        ActionIcon(createButton.transform, "Bell", BistroBuilderOpeningActionIcon.Shape.ServiceBell, 301, 0, 62, 56);
-        ((RectTransform)createButton.GetComponentInChildren<TMP_Text>().transform).sizeDelta = new Vector2(300, 56);
+        createButton = IvoryAction(page, "CreateRestaurant", "Crear restaurante", 456, 810, 256, 66, true, BeginCreate);
+        ActionIcon(createButton.transform, "Bell", BistroBuilderOpeningActionIcon.Shape.ServiceBell, 224, 24, 19, 19);
+        Place(createButton.transform.Find("Label").GetComponent<RectTransform>(), 7, 0, 218, 66);
         var feedback = createButton.GetComponent<BistroBuilderOpeningButtonFeedback>();
-        feedback.Icon = createButton.transform.Find("Bell") as RectTransform; feedback.IsBell = true;
-        ivoryStatus = Label(page, "Status", "", 320, 839, 715, 58, 18, false, TextAlignmentOptions.Center);
-        ivoryStatus.color = new Color32(136, 56, 39, 255);
+        feedback.Icon = createButton.transform.Find("Bell") as RectTransform;
+        feedback.IsBell = true;
+        ivoryStatus = IvoryText(page, "Status", "", 25, 738, 687, 60, 19);
+        ivoryStatus.color = new Color32(255, 215, 164, 255);
         BuildHomePage();
         SelectPreparation(0);
         SetHome(false);
     }
 
-    private void Choice(int index, string title, string description, Rect art, float x, float y)
+    private GameObject IvoryPage(string name)
     {
-        Button button = ActionButton(newGamePage.transform, "Choice" + index, "", x, y, 626, 222, () => SelectPreparation(index));
-        Destroy(button.GetComponentInChildren<TMP_Text>().gameObject);
-        Art(button.transform, "PremisesPreview", art, 16, 14, 262, 194);
-        Label(button.transform, "Title", title, 299, 45, 308, 47, 34, true);
-        Label(button.transform, "Description", description, 299, 101, 308, 100, 22);
-        TMP_Text check = Label(button.transform, "Selected", "✓", 576, 10, 34, 34, 29, false, TextAlignmentOptions.Center);
-        check.color = Brass;
-        choiceButtons[index] = button; choiceChecks[index] = check.gameObject;
+        var page = new GameObject(name, typeof(RectTransform));
+        page.transform.SetParent(ivoryPanel, false);
+        Stretch((RectTransform)page.transform);
+        return page;
+    }
+
+    private void Choice(int index, string title, string description)
+    {
+        var target = Surface(newGamePage.transform, "Choice" + index, new Color(1, 1, 1, .01f), false);
+        target.canvasRenderer.cullTransparentMesh = false;
+        var choice = target.gameObject;
+        Place(target.rectTransform, 24, 283 + index * 145, 688, 133);
+        var visual = new GameObject("Bevel", typeof(RectTransform), typeof(BistroBuilderIvoryCardSurface));
+        visual.transform.SetParent(choice.transform, false);
+        var surface = visual.GetComponent<BistroBuilderIvoryCardSurface>();
+        Stretch(surface.rectTransform);
+        surface.raycastTarget = false;
+        var button = choice.AddComponent<Button>();
+        button.targetGraphic = surface;
+        choice.AddComponent<BistroBuilderOpeningButtonFeedback>();
+        var colors = button.colors;
+        colors.normalColor = new Color32(235, 235, 235, 255);
+        colors.highlightedColor = Color.white;
+        colors.selectedColor = Color.white;
+        colors.pressedColor = new Color32(215, 215, 215, 255);
+        colors.fadeDuration = .15f;
+        button.colors = colors;
+        button.onClick.AddListener(() => SelectPreparation(index));
+        IvoryPicture(choice.transform, "PremisesPreview", IvoryAsset("Premises" + index), 443, 8, 233, 117);
+        IvoryText(choice.transform, "Title", title, 80, 31, 354, 36, 31, true);
+        IvoryText(choice.transform, "Description", description, 80, 72, 347, 34, 20);
+        var plate = IvoryPicture(choice.transform, "Plate", ivoryPlate, 20, 43, 47, 47);
+        var selected = IvoryPicture(choice.transform, "Selected", ivoryPlateSelected, 20, 43, 47, 47);
+        ActionIcon(selected.transform, "Cutlery", BistroBuilderOpeningActionIcon.Shape.Cutlery, 10, 10, 27, 27);
+        surface.Bind(plate.gameObject, selected.gameObject, (RectTransform)selected.transform.Find("Cutlery"));
+        choiceButtons[index] = button;
+        ivoryCards[index] = surface;
     }
 
     private void SelectPreparation(int index)
     {
         premises = index == 0 ? BistroBuilderStartingPremisesProfile.Empty : index == 1
             ? BistroBuilderStartingPremisesProfile.Essentials : BistroBuilderStartingPremisesProfile.FinishingTouches;
-        for (int i = 0; i < choiceButtons.Length; i++)
-        {
-            choiceChecks[i].SetActive(i == index);
-            var colors = choiceButtons[i].colors;
-            colors.normalColor = i == index ? new Color32(255, 229, 179, 255) : new Color32(255, 249, 239, 255);
-            choiceButtons[i].colors = colors;
-            choiceButtons[i].GetComponent<Outline>().effectColor = i == index ? Brass : new Color32(192, 176, 151, 255);
-        }
+        for (int i = 0; i < ivoryCards.Length; i++) ivoryCards[i].Select(i == index);
     }
 
     private void BuildHomePage()
     {
-        homePage = new GameObject("MainMenu", typeof(RectTransform));
-        homePage.transform.SetParent(ivoryPanel, false); Stretch((RectTransform)homePage.transform);
-        Label(homePage.transform, "Title", "Tu restaurante, tu historia", 240, 225, 1000, 90, 56, true, TextAlignmentOptions.Center);
-        ActionButton(homePage.transform, "NewGame", "Nueva partida", 485, 375, 510, 80, () => SetHome(false));
-        continueButton = ActionButton(homePage.transform, "Continue", "Continuar partida", 485, 484, 510, 80, () =>
+        homePage = IvoryPage("MainMenu");
+        var page = homePage.transform;
+        IvoryPicture(page, "DiningRoom", ivoryNight, 0, 0, 1600, 900);
+        IvoryPicture(page, "PhotoShade", ivoryShade, 0, 0, 1600, 900, false);
+        BuildIvoryBrand(page, 128, 270, 1);
+        IvoryAction(page, "NewGame", "Nueva partida", 128, 510, 232, 69, true, () => SetHome(false));
+        continueButton = IvoryAction(page, "Continue", "Continuar partida", 128, 597, 232, 58, false, () =>
         {
             if (!openingService.TryContinue(out statusMessage))
-            { SetHome(false); ivoryStatus.text = statusMessage; }
+            { SetHome(false); ivoryStatus.text = BistroBuilderInterfaceLanguage.Text(statusMessage); }
         });
-        ActionButton(homePage.transform, "Quit", "Salir", 485, 593, 510, 80, Application.Quit);
+        IvoryAction(page, "Quit", "Salir", 128, 671, 146, 55, false, Application.Quit);
     }
+
+    private void BuildIvoryBrand(Transform parent, float x, float y, float scale)
+    {
+        var logo = new GameObject("Logo", typeof(RectTransform), typeof(BistroBuilderIvoryBrandMotion));
+        logo.transform.SetParent(parent, false);
+        var rect = (RectTransform)logo.transform;
+        Place(rect, x, y, 620, 181);
+        rect.localScale = Vector3.one * scale;
+        var house = IvoryPicture(rect, "House", ivoryHouse, 0, 0, 182, 174, false);
+        house.rectTransform.pivot = new Vector2(.5f, .5f);
+        house.rectTransform.anchoredPosition = new Vector2(91, -87);
+        var glow = IvoryPicture(house.transform, "ForkLight", ivoryFork, 0, 0, 182, 174, false);
+        var bistro = Label(rect, "Bistro", "BISTRO", 201, 2, 415, 105, 96, true);
+        bistro.fontStyle = FontStyles.Normal;
+        bistro.color = Ivory;
+        bistro.characterSpacing = -1.5f;
+        bistro.textWrappingMode = TextWrappingModes.NoWrap;
+        var builder = IvoryText(rect, "Builder", "BUILDER", 207, 116, 398, 57, 48);
+        builder.color = new Color32(244, 223, 185, 255);
+        builder.characterSpacing = 17;
+        BistroBuilderLocalizedView.Preserve(bistro);
+        BistroBuilderLocalizedView.Preserve(builder);
+        logo.GetComponent<BistroBuilderIvoryBrandMotion>().Bind(house.rectTransform, glow, bistro, builder);
+    }
+
+    private TMP_Text IvoryText(Transform parent, string name, string value, float x, float y, float w, float h,
+        float size, bool serif = false)
+    {
+        var text = Label(parent, name, value, x, y, w, h, size);
+        if (name == "Text") BistroBuilderLocalizedView.Preserve(text);
+        if (serif) text.font = BistroBuilderEditorV2ApprovedTypography.Heading;
+        text.color = Ivory;
+        return text;
+    }
+
+    private Button IvoryAction(Transform parent, string name, string text, float x, float y, float w, float h,
+        bool primary, UnityEngine.Events.UnityAction action)
+    {
+        var button = ActionButton(parent, name, text, x, y, w, h, action);
+        if (primary) ((Image)button.targetGraphic).sprite = ivoryGold;
+        var colors = button.colors;
+        colors.normalColor = primary ? Color.white : new Color32(33, 54, 49, 255);
+        colors.highlightedColor = primary ? new Color(1.13f, 1.13f, 1.13f) : new Color32(65, 92, 83, 255);
+        colors.selectedColor = colors.highlightedColor;
+        colors.pressedColor = primary ? new Color32(215, 199, 183, 255) : new Color32(48, 69, 61, 255);
+        colors.disabledColor = new Color32(42, 49, 43, 175);
+        button.colors = colors;
+        button.GetComponent<Outline>().effectColor = primary ? new Color32(255, 221, 175, 220) : new Color32(123, 143, 132, 210);
+        var label = button.GetComponentInChildren<TMP_Text>();
+        label.font = BistroBuilderEditorV2ApprovedTypography.Heading;
+        label.textWrappingMode = TextWrappingModes.NoWrap;
+        label.color = primary ? Ink : Ivory;
+        return button;
+    }
+
+    private static Texture2D IvoryAsset(string name) => Resources.Load<Texture2D>("BistroBuilder/UI/Opening/NightIvory/" + name);
+
+    private static RawImage IvoryPicture(Transform parent, string name, Texture texture, float x, float y,
+        float w, float h, bool cover = true)
+    {
+        var picture = new GameObject(name, typeof(RectTransform), typeof(RawImage));
+        picture.transform.SetParent(parent, false);
+        var image = picture.GetComponent<RawImage>();
+        Place(image.rectTransform, x, y, w, h);
+        image.texture = texture;
+        image.raycastTarget = false;
+        if (texture != null && cover)
+        {
+            float ratio = (w / h) / (texture.width / (float)texture.height);
+            float cropX = Mathf.Min(1, ratio), cropY = Mathf.Min(1, 1 / ratio);
+            image.uvRect = new Rect((1 - cropX) * .45f, (1 - cropY) * .43f, cropX, cropY);
+        }
+        return image;
+    }
+
+    private static Texture2D CreateIvoryShade()
+    {
+        var shade = new Texture2D(128, 1, TextureFormat.RGBA32, false)
+        { name = "Ivory night gradient", wrapMode = TextureWrapMode.Clamp };
+        var pixels = new Color[128];
+        for (int i = 0; i < pixels.Length; i++)
+        {
+            float x = i / 127f;
+            float alpha = x < .35f ? Mathf.Lerp(1, .94f, x / .35f) : Mathf.Lerp(.94f, .16f, (x - .35f) / .65f);
+            pixels[i] = new Color(.082f, .137f, .125f, alpha);
+        }
+        shade.SetPixels(pixels);
+        shade.Apply(false, true);
+        return shade;
+    }
+
 
     private void SetHome(bool home)
     {
@@ -164,7 +282,7 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen
     {
         if (creating || string.IsNullOrWhiteSpace(nameField.text)) return;
         creating = true; createButton.interactable = false;
-        ivoryStatus.text = "Preparando tu restaurante…";
+        ivoryStatus.text = BistroBuilderInterfaceLanguage.Text("Preparando tu restaurante…");
         StartCoroutine(CreateAfterFeedback());
     }
 
@@ -173,7 +291,7 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen
         yield return null; yield return null;
         if (openingService.TryCreateNewGame(nameField.text, premises, out statusMessage))
         { statusMessage = string.Empty; Hide(); ivoryCanvas.gameObject.SetActive(false); }
-        else ivoryStatus.text = statusMessage;
+        else ivoryStatus.text = BistroBuilderInterfaceLanguage.Text(statusMessage);
         creating = false;
     }
 
@@ -216,25 +334,17 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen
         Place((RectTransform)go.transform, x, y, w, h);
         go.GetComponent<BistroBuilderOpeningActionIcon>().Configure(shape);
     }
-    private void Art(Transform parent, string name, Rect source, float x, float y, float w, float h)
-    {
-        var go = new GameObject(name, typeof(RectTransform), typeof(RawImage)); go.transform.SetParent(parent, false);
-        Place((RectTransform)go.transform, x, y, w, h);
-        var image = go.GetComponent<RawImage>(); image.texture = referenceArt; image.raycastTarget = false;
-        if (referenceArt != null) image.uvRect = new Rect(source.x / 1585f,
-            1 - (source.y + source.height) / 992f, source.width / 1585f, source.height / 992f);
-    }
-    private void Line(Transform parent, float x, float y, float w) => Place(Surface(parent, "Divider", new Color32(184, 162, 127, 255), false).rectTransform, x, y, w, 1);
     private static void Place(RectTransform rect, float x, float y, float w, float h)
     { rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0, 1); rect.anchoredPosition = new Vector2(x, -y); rect.sizeDelta = new Vector2(w, h); }
     private static void Stretch(RectTransform rect)
     { rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.offsetMin = rect.offsetMax = Vector2.zero; }
-    private static Sprite CreateIvoryRound()
+    private static Sprite CreateIvoryRound(bool gold = false)
     {
         var texture = new Texture2D(64, 64, TextureFormat.RGBA32, false) { name = "Opening rounded panel", filterMode = FilterMode.Bilinear };
         var pixels = new Color[4096];
         for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++)
-        { float dx = Mathf.Max(16 - x, x - 47, 0), dy = Mathf.Max(16 - y, y - 47, 0); pixels[y * 64 + x] = new Color(1, 1, 1, Mathf.Clamp01(16 - Mathf.Sqrt(dx * dx + dy * dy))); }
+        { float dx = Mathf.Max(16 - x, x - 47, 0), dy = Mathf.Max(16 - y, y - 47, 0); Color tone = gold ? Color.Lerp(new Color32(191, 142, 83, 255), new Color32(255, 222, 171, 255), y / 63f) : Color.white;
+          tone.a = Mathf.Clamp01(16 - Mathf.Sqrt(dx * dx + dy * dy)); pixels[y * 64 + x] = tone; }
         texture.SetPixels(pixels); texture.Apply(false, true);
         return Sprite.Create(texture, new Rect(0, 0, 64, 64), new Vector2(.5f, .5f), 100, 0, SpriteMeshType.FullRect, new Vector4(18, 18, 18, 18));
     }
@@ -244,5 +354,7 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen
         if (ivoryCanvas != null) Destroy(ivoryCanvas.gameObject);
         if (initialActionsCanvas != null) Destroy(initialActionsCanvas.gameObject);
         if (roundedIvory != null) { Destroy(roundedIvory.texture); Destroy(roundedIvory); }
+        if (ivoryGold != null) { Destroy(ivoryGold.texture); Destroy(ivoryGold); }
+        if (ivoryShade != null) Destroy(ivoryShade);
     }
 }

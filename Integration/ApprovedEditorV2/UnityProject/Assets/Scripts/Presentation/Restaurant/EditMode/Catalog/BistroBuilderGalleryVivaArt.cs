@@ -100,7 +100,7 @@ public static class BistroBuilderGalleryVivaArt
 [RequireComponent(typeof(CanvasRenderer))]
 public sealed class BistroBuilderGalleryVivaSymbol : MaskableGraphic
 {
-    public enum Shape { Search, Filter, Heart, Star, Grid, Clock, Close, Left, Right, Down, Spark, Zoom, Bag, Link }
+    public enum Shape { Search, Filter, Heart, Star, Grid, Clock, Close, Left, Right, Down, Spark, Zoom, Bag, Link, Bathroom, Door }
     public Shape Kind;
     public bool Filled;
     protected override void OnPopulateMesh(VertexHelper vh)
@@ -134,6 +134,17 @@ public sealed class BistroBuilderGalleryVivaSymbol : MaskableGraphic
         }
         switch (Kind)
         {
+            case Shape.Door:
+                Polygon(new[] { P(.19f,.11f), P(.19f,.91f), P(.78f,.91f), P(.78f,.11f) }, false);
+                Line(P(.26f,.13f), P(.26f,.82f), .05f);
+                Line(P(.55f,.49f), P(.66f,.49f), .08f);
+                break;
+            case Shape.Bathroom:
+                Polygon(new[] { P(.14f,.57f), P(.14f,.87f), P(.4f,.87f), P(.4f,.57f) }, false);
+                Polygon(new[] { P(.14f,.57f), P(.88f,.57f), P(.82f,.40f), P(.68f,.31f),
+                    P(.65f,.14f), P(.29f,.14f), P(.29f,.28f), P(.16f,.41f) }, false);
+                Line(P(.40f,.69f), P(.57f,.69f), .045f);
+                break;
             case Shape.Link:
                 for(int ring=0;ring<2;ring++)for(int i=0;i<32;i++) {
                     float a=i*Mathf.PI*2/32,b=(i+1)*Mathf.PI*2/32;

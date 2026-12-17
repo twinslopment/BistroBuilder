@@ -16,6 +16,7 @@ public sealed class BistroBuilderEditDocumentRuntimeService : MonoBehaviour,
         new List<IBistroBuilderEditValidationProvider>();
 
     public event Action<BistroBuilderEditDocument> DocumentPublished;
+    public bool HasFunctionalZones => committedDocument != null && committedDocument.zones.Count > 0;
     public long Revision => committedDocument != null ? committedDocument.revision : 0L;
 
     private void Awake()
