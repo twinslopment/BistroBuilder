@@ -153,6 +153,66 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4381318252222989332}
     m_Modifications:
+    - target: {fileID: 1962215639112187367, guid: 89428559571298449abe6e89ea2f2706, type: 3}
+      propertyPath: m_Size.x
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962215639112187367, guid: 89428559571298449abe6e89ea2f2706, type: 3}
+      propertyPath: m_Size.y
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962215639112187367, guid: 89428559571298449abe6e89ea2f2706, type: 3}
+      propertyPath: m_Size.z
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 2776968173343259115, guid: 89428559571298449abe6e89ea2f2706, type: 3}
+      propertyPath: m_Size.x
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 2776968173343259115, guid: 89428559571298449abe6e89ea2f2706, type: 3}
+      propertyPath: m_Size.y
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 2776968173343259115, guid: 89428559571298449abe6e89ea2f2706, type: 3}
+      propertyPath: m_Size.z
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 3936794812176155748, guid: 89428559571298449abe6e89ea2f2706, type: 3}
+      propertyPath: m_Size.x
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 3936794812176155748, guid: 89428559571298449abe6e89ea2f2706, type: 3}
+      propertyPath: m_Size.y
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 3936794812176155748, guid: 89428559571298449abe6e89ea2f2706, type: 3}
+      propertyPath: m_Size.z
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 4779698056359598289, guid: 89428559571298449abe6e89ea2f2706, type: 3}
+      propertyPath: m_Size.x
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 4779698056359598289, guid: 89428559571298449abe6e89ea2f2706, type: 3}
+      propertyPath: m_Size.y
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 4779698056359598289, guid: 89428559571298449abe6e89ea2f2706, type: 3}
+      propertyPath: m_Size.z
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 6029948425148114419, guid: 89428559571298449abe6e89ea2f2706, type: 3}
+      propertyPath: m_Size.x
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 6029948425148114419, guid: 89428559571298449abe6e89ea2f2706, type: 3}
+      propertyPath: m_Size.y
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 6029948425148114419, guid: 89428559571298449abe6e89ea2f2706, type: 3}
+      propertyPath: m_Size.z
+      value: 0.02
+      objectReference: {fileID: 0}
     - target: {fileID: 8425820438193287841, guid: 89428559571298449abe6e89ea2f2706, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.000000014901161

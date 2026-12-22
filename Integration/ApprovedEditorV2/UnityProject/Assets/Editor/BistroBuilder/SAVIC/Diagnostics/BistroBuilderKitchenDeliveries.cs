@@ -80,6 +80,15 @@ namespace BistroBuilder.Editor.Savic
                         "Unexpected model scale: " + delivery.id + " " + size.ToString("F3"));
                     visual.transform.localPosition -= new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
 
+                    // Some FBX collision markers carry their scale in centimeters.
+                    // Keep the authored shapes and correct the unit conversion in the placeable.
+                    foreach (var box in visual.GetComponentsInChildren<BoxCollider>(true))
+                    {
+                        if (box.size != Vector3.one * 2f || box.transform.lossyScale.magnitude <= 2f) continue;
+                        box.size *= .01f;
+                        PrefabUtility.RecordPrefabInstancePropertyModifications(box);
+                    }
+
                     Edit(item, data =>
                     {
                         data.FindProperty("itemId").stringValue = delivery.id;
@@ -90,6 +99,7 @@ namespace BistroBuilder.Editor.Savic
                         data.FindProperty("allowedRoomUses").intValue = (int)BistroBuilderRoomUse.Kitchen;
                         data.FindProperty("catalogSubcategory").stringValue = delivery.tabletop ? "cooking" : "preparation";
                         data.FindProperty("providesTabletopSupport").boolValue = !delivery.tabletop;
+                        data.FindProperty("requiresTabletopSupport").boolValue = delivery.tabletop;
                         data.FindProperty("dimensionsCentimeters").vector3Value = size * 100f;
                         data.FindProperty("editableDefinition").objectReferenceValue = editable;
                         data.FindProperty("catalogIcon").objectReferenceValue = icon;

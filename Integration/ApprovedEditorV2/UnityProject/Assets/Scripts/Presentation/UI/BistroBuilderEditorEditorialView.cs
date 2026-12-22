@@ -64,7 +64,7 @@ public sealed partial class BistroBuilderEditorEditorialView:MonoBehaviour
         foreach(var gallery in FindObjectsByType<BistroBuilderGalleryViva>(FindObjectsSortMode.None))gallery.ApplyEditorialReference(!catalogFolded);
         foreach(var workshop in FindObjectsByType<RestaurantArchitectureCatalogPanel>(FindObjectsSortMode.None))workshop.ApplyEditorialReference(!catalogFolded);
         BistroBuilderEditorV2ItemDetailsView.ApplyEditorialAll(!inspectorFolded);
-        UpdatePanelControls();UpdateViewport(true);UpdateFloating(scale);
+        UpdatePanelControls();UpdateViewport(true);UpdateFloating(scale);UpdatePlacementNotice();
     }
     private static void HideOld(RectTransform value)
     {if(value==null)return;var g=value.TryGetComponent<CanvasGroup>(out var existingCanvasGroup) ? existingCanvasGroup : value.gameObject.AddComponent<CanvasGroup>();g.alpha=0;g.blocksRaycasts=false;g.interactable=false;}

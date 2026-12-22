@@ -13,7 +13,8 @@ public enum BistroBuilderDishAvailabilityState
     InvalidRecipe = 4,
     UnavailableForService = 5,
     Locked = 6,
-    Disabled = 7
+    Disabled = 7,
+    MissingKitchenEquipment = 8
 }
 
 /// <summary>

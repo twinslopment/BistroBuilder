@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Editable_bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7
   m_EditorClassIdentifier: Assembly-CSharp::RestaurantEditableObjectDefinition
   definitionId: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7
-  displayName: Commercial Kitchen Exhaust Hood
+  displayName: Campana extractora industrial
   description: "Contenido gestionado autom\xE1ticamente por SAVIC."
   canMove: 1
   canRotate: 1

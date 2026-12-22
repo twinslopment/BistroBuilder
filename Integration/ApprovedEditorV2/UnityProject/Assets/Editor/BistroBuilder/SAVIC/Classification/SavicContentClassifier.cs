@@ -149,7 +149,7 @@ namespace BistroBuilder.Editor.Savic
                 {
                     "oven", "stove", "range", "grill",
                     "cooler", "fridge", "refrigerator",
-                    "freezer", "dishwasher", "extractor",
+                    "freezer", "dishwasher", "lavavajillas", "extractor",
                     "hood", "sink", "fryer"
                 },
                 StringComparer.OrdinalIgnoreCase);

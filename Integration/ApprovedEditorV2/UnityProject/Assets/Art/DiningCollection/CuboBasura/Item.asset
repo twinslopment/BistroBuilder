@@ -30,6 +30,7 @@ MonoBehaviour:
   resaleBasisPoints: 5000
   removalCost: 0
   demolitionBasisPoints: 1500
+  kitchenEquipment: 8
   catalogSubcategory: support
   wallMountBottomMeters: 0
   allowedRoomUses: 127

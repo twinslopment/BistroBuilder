@@ -15,6 +15,12 @@ integra esta rama en MASTER.
 - Proyecto de Unity: `Integration/ApprovedEditorV2/UnityProject` dentro de esa carpeta.
 - Entrada de compilación: `Tools/UIVisualMigration/BuildApprovedPreview.ps1`.
 - Entrada de juego: `ABRIR_BISTRO_BUILDER_UI_APROBADA.cmd` después de compilar.
+- Versión vigente: `Tools/UIVisualMigration/ApprovedVersion.txt`, compartido por el constructor y el lanzador.
+
+Ejecutar `BuildApprovedPreview.ps1` desde la raíz para publicar la versión
+vigente. El constructor verifica Ivory, la cocina y las uniones estructurales
+antes de hacer visible el ejecutable al lanzador. Los perfiles de prueba
+explícitos siguen generando compilaciones independientes.
 
 `feature/dish-images-catalog` queda destinada al catálogo y fotografías de platos.
 Su HEAD, índice y modificaciones locales previas se conservan. No se borran sus
@@ -40,7 +46,7 @@ las cachés de Unity, capturas temporales, respaldos locales y ejecutables.
 La escena de trabajo y `Assets/UIReviewSnapshot/Prototype_Restaurant.unity`
 se guardan por separado. La instantánea aprobada de revisión conserva SHA-256
 `6a30bae258c21d638d09c972051584b52514a359e55b700dadd7d3d22b556cf4`.
-El constructor normal conserva el perfil y versión existentes
+En la separación inicial, el constructor conservaba el perfil
 `0.28.23-tilos-clima.20261130`.
 
 El script de compilación de esta rama usa el proyecto ya integrado; no vuelve a

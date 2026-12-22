@@ -1,7 +1,10 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using BistroBuilder.CameraSystem;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
@@ -16,6 +19,9 @@ public sealed partial class BistroBuilderApprovedStartupProbe
         var runtime = FindFirstObjectByType<BistroBuilderEditRuntimeCoordinator>();
         var panel = FindFirstObjectByType<RestaurantPlaceableCatalogPanel>();
         var registry = FindFirstObjectByType<RestaurantPlaceableRegistry>();
+        var serviceState = FindFirstObjectByType<RestaurantServiceStateService>();
+        var menuOffer = FindFirstObjectByType<BistroBuilderMenuOfferService>();
+        var installedKitchen = serviceState != null ? serviceState.InstalledKitchen : null;
         var interaction = FindFirstObjectByType<RestaurantEditInteractionController>();
         var creation = FindFirstObjectByType<RestaurantPlaceableCreationService>();
         var commit = typeof(RestaurantEditInteractionController).GetMethod("CommitActivePlacement",
@@ -24,6 +30,10 @@ public sealed partial class BistroBuilderApprovedStartupProbe
             "The live architecture, gallery, registry and placement transaction are available") ||
             !PressInterface("EditWalls")) yield break;
         yield return new WaitForSecondsRealtime(.35f);
+
+        if (!ManagementCheck(installedKitchen && menuOffer && !serviceState.TryOpenService(out string missingKitchen) &&
+            missingKitchen.Contains("mesa de trabajo") && missingKitchen.Contains("nevera"),
+            "The live service refuses to open with missing basic kitchen equipment")) yield break;
 
         const float side = 3.2f;
         var sceneCamera = tool.InteractionCamera;
@@ -92,6 +102,80 @@ public sealed partial class BistroBuilderApprovedStartupProbe
             Mathf.Abs(fryer.transform.GetChild(0).position.y - table.transform.position.y - tableItem.HeightCentimeters * .01f) < .02f,
             "The fryer rests on the actual worktop and both models have their authored controls")) yield break;
 
+        Bounds allowedColliderBounds = CombinedBounds(fryer);
+        allowedColliderBounds.Expand(.12f);
+        var oversizedCollider = fryer.GetComponentsInChildren<Collider>().FirstOrDefault(collider => collider.enabled &&
+            (!allowedColliderBounds.Contains(collider.bounds.min) || !allowedColliderBounds.Contains(collider.bounds.max)));
+        if (!ManagementCheck(!oversizedCollider,
+            "The fryer's colliders fit its visible geometry" + (oversizedCollider ? $" ({oversizedCollider.name}: {oversizedCollider.bounds})" : "")))
+            yield break;
+        var selection = FindFirstObjectByType<BistroBuilderEditorV2SelectionCoordinator>();
+        var inspector = panel.GetComponent<BistroBuilderEditorV2SelectionInspector>();
+        if (!ManagementCheck(selection && inspector && !interaction.HasSelection,
+            "Completing the purchase leaves the fryer placed without selecting it")) yield break;
+        panel.OpenRoomContext(kitchen.room.roomId, BistroBuilderRoomUses.Kitchen);
+        yield return null;
+        if (!ManagementCheck(interaction.TrySelectPlaceable(fryer), "The placed fryer can still be selected deliberately")) yield break;
+        yield return new WaitForSecondsRealtime(.25f);
+        var cameraController = FindFirstObjectByType<BistroBuilderCameraInspectionService>()?.Controller;
+        if (!ManagementCheck(cameraController, "The editor camera can frame the kitchen floor")) yield break;
+        var previousView = cameraController.CurrentState;
+        cameraController.SetTargetState(new BistroBuilderCameraNavigationState(center + Vector3.up * .25f, previousView.Yaw, 65f, 6f), true);
+        yield return new WaitForSecondsRealtime(.25f);
+        if (!PressInterface("EditorialProperties")) yield break;
+        yield return null;
+        var properties = FindButton("EditorialProperties").transform.parent;
+        var measures = properties.Find("EditorialFixedDimensions");
+        if (!ManagementCheck(inspector.IsShowing && measures && measures.gameObject.activeInHierarchy &&
+            !properties.Find("Width").gameObject.activeInHierarchy && !properties.Find("Depth").gameObject.activeInHierarchy &&
+            !properties.Find("DimensionRatio").gameObject.activeInHierarchy && !interaction.CanConfigureInspectorDimensions(fryerItem),
+            "The fixed fryer shows read-only measures without dimension controls")) yield break;
+        yield return Capture("03-freidora-medidas-fijas.png");
+
+        var floorMouse = InputSystem.AddDevice<Mouse>();
+        try
+        {
+            floorMouse.MakeCurrent();
+            var clickCamera = cameraController.ControlledCamera;
+            for (int click = 0; click < 2; click++)
+            {
+                int previousRoomClick = BistroBuilderConstructionAuthoringRuntimeTool.InputConsumedFrame;
+                var floorPlane = new Plane(Vector3.up, Vector3.zero);
+                Vector2 pointer = default;
+                for (float x = .44f; x < .77f && pointer == Vector2.zero; x += .025f)
+                for (float y = .37f; y < .64f; y += .035f)
+                {
+                    Vector2 candidate = new Vector2(x * Screen.width, y * Screen.height);
+                    Ray ray = clickCamera.ScreenPointToRay(candidate);
+                    if (!floorPlane.Raycast(ray, out float distance)) continue;
+                    Vector3 ground = ray.GetPoint(distance);
+                    if (Mathf.Abs(ground.x - center.x) > 1.25f || Mathf.Abs(ground.z - center.z) > 1.25f) continue;
+                    if (Physics.RaycastAll(ray, distance, ~0, QueryTriggerInteraction.Ignore)
+                        .Any(hit => hit.collider.GetComponentInParent<RestaurantPlaceableObject>() != null)) continue;
+                    pointer = candidate;
+                    break;
+                }
+                if (!ManagementCheck(pointer != Vector2.zero,
+                    $"The click targets visible empty kitchen floor ({clickCamera.name}, {clickCamera.pixelRect}, center {center})")) yield break;
+                InputSystem.QueueStateEvent(floorMouse, new MouseState { position = pointer });
+                yield return null;
+                InputSystem.QueueStateEvent(floorMouse, new MouseState { position = pointer, buttons = 1 });
+                yield return null;
+                InputSystem.QueueStateEvent(floorMouse, new MouseState { position = pointer });
+                yield return new WaitForSecondsRealtime(.2f);
+                if (!ManagementCheck(BistroBuilderConstructionAuthoringRuntimeTool.InputConsumedFrame > previousRoomClick &&
+                    panel.ContextRoomId == kitchen.room.roomId && !interaction.HasSelection && selection.SelectionCount == 0 &&
+                    !inspector.IsShowing && fryer.isActiveAndEnabled && !creation.HasActiveCreation,
+                    $"Floor click {click + 1} keeps the kitchen context and clears the fryer actions " +
+                    $"(room hit: {BistroBuilderConstructionAuthoringRuntimeTool.InputConsumedFrame > previousRoomClick}, " +
+                    $"selection: {selection.SelectionCount}, inspector: {inspector.IsShowing})")) yield break;
+            }
+        }
+        finally { InputSystem.RemoveDevice(floorMouse); }
+        yield return Capture("04-cocina-freidora-deseleccionada.png");
+        cameraController.SetTargetState(previousView, true);
+        panel.SelectGalleryCategory((int)RestaurantPlaceableItemCategory.KitchenEquipment);
+
         Vector3 closed = CombinedBounds(table).center;
         drawers.SetOpen(0, true);
         drawers.SetOpen(2, true);
@@ -108,7 +192,7 @@ public sealed partial class BistroBuilderApprovedStartupProbe
         if (front.sqrMagnitude < .1f) front = table.transform.forward;
         interaction.ClearSelection();
         yield return new WaitForSecondsRealtime(3f);
-        yield return CaptureKitchenDeliveries(sceneCamera, center, front);
+        yield return CaptureKitchenDetail(sceneCamera, center, front, "01-freidora-y-mesa-de-trabajo.png", 1.48f, .74f);
         if (finished) yield break;
         var gallery = FindFirstObjectByType<BistroBuilderGalleryViva>();
         var chooseFeatured = typeof(BistroBuilderGalleryViva).GetMethod("ChooseFeatured", BindingFlags.Instance | BindingFlags.NonPublic);
@@ -116,6 +200,117 @@ public sealed partial class BistroBuilderApprovedStartupProbe
         chooseFeatured.Invoke(gallery, new object[] { System.Array.IndexOf(panel.GalleryResults.ToArray(), fryerItem) });
         yield return Capture("02-equipamiento-de-cocina-en-el-editor.png");
 
+        var roomMounts = FindFirstObjectByType<BistroBuilderRoomUsePlacementRule>();
+        var coffeeItem = panel.GalleryResults.FirstOrDefault(item => item.ItemId == "bb_dining_cafetera");
+        var sinkItem = panel.GalleryResults.FirstOrDefault(item => item.ItemId == "bb_dining_fregadero");
+        var compactHood = panel.GalleryResults.FirstOrDefault(item => item.ItemId == "bb_dining_campanaextractora");
+        var industrialHood = panel.GalleryResults.FirstOrDefault(item =>
+            item.ItemId == "bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7");
+        var objectsLabel = FindButton("RoomContextObjects")?.GetComponentInChildren<TMP_Text>();
+        if (!ManagementCheck(roomMounts && coffeeItem && sinkItem && compactHood && industrialHood &&
+            industrialHood.DisplayName == "Campana extractora industrial" && objectsLabel && objectsLabel.color.grayscale > .8f,
+            "The live kitchen shows the Spanish hood name and the active Objetos label has high contrast")) yield break;
+        if (!ManagementCheck(Place(coffeeItem, center - Vector3.right * .44f, out var coffee),
+            "The coffee machine can be installed on the workbench")) yield break;
+        yield return null;
+        if (!ManagementCheck(interaction.TrySelectPlaceable(coffee) &&
+            !interaction.TrySetInspectorRotation(coffeeItem, coffee, Vector3.up * 90f) &&
+            Quaternion.Angle(coffee.transform.rotation, Quaternion.identity) < 1f,
+            "A rotation too large for the worktop keeps the original pose")) yield break;
+        yield return new WaitForSecondsRealtime(.42f);
+        var coffeeMount = coffee.GetComponent<BistroBuilderDisplayMount>();
+        bool fitsHalfTurn = coffeeMount.TryRotateOnSupport(Quaternion.Euler(0, 180f, 0), out _);
+        bool rotated = BistroBuilderEditorEditorialView.InvokeCommand("EditRotate");
+        if (!ManagementCheck(rotated && Mathf.Abs(Mathf.DeltaAngle(coffee.transform.eulerAngles.y, 180f)) < 1f &&
+            !interaction.HasActivePlacement, "The Rotate command turns to a fitting orientation without opening a move " +
+            $"(command: {rotated}, fit: {fitsHalfTurn}, angle: {coffee.transform.eulerAngles.y}, " +
+            $"selection: {selection.Current.kind}, message: {interaction.InspectorTransformMessage})")) yield break;
+        yield return null;
+        if (!ManagementCheck(coffee.transform.GetChild(0).position.y > .8f &&
+            interaction.TryBeginMoveSelected(), "The rotated coffee machine stays on the worktop and can be moved")) yield break;
+        interaction.SetWorldInputSuppressed(true);
+        cameraController.SetTargetState(new BistroBuilderCameraNavigationState(center + Vector3.up * .55f,
+            previousView.Yaw, 65f, 6.8f), true);
+        var unsupported = center + Vector3.forward;
+        interaction.TryPreviewActivePlacementAtWorldPose(unsupported, coffee.transform.rotation, out var floorVerdict, out _);
+        if (!ManagementCheck(!floorVerdict.IsValid && floorVerdict.UserMessage.Contains("encimera"),
+            "The coffee machine cannot be placed on the kitchen floor")) yield break;
+        yield return null;
+        var rejection = GameObject.Find("PlacementRejectionText")?.GetComponent<TMP_Text>();
+        if (!ManagementCheck(rejection && rejection.text == floorVerdict.UserMessage,
+            "The actual editor shows why the placement was rejected")) yield break;
+        yield return Capture("05-cafetera-suelo-rechazado.png");
+        interaction.CancelActivePlacement();
+
+        foreach (var fixture in new[] { sinkItem, compactHood, industrialHood })
+        {
+            interaction.ClearSelection();
+            if (!ManagementCheck(interaction.TryBeginPlaceableCreation(fixture), fixture.DisplayName + " starts placement")) yield break;
+            interaction.TryPreviewActivePlacementAtWorldPose(center + Vector3.forward * .9f, Quaternion.identity, out var free, out _);
+            if (!ManagementCheck(!free.IsValid && free.UserMessage.Contains("pared"),
+                fixture.DisplayName + " requires a wall")) yield break;
+            // The compact hood has less clearance than the tall sink tap at this wall height.
+            Vector3 direction = fixture == compactHood ? Vector3.back : Vector3.forward;
+            var ray = new Ray(center + Vector3.up * 1.2f, direction);
+            if (!ManagementCheck(roomMounts.TryPickWallFixture(fixture, ray, 4f, out var wallPose),
+                fixture.DisplayName + " snaps to the real kitchen wall")) yield break;
+            interaction.TryPreviewActivePlacementAtWorldPose(wallPose.position, wallPose.rotation, out var wallVerdict, out _);
+            if (!ManagementCheck(wallVerdict.IsValid, fixture.DisplayName + " fits against the wall " +
+                wallVerdict.Status + " · " + wallVerdict.UserMessage)) yield break;
+            if (fixture == compactHood) interaction.CancelActivePlacement();
+            else
+            {
+                var pending = creation.ActiveProvisionalPlaceable;
+                commit.Invoke(interaction, null);
+                if (!ManagementCheck(!creation.HasActiveCreation && pending && registry.ContainsPlaceable(pending),
+                    fixture.DisplayName + " is confirmed on the wall · " + interaction.PlacementRejectionMessage)) yield break;
+            }
+        }
+        interaction.SetWorldInputSuppressed(false);
+        const string fridgeId = "bb_kitchenequipment_d741de3aee924562a2198358397f159d";
+        var fridgeItem = panel.GalleryResults.FirstOrDefault(item => item.ItemId == fridgeId);
+        if (!ManagementCheck(fridgeItem && fridgeItem.CatalogIcon && fridgeItem.HasValidPrefab &&
+            fridgeItem.AllowedRoomUses == BistroBuilderRoomUse.Kitchen,
+            "Cocina lists the refrigerator with its portrait and placement rules")) yield break;
+        float fridgeClearance = side * .5f - fridgeItem.DepthCentimeters * .005f - .11f;
+        Vector3 fridgePosition = center + Vector3.back * fridgeClearance;
+        if (!ManagementCheck(Place(fridgeItem, fridgePosition, out var fridge) && registry.ContainsPlaceable(fridge),
+            "The refrigerator can be purchased and placed in the assigned kitchen · " + interaction.PlacementRejectionMessage))
+            yield break;
+        yield return CaptureKitchenDetail(sceneCamera, fridge.transform.position, fridge.transform.forward,
+            "07-frigorifico-en-la-cocina.png", 1.95f, .97f);
+        if (!ManagementCheck(!installedKitchen.TryCheckBasics(out string missingBin) &&
+            missingBin.Contains("cubo") && !missingBin.Contains("nevera") && !missingBin.Contains("fregadero"),
+            "The three installed basics count and the missing bin is reported · " + missingBin)) yield break;
+        var binItem = panel.GalleryResults.FirstOrDefault(item =>
+            item.KitchenEquipment == BistroBuilderKitchenEquipment.Bin);
+        Vector3 binPosition = center + Vector3.right * 1.15f + Vector3.back * .58f;
+        if (!ManagementCheck(binItem && Place(binItem, binPosition, out var bin) && registry.ContainsPlaceable(bin),
+            "The bin can be installed in the kitchen · " + interaction.PlacementRejectionMessage)) yield break;
+        if (!ManagementCheck(installedKitchen.TryCheckBasics(out string basicsError),
+            "The actual placed workbench, sink, refrigerator and bin satisfy the kitchen check · " + basicsError)) yield break;
+        if (!ManagementCheck(menuOffer.CatalogService.TryGetDefinition("salmorejo_cordobes", out var coldDish) &&
+            installedKitchen.CanPrepare(coldDish, out _),
+            "A cold dish can be prepared using the installed workbench")) yield break;
+        if (!ManagementCheck(menuOffer.CatalogService.TryGetDefinition("croquetas_de_jamon", out var friedDish) &&
+            !installedKitchen.CanPrepare(friedDish, out var fryerReason) && fryerReason.Contains("campana"),
+            "A confirmed fryer and an extractor installed over the sink do not permit fried recipes")) yield break;
+        if (!ManagementCheck(menuOffer.TryEvaluateDish("dish_merluza_plancha", menuOffer.CurrentMealService,
+                BistroBuilderServiceMode.TableService, out var blockedDish, out _) &&
+            (blockedDish.BlockFlags & BistroBuilderMenuOfferBlockFlags.MissingKitchenEquipment) != 0 &&
+            !blockedDish.IsOrderable && blockedDish.RejectionMessage.Contains("plancha"),
+            "The menu blocks a griddled dish with a specific equipment explanation")) yield break;
+        var liveOffer = new List<BistroBuilderMenuOfferItemSnapshot>();
+        if (!ManagementCheck(menuOffer.TryGetCurrentOffer(BistroBuilderServiceMode.TableService, false, liveOffer, out string offerError) &&
+            liveOffer.Any(item => item.Course != BistroBuilderDishCourse.Beverage) &&
+            liveOffer.All(item => menuOffer.CatalogService.TryGetDefinition(item.DishId, out var dish) &&
+                installedKitchen.CanPrepare(dish, out _)),
+            "The current tabletop offer contains only dishes supported by the installed equipment · " + offerError))
+            yield break;
+        cameraController.SetTargetState(new BistroBuilderCameraNavigationState(center + Vector3.up * .8f, previousView.Yaw, 61f, 6.8f), true);
+        yield return new WaitForSecondsRealtime(2.4f);
+        yield return Capture("06-cocina-con-equipos-anclados.png");
+        cameraController.SetTargetState(previousView, true);
         var renovation = FindFirstObjectByType<BistroBuilderEditorV2RenovationSession>();
         if (!ManagementCheck(renovation.TryApplyChanges(out var error), "Apply publishes the kitchen and both assets: " + error)) yield break;
         var editMode = FindFirstObjectByType<RestaurantEditModeService>();
@@ -135,10 +330,22 @@ public sealed partial class BistroBuilderApprovedStartupProbe
         var placed = registry.RegisteredPlaceables.Where(item => item && item.ItemDefinition).ToArray();
         var restoredFryer = placed.SingleOrDefault(item => item.ItemDefinition.ItemId == fryerId);
         var restoredTable = placed.SingleOrDefault(item => item.ItemDefinition.ItemId == tableId);
-        ManagementCheck(saves.LastResult?.Succeeded == true && restoredFryer && restoredTable &&
+        var restoredCoffee = placed.SingleOrDefault(item => item.ItemDefinition == coffeeItem);
+        var restoredSink = placed.SingleOrDefault(item => item.ItemDefinition == sinkItem);
+        var restoredHood = placed.SingleOrDefault(item => item.ItemDefinition == industrialHood);
+        var restoredFridge = placed.SingleOrDefault(item => item.ItemDefinition == fridgeItem);
+        if (!ManagementCheck(saves.LastResult?.Succeeded == true && restoredCoffee && restoredSink && restoredHood && restoredFridge &&
+            Vector3.Distance(restoredFridge.transform.position, fridgePosition) < .02f &&
+            restoredCoffee.transform.GetChild(0).position.y > .8f &&
+            roomMounts.HasWallSupport(sinkItem, restoredSink.transform.position, restoredSink.transform.rotation) &&
+            roomMounts.HasWallSupport(industrialHood, restoredHood.transform.position, restoredHood.transform.rotation) &&
+            restoredFryer && restoredTable &&
             restoredFryer.GetComponentInChildren<BBFreidora01Controls>() && restoredTable.GetComponentInChildren<BBMesaTrabajo01Drawers>() &&
             Mathf.Abs(restoredFryer.transform.GetChild(0).position.y - restoredTable.transform.position.y - tableItem.HeightCentimeters * .01f) < .02f,
-            "Loading restores both placeables, their controls and the fryer's position on the worktop");
+            "Loading restores the refrigerator, worktop equipment and both wall-mounted items")) yield break;
+        if (!ManagementCheck(serviceState.TryOpenService(out string openingError) && serviceState.AcceptsNewCustomers,
+            "The restored kitchen opens with all four basics and food it can prepare · " + openingError)) yield break;
+        serviceState.TryCloseServiceImmediately();
 
         bool Place(RestaurantPlaceableItemDefinition item, Vector3 position, out RestaurantPlaceableObject instance)
         {
@@ -166,7 +373,8 @@ public sealed partial class BistroBuilderApprovedStartupProbe
         return bounds;
     }
 
-    private IEnumerator CaptureKitchenDeliveries(Camera source, Vector3 center, Vector3 front)
+    private IEnumerator CaptureKitchenDetail(Camera source, Vector3 center, Vector3 front,
+        string filename, float distance, float focusHeight)
     {
         yield return new WaitForEndOfFrame();
         const int width = 1680, height = 1050;
@@ -185,8 +393,8 @@ public sealed partial class BistroBuilderApprovedStartupProbe
             detail.nearClipPlane = .05f;
             detail.fieldOfView = 59f;
             Vector3 right = Vector3.Cross(Vector3.up, front);
-            Vector3 eye = center + front * 1.48f + right * .35f + Vector3.up * 1.58f;
-            Vector3 focus = center + Vector3.up * .74f;
+            Vector3 eye = center + front * distance + right * .35f + Vector3.up * 1.58f;
+            Vector3 focus = center + Vector3.up * focusHeight;
             detail.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(focus - eye));
             var sourceSettings = source.GetUniversalAdditionalCameraData();
             var settings = detail.GetUniversalAdditionalCameraData();
@@ -197,7 +405,6 @@ public sealed partial class BistroBuilderApprovedStartupProbe
             RenderTexture.active = target;
             pixels.ReadPixels(new Rect(0, 0, width, height), 0, 0);
             pixels.Apply();
-            const string filename = "01-freidora-y-mesa-de-trabajo.png";
             File.WriteAllBytes(Path.Combine(output, filename), pixels.EncodeToPNG());
             report.frames.Add(filename);
         }

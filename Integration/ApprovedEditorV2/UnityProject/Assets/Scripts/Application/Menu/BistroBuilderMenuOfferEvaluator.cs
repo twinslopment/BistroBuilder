@@ -127,6 +127,9 @@ public static class BistroBuilderMenuOfferEvaluator
                 flags |= BistroBuilderMenuOfferBlockFlags.InvalidRecipe;
                 break;
 
+            case BistroBuilderDishAvailabilityState.MissingKitchenEquipment:
+                flags |= BistroBuilderMenuOfferBlockFlags.MissingKitchenEquipment;
+                break;
             case BistroBuilderDishAvailabilityState.OutOfStock:
                 flags |= BistroBuilderMenuOfferBlockFlags.OutOfStock;
                 break;
@@ -243,6 +246,11 @@ public static class BistroBuilderMenuOfferEvaluator
             return BistroBuilderMenuOfferRejectionReason.InvalidRecipe;
         }
 
+        if ((flags & BistroBuilderMenuOfferBlockFlags.MissingKitchenEquipment) != 0)
+        {
+            return BistroBuilderMenuOfferRejectionReason.MissingKitchenEquipment;
+        }
+
         if ((flags & BistroBuilderMenuOfferBlockFlags.OutOfStock) != 0)
         {
             return BistroBuilderMenuOfferRejectionReason.OutOfStock;
@@ -297,6 +305,11 @@ public static class BistroBuilderMenuOfferEvaluator
             case BistroBuilderMenuOfferRejectionReason.InvalidRecipe:
                 return string.IsNullOrWhiteSpace(availability.Reason)
                     ? "El plato no tiene una receta válida."
+                    : availability.Reason;
+
+            case BistroBuilderMenuOfferRejectionReason.MissingKitchenEquipment:
+                return string.IsNullOrWhiteSpace(availability.Reason)
+                    ? "Falta equipo de cocina para preparar este plato."
                     : availability.Reason;
 
             case BistroBuilderMenuOfferRejectionReason.OutOfStock:

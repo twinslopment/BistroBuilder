@@ -215,8 +215,9 @@ public sealed partial class BistroBuilderUiShell
         if(editModeFurnitureController==null)return;
         if(!furniturePlacement)
         {
-            if(!common.Supports(BistroBuilderEditorV2SelectionCapability.Rotate)||
-               !editModeFurnitureController.TryBeginMoveSelected())return;
+            if (!common.Supports(BistroBuilderEditorV2SelectionCapability.Rotate)) return;
+            if (editModeFurnitureController.TryRotateSelectedOnSupport(SelectedChromePlaceable())) return;
+            if (!editModeFurnitureController.TryBeginMoveSelected()) return;
         }
         editModeFurnitureController.RotateActiveCandidateFromInterface();
     }

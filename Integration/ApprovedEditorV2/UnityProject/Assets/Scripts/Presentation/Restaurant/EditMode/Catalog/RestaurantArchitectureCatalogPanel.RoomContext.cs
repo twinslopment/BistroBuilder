@@ -37,8 +37,12 @@ public sealed partial class RestaurantArchitectureCatalogPanel
         roomContext.localScale = new Vector3(scale, scale, 1);
         roomContext.anchoredPosition = new Vector2(0, -82 * scale);
         roomContextTitle.text = catalog.ContextRoomLabel;
-        State(roomObjects, catalog.CurrentSection == RestaurantEditCatalogSection.Build);
-        State(roomSurfaces, catalog.CurrentSection == RestaurantEditCatalogSection.Surfaces);
+        bool objectsActive = catalog.CurrentSection == RestaurantEditCatalogSection.Build;
+        bool surfacesActive = catalog.CurrentSection == RestaurantEditCatalogSection.Surfaces;
+        State(roomObjects, objectsActive);
+        State(roomSurfaces, surfacesActive);
+        roomObjects.GetComponentInChildren<TMP_Text>().color = objectsActive ? new Color32(255, 242, 219, 255) : Ink;
+        roomSurfaces.GetComponentInChildren<TMP_Text>().color = surfacesActive ? new Color32(255, 242, 219, 255) : Ink;
     }
 
     private void BuildRoomContext()

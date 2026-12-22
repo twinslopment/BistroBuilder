@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Campana extractora
   category: 4
   placementScope: 1
-  description: Montaje elevado
+  description: Campana elevada con anclaje a pared.
   catalogIcon: {fileID: 21300000, guid: a48c4806e5af440468cd85f35980d4fa, type: 3}
   inspectorPreview: {fileID: 21300000, guid: a48c4806e5af440468cd85f35980d4fa, type: 3}
   dimensionsCentimeters: {x: 136, y: 97.11485, z: 42.496334}
@@ -30,7 +30,9 @@ MonoBehaviour:
   resaleBasisPoints: 5000
   removalCost: 0
   demolitionBasisPoints: 1500
+  kitchenEquipment: 32
   catalogSubcategory: wall
-  wallMountBottomMeters: 0
+  wallMountBottomMeters: 1.52
+  wallMountFromCenteredRoot: 1
   allowedRoomUses: 10
   originalAppearance: 1

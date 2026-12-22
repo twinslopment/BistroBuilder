@@ -52,6 +52,15 @@ public sealed class BistroBuilderDishAvailabilityService : MonoBehaviour
     private bool initialized;
     private bool hasStarted;
     private Coroutine enableRecalculationRoutine;
+    private BistroBuilderInstalledKitchenEquipment installedKitchen;
+
+    public void BindInstalledKitchen(BistroBuilderInstalledKitchenEquipment kitchen)
+    {
+        if (installedKitchen != null) installedKitchen.Changed -= HandleKitchenChanged;
+        installedKitchen = kitchen;
+        if (isActiveAndEnabled && installedKitchen != null) installedKitchen.Changed += HandleKitchenChanged;
+        if (hasStarted && isActiveAndEnabled) RecalculateAll(out _);
+    }
 
     public event Action<BistroBuilderDishAvailabilityChangedEvent>
         AvailabilityChanged;
@@ -667,6 +676,12 @@ public sealed class BistroBuilderDishAvailabilityService : MonoBehaviour
             return true;
         }
 
+        if (installedKitchen != null && !installedKitchen.CanPrepare(recipe.Dish, out string equipmentReason))
+        {
+            snapshot = BuildTerminalSnapshot(dishId, BistroBuilderDishAvailabilityState.MissingKitchenEquipment, equipmentReason);
+            return true;
+        }
+
         long possiblePortions = long.MaxValue;
         string limitingIngredientId = string.Empty;
         long limitingAvailable = 0L;
@@ -919,7 +934,8 @@ public sealed class BistroBuilderDishAvailabilityService : MonoBehaviour
                left.LimitingIngredientAvailableCanonicalMilliUnits ==
                    right.LimitingIngredientAvailableCanonicalMilliUnits &&
                left.LimitingIngredientRequiredCanonicalMilliUnits ==
-                   right.LimitingIngredientRequiredCanonicalMilliUnits;
+                   right.LimitingIngredientRequiredCanonicalMilliUnits &&
+               string.Equals(left.Reason, right.Reason, StringComparison.Ordinal);
     }
 
     private int stockEventFrame = -1;
@@ -967,9 +983,12 @@ public sealed class BistroBuilderDishAvailabilityService : MonoBehaviour
         RecalculateAll(out string ignoredError);
     }
 
+    private void HandleKitchenChanged() => RecalculateAll(out _);
+
     private void Subscribe()
     {
         Unsubscribe();
+        if (installedKitchen != null) installedKitchen.Changed += HandleKitchenChanged;
 
         if (inventoryService != null)
         {
@@ -997,6 +1016,7 @@ public sealed class BistroBuilderDishAvailabilityService : MonoBehaviour
 
     private void Unsubscribe()
     {
+        if (installedKitchen != null) installedKitchen.Changed -= HandleKitchenChanged;
         if (inventoryService != null)
         {
             inventoryService.StockChanged -= HandleInventoryChanged;

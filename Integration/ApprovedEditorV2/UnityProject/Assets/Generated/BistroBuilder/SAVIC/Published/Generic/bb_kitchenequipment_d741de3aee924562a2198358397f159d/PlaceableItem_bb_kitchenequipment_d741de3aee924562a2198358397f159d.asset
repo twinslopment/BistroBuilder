@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03676899ed839945b85f2e453586ea7, type: 3}
+  m_Name: PlaceableItem_bb_kitchenequipment_d741de3aee924562a2198358397f159d
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
+  itemId: bb_kitchenequipment_d741de3aee924562a2198358397f159d
+  displayName: "Frigor\xEDfico profesional"
+  category: 4
+  placementScope: 1
+  description: "Frigor\xEDfico vertical de acero inoxidable con estantes y bandejas
+    de ingredientes."
+  catalogIcon: {fileID: 21300000, guid: 57031f4fad256d44392c7d769ffcf4d5, type: 3}
+  inspectorPreview: {fileID: 21300000, guid: 2bbeddd6cf1166042b196e22621777f4, type: 3}
+  dimensionsCentimeters: {x: 91.63742, y: 190.53883, z: 109.59897}
+  finishProfile: {fileID: 0}
+  inspectorRules: 3
+  snapProfile: {fileID: 0}
+  prefab: {fileID: 377286485562688846, guid: 46d98d8a2b1f1b1448b8ac0fc9d5c3b1, type: 3}
+  editableDefinition: {fileID: 11400000, guid: f2ff36601df7b7d409e8fe901704b3e9, type: 2}
+  purchasePrice: 1028
+  disposalMode: 0
+  resaleBasisPoints: 5000
+  removalCost: 0
+  demolitionBasisPoints: 1500
+  kitchenEquipment: 4
+  catalogSubcategory: 
+  providesTabletopSupport: 0
+  requiresTabletopSupport: 0
+  wallMountBottomMeters: 0
+  wallMountFromCenteredRoot: 0
+  allowedRoomUses: 2
+  originalAppearance: 0

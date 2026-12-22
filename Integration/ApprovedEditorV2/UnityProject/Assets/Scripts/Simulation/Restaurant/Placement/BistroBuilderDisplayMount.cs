@@ -13,6 +13,7 @@ public sealed class BistroBuilderDisplayMount : MonoBehaviour
     Quaternion previousRotation;
     float nextProbe;
     public bool Tabletop => elevation < 0f;
+    public float MountedBottomHeight => product != null ? product.position.y : transform.position.y;
 
 #if UNITY_EDITOR
     public void Configure(Transform model, float height)
@@ -31,13 +32,56 @@ public sealed class BistroBuilderDisplayMount : MonoBehaviour
             (kind == "bar" || kind == "counter") && !obj.TryGetComponent<BistroBuilderDisplayMount>(out _);
     }
 
+    private static float HalfExtent(RestaurantPlacementShape item, Vector3 axis) =>
+        Mathf.Abs(Vector3.Dot(axis, item.RightAxis)) * item.HalfWidth +
+        Mathf.Abs(Vector3.Dot(axis, item.ForwardAxis)) * item.HalfDepth;
+
     static bool Inside(RestaurantPlacementShape surface, RestaurantPlacementShape item)
     {
         Vector3 delta = item.Center - surface.Center;
-        return Fits(surface.RightAxis, surface.HalfWidth) && Fits(surface.ForwardAxis, surface.HalfDepth);
-        bool Fits(Vector3 axis, float span) => Mathf.Abs(Vector3.Dot(delta,axis))
-            + Mathf.Abs(Vector3.Dot(axis,item.RightAxis))*item.HalfWidth
-            + Mathf.Abs(Vector3.Dot(axis,item.ForwardAxis))*item.HalfDepth <= span + .001f;
+        return Mathf.Abs(Vector3.Dot(delta, surface.RightAxis)) + HalfExtent(item, surface.RightAxis) <= surface.HalfWidth + .001f &&
+            Mathf.Abs(Vector3.Dot(delta, surface.ForwardAxis)) + HalfExtent(item, surface.ForwardAxis) <= surface.HalfDepth + .001f;
+    }
+
+    private static bool FitOnSurface(RestaurantPlacementShape surface, RestaurantPlacementShape item, ref Vector3 position)
+    {
+        float width = surface.HalfWidth - HalfExtent(item, surface.RightAxis);
+        float depth = surface.HalfDepth - HalfExtent(item, surface.ForwardAxis);
+        if (width < 0f || depth < 0f) return false;
+        Vector3 delta = item.Center - surface.Center;
+        float x = Vector3.Dot(delta, surface.RightAxis);
+        float z = Vector3.Dot(delta, surface.ForwardAxis);
+        position += surface.RightAxis * (Mathf.Clamp(x, -width, width) - x) +
+            surface.ForwardAxis * (Mathf.Clamp(z, -depth, depth) - z);
+        return true;
+    }
+
+    public static bool HasTabletopSupport(RestaurantPlacementFootprint footprint, Vector3 position, Quaternion rotation) =>
+        TryFindSupport(footprint.BuildShapeAtPose(position, rotation), position.y, out _, out _);
+
+    private static bool TryFindSupport(RestaurantPlacementShape item, float anchorHeight,
+        out RestaurantPlacementShape support, out float top)
+    {
+        if (!registry) registry = FindFirstObjectByType<RestaurantPlaceableRegistry>();
+        support = default;
+        top = float.NegativeInfinity;
+        if (!registry) return false;
+        foreach (var obj in registry.RegisteredPlaceables)
+        {
+            if (!Surface(obj, out var surface, out float height) || height <= top ||
+                Mathf.Abs(obj.transform.position.y - anchorHeight) > .05f || !Inside(surface, item)) continue;
+            support = surface;
+            top = height;
+        }
+        return top > float.NegativeInfinity;
+    }
+
+    public bool TryRotateOnSupport(Quaternion rotation, out Vector3 position)
+    {
+        position = transform.position;
+        if (!footprint) footprint = GetComponent<RestaurantPlacementFootprint>();
+        return TryFindSupport(footprint.BuildCurrentShape(), position.y, out var surface, out _) &&
+            FitOnSurface(surface, footprint.BuildShapeAtPose(position, rotation), ref position);
     }
 
     // Only the supported pair can overlap. Conflicts with other objects,
@@ -47,21 +91,28 @@ public sealed class BistroBuilderDisplayMount : MonoBehaviour
     {
         bool ma = a.TryGetComponent<BistroBuilderDisplayMount>(out var left);
         bool mb = b.TryGetComponent<BistroBuilderDisplayMount>(out var right);
-        if (!ma && !mb) return false;
-        if (ma && mb && left.Tabletop == right.Tabletop) return false;
-        if (ma && !left.Tabletop) return left.Clears(b);
-        if (mb && !right.Tabletop) return right.Clears(a);
+        float leftElevation = Elevation(a, left);
+        float rightElevation = Elevation(b, right);
+        if (leftElevation > 0f || rightElevation > 0f)
+            return leftElevation > rightElevation ? Clears(b, rightElevation, leftElevation) :
+                Clears(a, leftElevation, rightElevation);
+        if (ma == mb) return false;
         return (ma ? b : a).TryGetComponent<RestaurantPlaceableObject>(out var support)
             && IsSupport(support) && (ma ? Inside(y,x) : Inside(x,y));
     }
 
-    bool Clears(RestaurantPlacementFootprint other)
+    private static float Elevation(RestaurantPlacementFootprint footprint, BistroBuilderDisplayMount mount)
+    {
+        if (mount) return mount.elevation;
+        return footprint.TryGetComponent<RestaurantPlaceableObject>(out var obj) &&
+            obj.ItemDefinition && obj.ItemDefinition.WallMountFromCenteredRoot ? obj.ItemDefinition.WallMountBottomMeters : 0f;
+    }
+
+    private static bool Clears(RestaurantPlacementFootprint other, float otherElevation, float elevation)
     {
         if (!other.TryGetComponent<RestaurantPlaceableObject>(out var obj) || !obj.ItemDefinition) return false;
         float height = obj.ItemDefinition.HeightCentimeters * .01f * Mathf.Abs(obj.transform.lossyScale.y);
-        if (other.TryGetComponent<BistroBuilderDisplayMount>(out var prop) && prop.Tabletop)
-            height += 1.25f;
-        return height > 0 && height + .02f < elevation;
+        return height > 0 && height + (otherElevation < 0f ? 1.25f : otherElevation) + .02f < elevation;
     }
 
     static bool Surface(RestaurantPlaceableObject obj, out RestaurantPlacementShape shape, out float top)
@@ -80,6 +131,8 @@ public sealed class BistroBuilderDisplayMount : MonoBehaviour
     public bool Pick(Ray ray, Quaternion rotation, float step, out Vector3 position)
     {
         position = default;
+        bool fitToEdges = TryGetComponent<RestaurantPlaceableObject>(out var itemDefinitionHolder) &&
+            itemDefinitionHolder.ItemDefinition != null && itemDefinitionHolder.ItemDefinition.RequiresTabletopSupport;
         if (!registry) registry = FindFirstObjectByType<RestaurantPlaceableRegistry>();
         if (!registry || !Tabletop || Mathf.Abs(ray.direction.y)<.0001f) return false;
         if (!footprint) footprint = GetComponent<RestaurantPlacementFootprint>();
@@ -90,13 +143,17 @@ public sealed class BistroBuilderDisplayMount : MonoBehaviour
             float distance = (height-ray.origin.y)/ray.direction.y;
             if (distance <= 0 || distance >= nearest) continue;
             var point = ray.GetPoint(distance);
+            Vector3 hitOffset = point - surface.Center;
+            if (fitToEdges && (Mathf.Abs(Vector3.Dot(hitOffset, surface.RightAxis)) > surface.HalfWidth ||
+                Mathf.Abs(Vector3.Dot(hitOffset, surface.ForwardAxis)) > surface.HalfDepth)) continue;
             point.y = obj.transform.position.y;
             if (step > 0)
             {
                 point.x = Mathf.Round(point.x/step)*step;
                 point.z = Mathf.Round(point.z/step)*step;
             }
-            if (!Inside(surface,footprint.BuildShapeAtPose(point, rotation))) continue;
+            var item = footprint.BuildShapeAtPose(point, rotation);
+            if (fitToEdges ? !FitOnSurface(surface, item, ref point) : !Inside(surface, item)) continue;
             nearest = distance;
             position = point;
         }
@@ -116,11 +173,11 @@ public sealed class BistroBuilderDisplayMount : MonoBehaviour
         if (!registry) return;
         if (!footprint) footprint = GetComponent<RestaurantPlacementFootprint>();
         var item = footprint.BuildCurrentShape();
-        float lift = 0;
-        foreach (var obj in registry.RegisteredPlaceables)
-            if (Surface(obj, out var surface, out float height) && Inside(surface,item))
-                lift = Mathf.Max(lift,height - previousPosition.y);
+        float lift = TryFindSupport(item, previousPosition.y, out _, out float height) ?
+            Mathf.Max(0f, height - previousPosition.y) : 0f;
         var target = Vector3.up * (lift / Mathf.Max(.001f, Mathf.Abs(transform.lossyScale.y)));
-        if (product.localPosition != target) product.localPosition = target;
+        if (product.localPosition == target) return;
+        product.localPosition = target;
+        Physics.SyncTransforms();
     }
 }

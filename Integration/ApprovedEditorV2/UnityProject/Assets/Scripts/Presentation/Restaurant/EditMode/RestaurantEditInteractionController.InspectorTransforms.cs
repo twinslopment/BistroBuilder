@@ -84,7 +84,31 @@ public sealed partial class RestaurantEditInteractionController
             PrepareInspectorDefinition(item); inspectorEuler = euler;
             return InspectorAccepted("Rotación preparada para la colocación.");
         }
-        return TryApplyInspectorTransform(target, target.transform.localScale, Quaternion.Euler(euler), "Rotación actualizada.");
+        Quaternion rotation = Quaternion.Euler(euler);
+        if (!HasActivePlacement && item.RequiresTabletopSupport &&
+            target.TryGetComponent<BistroBuilderDisplayMount>(out var display))
+        {
+            if (!display.TryRotateOnSupport(rotation, out var position))
+                return InspectorRejected("Giro rechazado. No hay espacio en la encimera para esa orientación.");
+            return TryApplyInspectorTransform(target, target.transform.localScale, rotation, "Rotación actualizada.", position);
+        }
+        return TryApplyInspectorTransform(target, target.transform.localScale, rotation, "Rotación actualizada.");
+    }
+
+    public bool TryRotateSelectedOnSupport(RestaurantPlaceableObject item)
+    {
+        if (!item || !item.ItemDefinition || !item.ItemDefinition.RequiresTabletopSupport ||
+            !item.TryGetComponent<BistroBuilderDisplayMount>(out var mount)) return false;
+        var current = item.transform.eulerAngles;
+        for (int step = 1; step <= 3; step++)
+        {
+            var next = current + Vector3.up * (90f * step);
+            if (!mount.TryRotateOnSupport(Quaternion.Euler(next), out _)) continue;
+            TrySetInspectorRotation(item.ItemDefinition, item, next);
+            return true;
+        }
+        InspectorRejected("Giro rechazado. No hay espacio en la encimera para girar el equipo.");
+        return true;
     }
 
     private RestaurantPlaceableObject ResolveInspectorInstance(RestaurantPlaceableItemDefinition item, RestaurantPlaceableObject instance)
@@ -137,7 +161,7 @@ public sealed partial class RestaurantEditInteractionController
         {
             CancelActivePlacement();
             Physics.SyncTransforms();
-            return InspectorRejected("Cambio rechazado: comprueba espacio, límites y separaciones.");
+            return InspectorRejected("Cambio rechazado. " + BuildInvalidPlacementMessage(result, RestaurantPlacementTransactionFailureReason.None));
         }
         LastRotationFeedbackTime = Time.unscaledTime;
         return InspectorAccepted(message);

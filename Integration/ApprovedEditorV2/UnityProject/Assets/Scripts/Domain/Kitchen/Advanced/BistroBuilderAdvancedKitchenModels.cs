@@ -88,10 +88,11 @@ public sealed class BistroBuilderKitchenDishRouteDefinition
 {
     public string dishId = string.Empty;
     public List<string> stationIds = new List<string>();
+    public BistroBuilderKitchenEquipment pastryEquipment;
 
     public BistroBuilderKitchenDishRouteDefinition DeepClone()
     {
-        var clone = new BistroBuilderKitchenDishRouteDefinition { dishId = dishId };
+        var clone = new BistroBuilderKitchenDishRouteDefinition { dishId = dishId, pastryEquipment = pastryEquipment };
         if (stationIds != null) clone.stationIds.AddRange(stationIds);
         return clone;
     }

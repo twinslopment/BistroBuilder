@@ -45,10 +45,16 @@ public sealed class BistroBuilderKitchenStationCatalog : ScriptableObject
         return false;
     }
 
-    public bool TryResolveRoute(string dishId, List<string> destination)
+    public bool TryResolveRoute(string dishId, List<string> destination,
+        BistroBuilderKitchenStationType? requiredStation = null) =>
+        TryResolveRoute(dishId, destination, out _, requiredStation);
+
+    public bool TryResolveRoute(string dishId, List<string> destination, out BistroBuilderKitchenEquipment pastryEquipment,
+        BistroBuilderKitchenStationType? requiredStation = null)
     {
         if (destination == null) throw new ArgumentNullException(nameof(destination));
         destination.Clear();
+        pastryEquipment = BistroBuilderKitchenEquipment.None;
         string normalized = BistroBuilderOrderIdUtility.Normalize(dishId);
         for (int i = 0; routes != null && i < routes.Count; i++)
         {
@@ -56,6 +62,7 @@ public sealed class BistroBuilderKitchenStationCatalog : ScriptableObject
             if (route == null || !string.Equals(
                     BistroBuilderOrderIdUtility.Normalize(route.dishId), normalized,
                     StringComparison.Ordinal)) continue;
+            pastryEquipment = route.pastryEquipment;
             if (route.stationIds != null)
                 for (int j = 0; j < route.stationIds.Count; j++)
                 {
@@ -64,12 +71,61 @@ public sealed class BistroBuilderKitchenStationCatalog : ScriptableObject
                 }
             return destination.Count > 0;
         }
+        if (requiredStation.HasValue)
+        {
+            string primary = PrimaryStationFor(requiredStation.Value);
+            if (!TryGetStation(primary, out _)) return false;
+            destination.Add(primary);
+            if (primary != "station.bar" && primary != "station.plating")
+            {
+                if (!TryGetStation("station.plating", out _))
+                {
+                    destination.Clear();
+                    return false;
+                }
+                destination.Add("station.plating");
+            }
+            return true;
+        }
+
         if (stations != null && stations.Count > 0 && stations[0] != null)
         {
             destination.Add(stations[0].stationId);
             return true;
         }
         return false;
+    }
+
+    public static string PrimaryStationFor(BistroBuilderKitchenStationType type) => type switch
+    {
+        BistroBuilderKitchenStationType.ColdPreparation => "station.cold",
+        BistroBuilderKitchenStationType.HotKitchen => "station.range",
+        BistroBuilderKitchenStationType.Grill => "station.grill",
+        BistroBuilderKitchenStationType.Fryer => "station.fryer",
+        BistroBuilderKitchenStationType.Oven => "station.oven",
+        BistroBuilderKitchenStationType.Pastry => "station.pastry",
+        BistroBuilderKitchenStationType.Bar => "station.bar",
+        _ => "station.plating"
+    };
+
+    public bool TryResolveRouteForRestore(
+        string dishId, string stationId, int stageIndex, int stageCount, List<string> destination,
+        BistroBuilderKitchenStationType? requiredStation = null)
+    {
+        if (!TryResolveRoute(dishId, destination, requiredStation)) return false;
+        if (destination.Count == stageCount && stageIndex >= 0 && stageIndex < stageCount &&
+            string.Equals(destination[stageIndex], stationId, StringComparison.Ordinal))
+            return true;
+
+        // Antes de tener una ruta explícita, la comanda usaba una sola etapa en la primera estación.
+        if (stageCount != 1 || stageIndex != 0 ||
+            stations == null || stations.Count == 0 || stations[0] == null ||
+            !string.Equals(stations[0].stationId, stationId, StringComparison.Ordinal))
+            return false;
+
+        destination.Clear();
+        destination.Add(stationId);
+        return true;
     }
 
     public bool TryValidate(out string error)
@@ -106,6 +162,13 @@ public sealed class BistroBuilderKitchenStationCatalog : ScriptableObject
                 route.stationIds == null || route.stationIds.Count == 0 || route.stationIds.Count > 3)
             {
                 error = "La ruta de cocina de " + dishId + " no es válida.";
+                return false;
+            }
+            if (route.pastryEquipment != BistroBuilderKitchenEquipment.None &&
+                ((route.pastryEquipment & ~(BistroBuilderKitchenEquipment.Range | BistroBuilderKitchenEquipment.Oven)) != 0 ||
+                 !route.stationIds.Contains("station.pastry")))
+            {
+                error = "El equipo de pastelería no corresponde a la ruta de " + dishId + ".";
                 return false;
             }
             var routeStations = new HashSet<string>(StringComparer.Ordinal);

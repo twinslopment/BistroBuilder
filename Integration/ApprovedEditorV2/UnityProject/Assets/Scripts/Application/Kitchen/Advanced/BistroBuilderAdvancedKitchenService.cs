@@ -15,6 +15,7 @@ public sealed class BistroBuilderAdvancedKitchenService : MonoBehaviour
     [SerializeField] private BistroBuilderOrderLineExecutionService lineExecutionService;
     [SerializeField] private BistroBuilderCanonicalOrderService canonicalOrderService;
     [SerializeField] private BistroBuilderKitchenStationCatalog stationCatalog;
+    public BistroBuilderKitchenStationCatalog StationCatalog => stationCatalog;
     [SerializeField] private BistroBuilderStaffService staffService;
     [SerializeField] private BistroBuilderKitchenInteractionCoordinator interactionCoordinator;
     [SerializeField] private bool automaticIncidents = true;
@@ -205,7 +206,7 @@ public sealed class BistroBuilderAdvancedKitchenService : MonoBehaviour
             error = string.Empty;
             return true;
         }
-        if (!stationCatalog.TryResolveRoute(line.DishId, routeBuffer) ||
+        if (!stationCatalog.TryResolveRoute(line.DishId, routeBuffer, RequiredStationFor(line.DishId)) ||
             routeBuffer.Count == 0)
         {
             error = "No existe una ruta de estaciones para " + line.DishId + ".";
@@ -522,8 +523,8 @@ public sealed class BistroBuilderAdvancedKitchenService : MonoBehaviour
                 ClearRuntimeForLoad();
                 return false;
             }
-            if (!stationCatalog.TryResolveRoute(data.dishId, routeBuffer) ||
-                routeBuffer.Count != data.stageCount)
+            if (!stationCatalog.TryResolveRouteForRestore(
+                    data.dishId, data.stationId, data.stageIndex, data.stageCount, routeBuffer, RequiredStationFor(data.dishId)))
             {
                 error = "La ruta del plato cambiÃ³ desde el guardado.";
                 ClearRuntimeForLoad();
@@ -563,6 +564,12 @@ public sealed class BistroBuilderAdvancedKitchenService : MonoBehaviour
         Changed?.Invoke();
         error = string.Empty;
         return true;
+    }
+
+    private BistroBuilderKitchenStationType? RequiredStationFor(string dishId)
+    {
+        var dishes = canonicalOrderService?.MenuService?.CatalogService;
+        return dishes != null && dishes.TryGetDefinition(dishId, out var dish) ? dish.RequiredStation : null;
     }
 
     public void ClearRuntimeForLoad()

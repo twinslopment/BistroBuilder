@@ -15,6 +15,9 @@ public sealed partial class BistroBuilderEditorEditorialView
     private BistroBuilderEditorialHeaderControl catalogHeader, inspectorHeader;
     private BistroBuilderNewGameOpeningService opening;
     private RestaurantPlaceableContextPanel legacyContext;
+    private RestaurantEditInteractionController placementController;
+    private RectTransform placementNotice;
+    private TMP_Text placementNoticeText;
 
     private float ViewportLeft => catalogFolded ? BrandEdge : CatalogEdge;
     private bool VisibleInspector => !inspectorFolded && BistroBuilderEditorV2ItemDetailsView.HasEditorialInspector;
@@ -45,6 +48,34 @@ public sealed partial class BistroBuilderEditorEditorialView
         string command = ReturnCommand;
         returnCaption.text = command == "InitialContinue" ? "Validar y continuar" : "Volver al juego";
         returnToGame.interactable = sources.TryGetValue(command,out var source) && source.interactable;
+    }
+
+    private void UpdatePlacementNotice()
+    {
+        if (placementController == null) placementController = FindFirstObjectByType<RestaurantEditInteractionController>();
+        string message = placementController?.PlacementRejectionMessage;
+        bool visible = !string.IsNullOrEmpty(message);
+        if (!visible)
+        {
+            if (placementNotice != null) placementNotice.gameObject.SetActive(false);
+            return;
+        }
+        if (placementNotice == null)
+        {
+            placementNotice = A.Node(root, "PlacementRejection", 0, 0, 420, 42);
+            var background = A.Skin(placementNotice, true, true, 10, true);
+            background.raycastTarget = false;
+            placementNoticeText = A.Text(placementNotice, "PlacementRejectionText", "", 0, 0, 420, 42, 16);
+            placementNoticeText.color = A.Paper;
+            placementNoticeText.alignment = TextAlignmentOptions.Center;
+            placementNoticeText.raycastTarget = false;
+        }
+        float right = root.rect.width - (VisibleInspector ? InspectorDockWidth : 0f);
+        float width = Mathf.Min(460f, right - ViewportLeft - 24f);
+        A.Place(placementNotice, (ViewportLeft + right - width) * .5f, 690f + extraHeight, width, 42f);
+        A.Place(placementNoticeText.rectTransform, 12, 0, width - 24f, 42f);
+        if (placementNoticeText.text != message) placementNoticeText.text = message;
+        placementNotice.gameObject.SetActive(true);
     }
 
     // Keep the native content and its state alive. Hide only its rendering and input.

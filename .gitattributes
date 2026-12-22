@@ -9,3 +9,5 @@
 "Integration/ApprovedEditorV2/UnityProject/Assets/Generated/BistroBuilder/SAVIC/SourceMirror/1f/1fb44487930489b7c936c54b13682d05e13dbca049ab1f683ad4704fd3ef9177/Meshy_AI_Commercial_Kitchen_Ex_0922112026_generate.glb" filter=lfs diff=lfs merge=lfs -text
 "Integration/ApprovedEditorV2/UnityProject/Assets/Generated/BistroBuilder/SAVIC/SourceMirror/23/23e404dd8b62e3bbc97a61cee9aa0f7484386b797aafc003760d73679c9c9707/Meshy_AI_Wine_Cooler_Cabinet_1001081746_texture.glb" filter=lfs diff=lfs merge=lfs -text
 "Integration/ApprovedEditorV2/UnityProject/Assets/Resources/BistroBuilder/Rendering/Meshes/f797820655966004bb45272974bb5d82_-208029814298811928.asset" filter=lfs diff=lfs merge=lfs -text
+Integration/ApprovedEditorV2/UnityProject/Assets/Generated/BistroBuilder/SAVIC/SourceMirror/2d/2d06411cb92e4863b50770086bc4eab4223da225ed728669b3f328835cab9696/Restaurant_Refrigerator.glb filter=lfs diff=lfs merge=lfs -text
+Integration/ApprovedEditorV2/UnityProject/ContentSource/SHA256/2d/2d06411cb92e4863b50770086bc4eab4223da225ed728669b3f328835cab9696/Restaurant_Refrigerator.glb filter=lfs diff=lfs merge=lfs -text

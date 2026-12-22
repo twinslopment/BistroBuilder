@@ -22,7 +22,7 @@ public static class BistroBuilderAdvancedKitchen12Seed
         }
 
         List<BistroBuilderKitchenStationDefinition> stations = BuildStations();
-        List<BistroBuilderKitchenDishRouteDefinition> routes = BuildRoutes();
+        List<BistroBuilderKitchenDishRouteDefinition> routes = BuildRoutes(catalog.Routes);
         catalog.ReplaceData(stations, routes);
         EditorUtility.SetDirty(catalog);
         AssetDatabase.SaveAssets();
@@ -75,8 +75,14 @@ public static class BistroBuilderAdvancedKitchen12Seed
         };
     }
 
-    private static List<BistroBuilderKitchenDishRouteDefinition> BuildRoutes()
+    private static List<BistroBuilderKitchenDishRouteDefinition> BuildRoutes(
+        IReadOnlyList<BistroBuilderKitchenDishRouteDefinition> existingRoutes)
     {
+        var pastryEquipment = new Dictionary<string, BistroBuilderKitchenEquipment>(StringComparer.Ordinal);
+        foreach (var existing in existingRoutes)
+            if (existing != null && existing.pastryEquipment != BistroBuilderKitchenEquipment.None)
+                pastryEquipment[existing.dishId] = existing.pastryEquipment;
+
         string[] guids = AssetDatabase.FindAssets("t:BistroBuilderDishDefinition");
         Array.Sort(guids, StringComparer.Ordinal);
         var routes = new List<BistroBuilderKitchenDishRouteDefinition>(guids.Length);
@@ -92,7 +98,8 @@ public static class BistroBuilderAdvancedKitchen12Seed
             {
                 dishId = dish.DishId
             };
-            string primary = ResolvePrimaryStation(dish.RequiredStation);
+            pastryEquipment.TryGetValue(dish.DishId, out route.pastryEquipment);
+            string primary = BistroBuilderKitchenStationCatalog.PrimaryStationFor(dish.RequiredStation);
             route.stationIds.Add(primary);
             if (!string.Equals(primary, "station.bar", StringComparison.Ordinal) &&
                 !string.Equals(primary, "station.plating", StringComparison.Ordinal))
@@ -103,21 +110,6 @@ public static class BistroBuilderAdvancedKitchen12Seed
         }
         routes.Sort((a, b) => string.Compare(a.dishId, b.dishId, StringComparison.Ordinal));
         return routes;
-    }
-
-    private static string ResolvePrimaryStation(BistroBuilderKitchenStationType type)
-    {
-        return type switch
-        {
-            BistroBuilderKitchenStationType.ColdPreparation => "station.cold",
-            BistroBuilderKitchenStationType.HotKitchen => "station.range",
-            BistroBuilderKitchenStationType.Grill => "station.grill",
-            BistroBuilderKitchenStationType.Fryer => "station.fryer",
-            BistroBuilderKitchenStationType.Oven => "station.oven",
-            BistroBuilderKitchenStationType.Pastry => "station.pastry",
-            BistroBuilderKitchenStationType.Bar => "station.bar",
-            _ => "station.plating"
-        };
     }
 
     private static void EnsureFolder(string path)

@@ -93,6 +93,9 @@ public sealed partial class BistroBuilderApprovedStartupProbe
                 "A room reuses the facade and both perpendicular walls meet it flush")) yield break;
             if (!ManagementCheck(branches.All(wall => FinishMeetsFacade(wall, "wall", sage.material, .004f)),
                 "Both wall returns of the attached room inherit the facade coating")) yield break;
+            var closure = roomWalls.SingleOrDefault(wall => !branches.Contains(wall));
+            if (!ManagementCheck(closure != null && HasInheritedFinish(closure, "wall", sage.material),
+                "The connected wall opposite the facade inherits the same cladding")) yield break;
             yield return Capture("habitacion-unida-perimetro.png");
             if (finished) yield break;
 
@@ -138,6 +141,9 @@ public sealed partial class BistroBuilderApprovedStartupProbe
                 FinishMeetsFacade(wall, "wall", sage.material, .004f) &&
                 FinishMeetsFacade(wall, "skirting", oak.material, .008f)),
                 "Applied partitions keep the continuous wall finish and skirting")) yield break;
+            if (!ManagementCheck(HasInheritedFinish(closure, "wall", sage.material) &&
+                HasInheritedFinish(closure, "skirting", oak.material),
+                "The applied room keeps the same cladding and skirting on its connected closing wall")) yield break;
             yield return Capture("uniones-aplicadas.png");
             if (finished) yield break;
             yield return CaptureJoint("zoom-revestimiento-y-zocalo.png", single);
@@ -157,6 +163,7 @@ public sealed partial class BistroBuilderApprovedStartupProbe
             if (!ManagementCheck(saves.TryLoadSlot(slot, out error), "The game reloads the construction: " + error)) yield break;
             while (saves.IsBusy) yield return null;
             if (!ManagementCheck(saves.LastResult?.Succeeded == true &&
+                HasInheritedFinish(closure, "wall", sage.material) && HasInheritedFinish(closure, "skirting", oak.material) &&
                 attached.All(wall => CommittedMesh(wall)?.vertices.SequenceEqual(draftVertices[wall.wallId]) == true &&
                     HasStructuralCurve(wall, CommittedMesh(wall)) &&
                     FinishMeetsFacade(wall, "wall", sage.material, .004f) &&
@@ -191,6 +198,15 @@ public sealed partial class BistroBuilderApprovedStartupProbe
             mesh.vertices.Any(point => Mathf.Abs(point.z) > wall.thickness * .5f + .07f) &&
             mesh.normals.Any(normal => Mathf.Abs(normal.y) < .001f &&
                 Mathf.Abs(normal.x) > .3f && Mathf.Abs(normal.z) > .3f);
+
+        bool HasInheritedFinish(BistroBuilderWallRecord wall, string role, Material material)
+        {
+            string name = "SurfaceFinish_" + role + "_finish_premises" +
+                BistroBuilderPerimeterFinishProjection.WallSuffix(wall.wallId);
+            return FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None).Any(renderer =>
+                renderer.enabled && renderer.name == name && renderer.sharedMaterial == material &&
+                renderer.GetComponent<MeshFilter>()?.sharedMesh?.vertexCount > 0);
+        }
 
         bool FinishMeetsFacade(BistroBuilderWallRecord wall, string role, Material material, float coat)
         {

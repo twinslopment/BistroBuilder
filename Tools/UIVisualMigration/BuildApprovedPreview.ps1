@@ -116,15 +116,25 @@ if ($OakFinishesQa) {
     $taskEvidence = Join-Path $taskRepo 'output/Roble17'
 }
 if ($KitchenDeliveriesQa) {
-    $taskBuild = Join-Path $taskRepo 'Builds/BistroBuilder_EditorV2_EquipamientoCocina_20261217'
-    $taskEvidence = Join-Path $taskRepo 'output/EquipCoc17'
+    $taskBuild = Join-Path $taskRepo 'Builds/BistroBuilder_EditorV2_CocinaCorregida_20261218'
+    $taskEvidence = Join-Path $taskRepo 'output/Cocina18'
 }
-$taskStructuralBuild = $PerimeterJoinsQa -or ($taskBuild -eq $taskEffectsBuild -and !$NeighborhoodQa -and !$EditorEffectsQa)
+$taskApprovedRelease = $taskBuild -eq $taskEffectsBuild -and
+    !$NeighborhoodQa -and !$EditorEffectsQa -and !$PerimeterJoinsQa
+$taskStructuralBuild = $PerimeterJoinsQa
 if ($taskStructuralBuild) {
     $taskBuild = Join-Path $taskRepo 'Builds/BistroBuilder_EditorV2_UnionesEstructurales_20261216'
     $taskEvidence = Join-Path $taskRepo 'output/EditorV2UnionesEstructurales'
 }
-New-Item -ItemType Directory -Path $taskEvidence -Force | Out-Null
+if ($taskApprovedRelease) {
+    $taskVersion = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'ApprovedVersion.txt') -Raw).Trim()
+    if ($taskVersion -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid version in ApprovedVersion.txt.' }
+    $taskBuildRoot = [IO.Path]::GetFullPath((Join-Path $taskRepo 'Builds'))
+    $taskReleaseDirectory = Join-Path $taskBuildRoot "BistroBuilder_EditorV2_$taskVersion"
+    $taskStagingName = '.pending-editor-v2-' + [Guid]::NewGuid().ToString('N')
+    $taskBuild = Join-Path $taskBuildRoot $taskStagingName
+    $taskEvidence = Join-Path $taskRepo "output/EditorV2Aprobada/$taskVersion"
+}
 $taskScene = Join-Path $taskProject 'Assets/UIReviewSnapshot/Prototype_Restaurant.unity'
 $taskExpectedScene = '6A30BAE258C21D638D09C972051584B52514A359E55B700DADD7D3D22B556CF4'
 if ((Get-FileHash -LiteralPath $taskScene -Algorithm SHA256).Hash -ne $taskExpectedScene) {
@@ -141,7 +151,12 @@ foreach ($taskRelative in @(
 if (!(Get-Content -LiteralPath (Join-Path $taskProject 'ProjectSettings/ProjectVersion.txt') -Raw).Contains('6000.3.19f1')) {
     throw 'Use the approved Unity version 6000.3.19f1.'
 }
-if ($VerifyOnly) { Write-Output 'APPROVED_PROJECT_PREFLIGHT=PASS'; return }
+if ($VerifyOnly) {
+    if ($taskApprovedRelease) { Write-Output "APPROVED_RELEASE=$taskVersion | $taskReleaseDirectory" }
+    Write-Output 'APPROVED_PROJECT_PREFLIGHT=PASS'
+    return
+}
+New-Item -ItemType Directory -Path $taskEvidence -Force | Out-Null
 if (!(Test-Path -LiteralPath $UnityPath)) { throw 'Unity not found. Supply -UnityPath with the installed 6000.3.19f1 editor.' }
 $taskPayloads = Join-Path $taskRepo 'output/UIVisualMigration/2026-11-16/EditorReference/mesh-recovery/direct'
 New-Item -ItemType Directory -Path $taskPayloads -Force | Out-Null
@@ -162,6 +177,9 @@ $taskStarted = [DateTime]::UtcNow
 $taskBuildLog = Join-Path $taskEvidence 'build-approved-preview.log'
 $taskArgs = @('-batchmode', '-projectPath', ('"'+$taskProject+'"'), '-executeMethod',
     'BistroBuilderApprovedPreviewBuild.Run', '--bb-approved-scene-snapshot', '-logFile', ('"'+$taskBuildLog+'"'))
+if ($taskApprovedRelease) {
+    $taskArgs += @('--bb-approved-release-version', $taskVersion, '--bb-approved-release-directory', $taskStagingName)
+}
 if ($taskStructuralBuild) { $taskArgs += '--bb-perimeter-joins-build' }
 if ($SurfaceFinishesBuild) { $taskArgs += '--bb-surface-finishes-build' }
 if ($ReferenceFinishesQa) { $taskArgs += '--bb-reference-finishes-build' }
@@ -192,6 +210,9 @@ if (!(Test-Path -LiteralPath $taskBuildReport) -or (Get-Item -LiteralPath $taskB
 }
 $taskReport = Get-Content -LiteralPath $taskBuildReport -Raw | ConvertFrom-Json
 if (!$taskReport.success -or $taskReport.errors -ne 0) { throw 'The current build report contains errors.' }
+if ($taskApprovedRelease -and $taskReport.version -ne $taskVersion) {
+    throw 'The built player version does not match ApprovedVersion.txt.'
+}
 if ((Get-FileHash -LiteralPath $taskScene -Algorithm SHA256).Hash -ne $taskExpectedScene) { throw 'Build modified the approved scene.' }
 Write-Output 'APPROVED_BUILD=PASS'
 } finally {
@@ -229,11 +250,70 @@ if ($LocalizationQa) {
     if ($taskLocaleFailures.Count) { throw ('Localization QA failed: ' + ($taskLocaleFailures -join ', ')) }
     return
 }
+function Invoke-VerifiedPreview([string]$Evidence, [string[]]$Scenario) {
+    New-Item -ItemType Directory -Path $Evidence -Force | Out-Null
+    $started = [DateTime]::UtcNow
+    $arguments = @('--bb-approved-startup-qa', '--bb-hud-qa', '--bb-personal-qa', '--bb-carta-qa',
+        '--bb-qa-output', ('"' + $Evidence + '"'), '-screen-fullscreen', '0', '-screen-width', '1280', '-screen-height', '720',
+        '-logFile', ('"' + (Join-Path $Evidence 'player-approved-preview.log') + '"')) + $Scenario
+    $player = Start-Process -FilePath (Join-Path $taskBuild 'BistroBuilder.exe') -ArgumentList $arguments -WorkingDirectory $taskBuild -WindowStyle Hidden -PassThru
+    [void]$player.Handle
+    $player.WaitForExit()
+    $reportPath = Join-Path $Evidence 'startup-report.json'
+    if ($player.ExitCode -ne 0 -or !(Test-Path -LiteralPath $reportPath) -or
+        (Get-Item -LiteralPath $reportPath).LastWriteTimeUtc -lt $started -or
+        !(Get-Content -LiteralPath $reportPath -Raw | ConvertFrom-Json).success) {
+        throw "Startup QA failed. See $Evidence"
+    }
+}
+
+function Assert-ApprovedBuildDirectory([string]$Path) {
+    $absolute = [IO.Path]::GetFullPath($Path)
+    $buildRoot = Get-Item -LiteralPath $taskBuildRoot
+    if (($buildRoot.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+        [IO.Path]::GetDirectoryName($absolute) -ne $buildRoot.FullName) {
+        throw "Build path escapes the intended Builds directory: $absolute"
+    }
+    if ((Test-Path -LiteralPath $absolute) -and
+        ((Get-Item -LiteralPath $absolute).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw "Refusing to move a linked build directory: $absolute"
+    }
+}
+
+if ($taskApprovedRelease) {
+    Invoke-VerifiedPreview (Join-Path $taskEvidence 'Cocina') @('--bb-kitchen-deliveries-qa')
+    Write-Output 'IVORY_AND_KITCHEN_QA=PASS'
+    Invoke-VerifiedPreview (Join-Path $taskEvidence 'Uniones') @('--bb-perimeter-joins-qa')
+    Write-Output 'IVORY_AND_PERIMETER_QA=PASS'
+
+    if (!(Test-Path -LiteralPath (Join-Path $taskBuild 'BistroBuilder_Data/data.unity3d') -PathType Leaf)) {
+        throw 'The validated build is missing its player data.'
+    }
+    Assert-ApprovedBuildDirectory $taskBuild
+    Assert-ApprovedBuildDirectory $taskReleaseDirectory
+    [IO.File]::WriteAllText((Join-Path $taskBuild 'approved-release.txt'), $taskVersion + [Environment]::NewLine,
+        [Text.UTF8Encoding]::new($false))
+
+    $previous = $null
+    if (Test-Path -LiteralPath $taskReleaseDirectory) {
+        $previous = Join-Path $taskBuildRoot ('.previous-editor-v2-' + [Guid]::NewGuid().ToString('N'))
+        Assert-ApprovedBuildDirectory $previous
+        Move-Item -LiteralPath $taskReleaseDirectory -Destination $previous
+    }
+    try {
+        Move-Item -LiteralPath $taskBuild -Destination $taskReleaseDirectory
+    } catch {
+        if ($previous -and !(Test-Path -LiteralPath $taskReleaseDirectory)) {
+            Move-Item -LiteralPath $previous -Destination $taskReleaseDirectory
+        }
+        throw
+    }
+    Write-Output "APPROVED_RELEASE_PUBLISHED=$taskVersion | $taskReleaseDirectory"
+    return
+}
+
 if ($RunQa) {
-    $taskQaStarted = [DateTime]::UtcNow
-    $taskQaArgs = @('--bb-approved-startup-qa', '--bb-hud-qa', '--bb-personal-qa', '--bb-carta-qa',
-        '--bb-qa-output', ('"'+$taskEvidence+'"'), '-screen-fullscreen', '0', '-screen-width', '1280', '-screen-height', '720',
-        '-logFile', ('"'+(Join-Path $taskEvidence 'player-approved-preview.log')+'"'))
+    $taskQaArgs = @()
     if ($PerimeterJoinsQa) { $taskQaArgs += '--bb-perimeter-joins-qa' }
     if ($NeighborhoodQa) { $taskQaArgs += @('--bb-neighborhood-qa', '-popupwindow') }
     if ($EditorEffectsQa) { $taskQaArgs += '--bb-editor-effects-qa' }
@@ -252,14 +332,6 @@ if ($RunQa) {
     if ($NormalHudQa -or $EditorPolishQa -or $ManagementPolishQa) { $taskQaArgs += '--bb-normal-hud-qa' }
     if ($EditorPolishQa) { $taskQaArgs += '--bb-editor-polish-qa' }
     if ($ManagementPolishQa) { $taskQaArgs += '--bb-management-polish-qa' }
-    $taskPlayer = Start-Process -FilePath (Join-Path $taskBuild 'BistroBuilder.exe') -ArgumentList $taskQaArgs -WorkingDirectory $taskBuild -WindowStyle Hidden -PassThru
-    [void]$taskPlayer.Handle
-    $taskPlayer.WaitForExit()
-    if ($taskPlayer.ExitCode -ne 0) { throw "Startup QA failed: $($taskPlayer.ExitCode)" }
-    $taskQaReport = Join-Path $taskEvidence 'startup-report.json'
-    if (!(Test-Path -LiteralPath $taskQaReport) -or (Get-Item -LiteralPath $taskQaReport).LastWriteTimeUtc -lt $taskQaStarted) {
-        throw 'Startup QA did not write a fresh report.'
-    }
-    if (!(Get-Content -LiteralPath $taskQaReport -Raw | ConvertFrom-Json).success) { throw 'Startup QA reported failure.' }
+    Invoke-VerifiedPreview $taskEvidence $taskQaArgs
     Write-Output 'IVORY_AND_EDITOR_STARTUP_QA=PASS'
 }

@@ -1,10 +1,49 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Continues the existing perimeter finish onto the interior faces of a joined wall.</summary>
+/// <summary>Continues the premises finish along structurally connected interior walls.</summary>
 internal static class BistroBuilderPerimeterFinishProjection
 {
     internal static string WallSuffix(BistroBuilderEditId wallId) => "_Join_" + wallId.Value;
+
+    private static Dictionary<BistroBuilderEditId, (BistroBuilderWallRecord Host, Vector2 Point)> ConnectedWalls(
+        List<BistroBuilderWallRecord> perimeter, List<BistroBuilderWallRecord> partitions)
+    {
+        var links = new Dictionary<BistroBuilderEditId, (BistroBuilderWallRecord Host, Vector2 Point)>();
+        var frontier = new Queue<BistroBuilderWallRecord>(perimeter);
+        while (frontier.Count > 0)
+        {
+            var host = frontier.Dequeue();
+            foreach (var wall in partitions)
+            {
+                if (host.wallId == wall.wallId || host.buildPlaneId != wall.buildPlaneId ||
+                    links.ContainsKey(wall.wallId) ||
+                    Mathf.Min(host.baseElevation + host.height, wall.baseElevation + wall.height) <=
+                    Mathf.Max(host.baseElevation, wall.baseElevation) + .005f) continue;
+                if (!TryConnect(host, wall, out Vector2 point)) continue;
+                links.Add(wall.wallId, (host, point));
+                frontier.Enqueue(wall);
+            }
+        }
+        return links;
+
+        static bool TryConnect(BistroBuilderWallRecord a, BistroBuilderWallRecord b, out Vector2 contact)
+        {
+            if (Touches(b.axisStart, a)) { contact = b.axisStart; return true; }
+            if (Touches(b.axisEnd, a)) { contact = b.axisEnd; return true; }
+            if (Touches(a.axisStart, b)) { contact = a.axisStart; return true; }
+            contact = a.axisEnd;
+            return Touches(contact, b);
+        }
+
+        static bool Touches(Vector2 point, BistroBuilderWallRecord wall)
+        {
+            Vector2 axis = wall.axisEnd - wall.axisStart;
+            if (axis.sqrMagnitude < .000025f) return false;
+            float t = Mathf.Clamp01(Vector2.Dot(point - wall.axisStart, axis) / axis.sqrMagnitude);
+            return (point - (wall.axisStart + t * axis)).sqrMagnitude <= .005f * .005f;
+        }
+    }
 
     internal static void Build(Transform parent, BistroBuilderEditDocument document,
         BistroBuilderSurfaceFinishPatchRecord patch, Material material, float layer, bool continuous,
@@ -24,16 +63,24 @@ internal static class BistroBuilderPerimeterFinishProjection
             winding += a.x * b.y - a.y * b.x;
         }
 
-        foreach (var wall in document.walls)
+        var partitions = document.walls.FindAll(w => w.buildPlaneId == patch.buildPlaneId &&
+            !BistroBuilderPremisesBoundaryRuntimeProvider.IsBoundaryWall(w.wallId));
+        var connections = baseFinish ? ConnectedWalls(perimeter, partitions) : null;
+        foreach (var wall in partitions)
         {
-            if (wall.buildPlaneId != patch.buildPlaneId ||
-                BistroBuilderPremisesBoundaryRuntimeProvider.IsBoundaryWall(wall.wallId)) continue;
 
             Vector2 direction = (wall.axisEnd - wall.axisStart).normalized;
             bool start = FindContact(true, out var host, out var origin, out var textureDirection,
                 out float slope, out float offset, out float facing);
             if (!start && !FindContact(false, out host, out origin, out textureDirection, out slope, out offset, out facing))
-                continue;
+            {
+                if (!baseFinish || !connections.TryGetValue(wall.wallId, out var link)) continue;
+                host = link.Host;
+                origin = host.axisStart;
+                textureDirection = (host.axisEnd - host.axisStart).normalized;
+                start = (link.Point - wall.axisStart).sqrMagnitude <= (link.Point - wall.axisEnd).sqrMagnitude;
+                offset = Vector2.Dot(link.Point - (start ? wall.axisStart : wall.axisEnd), direction);
+            }
             bool finishStart = start;
             bool finishEnd = !start || !baseFinish && FindContact(false, out _, out _, out _, out _, out _, out _);
 

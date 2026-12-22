@@ -74,15 +74,19 @@ public sealed partial class BistroBuilderRoomUsePlacementRule : MonoBehaviour, I
         if (context.Member == null || !context.Member.TryGetComponent(out RestaurantPlaceableObject placeable) ||
             placeable.ItemDefinition == null) return RestaurantPlacementConstraintEvaluation.Valid();
         RefreshRoomAreas();
-        if (placeable.ItemDefinition.RequiresBathroomWall &&
-            !IsRestoringPreviouslyPlacedFixture(context.Member, context.CandidateRootPosition, context.CandidateRootRotation) &&
-            !HasWallSupport(placeable.ItemDefinition, context.CandidateRootPosition, context.CandidateRootRotation))
-        {
-            return RestaurantPlacementConstraintEvaluation.Invalid("bathroom-wall",
-                "Coloca este accesorio en una pared interior del baño.",
-                "Bathroom wall support is required at the authored mounting plane.",
-                shouldOverrideGenericConflicts: true);
-        }
+        var item = placeable.ItemDefinition;
+        bool legacyPose = (item.RequiresWallSupport || item.RequiresTabletopSupport) &&
+            IsRestoringPreviouslyPlacedFixture(context.Member, context.CandidateRootPosition, context.CandidateRootRotation);
+        if (!legacyPose && item.RequiresWallSupport &&
+            !HasWallSupport(item, context.CandidateRootPosition, context.CandidateRootRotation))
+            return RestaurantPlacementConstraintEvaluation.Invalid("wall-support",
+                WallSupportHint(item), "The pose requires a compatible wall face.", shouldOverrideGenericConflicts: true);
+        if (!legacyPose && item.RequiresTabletopSupport && (context.CandidateFootprint == null ||
+            !BistroBuilderDisplayMount.HasTabletopSupport(context.CandidateFootprint,
+                context.CandidateRootPosition, context.CandidateRootRotation)))
+            return RestaurantPlacementConstraintEvaluation.Invalid("tabletop-support",
+                "Coloca el equipo sobre una encimera, mesa o barra con espacio suficiente.",
+                "The full tabletop footprint must fit on a supporting surface.", shouldOverrideGenericConflicts: true);
         var shape = context.CandidateFootprint == null ? (RestaurantPlacementShape?)null :
             context.CandidateFootprint.BuildShapeAtPose(context.CandidateRootPosition, context.CandidateRootRotation);
         foreach (var room in rooms)
@@ -96,6 +100,11 @@ public sealed partial class BistroBuilderRoomUsePlacementRule : MonoBehaviour, I
         }
         return RestaurantPlacementConstraintEvaluation.Valid();
     }
+
+
+    public static string WallSupportHint(RestaurantPlaceableItemDefinition item) =>
+        item.WallMountFromCenteredRoot ? "Coloca el equipo junto a una pared libre de la cocina o zona compatible." :
+            "Coloca este accesorio en una pared interior del baño.";
 
     private static RestaurantPlacementConstraintEvaluation Rejection(string id, string message) =>
         RestaurantPlacementConstraintEvaluation.Invalid("room-use", message, "Incompatible placement in " + id,
@@ -122,7 +131,7 @@ public sealed partial class BistroBuilderRoomUsePlacementRule : MonoBehaviour, I
             }
         }
         rooms.Sort((a, b) => a.Room.area.CompareTo(b.Room.area));
-        RefreshBathroomWalls(draft);
+        RefreshRoomWalls(draft);
         SyncProjectedAreas();
     }
 

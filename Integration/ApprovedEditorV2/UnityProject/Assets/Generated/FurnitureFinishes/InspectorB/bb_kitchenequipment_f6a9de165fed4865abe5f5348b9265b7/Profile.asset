@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Profile
   m_EditorClassIdentifier: BistroBuilder.FurnitureFinishes.Runtime::BistroBuilder.FurnitureFinishes.FurnitureFinishProfile
   furnitureId: bb_kitchenequipment_f6a9de165fed4865abe5f5348b9265b7_inspector
-  displayName: Commercial Kitchen Exhaust Hood
+  displayName: Campana extractora industrial
   sourceAsset: {fileID: 559500653441936943, guid: 4dc526552c5580c4fbb86762ce06a9ea, type: 3}
   defaultVariantId: original
   zones:

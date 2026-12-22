@@ -16,9 +16,10 @@ public static class BistroBuilderConstructionAuthoringRuntimeBootstrap
             Object.FindFirstObjectByType<RestaurantEditModeService>();
         if (coordinator == null || editMode == null)
             return;
-        BistroBuilderRoomUsePlacementRule.Install(
-            Object.FindFirstObjectByType<RestaurantPlacementConstraintService>(), coordinator,
-            Object.FindFirstObjectByType<BistroBuilderEditDocumentRuntimeService>());
+        var documents = Object.FindFirstObjectByType<BistroBuilderEditDocumentRuntimeService>();
+        var roomRule = BistroBuilderRoomUsePlacementRule.Install(
+            Object.FindFirstObjectByType<RestaurantPlacementConstraintService>(), coordinator, documents);
+        BistroBuilderInstalledKitchenEquipment.Install(documents, roomRule);
         if (Object.FindFirstObjectByType<BistroBuilderConstructionAuthoringRuntimeTool>() != null)
             return;
 

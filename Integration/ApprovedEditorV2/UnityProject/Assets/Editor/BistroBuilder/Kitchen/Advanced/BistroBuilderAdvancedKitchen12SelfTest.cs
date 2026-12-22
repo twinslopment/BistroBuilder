@@ -13,6 +13,13 @@ public static class BistroBuilderAdvancedKitchen12SelfTest
         if (ok) Debug.Log(report); else Debug.LogError(report);
     }
 
+    public static void RunFromCommandLine()
+    {
+        if (!Run(out _, out _, out string report))
+            throw new InvalidOperationException(report);
+        Debug.Log(report);
+    }
+
     public static bool Run(
         out int passed,
         out int failed,
@@ -72,16 +79,48 @@ public static class BistroBuilderAdvancedKitchen12SelfTest
                 BistroBuilderAdvancedKitchen12Seed.CatalogPath);
         Check(catalog != null && catalog.TryValidate(out _),
             "Catálogo canónico válido", ref passed, ref failed, log);
+        Check(CoversDishCatalog(catalog), "Cada plato del catálogo tiene una ruta de cocina explícita",
+            ref passed, ref failed, log);
         if (catalog != null)
         {
             var route = new List<string>();
-            bool routeOk = catalog.Routes.Count > 0 &&
-                catalog.TryResolveRoute(catalog.Routes[0].dishId, route) && route.Count > 0;
-            Check(routeOk, "Rutas de preparación resolubles", ref passed, ref failed, log);
+            Check(HasTwoStages(catalog, "bacalao_al_pil_pil", "station.range", route) &&
+                HasTwoStages(catalog, "gambas_al_ajillo", "station.range", route) &&
+                HasTwoStages(catalog, "salmorejo_cordobes", "station.cold", route),
+                "Pil pil y gambas usan fuegos. El salmorejo usa preparación fría. Los tres se emplatan.",
+                ref passed, ref failed, log);
+            Check(catalog.TryResolveRouteForRestore("bacalao_al_pil_pil", "station.cold", 0, 1, route) &&
+                route.Count == 1 && route[0] == "station.cold",
+                "La comanda antigua conserva su etapa de preparación", ref passed, ref failed, log);
+            Check(catalog.TryResolveRouteForRestore("bacalao_al_pil_pil", "station.plating", 1, 2, route) &&
+                route.Count == 2 && route[0] == "station.range",
+                "La comanda nueva retoma el emplatado después de los fuegos", ref passed, ref failed, log);
+            Check(!catalog.TryResolveRouteForRestore("bacalao_al_pil_pil", "station.grill", 0, 1, route),
+                "Se rechaza una estación ajena a la ruta de la comanda", ref passed, ref failed, log);
         }
-        else
+
+        var hood = new RestaurantPlacementShape(Vector3.zero, Vector3.right, Vector3.forward,
+            new Vector2(.66f, .21f), 0f);
+        Check(BistroBuilderInstalledKitchenEquipment.IsUnderExtractor(new Vector3(.3f, 0f, .1f), 1.31f, hood, 1.52f) &&
+            !BistroBuilderInstalledKitchenEquipment.IsUnderExtractor(new Vector3(0f, 0f, .6f), 1.31f, hood, 1.52f) &&
+            !BistroBuilderInstalledKitchenEquipment.IsUnderExtractor(Vector3.zero, 1.6f, hood, 1.52f),
+            "Una campana cubre la freidora solo sobre su huella y con altura suficiente",
+            ref passed, ref failed, log);
+
+        var dishwasher = ScriptableObject.CreateInstance<RestaurantPlaceableItemDefinition>();
+        try
         {
-            Check(false, "Rutas de preparación resolubles", ref passed, ref failed, log);
+            var data = new SerializedObject(dishwasher);
+            bool registered = BistroBuilder.Editor.Savic.SavicGenericPlaceablePublisher.CompleteDishwasherEquipment(
+                data, RestaurantPlaceableItemCategory.KitchenEquipment, "Lavavajillas profesional");
+            data.ApplyModifiedPropertiesWithoutUndo();
+            Check(registered && dishwasher.KitchenEquipment == BistroBuilderKitchenEquipment.Washing,
+                "Un lavavajillas de cocina cubre el mismo puesto de lavado que el fregadero",
+                ref passed, ref failed, log);
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(dishwasher);
         }
 
         BistroBuilderKitchenRuntimeSnapshot multi = BuildAdvancedSnapshot(false);
@@ -105,6 +144,27 @@ public static class BistroBuilderAdvancedKitchen12SelfTest
         report = log.Append("Resultado: ").Append(passed).Append(" OK / ")
             .Append(failed).Append(" fallos.").ToString();
         return failed == 0;
+    }
+
+    private static bool CoversDishCatalog(BistroBuilderKitchenStationCatalog catalog)
+    {
+        var dishes = AssetDatabase.LoadAssetAtPath<BistroBuilderDishCatalog>(
+            "Assets/Data/BistroBuilder/Menu/BistroBuilderDishCatalog.asset");
+        if (catalog == null || dishes == null || dishes.DefinitionCount == 0) return false;
+
+        var routeIds = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var route in catalog.Routes)
+            if (route != null) routeIds.Add(route.dishId);
+        foreach (var dish in dishes.Definitions)
+            if (dish == null || !routeIds.Contains(dish.DishId)) return false;
+        return true;
+    }
+
+    private static bool HasTwoStages(BistroBuilderKitchenStationCatalog catalog,
+        string dishId, string firstStation, List<string> route)
+    {
+        return catalog.TryResolveRoute(dishId, route) && route.Count == 2 &&
+            route[0] == firstStation && route[1] == "station.plating";
     }
 
     private static BistroBuilderKitchenRuntimeSnapshot BuildAdvancedSnapshot(bool duplicateSlot)

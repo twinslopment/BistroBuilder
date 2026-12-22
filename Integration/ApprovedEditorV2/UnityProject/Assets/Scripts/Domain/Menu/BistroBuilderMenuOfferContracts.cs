@@ -21,7 +21,8 @@ public enum BistroBuilderMenuOfferRejectionReason
     InvalidPrice = 9,
     InvalidRecipe = 10,
     OutOfStock = 11,
-    AvailabilityUnknown = 12
+    AvailabilityUnknown = 12,
+    MissingKitchenEquipment = 13
 }
 
 /// <summary>
@@ -42,7 +43,8 @@ public enum BistroBuilderMenuOfferBlockFlags
     InvalidPrice = 1 << 7,
     InvalidRecipe = 1 << 8,
     OutOfStock = 1 << 9,
-    AvailabilityUnknown = 1 << 10
+    AvailabilityUnknown = 1 << 10,
+    MissingKitchenEquipment = 1 << 11
 }
 
 /// <summary>

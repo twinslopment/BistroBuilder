@@ -43,6 +43,10 @@ public sealed class RestaurantServiceStateService :
     private RestaurantServiceState currentState =
         RestaurantServiceState.Closed;
 
+    public BistroBuilderInstalledKitchenEquipment InstalledKitchen { get; private set; }
+
+    internal void BindInstalledKitchen(BistroBuilderInstalledKitchenEquipment kitchen) => InstalledKitchen = kitchen;
+
     /// <summary>
     /// Se ejecuta después de cambiar el estado.
     /// Recibe el estado anterior y el nuevo.
@@ -168,8 +172,11 @@ public sealed class RestaurantServiceStateService :
     /// Durante el prototipo se permite abrir directamente desde
     /// Closed. El flujo final podrá pasar antes por Preparing.
     /// </summary>
-    public bool TryOpenService()
+    public bool TryOpenService() => TryOpenService(out _);
+
+    public bool TryOpenService(out string error)
     {
+        error = "El servicio ya se está realizando o cerrando.";
         if (currentState !=
                 RestaurantServiceState.Closed &&
             currentState !=
@@ -178,6 +185,9 @@ public sealed class RestaurantServiceStateService :
             return false;
         }
 
+        if (InstalledKitchen != null && !InstalledKitchen.TryCheckOpening(out error)) return false;
+
+        error = string.Empty;
         ServiceOpeningRequested?.Invoke();
 
         return ChangeState(

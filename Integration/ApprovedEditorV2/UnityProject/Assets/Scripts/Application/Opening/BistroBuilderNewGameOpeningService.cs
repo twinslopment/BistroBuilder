@@ -210,10 +210,14 @@ public sealed partial class BistroBuilderNewGameOpeningService : MonoBehaviour
         AddObjectCheck(report, "entrance", "Entrada valida", "RestaurantEntrancePoint", true,
             "Existe un punto de entrada operativo.", "Falta el punto de entrada del restaurante.");
 
+        var installedKitchen = serviceStateService.InstalledKitchen;
+        string kitchenError = "La cocina no está preparada para el primer servicio.";
         bool kitchenOk = advancedKitchenService != null && advancedKitchenService.ValidateConfiguration(out _);
-        BistroBuilderNewGameEngine.AddCheck(report, "kitchen", "Cocina accesible",
+        if (kitchenOk && installedKitchen != null)
+            kitchenOk = installedKitchen.TryCheckBasics(out kitchenError);
+        BistroBuilderNewGameEngine.AddCheck(report, "kitchen", "Equipamiento básico de cocina",
             kitchenOk ? BistroBuilderOpeningCheckLevel.Passed : BistroBuilderOpeningCheckLevel.Blocker,
-            kitchenOk ? "La cocina avanzada esta operativa." : "La cocina no esta preparada para el primer servicio.");
+            kitchenOk ? "La cocina está equipada para abrir." : kitchenError);
 
         int seats = 0;
         if (tableRegistry != null)
@@ -246,10 +250,13 @@ public sealed partial class BistroBuilderNewGameOpeningService : MonoBehaviour
             staffOk ? "Plantilla inicial: " + waiterCount + " camarero(s) y " + cookCount + " cocinero(s)." :
                 "Hace falta al menos un camarero y un cocinero disponibles.");
 
+        string menuError = "La carta inicial no es válida.";
         bool menuOk = menuService.ItemCount > 0 && menuService.ValidateConfiguration(out _);
-        BistroBuilderNewGameEngine.AddCheck(report, "menu", "Carta valida",
+        if (menuOk && installedKitchen != null)
+            menuOk = installedKitchen.TryCheckMenu(BistroBuilderMealServiceAvailability.Lunch, out menuError);
+        BistroBuilderNewGameEngine.AddCheck(report, "menu", "Carta disponible",
             menuOk ? BistroBuilderOpeningCheckLevel.Passed : BistroBuilderOpeningCheckLevel.Blocker,
-            menuOk ? "La carta inicial contiene " + menuService.ItemCount + " platos." : "La carta inicial no es valida.");
+            menuOk ? "Hay platos de la carta que se pueden preparar." : menuError);
 
         stockBuffer.Clear();
         inventoryService.CopyStockSnapshotsTo(stockBuffer);
@@ -338,11 +345,8 @@ public sealed partial class BistroBuilderNewGameOpeningService : MonoBehaviour
         if (!TryPrepareStaffForOpening(out error))
             return false;
         if (serviceStateService.CurrentState == RestaurantServiceState.Preparing &&
-            !serviceStateService.TryOpenService())
-        {
-            error = "No pudo abrirse el primer servicio.";
+            !serviceStateService.TryOpenService(out error))
             return false;
-        }
         gameClock.SetPaused(false);
         state.firstOpeningCompleted = true;
         state.firstServiceStarted = true;
@@ -393,13 +397,11 @@ public sealed partial class BistroBuilderNewGameOpeningService : MonoBehaviour
             error = "El servicio ya se está realizando o cerrando.";
             return false;
         }
-        if (!TryPrepareStaffForOpening(out error))
+        var installedKitchen = serviceStateService.InstalledKitchen;
+        if (installedKitchen != null && !installedKitchen.TryCheckOpening(out error))
             return false;
-        if (!serviceStateService.TryOpenService())
-        {
-            error = "El servicio ya se está realizando o cerrando.";
+        if (!TryPrepareStaffForOpening(out error) || !serviceStateService.TryOpenService(out error))
             return false;
-        }
         gameClock.SetPaused(false);
         return true;
     }
@@ -571,6 +573,12 @@ public sealed partial class BistroBuilderNewGameOpeningService : MonoBehaviour
             error = "Espera a que termine el guardado actual antes de confirmar el diseño.";
             return false;
         }
+        var installedKitchen = serviceStateService.InstalledKitchen;
+        if (installedKitchen != null &&
+            (!installedKitchen.TryCheckBasics(out error) ||
+             !installedKitchen.TryCheckMenu(BistroBuilderMealServiceAvailability.Lunch, out error)))
+            return false;
+
         if (!HasActiveStaffRole("waiter") || !HasActiveStaffRole("cook"))
         {
             error = "La preparación inicial necesita los roles activos de camarero y cocinero.";

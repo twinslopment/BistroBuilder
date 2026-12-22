@@ -32,7 +32,10 @@ MonoBehaviour:
   removalCost: 0
   demolitionBasisPoints: 1500
   catalogSubcategory: cooking
+  kitchenEquipment: 16
   providesTabletopSupport: 0
+  requiresTabletopSupport: 1
   wallMountBottomMeters: 0
+  wallMountFromCenteredRoot: 0
   allowedRoomUses: 2
   originalAppearance: 1

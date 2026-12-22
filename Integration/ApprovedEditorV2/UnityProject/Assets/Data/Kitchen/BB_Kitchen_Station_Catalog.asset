@@ -106,7 +106,20 @@ MonoBehaviour:
     stationIds:
     - station.pastry
     - station.plating
+    pastryEquipment: 256
+  - dishId: bacalao_al_pil_pil
+    stationIds:
+    - station.range
+    - station.plating
   - dishId: paella_valenciana
+    stationIds:
+    - station.range
+    - station.plating
+  - dishId: salmorejo_cordobes
+    stationIds:
+    - station.cold
+    - station.plating
+  - dishId: gambas_al_ajillo
     stationIds:
     - station.range
     - station.plating
@@ -126,6 +139,7 @@ MonoBehaviour:
     stationIds:
     - station.pastry
     - station.plating
+    pastryEquipment: 64
   - dishId: croquetas_de_jamon
     stationIds:
     - station.fryer
@@ -142,6 +156,7 @@ MonoBehaviour:
     stationIds:
     - station.pastry
     - station.plating
+    pastryEquipment: 256
   - dishId: merluza_horno
     stationIds:
     - station.oven
@@ -190,6 +205,7 @@ MonoBehaviour:
     stationIds:
     - station.pastry
     - station.plating
+    pastryEquipment: 64
   - dishId: champinones_al_ajillo
     stationIds:
     - station.range
@@ -286,6 +302,7 @@ MonoBehaviour:
     stationIds:
     - station.pastry
     - station.plating
+    pastryEquipment: 64
   - dishId: zamburinas_plancha
     stationIds:
     - station.grill

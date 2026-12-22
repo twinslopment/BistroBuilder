@@ -16,6 +16,8 @@ public sealed partial class RestaurantPlaceableCatalogPanel
         contextZoneId = zoneId;
         if (sameRoom && CurrentSection == RestaurantEditCatalogSection.Build)
         {
+            CacheDependenciesIfNeeded();
+            interactionController?.ClearSelection();
             FindFirstObjectByType<BistroBuilderEditorEditorialView>()?.ExpandCatalogForRoom();
             return;
         }

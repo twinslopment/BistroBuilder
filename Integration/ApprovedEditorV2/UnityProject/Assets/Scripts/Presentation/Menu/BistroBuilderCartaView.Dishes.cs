@@ -284,7 +284,12 @@ public sealed partial class BistroBuilderCartaView
     private void Mutate(BistroBuilderMenuMutationResult result) => Result(result.Succeeded,result.Message,result.Message);
     private static string DishStatus(BistroBuilderMenuEditorDishSnapshot dish) =>
         !dish.Included?"No incluido":!dish.Enabled?"Desactivado":dish.ManuallySoldOut?"Agotado":dish.IsOrderable?"Activo":
-        dish.PrimaryRejectionReason==BistroBuilderMenuOfferRejectionReason.OutOfStock?"Sin stock":"No disponible";
+        dish.PrimaryRejectionReason switch
+        {
+            BistroBuilderMenuOfferRejectionReason.OutOfStock => "Sin stock",
+            BistroBuilderMenuOfferRejectionReason.MissingKitchenEquipment => "Falta equipo",
+            _ => "No disponible"
+        };
     private static string Margin(BistroBuilderMenuEditorDishSnapshot dish) =>
         dish.HasValidEconomics?((decimal)dish.GrossMarginBasisPoints/100).ToString("0.#",Spanish)+" %":"—";
     private static string Duration(int seconds) => seconds<60?seconds+" s":(seconds/60)+" min";

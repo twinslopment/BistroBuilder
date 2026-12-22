@@ -31,6 +31,7 @@ MonoBehaviour:
   removalCost: 0
   demolitionBasisPoints: 1500
   catalogSubcategory: support
+  requiresTabletopSupport: 1
   wallMountBottomMeters: 0
   allowedRoomUses: 11
   originalAppearance: 1

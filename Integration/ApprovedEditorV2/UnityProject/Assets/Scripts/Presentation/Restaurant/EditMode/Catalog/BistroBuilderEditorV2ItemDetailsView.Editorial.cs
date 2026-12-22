@@ -12,6 +12,7 @@ public sealed partial class BistroBuilderEditorV2ItemDetailsView
     private bool editorialBuilt,styleTab;private RestaurantPlaceableObject editorialInstance;
     private Button propertiesTab,finishesTab,editorialAdd;private RectTransform capacityBacking;private TMP_Text placementHint;
     private BistroBuilderCatalogPreviewStage editorialProductShadow;
+    private TMP_Text fixedDimensions;
     private readonly List<GameObject> propertyWidgets=new();private readonly List<Button> rotationPresets=new();
     private TMP_InputField[] positionFields;private TMP_Text[] optionMarks;private BistroBuilderPersonalSurface[] optionSurfaces;
     private BistroBuilderEditorialUtilityIcon[] optionChecks;
@@ -41,10 +42,12 @@ public sealed partial class BistroBuilderEditorV2ItemDetailsView
         foreach(var label in root.GetComponentsInChildren<TMP_Text>(true))if(label!=title)label.font=label.name.StartsWith("EditorialHeading")||label.name.StartsWith("EditorialOptionLabel")||label.name.StartsWith("StyleStrong")||label.name=="EditorialMaterialsTitle"||label.name=="EditorialVariantsTitle"?A.Strong:A.Body;
         bool isBarStool = definition?.Prefab != null && definition.Prefab.GetComponent<BistroBuilderBarSeatBinding>() != null;
         var display = definition?.Prefab != null ? definition.Prefab.GetComponent<BistroBuilderDisplayMount>() : null;
-        placementHint.text = display == null ? "Solo para plazas de barra" :
+        bool wallSupport = definition?.RequiresWallSupport == true;
+        bool showPlacementHint = isBarStool || display != null || wallSupport;
+        placementHint.text = wallSupport ? "Junto a una pared" : display == null ? "Solo para plazas de barra" :
             display.Tabletop ? "Sobre una mesa o barra" : "Montaje elevado";
-        placementHint.gameObject.SetActive(isBarStool || display != null);
-        A.Place(title.rectTransform,18,141,245,isBarStool || display != null ? 34 : 50);title.alignment=TextAlignmentOptions.MidlineLeft;title.fontSizeMax=30;title.fontSizeMin=15;title.maxVisibleLines=3;title.overflowMode=TextOverflowModes.Ellipsis;title.color=A.Ink;
+        placementHint.gameObject.SetActive(showPlacementHint);
+        A.Place(title.rectTransform,18,141,245,showPlacementHint ? 34 : 50);title.alignment=TextAlignmentOptions.MidlineLeft;title.fontSizeMax=30;title.fontSizeMin=15;title.maxVisibleLines=3;title.overflowMode=TextOverflowModes.Ellipsis;title.color=A.Ink;
         if(preview.enabled&&preview.sprite==null)RefreshPreviewImage();
         A.Place(root.Find("Favorite") as RectTransform,279,150,32,32);star.color=A.Ink;star.Kind=BistroBuilderGalleryVivaSymbol.Shape.Heart;star.SetVerticesDirty();
         A.Place(star.rectTransform,1,1,30,30);
@@ -52,6 +55,10 @@ public sealed partial class BistroBuilderEditorV2ItemDetailsView
         var finishSkin=finishesTab.GetComponent<BistroBuilderPersonalSurface>();finishSkin.SetColors(styleTab?A.Dark:A.Paper,styleTab?A.Dark:A.Paper,7,null,0);finishesTab.GetComponentInChildren<TMP_Text>().color=styleTab?A.Paper:A.Ink;
         propertiesTab.GetComponentInChildren<TMP_Text>().fontSize=16;finishesTab.GetComponentInChildren<TMP_Text>().fontSize=16;
         foreach(var item in propertyWidgets)item.SetActive(!styleTab);
+        bool showDimensionControls = !styleTab && resize != null;
+        width.gameObject.SetActive(showDimensionControls);
+        depth.gameObject.SetActive(showDimensionControls);
+        fixedDimensions.gameObject.SetActive(!styleTab && resize == null);
         bool fixedAppearance = definition?.HasFixedOriginalAppearance == true;
         materials.gameObject.SetActive(styleTab);variants.gameObject.SetActive(styleTab && !fixedAppearance);
         A.Place(materials,17,274,293,editorialMaterialHeight);A.Place(variants,17,editorialVariantY+29,293,274);
@@ -94,7 +101,11 @@ public sealed partial class BistroBuilderEditorV2ItemDetailsView
         finishesTab=A.Button(root,"EditorialStyle","Estilo",173,195,137,40,()=>styleTab=true);
         propertiesTab.GetComponent<BistroBuilderEditorialRelief>().Profile(BistroBuilderEditorialRelief.Finish.Segment);finishesTab.GetComponent<BistroBuilderEditorialRelief>().Profile(BistroBuilderEditorialRelief.Finish.Segment);
         Heading("Dimensiones",245);Heading("Capacidad",325);Heading("Rotación",406);Heading("Posición (m)",489);Heading("Opciones",581);
-        propertyWidgets.Add(width.gameObject);propertyWidgets.Add(depth.gameObject);propertyWidgets.Add(tableCapacity.gameObject);propertyWidgets.Add(capacityIcon);
+        fixedDimensions = A.Text(root, "EditorialFixedDimensions", "", 17, 270, 293, 41, 15);
+        fixedDimensions.color = A.Muted;
+        fixedDimensions.raycastTarget = false;
+        RefreshFixedDimensions(displayedDimensions);
+        propertyWidgets.Add(tableCapacity.gameObject);propertyWidgets.Add(capacityIcon);
         capacityBacking=A.Node(root,"EditorialCapacity",17,350,293,41);A.Skin(capacityBacking,false,false,7,true);capacityBacking.SetSiblingIndex(2);propertyWidgets.Add(capacityBacking.gameObject);
         var person=A.Node(capacityBacking,"Person",12,9,23,24).gameObject.AddComponent<BistroBuilderEditorialUtilityIcon>();person.Utility=3;person.color=A.Ink;person.raycastTarget=false;
         var arrow=A.Node(capacityBacking,"Arrow",266,12,17,17).gameObject.AddComponent<BistroBuilderEditorialUtilityIcon>();arrow.Utility=6;arrow.color=A.Ink;arrow.raycastTarget=false;
@@ -137,6 +148,14 @@ public sealed partial class BistroBuilderEditorV2ItemDetailsView
         A.Text(root,"EditorialMaterialsTitle","Materiales",18,246,291,25,17);A.Text(root,"EditorialVariantsTitle","Variantes",18,346,291,25,17);
         editorialAdd=A.Button(root,"EditorialAdd","Añadir",17,716,293,36,()=>{var interaction=UnityEngine.Object.FindFirstObjectByType<RestaurantEditInteractionController>();if(interaction!=null&&definition!=null)interaction.TryBeginPlaceableCreation(definition);},true);
     }
+    private void RefreshFixedDimensions(Vector3 dimensions)
+    {
+        if (fixedDimensions == null) return;
+        fixedDimensions.text = dimensions.x > 0 && dimensions.z > 0
+            ? $"{dimensions.x:0.#} cm de ancho · {dimensions.z:0.#} cm de fondo"
+            : "Medidas no disponibles";
+    }
+
     private void BuildEditorialProductStage()
     {
         var frame = A.Node(root,"EditorialProductFrame",17,9,293,128);

@@ -767,10 +767,10 @@ public sealed class RestaurantStructureSaveSectionProvider :
 
             Physics.SyncTransforms();
 
-            var wallFixtures = placeable.ItemDefinition != null && placeable.ItemDefinition.RequiresBathroomWall
+            var supportRule = definition.RequiresWallSupport || definition.RequiresTabletopSupport
                 ? FindFirstObjectByType<BistroBuilderRoomUsePlacementRule>() : null;
-            RestaurantPlacementValidationResult placementResult = wallFixtures != null
-                ? wallFixtures.ValidateRestoredWallFixture(validationService, member, placeable.ItemDefinition)
+            RestaurantPlacementValidationResult placementResult = supportRule != null
+                ? supportRule.ValidateRestoredSupportedItem(validationService, member, definition)
                 : validationService.ValidateCurrentPlacement(member);
 
             if (!placementResult.IsValid ||
@@ -997,7 +997,8 @@ public sealed class RestaurantStructureSaveSectionProvider :
             return 0;
         }
 
-        if (definition.Prefab.GetComponent<BistroBuilderBarPlaceableBinding>() != null) return 0;
+        if (definition.ProvidesTabletopSupport || definition.Prefab.GetComponent<BistroBuilderBarPlaceableBinding>() != null) return 0;
+        if (definition.RequiresTabletopSupport) return 4;
         if (definition.Prefab.GetComponent<BistroBuilderBarSeatBinding>() != null) return 3;
 
         if (definition.Prefab.GetComponent<RestaurantSeat>() != null)

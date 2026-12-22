@@ -93,12 +93,22 @@ public sealed class RestaurantPlaceableItemDefinition : ScriptableObject
     [SerializeField] private string catalogSubcategory = "";
     public string CatalogSubcategory => catalogSubcategory ?? "";
     public bool IsBathroomFixture => string.Equals(CatalogSubcategory, "bathroom", StringComparison.OrdinalIgnoreCase);
+    [Tooltip("Funciones que aporta este equipo cuando está instalado en Cocina.")]
+    [SerializeField] private BistroBuilderKitchenEquipment kitchenEquipment;
+    public BistroBuilderKitchenEquipment KitchenEquipment => kitchenEquipment;
+
     [SerializeField] private bool providesTabletopSupport;
     public bool ProvidesTabletopSupport => providesTabletopSupport;
 
+    [SerializeField] private bool requiresTabletopSupport;
+    public bool RequiresTabletopSupport => requiresTabletopSupport;
+
     [SerializeField, Min(0f)] private float wallMountBottomMeters;
+    [SerializeField] private bool wallMountFromCenteredRoot;
     public float WallMountBottomMeters => wallMountBottomMeters;
-    public bool RequiresBathroomWall => wallMountBottomMeters > 0f;
+    public bool WallMountFromCenteredRoot => wallMountFromCenteredRoot;
+    public bool RequiresWallSupport => wallMountFromCenteredRoot || wallMountBottomMeters > 0f;
+    public bool RequiresBathroomWall => RequiresWallSupport && !wallMountFromCenteredRoot;
 
     public string ItemId => NormalizeIdentifier(itemId);
 

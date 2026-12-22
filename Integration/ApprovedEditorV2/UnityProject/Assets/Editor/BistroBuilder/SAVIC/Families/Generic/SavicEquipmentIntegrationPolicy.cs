@@ -81,7 +81,7 @@ namespace BistroBuilder.Editor.Savic
 
                         // D-003: water/extraction/ventilation are not
                         // simulated gameplay, therefore these remain static.
-                        "dishwasher", "sink", "tap", "faucet",
+                        "dishwasher", "lavavajillas", "sink", "tap", "faucet",
                         "extractor", "hood"
                     },
                     StringComparer.OrdinalIgnoreCase);
@@ -210,6 +210,12 @@ namespace BistroBuilder.Editor.Savic
                 string.Empty,
                 string.Empty,
                 "No equipment integration evidence.");
+        }
+
+        internal static bool IsDishwasher(string semanticName)
+        {
+            var tokens = Tokenize(Path.GetFileNameWithoutExtension(semanticName ?? string.Empty));
+            return tokens.Contains("dishwasher") || tokens.Contains("lavavajillas");
         }
 
         private static HashSet<string> Tokenize(

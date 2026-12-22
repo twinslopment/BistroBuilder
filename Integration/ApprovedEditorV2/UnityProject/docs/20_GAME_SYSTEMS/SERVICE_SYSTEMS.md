@@ -21,6 +21,16 @@ Estados operativos visibles: **Fluida / Cargada / Saturada / Bloqueada**. Accion
 
 El puesto de emplatado tiene tres plazas simultáneas. Cada preparación, incluidas las compartidas, ocupa una plaza y libera la anterior al avanzar de estación. Cocina comprueba las plazas físicas libres y sus permisos de uso. Si todas están ocupadas, el siguiente plato espera en cola. La partida guarda la plaza real de las preparaciones activas.
 
+### Equipo instalado y oferta
+
+La apertura comprueba que las zonas de Cocina operativas tienen una mesa de trabajo, un puesto de lavado (fregadero o lavavajillas), una nevera y un cubo de basura instalados. Además, debe quedar al menos un plato de comida disponible para el servicio. La carta conserva la selección del jugador y muestra el equipo que falta en cada receta bloqueada. Los pedidos aceptados y las etapas guardadas conservan su ejecución.
+
+La preparación fría y el emplatado usan la mesa de trabajo. Cada ruta caliente exige sus fogones, plancha, horno o freidora según el catálogo. En pastelería la tarta de queso y el flan necesitan horno, mientras que el arroz con leche, las natillas y las torrijas necesitan fogones. La freidora necesita un apoyo y una campana situada encima en la misma cocina. Las fichas de barra usan un puesto de servicio de barra.
+
+### Lavado y residuos
+
+El puesto de lavado y el cubo son requisitos de apertura. El fregadero cubre el lavado manual y el lavavajillas cubre la misma función por cargas. La vajilla y los utensilios usados se procesan por tandas durante las pausas y al cierre. Los restos de preparación y recogida se llevan al cubo en esas mismas tandas. Estas tareas se dejan fuera del recorrido de una comanda individual.
+
 ## Camareros
 Gestión por zonas: comedor interior, terraza, barra y apoyo. Asignación automática considera cercanía, carga y prioridad; jefe de sala opcional. No existen descansos manuales como minijuego. Personal laboral y agentes runtime siguen siendo dominios separados.
 

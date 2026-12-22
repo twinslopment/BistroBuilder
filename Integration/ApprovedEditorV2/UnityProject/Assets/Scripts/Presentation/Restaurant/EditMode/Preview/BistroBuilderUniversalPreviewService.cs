@@ -145,7 +145,7 @@ public sealed class BistroBuilderUniversalPreviewService : MonoBehaviour
         Vector3 candidatePosition = member.transform.position;
         Quaternion candidateRotation = member.transform.rotation;
         var item = member.GetComponent<RestaurantPlaceableObject>()?.ItemDefinition;
-        bool wallMounted = item != null && item.RequiresBathroomWall;
+        bool wallMounted = item != null && item.RequiresWallSupport;
         bool snapped = validation.IsValid && (snapResult.IsSnapped || wallMounted);
         BistroBuilderPreviewValidity validity = validation.IsValid
             ? BistroBuilderPreviewValidity.Valid
@@ -291,9 +291,9 @@ public sealed class BistroBuilderUniversalPreviewService : MonoBehaviour
         Quaternion rotation, List<Vector3> destination)
     {
         const float margin = 0.025f;
-        // The fixture root is on the wall at floor height. The outline follows the published mounting face.
+        float front = item.DepthCentimeters * (item.WallMountFromCenteredRoot ? .005f : .01f);
         Vector3 bottom = position + Vector3.up * (item.WallMountBottomMeters - margin) +
-            rotation * Vector3.forward * (item.DepthCentimeters * 0.01f + margin);
+            rotation * Vector3.forward * (front + margin);
         Vector3 halfWidth = rotation * Vector3.right * (item.WidthCentimeters * 0.005f + margin);
         Vector3 height = Vector3.up * (item.HeightCentimeters * 0.01f + 2f * margin);
         AddSegment(destination, bottom - halfWidth, bottom + halfWidth);

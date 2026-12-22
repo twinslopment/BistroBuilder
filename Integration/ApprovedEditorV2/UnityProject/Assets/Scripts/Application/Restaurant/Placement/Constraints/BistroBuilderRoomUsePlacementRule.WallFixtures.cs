@@ -7,7 +7,7 @@ public sealed partial class BistroBuilderRoomUsePlacementRule
     private const float FaceClearance = .002f;
     private const float FitClearance = .015f;
     private const float PoseTolerance = .012f;
-    private readonly List<BathroomWallFace> bathroomWalls = new();
+    private readonly List<RoomWallFace> roomWalls = new();
     private readonly ConditionalWeakTable<RestaurantAreaMember, RestoredFixturePose> legacyWallFixtures = new();
 
     private sealed class RestoredFixturePose
@@ -16,10 +16,11 @@ public sealed partial class BistroBuilderRoomUsePlacementRule
         public Quaternion Rotation;
     }
 
-    private sealed class BathroomWallFace
+    private sealed class RoomWallFace
     {
         public BistroBuilderWallRecord Wall;
         public IReadOnlyList<Vector2> RoomBoundary;
+        public BistroBuilderRoomUse Use;
         public Vector2 Tangent;
         public Vector2 Inward;
         public float Start;
@@ -28,9 +29,10 @@ public sealed partial class BistroBuilderRoomUsePlacementRule
 
         public Vector2 SurfaceStart => Wall.axisStart + Inward * (Wall.thickness * .5f + FaceClearance);
 
-        public Vector3 RootAt(float distance)
+        public Vector3 RootAt(RestaurantPlaceableItemDefinition item, float distance)
         {
-            Vector2 point = SurfaceStart + Tangent * distance;
+            float inset = item.WallMountFromCenteredRoot ? item.DepthCentimeters * .005f + FitClearance : 0f;
+            Vector2 point = SurfaceStart + Tangent * distance + Inward * inset;
             return new Vector3(point.x, Wall.baseElevation, point.y);
         }
 
@@ -38,7 +40,8 @@ public sealed partial class BistroBuilderRoomUsePlacementRule
 
         public bool Fits(RestaurantPlaceableItemDefinition item, float distance)
         {
-            float halfWidth = item.DimensionsCentimeters.x * .005f + FitClearance;
+            if ((item.AllowedRoomUses & Use) == 0) return false;
+            float halfWidth = item.WidthCentimeters * .005f + FitClearance;
             float bottom = item.WallMountBottomMeters;
             float top = bottom + item.HeightCentimeters * .01f;
             if (distance - halfWidth < Start || distance + halfWidth > End || top > Wall.height)
@@ -52,18 +55,17 @@ public sealed partial class BistroBuilderRoomUsePlacementRule
         }
     }
 
-    private void RefreshBathroomWalls(BistroBuilderEditSession session)
+    private void RefreshRoomWalls(BistroBuilderEditSession session)
     {
-        bathroomWalls.Clear();
+        roomWalls.Clear();
         if (session == null) return;
         var openingsByWall = new Dictionary<BistroBuilderEditId, List<BistroBuilderOpeningRecord>>();
         IndexOpenings(session.PremisesBoundaryOpenings, openingsByWall);
         IndexOpenings(session.Draft.openings, openingsByWall);
         foreach (var room in rooms)
         {
-            if (!BistroBuilderRoomUses.IsBathroom(room.Use)) continue;
-            AddWallFaces(room.Room.boundary, session.PremisesBoundaryWalls, openingsByWall);
-            AddWallFaces(room.Room.boundary, session.Draft.walls, openingsByWall);
+            AddWallFaces(room.Room.boundary, room.Use, session.PremisesBoundaryWalls, openingsByWall);
+            AddWallFaces(room.Room.boundary, room.Use, session.Draft.walls, openingsByWall);
         }
     }
 
@@ -82,7 +84,7 @@ public sealed partial class BistroBuilderRoomUsePlacementRule
         }
     }
 
-    private void AddWallFaces(IReadOnlyList<Vector2> boundary, IReadOnlyList<BistroBuilderWallRecord> walls,
+    private void AddWallFaces(IReadOnlyList<Vector2> boundary, BistroBuilderRoomUse use, IReadOnlyList<BistroBuilderWallRecord> walls,
         Dictionary<BistroBuilderEditId, List<BistroBuilderOpeningRecord>> openingsByWall)
     {
         for (int i = 0; i < boundary.Count; i++)
@@ -106,10 +108,10 @@ public sealed partial class BistroBuilderRoomUsePlacementRule
                 float last = Mathf.Min(wall.Length, Mathf.Max(a, b));
                 if (last - first < .025f) continue;
                 openingsByWall.TryGetValue(wall.wallId, out var openings);
-                bathroomWalls.Add(new BathroomWallFace
+                roomWalls.Add(new RoomWallFace
                 {
                     Wall = wall, Tangent = tangent, Inward = inward,
-                    RoomBoundary = boundary, Start = first, End = last, Openings = openings
+                    RoomBoundary = boundary, Use = use, Start = first, End = last, Openings = openings
                 });
             }
         }
@@ -121,18 +123,18 @@ public sealed partial class BistroBuilderRoomUsePlacementRule
         pose = default;
         float nearest = maximumDistance;
         bool found = false;
-        foreach (var wall in bathroomWalls)
+        foreach (var wall in roomWalls)
         {
             Vector3 normal = new Vector3(wall.Inward.x, 0, wall.Inward.y);
             if (Vector3.Dot(ray.direction, normal) >= -.0001f) continue;
-            var plane = new Plane(normal, wall.RootAt(0));
+            var plane = new Plane(normal, new Vector3(wall.SurfaceStart.x, wall.Wall.baseElevation, wall.SurfaceStart.y));
             if (!plane.Raycast(ray, out float distance) || distance >= nearest) continue;
             Vector3 hit = ray.GetPoint(distance);
             float along = AlongWall(wall, hit);
             if (hit.y < wall.Wall.baseElevation || hit.y > wall.Wall.baseElevation + wall.Wall.height ||
                 !wall.Fits(item, along)) continue;
             nearest = distance;
-            pose = new Pose(wall.RootAt(along), wall.Rotation);
+            pose = new Pose(wall.RootAt(item, along), wall.Rotation);
             found = true;
         }
         return found;
@@ -144,7 +146,7 @@ public sealed partial class BistroBuilderRoomUsePlacementRule
         float nearest = float.PositiveInfinity;
         pose = default;
         bool found = false;
-        foreach (var wall in bathroomWalls)
+        foreach (var wall in roomWalls)
         {
             if (sameRoomOnly && !BistroBuilderRoomUses.ContainsPoint(wall.RoomBoundary, new Vector2(near.x, near.z))) continue;
             float inset = item.DimensionsCentimeters.x * .005f + FitClearance * 2f;
@@ -166,11 +168,11 @@ public sealed partial class BistroBuilderRoomUsePlacementRule
         return found;
     }
 
-    private static void ConsiderMount(BathroomWallFace wall, RestaurantPlaceableItemDefinition item, Vector3 near,
+    private static void ConsiderMount(RoomWallFace wall, RestaurantPlaceableItemDefinition item, Vector3 near,
         float distance, ref float nearest, ref bool found, ref Pose pose)
     {
         if (!wall.Fits(item, distance)) return;
-        var position = wall.RootAt(distance);
+        var position = wall.RootAt(item, distance);
         float squareDistance = (position - near).sqrMagnitude;
         if (squareDistance >= nearest) return;
         nearest = squareDistance;
@@ -181,30 +183,30 @@ public sealed partial class BistroBuilderRoomUsePlacementRule
     public bool HasWallSupport(RestaurantPlaceableItemDefinition item, Vector3 position, Quaternion rotation)
     {
         RefreshRoomAreas();
-        foreach (var wall in bathroomWalls)
+        foreach (var wall in roomWalls)
         {
             float along = AlongWall(wall, position);
-            if (wall.Fits(item, along) && (position - wall.RootAt(along)).sqrMagnitude <= PoseTolerance * PoseTolerance &&
+            if (wall.Fits(item, along) && (position - wall.RootAt(item, along)).sqrMagnitude <= PoseTolerance * PoseTolerance &&
                 Quaternion.Angle(rotation, wall.Rotation) <= 1f)
                 return true;
         }
         return false;
     }
 
-    private static float AlongWall(BathroomWallFace wall, Vector3 point) =>
+    private static float AlongWall(RoomWallFace wall, Vector3 point) =>
         Vector2.Dot(new Vector2(point.x, point.z) - wall.SurfaceStart, wall.Tangent);
 
-    public RestaurantPlacementValidationResult ValidateRestoredWallFixture(RestaurantPlacementValidationService validator,
+    public RestaurantPlacementValidationResult ValidateRestoredSupportedItem(RestaurantPlacementValidationService validator,
         RestaurantAreaMember member, RestaurantPlaceableItemDefinition item)
     {
         var initial = validator.ValidateCurrentPlacement(member);
-        if (initial.IsValid || HasWallSupport(item, member.transform.position, member.transform.rotation)) return initial;
+        if (initial.IsValid) return initial;
 
-        // A pre-mounting build could save this fixture as a floor placeable.
-        // Recover in the same bathroom if possible, otherwise keep its saved pose.
+        // Older saves could contain an unsupported fixture. Repair wall mounts
+        // inside their room and preserve the original pose if no mount is available.
         var transform = member.transform;
         var original = new Pose(transform.position, transform.rotation);
-        if (TryFindWallFixturePose(item, original.position, true, out var repaired))
+        if (item.RequiresWallSupport && TryFindWallFixturePose(item, original.position, true, out var repaired))
         {
             transform.SetPositionAndRotation(repaired.position, repaired.rotation);
             Physics.SyncTransforms();
@@ -229,11 +231,11 @@ public sealed partial class BistroBuilderRoomUsePlacementRule
         if (registry == null) return true;
         foreach (var item in registry.RegisteredPlaceables)
         {
-            if (item == null || item.ItemDefinition == null || !item.ItemDefinition.RequiresBathroomWall ||
+            if (item == null || item.ItemDefinition == null || !item.ItemDefinition.RequiresWallSupport ||
                 !item.TryGetComponent(out RestaurantAreaMember member) ||
                 IsRestoringPreviouslyPlacedFixture(member, item.transform.position, item.transform.rotation) ||
                 HasWallSupport(item.ItemDefinition, item.transform.position, item.transform.rotation)) continue;
-            error = "Reubica «" + item.DisplayName + "» en otra pared del baño antes de aplicar estos cambios.";
+            error = "Reubica «" + item.DisplayName + "» en una pared compatible antes de aplicar estos cambios.";
             return false;
         }
         return true;

@@ -255,7 +255,7 @@ public sealed partial class RestaurantEditInteractionController :
 
     private RestaurantPlaceableItemDefinition ActiveWallFixture =>
         activeMember != null && activeMember.TryGetComponent(out RestaurantPlaceableObject item) &&
-        item.ItemDefinition != null && item.ItemDefinition.RequiresBathroomWall ? item.ItemDefinition : null;
+        item.ItemDefinition != null && item.ItemDefinition.RequiresWallSupport ? item.ItemDefinition : null;
 
     private bool hasPublishedPreviewPose;
 
@@ -631,11 +631,11 @@ public sealed partial class RestaurantEditInteractionController :
         }
 
         Quaternion initialRotation = Quaternion.identity;
-        if (definition.RequiresBathroomWall)
+        if (definition.RequiresWallSupport)
         {
             if (RoomPlacementRule == null || !RoomPlacementRule.TryFindWallFixturePose(definition, initialPosition, false, out var mount))
             {
-                PublishMessage("Crea una habitación de tipo Baño con una pared libre para este accesorio.");
+                PublishMessage(BistroBuilderRoomUsePlacementRule.WallSupportHint(definition));
                 return false;
             }
             initialPosition = mount.position;
@@ -714,7 +714,7 @@ public sealed partial class RestaurantEditInteractionController :
         }
 
         ApplyPreparedInspectorTransform(definition, placeable);
-        if (definition.RequiresBathroomWall)
+        if (definition.RequiresWallSupport)
             placeable.transform.SetPositionAndRotation(initialPosition, initialRotation);
         InitializeActivePlacementState(
             editableObject,
@@ -1831,20 +1831,33 @@ public sealed partial class RestaurantEditInteractionController :
                 candidateRotation = mount.rotation;
                 hasCandidatePose = true;
             }
-            else
+            else if (fixture.WallMountFromCenteredRoot && TryGetPlacementSurfacePoint(out var floorPoint) &&
+                RoomPlacementRule != null && RoomPlacementRule.TryFindWallFixturePose(fixture, floorPoint, true, out var nearby) &&
+                (nearby.position - floorPoint).sqrMagnitude <= .48f * .48f)
             {
-                BlockPointerCandidate("Apunta a una pared libre del baño.");
+                candidatePosition = nearby.position;
+                candidateRotation = nearby.rotation;
+                hasCandidatePose = true;
             }
+            else BlockPointerCandidate(BistroBuilderRoomUsePlacementRule.WallSupportHint(fixture));
             return;
         }
-        if (activeMember != null && activeMember.TryGetComponent<BistroBuilderDisplayMount>(out var display) &&
-            display.Tabletop && TryBuildPointerRay(out var pointer) &&
-            display.Pick(pointer, candidateRotation, useGridSnapping ? effectiveGridSize : 0f, out var onTable))
+        if (activeMember != null && activeMember.TryGetComponent<BistroBuilderDisplayMount>(out var display) && display.Tabletop)
         {
-            placementSnapService?.ReleaseCurrentCapture();
-            candidatePosition = onTable;
-            hasCandidatePose = true;
-            return;
+            bool required = activeMember.GetComponent<RestaurantPlaceableObject>()?.ItemDefinition?.RequiresTabletopSupport == true;
+            if (TryBuildPointerRay(out var pointer) &&
+                display.Pick(pointer, candidateRotation, useGridSnapping ? effectiveGridSize : 0f, out var onTable))
+            {
+                placementSnapService?.ReleaseCurrentCapture();
+                candidatePosition = onTable;
+                hasCandidatePose = true;
+                return;
+            }
+            if (required)
+            {
+                BlockPointerCandidate("Coloca el equipo sobre una encimera, mesa o barra con espacio suficiente.");
+                return;
+            }
         }
         Vector3 surfacePoint;
 
@@ -1907,7 +1920,7 @@ public sealed partial class RestaurantEditInteractionController :
 
     private void BlockPointerCandidate(string message)
     {
-        if (!hasCandidatePose) return;
+        if (!hasCandidatePose && lastValidationResult.UserMessage == message) return;
         hasCandidatePose = false;
         hasPublishedPreviewPose = false;
         placementSnapService?.ReleaseCurrentCapture();
@@ -2129,15 +2142,15 @@ public sealed partial class RestaurantEditInteractionController :
 
             if (!creationCommitted)
             {
-                PublishMessage(
-                    BuildInvalidPlacementMessage(
-                        creationResult.ValidationResult,
-                        creationResult.TransactionFailureReason
-                    )
-                );
+                string message = creationResult.ValidationResult.IsValid && !string.IsNullOrWhiteSpace(creationResult.Message)
+                    ? creationResult.Message
+                    : BuildInvalidPlacementMessage(creationResult.ValidationResult, creationResult.TransactionFailureReason);
+                PublishMessage(message);
+                placementFailureMessage = message;
+                placementFailureUntil = Time.unscaledTime + 4f;
 
                 LogEvent(
-                    "Confirmación de creación rechazada. " +
+                    "Confirmación de creación rechazada. " + message + " " +
                     BuildPlacementDiagnosticMessage(
                         creationResult.ValidationResult,
                         creationResult.TransactionFailureReason,
@@ -2986,6 +2999,13 @@ public sealed partial class RestaurantEditInteractionController :
             position.ToString("F3") +
             ".";
     }
+
+    private string placementFailureMessage;
+    private float placementFailureUntil;
+
+    public string PlacementRejectionMessage => HasActivePlacement && !lastValidationResult.IsValid
+        ? BuildInvalidPlacementMessage(lastValidationResult, RestaurantPlacementTransactionFailureReason.None)
+        : !HasActivePlacement && Time.unscaledTime < placementFailureUntil ? placementFailureMessage : string.Empty;
 
     private string BuildInvalidPlacementMessage(
         RestaurantPlacementValidationResult result,

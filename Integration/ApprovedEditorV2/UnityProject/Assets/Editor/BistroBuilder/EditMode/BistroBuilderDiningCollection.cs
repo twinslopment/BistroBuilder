@@ -211,6 +211,7 @@ public static class BistroBuilderDiningCollection
         var edit=Data<RestaurantEditableObjectDefinition>(p.Dir+"Editable.asset");
         var profile=Data<FurnitureFinishProfile>(p.Dir+"Profile.asset");
         bool fixedLook=p.zones.Length==0;
+        float elevation = item.WallMountFromCenteredRoot ? item.WallMountBottomMeters : p.elevation;
         var size=mesh.bounds.size;
         Set(edit,s=>{
             s.FindProperty("definitionId").stringValue=p.Id;
@@ -222,7 +223,8 @@ public static class BistroBuilderDiningCollection
         Set(item,s=>{
             s.FindProperty("itemId").stringValue=p.Id;
             s.FindProperty("displayName").stringValue=p.title;
-            s.FindProperty("description").stringValue=p.elevation<0 ? "Sobre una mesa o barra" : p.elevation>0 ? "Montaje elevado" : p.title;
+            s.FindProperty("description").stringValue=item.RequiresWallSupport ? "Colocación en pared." :
+                p.elevation<0 ? "Sobre una mesa o barra" : p.elevation>0 ? "Montaje elevado" : p.title;
             s.FindProperty("category").intValue=p.category;
             s.FindProperty("allowedRoomUses").intValue=p.uses;
             s.FindProperty("placementScope").intValue=(p.uses & (int)BistroBuilderRoomUse.Terrace)==0 ? 1 : 0;
@@ -251,7 +253,7 @@ public static class BistroBuilderDiningCollection
                 s.FindProperty("editingEnabled").boolValue=true;
             });
             root.GetComponent<RestaurantPlacementFootprint>().ConfigureRuntime(Vector3.zero,new Vector2(size.x,size.z),0,true,.002f);
-            if (p.elevation!=0) root.AddComponent<BistroBuilderDisplayMount>().Configure(visual.transform,p.elevation);
+            if (elevation != 0f) root.AddComponent<BistroBuilderDisplayMount>().Configure(visual.transform, elevation);
             if (p.IsTable) SetUpTable(p, root, size);
             var prefab=PrefabUtility.SaveAsPrefabAsset(root,path);
             Check(prefab,"Missing prefab "+p.key);

@@ -151,6 +151,13 @@ namespace BistroBuilder.Editor.Savic
                     }
                     RefreshGeneratedDescription(reusedItem, plan.integrationMode == SavicBarCounterFunctionAdapter.Mode);
                     CompletePublishedCatalogSubcategory(reusedItem, manifest.classification?.type);
+                    var equipment = new SerializedObject(reusedItem);
+                    if (CompleteDishwasherEquipment(equipment, reusedItem.Category,
+                        SavicProviderMetadataService.ResolveSemanticName(manifest, layout)))
+                    {
+                        equipment.ApplyModifiedPropertiesWithoutUndo();
+                        EditorUtility.SetDirty(reusedItem);
+                    }
                     SavicPreviewGenerationResult reusedPreviews =
                         manifest.assets4All?.delivery != null && manifest.developerOverrides.Any(o => o.field.StartsWith("material:"))
                         ? SavicPreviewRenderer.GenerateAndAssign(reusedPrefab, reusedItem, contentFolder)
@@ -792,6 +799,8 @@ namespace BistroBuilder.Editor.Savic
                 "category",
                 (int)category);
             CompleteCatalogSubcategory(serialized, manifest.classification?.type);
+            CompleteDishwasherEquipment(serialized, category,
+                SavicProviderMetadataService.ResolveSemanticName(manifest, layout));
 
             SetEnumIndex(
                 serialized,
@@ -1935,6 +1944,20 @@ namespace BistroBuilder.Editor.Savic
             var field = serialized.FindProperty("catalogSubcategory");
             if (string.IsNullOrEmpty(desired) || field == null || !string.IsNullOrWhiteSpace(field.stringValue)) return false;
             field.stringValue = desired;
+            return true;
+        }
+
+        internal static bool CompleteDishwasherEquipment(SerializedObject item,
+            RestaurantPlaceableItemCategory category, string semanticName)
+        {
+            if (category != RestaurantPlaceableItemCategory.KitchenEquipment ||
+                !SavicEquipmentIntegrationPolicy.IsDishwasher(semanticName))
+                return false;
+
+            var field = item.FindProperty("kitchenEquipment");
+            const int washing = (int)BistroBuilderKitchenEquipment.Washing;
+            if ((field.intValue & washing) != 0) return false;
+            field.intValue |= washing;
             return true;
         }
 

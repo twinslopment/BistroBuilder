@@ -14,7 +14,10 @@ public static class BistroBuilderApprovedPreviewBuild
 {
     const string Armed="BB.ApprovedBase.Build";
     const string SceneHash="6a30bae258c21d638d09c972051584b52514a359e55b700dadd7d3d22b556cf4";
-    static bool BuildKitchenDeliveries => Array.IndexOf(Environment.GetCommandLineArgs(), "--bb-kitchen-deliveries-build") >= 0;
+    static string ApprovedVersion => ReadArgument("--bb-approved-release-version");
+    static bool BuildApprovedRelease => ApprovedVersion != null;
+    static bool BuildKitchenDeliveries => BuildApprovedRelease ||
+        Array.IndexOf(Environment.GetCommandLineArgs(), "--bb-kitchen-deliveries-build") >= 0;
     static bool BuildOakLimeFinishes => Array.IndexOf(Environment.GetCommandLineArgs(), "--bb-oak-lime-finishes-build") >= 0;
     static bool BuildSlateFinishes => Array.IndexOf(Environment.GetCommandLineArgs(), "--bb-slate-finishes-build") >= 0;
     static bool BuildSageFinishes => Array.IndexOf(Environment.GetCommandLineArgs(), "--bb-sage-finishes-build") >= 0;
@@ -34,9 +37,9 @@ public static class BistroBuilderApprovedPreviewBuild
     static bool BuildIvory => Array.IndexOf(Environment.GetCommandLineArgs(),"--bb-ivory-build")>=0;
     static bool BuildDiningCamera => Array.IndexOf(Environment.GetCommandLineArgs(),"--bb-dining-camera-build")>=0;
     static bool BuildSurfaces => BuildKitchenDeliveries || BuildOakLimeFinishes || BuildSlateFinishes || BuildSageFinishes || BuildReferenceFinishes || BuildPerimeterJoins || BuildNormalHud || BuildCatalogScroll || BuildCatalogTickets || BuildIvoryFooter || BuildCatalog || BuildIvory || BuildDiningCamera || Array.IndexOf(Environment.GetCommandLineArgs(),"--bb-surface-finishes-build")>=0;
-    static string ReleaseDirectory => BuildKitchenDeliveries ? "BistroBuilder_EditorV2_EquipamientoCocina_20261217" : BuildOakLimeFinishes ? "BistroBuilder_EditorV2_RobleCal_20261217" : BuildSlateFinishes ? "BistroBuilder_EditorV2_MarfilPizarraAjuste_20261217" : BuildSageFinishes ? "BistroBuilder_EditorV2_SalviaTerracota_20261217" : BuildReferenceFinishes ? "BistroBuilder_EditorV2_LadrilloHormigon_20261216" : BuildDiningTables ? "BistroBuilder_Mesas_20261216" : BuildPerimeterJoins ? "BistroBuilder_EditorV2_UnionesEstructurales_20261216" : BuildDiningCollection ? "BistroBuilder_Catalogo_20261215" : BuildStress ? "BistroBuilder_QA_Stress" : BuildNormalHud ? "BistroBuilder_EstacionesGestion_20261211" : BuildCatalogScroll ? "BistroBuilder_EditorV2_ScrollCatalogo_20261210" : BuildCatalogTickets ? "BistroBuilder_EditorV2_FichasCatalogo_20261210" : BuildIvoryFooter ? "BistroBuilder_EditorV2_BarraMarfil_20261210" : BuildCatalog ? "BistroBuilder_EditorV2_Catalogo_20261209" : BuildIvory ? "BistroBuilder_EditorV2_Ivory_20261209" : BuildDiningCamera ? "BistroBuilder_EditorV2_CamaraLateral_20261209" :
+    static string ReleaseDirectory => BuildKitchenDeliveries ? "BistroBuilder_EditorV2_CocinaCorregida_20261218" : BuildOakLimeFinishes ? "BistroBuilder_EditorV2_RobleCal_20261217" : BuildSlateFinishes ? "BistroBuilder_EditorV2_MarfilPizarraAjuste_20261217" : BuildSageFinishes ? "BistroBuilder_EditorV2_SalviaTerracota_20261217" : BuildReferenceFinishes ? "BistroBuilder_EditorV2_LadrilloHormigon_20261216" : BuildDiningTables ? "BistroBuilder_Mesas_20261216" : BuildPerimeterJoins ? "BistroBuilder_EditorV2_UnionesEstructurales_20261216" : BuildDiningCollection ? "BistroBuilder_Catalogo_20261215" : BuildStress ? "BistroBuilder_QA_Stress" : BuildNormalHud ? "BistroBuilder_EstacionesGestion_20261211" : BuildCatalogScroll ? "BistroBuilder_EditorV2_ScrollCatalogo_20261210" : BuildCatalogTickets ? "BistroBuilder_EditorV2_FichasCatalogo_20261210" : BuildIvoryFooter ? "BistroBuilder_EditorV2_BarraMarfil_20261210" : BuildCatalog ? "BistroBuilder_EditorV2_Catalogo_20261209" : BuildIvory ? "BistroBuilder_EditorV2_Ivory_20261209" : BuildDiningCamera ? "BistroBuilder_EditorV2_CamaraLateral_20261209" :
         BuildSurfaces ? "BistroBuilder_EditorV2_Iluminacion_20261208" : "BistroBuilder_EditorV2_Efectos_20261201";
-    static string ReleaseVersion => BuildKitchenDeliveries ? "0.28.51-editor-v2-equipamiento-cocina.20261217" : BuildOakLimeFinishes ? "0.28.50-editor-v2-roble-cal.20261217" : BuildSlateFinishes ? "0.28.49-editor-v2-pizarra.20261217" : BuildSageFinishes ? "0.28.47-editor-v2-salvia.20261217" : BuildReferenceFinishes ? "0.28.46-editor-v2-acabados.20261216" : BuildDiningTables ? "0.28.45-mesas.20261216" : BuildPerimeterJoins ? "0.28.44-editor-v2-uniones.20261216" : BuildDiningCollection ? "0.28.41-catalogo.20261215" : BuildStress ? "0.28.40-qa-stress.20261214" : BuildLocalization ? "0.28.37-localizacion.20261212" : BuildManagementPolish ? "0.28.36-ajustes-gestion.20261211" : BuildEditorPolish ? "0.28.35-ajustes-editor-v2.20261211" : BuildNormalHud ? "0.28.34-estaciones-gestion.20261211" : BuildCatalogScroll ? "0.28.33-editor-v2-scroll-catalogo.20261210" : BuildCatalogTickets ? "0.28.32-editor-v2-fichas-catalogo.20261210" : BuildIvoryFooter ? "0.28.31-editor-v2-barra-marfil.20261210" : BuildCatalog ? "0.28.30-editor-v2-catalogo.20261209" : BuildIvory ? "0.28.29-editor-v2-ivory.20261209" : BuildDiningCamera ? "0.28.28-editor-v2-camara-lateral.20261209" :
+    static string ReleaseVersion => BuildApprovedRelease ? ApprovedVersion : BuildKitchenDeliveries ? "0.28.52-editor-v2-cocina-corregida.20261218" : BuildOakLimeFinishes ? "0.28.50-editor-v2-roble-cal.20261217" : BuildSlateFinishes ? "0.28.49-editor-v2-pizarra.20261217" : BuildSageFinishes ? "0.28.47-editor-v2-salvia.20261217" : BuildReferenceFinishes ? "0.28.46-editor-v2-acabados.20261216" : BuildDiningTables ? "0.28.45-mesas.20261216" : BuildPerimeterJoins ? "0.28.44-editor-v2-uniones.20261216" : BuildDiningCollection ? "0.28.41-catalogo.20261215" : BuildStress ? "0.28.40-qa-stress.20261214" : BuildLocalization ? "0.28.37-localizacion.20261212" : BuildManagementPolish ? "0.28.36-ajustes-gestion.20261211" : BuildEditorPolish ? "0.28.35-ajustes-editor-v2.20261211" : BuildNormalHud ? "0.28.34-estaciones-gestion.20261211" : BuildCatalogScroll ? "0.28.33-editor-v2-scroll-catalogo.20261210" : BuildCatalogTickets ? "0.28.32-editor-v2-fichas-catalogo.20261210" : BuildIvoryFooter ? "0.28.31-editor-v2-barra-marfil.20261210" : BuildCatalog ? "0.28.30-editor-v2-catalogo.20261209" : BuildIvory ? "0.28.29-editor-v2-ivory.20261209" : BuildDiningCamera ? "0.28.28-editor-v2-camara-lateral.20261209" :
         BuildSurfaces ? "0.28.26-editor-v2-iluminacion.20261208" : "0.28.24-editor-v2-efectos.20261201";
     static string ApprovedScene=>Array.IndexOf(Environment.GetCommandLineArgs(),"--bb-approved-scene-snapshot")>=0?"Assets/UIReviewSnapshot/Prototype_Restaurant.unity":"Assets/Scenes/Prototype_Restaurant.unity";
     static BistroBuilderApprovedPreviewBuild(){if(SessionState.GetBool(Armed,false))EditorApplication.update+=Ready;}
@@ -44,6 +47,13 @@ public static class BistroBuilderApprovedPreviewBuild
     {
         Directory.SetCurrentDirectory(Path.GetDirectoryName(Application.dataPath));
         RequireApprovedBase();
+        if (BuildApprovedRelease)
+        {
+            string directory = ReadArgument("--bb-approved-release-directory");
+            if (string.IsNullOrEmpty(directory) || directory != Path.GetFileName(directory) ||
+                !directory.StartsWith(".pending-editor-v2-", StringComparison.Ordinal))
+                throw new InvalidOperationException("The approved release requires an isolated staging directory.");
+        }
         // These thin SVG strokes must not be compressed, mipmapped or resampled
         // from a glow-baked atlas. Native variants render at one texel per pixel.
         foreach(string guid in AssetDatabase.FindAssets("t:Texture2D",new[]{"Assets/Resources/BistroBuilder/UI/TopbarV21"}))
@@ -88,12 +98,21 @@ public static class BistroBuilderApprovedPreviewBuild
         if(EditorApplication.isCompiling||EditorApplication.isUpdating||EditorApplication.isPlaying)return;
         EditorApplication.update-=Ready;SessionState.SetBool(Armed,false);
         string repo=Path.GetFullPath(Path.Combine(Application.dataPath,"../../../.."));
-        string output=Path.Combine(repo,"Builds",ReleaseDirectory);Directory.CreateDirectory(output);
+        string directory = BuildApprovedRelease ? ReadArgument("--bb-approved-release-directory") : ReleaseDirectory;
+        string output = Path.Combine(repo, "Builds", directory);
+        Directory.CreateDirectory(output);
         try
         {
             RequireApprovedBase();
-            if (BuildPerimeterJoins) BistroBuilderOpeningAndWallJoinsPlayTest.PremisesGeometry();
+            if (BuildPerimeterJoins || BuildApprovedRelease)
+                BistroBuilderOpeningAndWallJoinsPlayTest.PremisesGeometry();
             if (BuildKitchenDeliveries) BistroBuilder.Editor.Savic.BistroBuilderKitchenDeliveries.Publish();
+            if (BuildApprovedRelease)
+            {
+                bool kitchenOk = BistroBuilderAdvancedKitchen12SelfTest.Run(out _, out _, out string kitchenReport);
+                File.WriteAllText(Path.Combine(output, "kitchen-contracts.txt"), kitchenReport);
+                if (!kitchenOk) throw new InvalidOperationException("Kitchen contract regression");
+            }
             BistroBuilderPublishMissingCatalogVisuals.Run();
             UnityEditor.SceneManagement.EditorSceneManager.OpenScene(ApprovedScene);
             BistroBuilderNeighborhoodAuthoring.Bake();
@@ -141,7 +160,7 @@ public static class BistroBuilderApprovedPreviewBuild
             File.WriteAllText(Path.Combine(output,"build-report.json"),JsonUtility.ToJson(new Report{
                 success=success,version=ReleaseVersion,errors=report.summary.totalErrors,warnings=report.summary.totalWarnings,
                 bytes=report.summary.totalSize,scenePath=ApprovedScene,sceneSha256=Hash(Path.Combine(Application.dataPath,"../"+ApprovedScene)),
-                source=BuildKitchenDeliveries?"Kitchen catalog integration of the functional workbench and tabletop fryer.":BuildOakLimeFinishes?"Honey oak, cream flutes, light limestone and white lime in the approved surfaces workshop.":BuildSlateFinishes?"Anthracite slate, warm ivory plaster and matching flat skirting in the approved surfaces workshop.":BuildSageFinishes?"Square terracotta, sage plaster and matching low skirting in the approved surfaces workshop.":BuildReferenceFinishes?"Painted white brick and polished concrete in the approved surfaces workshop.":BuildDiningTables?"Seven functional dining tables with eight finish zones.":BuildPerimeterJoins?"The structural wall mesh curves tangentially into the premises perimeter.":BuildDiningCollection?"Fourteen dining, kitchen and bar models with seven independent finish zones.":BuildStress?"Approved player with isolated stress and regression scenarios.":BuildLocalization?"Offline English, French and German across Ivory, Edit mode, catalogues and management.":BuildManagementPolish?"Focused Editor V2 and management corrections: room finishes, native selectors, recruitment, inventory and options.":BuildEditorPolish?"Editor V2 selections, room perimeter and room finishes, native bathroom doors and fixed original catalog materials.":BuildNormalHud?"Original normal header with Estaciones de gestión, editorial restaurant identity and live HUD artwork.":BuildCatalogScroll?"Native virtualized catalog scrolling with a brass rail, visible range and independent edge fades.":BuildCatalogTickets?"Native category tickets and nested auxiliary furniture filters.":BuildIvoryFooter?"Approved graphite header and native ivory footer with hover and a scene fade.":BuildCatalog?"Native Galería Viva with framed, grounded catalogue photos.":BuildIvory?"Approved night Ivory opening with native typography and animated brand.":BuildDiningCamera?"Approved Editor V2 with the fixed side camera and entrance on the left.":
+                source=BuildApprovedRelease?"Approved Editor V2 with structural joins, the full kitchen catalog and equipment-based menu availability.":BuildKitchenDeliveries?"Kitchen catalog integration of the functional workbench and tabletop fryer.":BuildOakLimeFinishes?"Honey oak, cream flutes, light limestone and white lime in the approved surfaces workshop.":BuildSlateFinishes?"Anthracite slate, warm ivory plaster and matching flat skirting in the approved surfaces workshop.":BuildSageFinishes?"Square terracotta, sage plaster and matching low skirting in the approved surfaces workshop.":BuildReferenceFinishes?"Painted white brick and polished concrete in the approved surfaces workshop.":BuildDiningTables?"Seven functional dining tables with eight finish zones.":BuildPerimeterJoins?"The structural wall mesh curves tangentially into the premises perimeter.":BuildDiningCollection?"Fourteen dining, kitchen and bar models with seven independent finish zones.":BuildStress?"Approved player with isolated stress and regression scenarios.":BuildLocalization?"Offline English, French and German across Ivory, Edit mode, catalogues and management.":BuildManagementPolish?"Focused Editor V2 and management corrections: room finishes, native selectors, recruitment, inventory and options.":BuildEditorPolish?"Editor V2 selections, room perimeter and room finishes, native bathroom doors and fixed original catalog materials.":BuildNormalHud?"Original normal header with Estaciones de gestión, editorial restaurant identity and live HUD artwork.":BuildCatalogScroll?"Native virtualized catalog scrolling with a brass rail, visible range and independent edge fades.":BuildCatalogTickets?"Native category tickets and nested auxiliary furniture filters.":BuildIvoryFooter?"Approved graphite header and native ivory footer with hover and a scene fade.":BuildCatalog?"Native Galería Viva with framed, grounded catalogue photos.":BuildIvory?"Approved night Ivory opening with native typography and animated brand.":BuildDiningCamera?"Approved Editor V2 with the fixed side camera and entrance on the left.":
                     BuildSurfaces?"Approved Editor V2 with localized HDR reflection peaks corrected.":"Approved Editor V2 with K2 enabled in the normal construction flow and the Barrio de los Tilos environment.",
                 normalStartup="Approved Ivory opening menu. No review/skip-opening flags. Separate preview saves."
             },true));
@@ -149,6 +168,16 @@ public static class BistroBuilderApprovedPreviewBuild
         }
         catch(Exception e){Debug.LogException(e);File.WriteAllText(Path.Combine(output,"build-error.txt"),e.ToString());EditorApplication.Exit(1);}
     }
+    static string ReadArgument(string name)
+    {
+        string[] args = Environment.GetCommandLineArgs();
+        int index = Array.IndexOf(args, name);
+        if (index < 0) return null;
+        if (index + 1 >= args.Length || args[index + 1].StartsWith("-", StringComparison.Ordinal))
+            throw new InvalidOperationException("Missing value for " + name);
+        return args[index + 1];
+    }
+
     static void RequireApprovedBase()
     {
         string location=Application.dataPath.Replace('\\','/');

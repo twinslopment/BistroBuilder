@@ -57,6 +57,7 @@ public sealed partial class BistroBuilderEditorV2ItemDetailsView
         if (dims != displayedDimensions || width.text.Length == 0)
         {
             displayedDimensions = dims; SetField(width, dims.x); SetField(depth, dims.z);
+            RefreshFixedDimensions(dims);
         }
         if (angles != displayedRotation || rx.text.Length == 0)
         {
