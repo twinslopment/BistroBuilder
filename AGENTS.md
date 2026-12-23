@@ -7,6 +7,7 @@
 - Carpeta local dedicada: `C:/Users/mruperez/ProyectoBB/BB_EditorV2`.
 - Compilación: `Tools/UIVisualMigration/BuildApprovedPreview.ps1`.
 - Memoria de organización y publicación: `docs/00_PRODUCT/EDITOR_V2_WORKSPACE.md`.
+- Estado de la 0.28.60 y traspaso entre Codex y Claude → [guía compartida](docs/00_PRODUCT/EDITOR_V2_HANDOFF.md).
 
 Esta rama contiene el estado completo aprobado, incluidos los archivos que antes
 no tenían commit. No sustituirlo por el `Assets` antiguo de otro checkout ni por

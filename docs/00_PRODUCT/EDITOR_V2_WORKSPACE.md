@@ -1,5 +1,7 @@
 # Editor V2 — memoria de organización — 01/12/2026
 
+La [guía de traspaso de la 0.28.60](EDITOR_V2_HANDOFF.md) recoge la versión jugable de referencia y el flujo de trabajo entre Codex y Claude. Los apartados fechados de esta memoria registran las entregas anteriores.
+
 ## Decisión del usuario
 
 El usuario autoriza separar el trabajo de Editor V2 de `dish-images`, conservarlo

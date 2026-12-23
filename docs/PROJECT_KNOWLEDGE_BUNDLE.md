@@ -26,6 +26,7 @@ Category: ENTRYPOINT
 - Carpeta local dedicada: `C:/Users/mruperez/ProyectoBB/BB_EditorV2`.
 - Compilación: `Tools/UIVisualMigration/BuildApprovedPreview.ps1`.
 - Memoria de organización y publicación: `docs/00_PRODUCT/EDITOR_V2_WORKSPACE.md`.
+- Estado de la 0.28.60 y traspaso entre Codex y Claude → [guía compartida](docs/00_PRODUCT/EDITOR_V2_HANDOFF.md).
 
 Esta rama contiene el estado completo aprobado, incluidos los archivos que antes
 no tenían commit. No sustituirlo por el `Assets` antiguo de otro checkout ni por
@@ -60,6 +61,7 @@ Category: ENTRYPOINT
 # Documentación de la integración aprobada
 
 - [Memoria de trabajo, rama y carpeta vigentes](00_PRODUCT/EDITOR_V2_WORKSPACE.md).
+- [Estado de la 0.28.60 y colaboración entre Codex y Claude](00_PRODUCT/EDITOR_V2_HANDOFF.md).
 - [Verificación de esta publicación](40_TESTING/EDITOR_V2_PUBLICATION_20261201.md).
 - [Documentación canónica del proyecto Unity](../Integration/ApprovedEditorV2/UnityProject/docs/README.md).
 - [Recuperación histórica del inicio aprobado](UI_APPROVED_STARTUP_RECOVERY.md).
@@ -71,11 +73,51 @@ El índice de esta rama se regenera con `Tools/EditorV2/RefreshMarkdownKnowledge
 
 ---
 
+## SOURCE: docs/00_PRODUCT/EDITOR_V2_HANDOFF.md
+
+Category: CANONICAL
+
+# Editor V2 — estado de la 0.28.60 y colaboración
+
+## Punto de partida
+
+La **0.28.60** es la versión jugable de referencia para Codex y Claude. Sus fuentes están en el commit [`e3a69edd`](https://github.com/twinslopment/BistroBuilder/commit/e3a69edd13d70f7375b4d334ed9290bcec45026b). La rama compartida de integración es [`integration/editor-v2-approved`](https://github.com/twinslopment/BistroBuilder/tree/integration/editor-v2-approved). El commit identifica la versión reproducible aunque la rama avance.
+
+- Proyecto que se abre en Unity 6000.3.19f1 → `Integration/ApprovedEditorV2/UnityProject`. En una copia nueva, ejecutar `git lfs install` y `git lfs pull` antes de abrirlo.
+- Para compilar desde la raíz, ejecutar `./Tools/UIVisualMigration/BuildApprovedPreview.ps1` en PowerShell. Para probar el arranque habitual, abrir `ABRIR_BISTRO_BUILDER_UI_APROBADA.cmd` después de compilar.
+- El número de versión vive en `Tools/UIVisualMigration/ApprovedVersion.txt`. El arranque aprobado usa `Assets/UIReviewSnapshot/Prototype_Restaurant.unity`. La escena de trabajo del mismo nombre se conserva por separado.
+
+Las reglas de la integración y las autoridades del juego están en las [instrucciones de la rama](../../AGENTS.md) y la [documentación del proyecto Unity](../../Integration/ApprovedEditorV2/UnityProject/docs/README.md).
+
+## Qué incluye la versión
+
+| Área | Estado en la 0.28.60 |
+| --- | --- |
+| Inicio y reforma | El flujo aprobado arranca en Ivory y llega al Editor V2. Descartar reforma restaura el estado anterior. **Validar y continuar** muestra el motivo del bloqueo cuando falta equipamiento. |
+| Construcción | Los tabiques y las habitaciones se unen al perímetro mediante una curva en la malla. El revestimiento y el zócalo siguen el encuentro estructural. Las comprobaciones de colocación rechazan el equipamiento que invade un muro. |
+| Cocina y menú | Mesa de trabajo, fregadero, nevera y cubo forman el mínimo de cocina. El menú filtra platos según el equipo instalado. El catálogo incluye el fogón y exige que la freidora se coloque sobre una mesa de trabajo de Cocina. Las reglas de montaje vinculan a paredes libres los equipos que necesitan ese apoyo. |
+| Imagen en juego | Las texturas de superficies usan mipmaps y ajustes de compresión. La cámara aplica MSAA 2× en tiempo real. El escalado adaptativo ajusta el render 3D y la interfaz conserva la resolución de salida. |
+
+Se verificó el arranque con el lanzador habitual y se pasaron 80 comprobaciones de Cocina y 29 de Uniones desde Ivory. Incluyeron colocación, validación, descarte, guardado y carga. En Intel Iris Xe a 1600 × 900, el zoom de prueba pasó de 21,8 a 31,0 FPS a escala 3D nativa y de 27,3 a 31,0 FPS con escalado adaptativo. Los informes locales están en `output/EditorV2Aprobada/0.28.60/` y la comparación de FPS en `output/CalidadGrafica/AAEnJuego/0.28.60/`.
+
+## Cómo trabajan Codex y Claude
+
+1. Acordar qué resuelve cada tarea y qué sistemas toca. Partir del último commit compartido para trabajo nuevo. Si una tarea continúa, retomar su rama y su copia de trabajo.
+2. Usar una rama por tarea, con el prefijo `codex/` o `claude/`, y un `git worktree` o un clon distinto para cada trabajo en paralelo. Confirmar carpeta, rama y `git status` antes de abrir Unity o editar. Los cambios locales encontrados en la otra copia pertenecen a quien trabaja allí.
+3. Coordinar el orden antes de tocar los mismos prefabs, escenas, registros de catálogo, ajustes o sistemas. Quien retome un cambio del otro parte del commit compartido y mantiene los GUID y referencias de Unity al resolver conflictos.
+4. Al traspasar una tarea, compartir rama, commit base, commit de entrega, qué se cambió, qué pruebas se ejecutaron y qué sigue pendiente. Quien integre revisa el diff contra `integration/editor-v2-approved` y repite las pruebas afectadas. En cambios jugables, incluir el arranque desde el lanzador habitual.
+
+En este equipo ya existe una copia de trabajo para `claude/retopo-ml-0.28.60`. `git worktree list` muestra su ruta y la de cada copia activa.
+
+---
+
 ## SOURCE: docs/00_PRODUCT/EDITOR_V2_WORKSPACE.md
 
 Category: CANONICAL
 
 # Editor V2 — memoria de organización — 01/12/2026
+
+La [guía de traspaso de la 0.28.60](EDITOR_V2_HANDOFF.md) recoge la versión jugable de referencia y el flujo de trabajo entre Codex y Claude. Los apartados fechados de esta memoria registran las entregas anteriores.
 
 ## Decisión del usuario
 
@@ -92,6 +134,12 @@ integra esta rama en MASTER.
 - Proyecto de Unity: `Integration/ApprovedEditorV2/UnityProject` dentro de esa carpeta.
 - Entrada de compilación: `Tools/UIVisualMigration/BuildApprovedPreview.ps1`.
 - Entrada de juego: `ABRIR_BISTRO_BUILDER_UI_APROBADA.cmd` después de compilar.
+- Versión vigente: `Tools/UIVisualMigration/ApprovedVersion.txt`, compartido por el constructor y el lanzador.
+
+Ejecutar `BuildApprovedPreview.ps1` desde la raíz para publicar la versión
+vigente. El constructor verifica Ivory, la cocina y las uniones estructurales
+antes de hacer visible el ejecutable al lanzador. Los perfiles de prueba
+explícitos siguen generando compilaciones independientes.
 
 `feature/dish-images-catalog` queda destinada al catálogo y fotografías de platos.
 Su HEAD, índice y modificaciones locales previas se conservan. No se borran sus
@@ -117,7 +165,7 @@ las cachés de Unity, capturas temporales, respaldos locales y ejecutables.
 La escena de trabajo y `Assets/UIReviewSnapshot/Prototype_Restaurant.unity`
 se guardan por separado. La instantánea aprobada de revisión conserva SHA-256
 `6a30bae258c21d638d09c972051584b52514a359e55b700dadd7d3d22b556cf4`.
-El constructor normal conserva el perfil y versión existentes
+En la separación inicial, el constructor conservaba el perfil
 `0.28.23-tilos-clima.20261130`.
 
 El script de compilación de esta rama usa el proyecto ya integrado; no vuelve a
@@ -3284,6 +3332,16 @@ La publicación completa reúne las 52 fichas del Catálogo Maestro y cinco refe
 Estados operativos visibles: **Fluida / Cargada / Saturada / Bloqueada**. Acciones de gestión aprobadas: **Reducir entrada**, **Pausar nuevas comandas** por plato y **Priorizar comanda** con máximo 3 prioridades simultáneas.
 
 El puesto de emplatado tiene tres plazas simultáneas. Cada preparación, incluidas las compartidas, ocupa una plaza y libera la anterior al avanzar de estación. Cocina comprueba las plazas físicas libres y sus permisos de uso. Si todas están ocupadas, el siguiente plato espera en cola. La partida guarda la plaza real de las preparaciones activas.
+
+### Equipo instalado y oferta
+
+La apertura comprueba que las zonas de Cocina operativas tienen una mesa de trabajo, un puesto de lavado (fregadero o lavavajillas), una nevera y un cubo de basura instalados. Además, debe quedar al menos un plato de comida disponible para el servicio. La carta conserva la selección del jugador y muestra el equipo que falta en cada receta bloqueada. Los pedidos aceptados y las etapas guardadas conservan su ejecución.
+
+La preparación fría y el emplatado usan la mesa de trabajo. Cada ruta caliente exige sus fogones, plancha, horno o freidora según el catálogo. En pastelería la tarta de queso y el flan necesitan horno, mientras que el arroz con leche, las natillas y las torrijas necesitan fogones. La freidora necesita un apoyo y una campana situada encima en la misma cocina. Las fichas de barra usan un puesto de servicio de barra.
+
+### Lavado y residuos
+
+El puesto de lavado y el cubo son requisitos de apertura. El fregadero cubre el lavado manual y el lavavajillas cubre la misma función por cargas. La vajilla y los utensilios usados se procesan por tandas durante las pausas y al cierre. Los restos de preparación y recogida se llevan al cubo en esas mismas tandas. Estas tareas se dejan fuera del recorrido de una comanda individual.
 
 ## Camareros
 Gestión por zonas: comedor interior, terraza, barra y apoyo. Asignación automática considera cercanía, carga y prioridad; jefe de sala opcional. No existen descansos manuales como minijuego. Personal laboral y agentes runtime siguen siendo dominios separados.
@@ -9559,7 +9617,7 @@ Category: SUPPORTING
 Generated by Tools/BistroBuilder/RefreshMarkdownKnowledge.ps1.
 
 Source documents: 148
-UTF-8 bytes: 1158508
+UTF-8 bytes: 1159808
 
 ## Precedence
 ENTRYPOINT > CANONICAL > integrated code/contracts > SUPPORTING > TECHNICAL_EVIDENCE > HISTORICAL > THIRD_PARTY.
@@ -9587,7 +9645,7 @@ ENTRYPOINT > CANONICAL > integrated code/contracts > SUPPORTING > TECHNICAL_EVID
 | CANONICAL | [docs/20_GAME_SYSTEMS/EDITOR_V2_MASTER_PLAN.md](../docs/20_GAME_SYSTEMS/EDITOR_V2_MASTER_PLAN.md) | Bistro Builder — Editor V2 Master Plan | 810 |
 | CANONICAL | [docs/20_GAME_SYSTEMS/FURNITURE_FINISHES_VARIANTS_AUTHORING.md](../docs/20_GAME_SYSTEMS/FURNITURE_FINISHES_VARIANTS_AUTHORING.md) | Bistro Builder — Sistema de Acabados y Variantes de Mobiliario | 404 |
 | CANONICAL | [docs/20_GAME_SYSTEMS/MANAGEMENT_SYSTEMS.md](../docs/20_GAME_SYSTEMS/MANAGEMENT_SYSTEMS.md) | Bistro Builder — sistemas de gestión | 40 |
-| CANONICAL | [docs/20_GAME_SYSTEMS/SERVICE_SYSTEMS.md](../docs/20_GAME_SYSTEMS/SERVICE_SYSTEMS.md) | Bistro Builder — servicio, clientes, comandas, cocina y sala | 53 |
+| CANONICAL | [docs/20_GAME_SYSTEMS/SERVICE_SYSTEMS.md](../docs/20_GAME_SYSTEMS/SERVICE_SYSTEMS.md) | Bistro Builder — servicio, clientes, comandas, cocina y sala | 63 |
 | CANONICAL | [docs/20_GAME_SYSTEMS/SYSTEM_CATALOG.md](../docs/20_GAME_SYSTEMS/SYSTEM_CATALOG.md) | Bistro Builder — catálogo canónico de sistemas de juego | 27 |
 | CANONICAL | [docs/30_UI_UX/CAMERA_369.md](../docs/30_UI_UX/CAMERA_369.md) | Bistro Builder — cámara profesional 369 | 27 |
 | CANONICAL | [docs/30_UI_UX/CONTEXTUAL_ACTION_CATALOG.md](../docs/30_UI_UX/CONTEXTUAL_ACTION_CATALOG.md) | Bistro Builder — Catálogo canónico de acciones contextuales | 182 |
@@ -16224,6 +16282,16 @@ La publicación completa reúne las 52 fichas del Catálogo Maestro y cinco refe
 Estados operativos visibles: **Fluida / Cargada / Saturada / Bloqueada**. Acciones de gestión aprobadas: **Reducir entrada**, **Pausar nuevas comandas** por plato y **Priorizar comanda** con máximo 3 prioridades simultáneas.
 
 El puesto de emplatado tiene tres plazas simultáneas. Cada preparación, incluidas las compartidas, ocupa una plaza y libera la anterior al avanzar de estación. Cocina comprueba las plazas físicas libres y sus permisos de uso. Si todas están ocupadas, el siguiente plato espera en cola. La partida guarda la plaza real de las preparaciones activas.
+
+### Equipo instalado y oferta
+
+La apertura comprueba que las zonas de Cocina operativas tienen una mesa de trabajo, un puesto de lavado (fregadero o lavavajillas), una nevera y un cubo de basura instalados. Además, debe quedar al menos un plato de comida disponible para el servicio. La carta conserva la selección del jugador y muestra el equipo que falta en cada receta bloqueada. Los pedidos aceptados y las etapas guardadas conservan su ejecución.
+
+La preparación fría y el emplatado usan la mesa de trabajo. Cada ruta caliente exige sus fogones, plancha, horno o freidora según el catálogo. En pastelería la tarta de queso y el flan necesitan horno, mientras que el arroz con leche, las natillas y las torrijas necesitan fogones. La freidora necesita un apoyo y una campana situada encima en la misma cocina. Las fichas de barra usan un puesto de servicio de barra.
+
+### Lavado y residuos
+
+El puesto de lavado y el cubo son requisitos de apertura. El fregadero cubre el lavado manual y el lavavajillas cubre la misma función por cargas. La vajilla y los utensilios usados se procesan por tandas durante las pausas y al cierre. Los restos de preparación y recogida se llevan al cubo en esas mismas tandas. Estas tareas se dejan fuera del recorrido de una comanda individual.
 
 ## Camareros
 Gestión por zonas: comedor interior, terraza, barra y apoyo. Asignación automática considera cercanía, carga y prioridad; jefe de sala opcional. No existen descansos manuales como minijuego. Personal laboral y agentes runtime siguen siendo dominios separados.
@@ -32631,7 +32699,7 @@ instantánea registrada al separarla. No sustituye una prueba funcional o visual
 
 Category: SUPPORTING
 
-# Compilación de la rama aprobada — 01/12/2026
+# Compilación de la rama aprobada
 
 La entrada vigente es `BuildApprovedPreview.ps1`. Compila directamente la copia
 de `Integration/ApprovedEditorV2/UnityProject`, sin importar otra vez la base
@@ -32641,9 +32709,15 @@ externa ni el Assets de dish-images. Conserva el prefab de autoría y ProjectSet
 ./Tools/UIVisualMigration/BuildApprovedPreview.ps1 -NeighborhoodQa
 ```
 
-Se genera `Builds/BistroBuilder_EditorV2_Efectos_20261201`. `-RunQa` ofrece el recorrido
-general y `-NeighborhoodQa` el recorrido utilizado en esta publicación. Ambos
-parten de Ivory por sus controles reales.
+Para publicar la versión que abre el acceso principal, ejecutar
+`./Tools/UIVisualMigration/BuildApprovedPreview.ps1` sin opciones de perfil.
+`ApprovedVersion.txt` fija la versión. La compilación pasa por Ivory y verifica
+cocina y uniones antes de publicar `Builds/BistroBuilder_EditorV2_<versión>`.
+Los informes quedan en `output/EditorV2Aprobada/<versión>`. Abrir mediante
+`ABRIR_BISTRO_BUILDER_UI_APROBADA.cmd`.
+
+El perfil `-NeighborhoodQa` genera `Builds/BistroBuilder_EditorV2_Efectos_20261201`
+para su prueba de barrio.
 `-EditorEffectsQa` verifica K2, el selector, la previsualización al colocar y K5. `-VerifyOnly` comprueba la estructura y
 el SHA aprobado sin abrir Unity. `-UnityPath` selecciona Unity 6000.3.19f1.
 
