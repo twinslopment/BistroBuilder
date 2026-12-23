@@ -100,6 +100,7 @@ namespace BistroBuilder.Editor.Savic
                         data.FindProperty("catalogSubcategory").stringValue = delivery.tabletop ? "cooking" : "preparation";
                         data.FindProperty("providesTabletopSupport").boolValue = !delivery.tabletop;
                         data.FindProperty("requiresTabletopSupport").boolValue = delivery.tabletop;
+                        data.FindProperty("requiresKitchenWorkbench").boolValue = delivery.tabletop;
                         data.FindProperty("dimensionsCentimeters").vector3Value = size * 100f;
                         data.FindProperty("editableDefinition").objectReferenceValue = editable;
                         data.FindProperty("catalogIcon").objectReferenceValue = icon;

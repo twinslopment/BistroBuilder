@@ -8,6 +8,8 @@ public sealed partial class BistroBuilderRoomUsePlacementRule
     private const float FitClearance = .015f;
     private const float PoseTolerance = .012f;
     private readonly List<RoomWallFace> roomWalls = new();
+    private readonly List<RestaurantPlacementShape> wallVolumes = new();
+    private RestaurantAreaMember restoringSavedMember;
     private readonly ConditionalWeakTable<RestaurantAreaMember, RestoredFixturePose> legacyWallFixtures = new();
 
     private sealed class RestoredFixturePose
@@ -58,15 +60,72 @@ public sealed partial class BistroBuilderRoomUsePlacementRule
     private void RefreshRoomWalls(BistroBuilderEditSession session)
     {
         roomWalls.Clear();
+        wallVolumes.Clear();
         if (session == null) return;
         var openingsByWall = new Dictionary<BistroBuilderEditId, List<BistroBuilderOpeningRecord>>();
         IndexOpenings(session.PremisesBoundaryOpenings, openingsByWall);
         IndexOpenings(session.Draft.openings, openingsByWall);
+        AddWallVolumes(session.PremisesBoundaryWalls, openingsByWall);
+        AddWallVolumes(session.Draft.walls, openingsByWall);
         foreach (var room in rooms)
         {
             AddWallFaces(room.Room.boundary, room.Use, session.PremisesBoundaryWalls, openingsByWall);
             AddWallFaces(room.Room.boundary, room.Use, session.Draft.walls, openingsByWall);
         }
+    }
+
+    private void AddWallVolumes(IReadOnlyList<BistroBuilderWallRecord> walls,
+        Dictionary<BistroBuilderEditId, List<BistroBuilderOpeningRecord>> openingsByWall)
+    {
+        foreach (var wall in walls)
+        {
+            if (wall == null || wall.Length <= .001f || wall.thickness <= 0f) continue;
+            Vector2 tangent = (wall.axisEnd - wall.axisStart).normalized;
+            var axis = new Vector3(tangent.x, 0f, tangent.y);
+            var origin = new Vector3(wall.axisStart.x, wall.baseElevation, wall.axisStart.y);
+            openingsByWall.TryGetValue(wall.wallId, out var openings);
+            BistroBuilderWallGeometryBuilder.VisitSolidSections(wall, openings, (x0, x1, bottom, top) =>
+                wallVolumes.Add(new RestaurantPlacementShape(origin + axis * ((x0 + x1) * .5f),
+                    axis, Vector3.Cross(axis, Vector3.up), new Vector2((x1 - x0) * .5f, wall.thickness * .5f),
+                    0f, BistroBuilderSpatialHeightRange.Between(origin.y + bottom, origin.y + top))));
+        }
+    }
+
+    private bool IntersectsWall(RestaurantPlaceableItemDefinition item, RestaurantPlacementFootprint footprint,
+        RestaurantPlacementShape shape, Vector3 position, Quaternion rotation)
+    {
+        float bottom = position.y + (item.WallMountFromCenteredRoot ? item.WallMountBottomMeters : 0f);
+        if (item.RequiresTabletopSupport &&
+            BistroBuilderDisplayMount.TryGetTabletopHeight(footprint, position, rotation, out float tabletop))
+            bottom = tabletop;
+        float height = item.HeightCentimeters * .01f * Mathf.Abs(footprint.transform.lossyScale.y);
+        // Keep tilted equipment conservative when checking openings.
+        var range = height > 0f && (rotation * Vector3.up).y > .99999f
+            ? BistroBuilderSpatialHeightRange.Between(bottom, bottom + height) : default;
+        var volume = new RestaurantPlacementShape(shape.Center, shape.RightAxis, shape.ForwardAxis,
+            shape.HalfExtents, 0f, range);
+        foreach (var wall in wallVolumes)
+            if (RestaurantPlacementCollisionUtility.HasPhysicalOverlap(volume, wall)) return true;
+        return false;
+    }
+
+    private static string WallOverlapMessage(RestaurantPlaceableObject item) =>
+        "Separa «" + item.DisplayName + "» de la pared. El objeto invade el muro.";
+
+    public bool ValidateWallIntersections(IEnumerable<RestaurantPlaceableObject> items, out string error)
+    {
+        RefreshRoomAreas();
+        foreach (var item in items)
+        {
+            if (item == null || item.ItemDefinition == null ||
+                !item.TryGetComponent<RestaurantPlacementFootprint>(out var footprint) ||
+                !IntersectsWall(item.ItemDefinition, footprint, footprint.BuildCurrentShape(),
+                    item.transform.position, item.transform.rotation)) continue;
+            error = WallOverlapMessage(item);
+            return false;
+        }
+        error = string.Empty;
+        return true;
     }
 
     private static void IndexOpenings(IReadOnlyList<BistroBuilderOpeningRecord> openings,
@@ -196,7 +255,21 @@ public sealed partial class BistroBuilderRoomUsePlacementRule
     private static float AlongWall(RoomWallFace wall, Vector3 point) =>
         Vector2.Dot(new Vector2(point.x, point.z) - wall.SurfaceStart, wall.Tangent);
 
-    public RestaurantPlacementValidationResult ValidateRestoredSupportedItem(RestaurantPlacementValidationService validator,
+    public RestaurantPlacementValidationResult ValidateRestoredPlaceable(RestaurantPlacementValidationService validator,
+        RestaurantAreaMember member, RestaurantPlaceableItemDefinition item)
+    {
+        // An existing save can be opened and corrected even if an old build allowed a wall intersection.
+        restoringSavedMember = member;
+        try
+        {
+            return item.RequiresWallSupport || item.RequiresTabletopSupport
+                ? ValidateRestoredSupportedItem(validator, member, item)
+                : validator.ValidateCurrentPlacement(member);
+        }
+        finally { restoringSavedMember = null; }
+    }
+
+    private RestaurantPlacementValidationResult ValidateRestoredSupportedItem(RestaurantPlacementValidationService validator,
         RestaurantAreaMember member, RestaurantPlaceableItemDefinition item)
     {
         var initial = validator.ValidateCurrentPlacement(member);
@@ -229,6 +302,7 @@ public sealed partial class BistroBuilderRoomUsePlacementRule
         error = string.Empty;
         var registry = FindFirstObjectByType<RestaurantPlaceableRegistry>();
         if (registry == null) return true;
+        if (!ValidateWallIntersections(registry.RegisteredPlaceables, out error)) return false;
         foreach (var item in registry.RegisteredPlaceables)
         {
             if (item == null || item.ItemDefinition == null || !item.ItemDefinition.RequiresWallSupport ||

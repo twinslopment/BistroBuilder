@@ -100,10 +100,11 @@ public sealed class BistroBuilderNeighborhood : MonoBehaviour
             if (sun != null)
                 sun.shadowStrength = .34f;
         }
-        if (Camera.main != null && Camera.main.TryGetComponent<UniversalAdditionalCameraData>(out var cameraData))
+        var worldCamera = Camera.main;
+        if (worldCamera != null && worldCamera.TryGetComponent<UniversalAdditionalCameraData>(out var cameraData))
         {
-            cameraData.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
-            cameraData.antialiasingQuality = AntialiasingQuality.High;
+            BistroBuilderRenderResolution.ConfigureGeometryAntialiasing(worldCamera, cameraData,
+                UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset);
         }
         properties = new MaterialPropertyBlock();
     }

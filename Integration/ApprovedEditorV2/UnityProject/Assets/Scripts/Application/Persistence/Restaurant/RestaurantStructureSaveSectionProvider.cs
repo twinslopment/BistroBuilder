@@ -767,10 +767,9 @@ public sealed class RestaurantStructureSaveSectionProvider :
 
             Physics.SyncTransforms();
 
-            var supportRule = definition.RequiresWallSupport || definition.RequiresTabletopSupport
-                ? FindFirstObjectByType<BistroBuilderRoomUsePlacementRule>() : null;
-            RestaurantPlacementValidationResult placementResult = supportRule != null
-                ? supportRule.ValidateRestoredSupportedItem(validationService, member, definition)
+            var roomRule = FindFirstObjectByType<BistroBuilderRoomUsePlacementRule>();
+            RestaurantPlacementValidationResult placementResult = roomRule != null
+                ? roomRule.ValidateRestoredPlaceable(validationService, member, definition)
                 : validationService.ValidateCurrentPlacement(member);
 
             if (!placementResult.IsValid ||

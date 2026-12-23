@@ -169,13 +169,7 @@ public sealed partial class BistroBuilderUiShell
         if(!editChromeRenovation.TryApplyChanges(out var error))ChromeMessage(error);
         else ChromeMessage("Reforma aplicada.");
     }
-    void DiscardRenovation()
-    {
-        ResolveEditChrome();
-        if(editChromeRenovation==null){ChromeMessage("La sesión de reforma B5 no está disponible.");return;}
-        if(!editChromeRenovation.TryDiscardChanges(out var error))ChromeMessage(error);
-        else ChromeMessage("Reforma descartada. Estado inicial restaurado.");
-    }
+    void DiscardRenovation() => RequestEditV2Confirmation(EditV2Confirmation.Discard);
     void DeleteChromeSelection()
     {
         var common=CurrentChromeSelection();
@@ -294,7 +288,7 @@ public sealed partial class BistroBuilderUiShell
         editChromeButtons["EditRedo"].interactable=editChromeGlobalHistory!=null?editChromeGlobalHistory.CanRedo:(furniture?editChromeHistory!=null&&editChromeHistory.CanRedo:editModeConstructionTool!=null&&editModeConstructionTool.CanRedo);
         bool renovationPending=editChromeRenovation!=null&&editChromeRenovation.HasPendingChanges;
         editChromeButtons["EditApply"].interactable=renovationPending;
-        editChromeButtons["EditDiscard"].interactable=renovationPending;
+        editChromeButtons["EditDiscard"].interactable=CanDiscardRenovation();
     }
     string EditChromeClock()
     {

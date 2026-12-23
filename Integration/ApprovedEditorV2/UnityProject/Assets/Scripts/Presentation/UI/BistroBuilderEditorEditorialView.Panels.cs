@@ -53,7 +53,10 @@ public sealed partial class BistroBuilderEditorEditorialView
     private void UpdatePlacementNotice()
     {
         if (placementController == null) placementController = FindFirstObjectByType<RestaurantEditInteractionController>();
-        string message = placementController?.PlacementRejectionMessage;
+        string placementMessage = placementController?.PlacementRejectionMessage;
+        string designError = opening != null && opening.IsInitialDesignPhase ? shell.InitialDesignRejection : null;
+        bool showingDesignError = string.IsNullOrEmpty(placementMessage) && !string.IsNullOrEmpty(designError);
+        string message = showingDesignError ? designError : placementMessage;
         bool visible = !string.IsNullOrEmpty(message);
         if (!visible)
         {
@@ -72,8 +75,10 @@ public sealed partial class BistroBuilderEditorEditorialView
         }
         float right = root.rect.width - (VisibleInspector ? InspectorDockWidth : 0f);
         float width = Mathf.Min(460f, right - ViewportLeft - 24f);
-        A.Place(placementNotice, (ViewportLeft + right - width) * .5f, 690f + extraHeight, width, 42f);
-        A.Place(placementNoticeText.rectTransform, 12, 0, width - 24f, 42f);
+        float height = showingDesignError ? 78f : 42f;
+        placementNoticeText.textWrappingMode = showingDesignError ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
+        A.Place(placementNotice, (ViewportLeft + right - width) * .5f, 690f + extraHeight, width, height);
+        A.Place(placementNoticeText.rectTransform, 12, 0, width - 24f, height);
         if (placementNoticeText.text != message) placementNoticeText.text = message;
         placementNotice.gameObject.SetActive(true);
     }

@@ -47,6 +47,11 @@ public sealed class BistroBuilderEditorV2RenovationSession :
     public string LastError => lastError;
     public string LastTransition => lastTransition;
 
+    public bool HasProvisionalOperation => active &&
+        (creationService != null && creationService.HasActiveCreation ||
+         placementTransaction != null && placementTransaction.HasActiveTransaction ||
+         editorCoordinator != null && editorCoordinator.State == BistroBuilderEditorV2OperationState.OperationActive);
+
     public bool HasPendingChanges
     {
         get
@@ -262,6 +267,7 @@ public sealed class BistroBuilderEditorV2RenovationSession :
         if (!TryCancelProvisionalOperation(out error))
             return Fail(error);
 
+        architectureRuntime?.Session?.RejectPreparedCommit();
         boundaryOperation = true;
         try
         {

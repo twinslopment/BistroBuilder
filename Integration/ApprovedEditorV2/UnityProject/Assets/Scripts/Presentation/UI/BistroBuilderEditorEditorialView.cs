@@ -4,6 +4,7 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Rendering.Universal;
 using A=BistroBuilderEditorEditorialArt;
 using S=BistroBuilderEditChromeSymbol;
 
@@ -11,11 +12,14 @@ using S=BistroBuilderEditChromeSymbol;
 [DefaultExecutionOrder(30000)]
 public sealed partial class BistroBuilderEditorEditorialView:MonoBehaviour
 {
+    // The second renderer in PC_RPAsset has no screen-space features.
+    private const int BackdropRendererIndex = 1;
     public static bool Enabled=>true;
     private sealed class Proxy{public Button button,source;public BistroBuilderPersonalSurface surface;public TMP_Text text;public BistroBuilderEditChromeIcon icon;public Graphic utility,chevron;public BistroBuilderEditorialControlFeedback feedback;public bool toolbar,dark;}
     private float extraWidth,extraHeight;
     private RectTransform localizedMotto;
     private readonly List<Proxy> proxies=new();private readonly Dictionary<string,Button> sources=new();
+    private readonly List<(Button button, Button source)> popupRows = new();
     private BistroBuilderUiShell shell;private RestaurantEditModeService edit;private RectTransform root,top,bottom,floating,viewportTools,popup;
     private BistroBuilderEditorV2SelectionCoordinator selection;private RestaurantPlaceableRegistry registry;private string popupKey;
     private Camera worldCamera,clearCamera;private Rect originalViewport;private CameraClearFlags originalClearFlags;private Color originalBackgroundColor;private bool viewportChanged;private RectTransform selectionClip;
@@ -178,14 +182,47 @@ public sealed partial class BistroBuilderEditorEditorialView:MonoBehaviour
     }
     private void MirrorPopup()
     {
-        var menu=top.GetComponentsInChildren<RectTransform>(true).Concat(bottom.GetComponentsInChildren<RectTransform>(true)).FirstOrDefault(r=>r.gameObject.activeSelf&&(r.name=="RenovationMenu"||r.name=="LightingPreviewMenu"||r.name=="ViewMenu"));
-        string key=menu==null?"":menu.name+":"+string.Join(",",menu.GetComponentsInChildren<Button>().Select(b=>b.name));
-        float popupX=menu?.name=="LightingPreviewMenu"?HeaderLightingX:1395+extraWidth;
-        if(key==popupKey){if(popup!=null)A.Place(popup,popupX,73,266,popup.rect.height);return;}
-        popupKey=key;if(popup!=null){popup.gameObject.SetActive(false);Destroy(popup.gameObject);popup=null;}if(menu==null)return;
-        var rows=menu.GetComponentsInChildren<Button>().Where(b=>b.gameObject.activeInHierarchy).ToArray();popup=A.PaperPanel(root,menu.name,popupX,73,266,rows.Length*43+20);
-        Layer(popup,215);
-        for(int n=0;n<rows.Length;n++){var source=rows[n];var label=source.transform.Find("Label")?.GetComponent<TMP_Text>()?.text??source.name;var b=A.Button(popup,source.name,label,9,10+n*43,248,37,()=>source.onClick.Invoke());b.interactable=source.interactable;}
+        var menu = top.GetComponentsInChildren<RectTransform>().Concat(bottom.GetComponentsInChildren<RectTransform>())
+            .FirstOrDefault(r => r.name == "RenovationMenu" || r.name == "LightingPreviewMenu" || r.name == "ViewMenu");
+        var rows = menu == null ? Array.Empty<Button>() : menu.GetComponentsInChildren<Button>();
+        if (menu != null && menu.name == "RenovationMenu" && sources.TryGetValue("EditPhoto", out var photo))
+            rows = rows.Append(photo).ToArray();
+        string key = menu == null ? string.Empty : menu.name + ":" + string.Join(",", rows.Select(b => b.name));
+        float popupX = menu?.name == "LightingPreviewMenu" ? HeaderLightingX : 1395 + extraWidth;
+        if (key != popupKey)
+        {
+            popupKey = key;
+            popupRows.Clear();
+            if (popup != null)
+            {
+                popup.gameObject.SetActive(false);
+                Destroy(popup.gameObject);
+                popup = null;
+            }
+            if (menu != null)
+            {
+                popup = A.PaperPanel(root, menu.name, popupX, 73, 266, rows.Length * 43 + 20);
+                Layer(popup, 215);
+                for (int n = 0; n < rows.Length; n++)
+                {
+                    var source = rows[n];
+                    bool photoAction = source.name == "EditPhoto";
+                    string label = photoAction ? "Guardar captura HD" :
+                        source.transform.Find("Label")?.GetComponent<TMP_Text>()?.text ?? source.name;
+                    var button = A.Button(popup, source.name, label, 9, 10 + n * 43, 248, 37, () =>
+                    {
+                        if (photoAction) menu.gameObject.SetActive(false);
+                        source.onClick.Invoke();
+                    });
+                    popupRows.Add((button, source));
+                }
+            }
+        }
+        if (popup == null) return;
+        A.Place(popup, popupX, 73, 266, popup.rect.height);
+        foreach (var row in popupRows)
+            row.button.interactable = row.source.name == "EditDiscard"
+                ? shell.CanDiscardRenovation() : row.source.interactable;
     }
     public static void Layer(RectTransform r,int order)
     {var layer=r.TryGetComponent<Canvas>(out var existingCanvas) ? existingCanvas : r.gameObject.AddComponent<Canvas>();layer.overrideSorting=true;layer.sortingOrder=order;if(r.GetComponent<GraphicRaycaster>()==null)r.gameObject.AddComponent<GraphicRaycaster>();}
@@ -198,7 +235,21 @@ public sealed partial class BistroBuilderEditorEditorialView:MonoBehaviour
         Vector2 min=RectTransformUtility.WorldToScreenPoint(uiCamera,root.TransformPoint(new Vector3(left,-828-extraHeight))),max=RectTransformUtility.WorldToScreenPoint(uiCamera,root.TransformPoint(new Vector3(1672+extraWidth,-67)));
         if(VisibleInspector&&BistroBuilderEditorV2ItemDetailsView.TryGetEditorialScreenLeft(out float edge))max.x=edge;else max.x=Screen.width;
         var target=Rect.MinMaxRect(min.x/Screen.width,min.y/Screen.height,max.x/Screen.width,max.y/Screen.height);
-        if(clearCamera==null){clearCamera=new GameObject("Editor full-frame clear").AddComponent<Camera>();clearCamera.transform.SetParent(transform,false);clearCamera.cullingMask=0;clearCamera.clearFlags=CameraClearFlags.SolidColor;clearCamera.rect=new Rect(0,0,1,1);clearCamera.allowHDR=false;clearCamera.allowMSAA=false;}
+        if (clearCamera == null)
+        {
+            clearCamera = new GameObject("Editor full-frame clear").AddComponent<Camera>();
+            clearCamera.transform.SetParent(transform, false);
+            clearCamera.cullingMask = 0;
+            clearCamera.clearFlags = CameraClearFlags.SolidColor;
+            clearCamera.allowHDR = false;
+            clearCamera.allowMSAA = false;
+            var backdrop = clearCamera.GetUniversalAdditionalCameraData();
+            backdrop.requiresDepthOption = CameraOverrideOption.Off;
+            backdrop.requiresColorOption = CameraOverrideOption.Off;
+            backdrop.renderShadows = false;
+            if (UniversalRenderPipeline.asset is { } pipeline && pipeline.rendererDataList.Length > BackdropRendererIndex)
+                backdrop.SetRenderer(BackdropRendererIndex);
+        }
         worldCamera.backgroundColor=new Color32(91,85,78,255);clearCamera.depth=worldCamera.depth-100;clearCamera.backgroundColor=worldCamera.backgroundColor;clearCamera.targetDisplay=worldCamera.targetDisplay;clearCamera.enabled=true;worldCamera.clearFlags=CameraClearFlags.SolidColor;
         if(worldCamera.rect!=target)worldCamera.rect=target;viewportChanged=true;
         RectTransformUtility.ScreenPointToLocalPointInRectangle(root,max,uiCamera,out var right);

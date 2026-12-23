@@ -102,6 +102,8 @@ public sealed class RestaurantPlaceableItemDefinition : ScriptableObject
 
     [SerializeField] private bool requiresTabletopSupport;
     public bool RequiresTabletopSupport => requiresTabletopSupport;
+    [SerializeField] private bool requiresKitchenWorkbench;
+    public bool RequiresKitchenWorkbench => requiresKitchenWorkbench;
 
     [SerializeField, Min(0f)] private float wallMountBottomMeters;
     [SerializeField] private bool wallMountFromCenteredRoot;

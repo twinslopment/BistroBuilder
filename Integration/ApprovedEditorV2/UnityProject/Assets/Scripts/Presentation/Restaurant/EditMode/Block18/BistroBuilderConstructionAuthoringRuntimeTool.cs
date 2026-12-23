@@ -178,8 +178,18 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
     public bool IsPreviewBlocked { get; private set; }
     public bool HasDraftSession => coordinator != null && coordinator.HasSession;
     public bool HasDraftChanges => coordinator != null && coordinator.IsDirty;
-    public bool CanUndo => coordinator != null && coordinator.CanUndo;
-    public bool CanRedo => coordinator != null && coordinator.CanRedo;
+    private BistroBuilderEditorV2GlobalHistory globalHistory;
+    private BistroBuilderEditorV2GlobalHistory GlobalHistory
+    {
+        get
+        {
+            if (globalHistory == null) globalHistory = FindFirstObjectByType<BistroBuilderEditorV2GlobalHistory>();
+            return globalHistory;
+        }
+    }
+
+    public bool CanUndo => GlobalHistory?.CanUndo ?? (coordinator != null && coordinator.CanUndo);
+    public bool CanRedo => GlobalHistory?.CanRedo ?? (coordinator != null && coordinator.CanRedo);
     public Camera InteractionCamera => interactionCamera;
     public float WallThickness => wallThickness;
     public float WallHeight => wallHeight;
@@ -262,7 +272,11 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
             return;
         }
 
-        if (HandleHistoryShortcuts()) return;
+        if (mode != BistroBuilderConstructionRuntimeMode.Furniture && HandleHistoryShortcuts())
+        {
+            InputConsumedFrame = Time.frameCount;
+            return;
+        }
         if (HandleEscapeOrDelete()) return;
         if (keyboard != null && keyboard.rKey.wasPressedThisFrame && !IsTextInputFocused() && CanRotateArchitecture)
         {
@@ -344,14 +358,12 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
         bool shift = kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed;
         if (control && (kb.yKey.wasPressedThisFrame || (shift && kb.zKey.wasPressedThisFrame)))
         {
-            if (coordinator.TryRedo(out string error)) RefreshAfterDraftMutation("Cambio rehecho.");
-            else if (!string.IsNullOrWhiteSpace(error)) SetStatus(error);
+            if (!TryRedo(out string error) && !string.IsNullOrWhiteSpace(error)) SetStatus(error);
             return true;
         }
         if (control && kb.zKey.wasPressedThisFrame)
         {
-            if (coordinator.TryUndo(out string error)) RefreshAfterDraftMutation("Cambio deshecho.");
-            else if (!string.IsNullOrWhiteSpace(error)) SetStatus(error);
+            if (!TryUndo(out string error) && !string.IsNullOrWhiteSpace(error)) SetStatus(error);
             return true;
         }
         return false;
@@ -523,7 +535,10 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
     public bool TryUndo(out string error)
     {
         error = string.Empty;
-        if (coordinator == null || !coordinator.HasSession || !coordinator.TryUndo(out error)) return false;
+        var history = GlobalHistory;
+        bool undone = history != null ? history.TryUndo(out error) :
+            coordinator != null && coordinator.HasSession && coordinator.TryUndo(out error);
+        if (!undone) return false;
         RefreshAfterDraftMutation("Cambio deshecho.");
         return true;
     }
@@ -531,7 +546,10 @@ public sealed partial class BistroBuilderConstructionAuthoringRuntimeTool : Mono
     public bool TryRedo(out string error)
     {
         error = string.Empty;
-        if (coordinator == null || !coordinator.HasSession || !coordinator.TryRedo(out error)) return false;
+        var history = GlobalHistory;
+        bool redone = history != null ? history.TryRedo(out error) :
+            coordinator != null && coordinator.HasSession && coordinator.TryRedo(out error);
+        if (!redone) return false;
         RefreshAfterDraftMutation("Cambio rehecho.");
         return true;
     }

@@ -85,10 +85,14 @@ public sealed partial class BistroBuilderRoomUsePlacementRule : MonoBehaviour, I
             !BistroBuilderDisplayMount.HasTabletopSupport(context.CandidateFootprint,
                 context.CandidateRootPosition, context.CandidateRootRotation)))
             return RestaurantPlacementConstraintEvaluation.Invalid("tabletop-support",
-                "Coloca el equipo sobre una encimera, mesa o barra con espacio suficiente.",
-                "The full tabletop footprint must fit on a supporting surface.", shouldOverrideGenericConflicts: true);
+                TabletopSupportHint(item),
+                "The full tabletop footprint must fit on a compatible supporting surface.", shouldOverrideGenericConflicts: true);
         var shape = context.CandidateFootprint == null ? (RestaurantPlacementShape?)null :
             context.CandidateFootprint.BuildShapeAtPose(context.CandidateRootPosition, context.CandidateRootRotation);
+        if (shape.HasValue && context.Member != restoringSavedMember &&
+            IntersectsWall(item, context.CandidateFootprint, shape.Value, context.CandidateRootPosition, context.CandidateRootRotation))
+            return RestaurantPlacementConstraintEvaluation.Invalid("wall-overlap", WallOverlapMessage(placeable),
+                "The candidate intersects the solid volume of a wall.", shouldOverrideGenericConflicts: true);
         foreach (var room in rooms)
         {
             if (!BistroBuilderRoomUses.Overlaps(room.Room.boundary, context.CandidateRootPosition, shape, out bool contained))
@@ -101,6 +105,10 @@ public sealed partial class BistroBuilderRoomUsePlacementRule : MonoBehaviour, I
         return RestaurantPlacementConstraintEvaluation.Valid();
     }
 
+
+    public static string TabletopSupportHint(RestaurantPlaceableItemDefinition item) =>
+        item.RequiresKitchenWorkbench ? "Coloca la freidora sobre una mesa de trabajo dentro de Cocina." :
+            "Coloca el equipo sobre una encimera, mesa o barra con espacio suficiente.";
 
     public static string WallSupportHint(RestaurantPlaceableItemDefinition item) =>
         item.WallMountFromCenteredRoot ? "Coloca el equipo junto a una pared libre de la cocina o zona compatible." :
@@ -119,7 +127,7 @@ public sealed partial class BistroBuilderRoomUsePlacementRule : MonoBehaviour, I
         cachedSession = draft;
         cachedRevision = revision;
         rooms.Clear();
-        if (draft == null && documents.HasFunctionalZones)
+        if (draft == null)
             draft = documents.CreateSession();
         if (draft != null && draft.Draft.zones.Count != 0)
         {

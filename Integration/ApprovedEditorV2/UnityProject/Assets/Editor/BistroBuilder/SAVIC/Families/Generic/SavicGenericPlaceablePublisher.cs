@@ -152,7 +152,7 @@ namespace BistroBuilder.Editor.Savic
                     RefreshGeneratedDescription(reusedItem, plan.integrationMode == SavicBarCounterFunctionAdapter.Mode);
                     CompletePublishedCatalogSubcategory(reusedItem, manifest.classification?.type);
                     var equipment = new SerializedObject(reusedItem);
-                    if (CompleteDishwasherEquipment(equipment, reusedItem.Category,
+                    if (CompleteKitchenEquipment(equipment, reusedItem.Category,
                         SavicProviderMetadataService.ResolveSemanticName(manifest, layout)))
                     {
                         equipment.ApplyModifiedPropertiesWithoutUndo();
@@ -799,7 +799,7 @@ namespace BistroBuilder.Editor.Savic
                 "category",
                 (int)category);
             CompleteCatalogSubcategory(serialized, manifest.classification?.type);
-            CompleteDishwasherEquipment(serialized, category,
+            CompleteKitchenEquipment(serialized, category,
                 SavicProviderMetadataService.ResolveSemanticName(manifest, layout));
 
             SetEnumIndex(
@@ -1947,17 +1947,16 @@ namespace BistroBuilder.Editor.Savic
             return true;
         }
 
-        internal static bool CompleteDishwasherEquipment(SerializedObject item,
+        internal static bool CompleteKitchenEquipment(SerializedObject item,
             RestaurantPlaceableItemCategory category, string semanticName)
         {
-            if (category != RestaurantPlaceableItemCategory.KitchenEquipment ||
-                !SavicEquipmentIntegrationPolicy.IsDishwasher(semanticName))
-                return false;
+            if (category != RestaurantPlaceableItemCategory.KitchenEquipment) return false;
+            int role = (int)SavicEquipmentIntegrationPolicy.InstalledKitchenRole(semanticName);
+            if (role == 0) return false;
 
             var field = item.FindProperty("kitchenEquipment");
-            const int washing = (int)BistroBuilderKitchenEquipment.Washing;
-            if ((field.intValue & washing) != 0) return false;
-            field.intValue |= washing;
+            if ((field.intValue & role) == role) return false;
+            field.intValue |= role;
             return true;
         }
 

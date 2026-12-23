@@ -111,7 +111,7 @@ public static class BistroBuilderAdvancedKitchen12SelfTest
         try
         {
             var data = new SerializedObject(dishwasher);
-            bool registered = BistroBuilder.Editor.Savic.SavicGenericPlaceablePublisher.CompleteDishwasherEquipment(
+            bool registered = BistroBuilder.Editor.Savic.SavicGenericPlaceablePublisher.CompleteKitchenEquipment(
                 data, RestaurantPlaceableItemCategory.KitchenEquipment, "Lavavajillas profesional");
             data.ApplyModifiedPropertiesWithoutUndo();
             Check(registered && dishwasher.KitchenEquipment == BistroBuilderKitchenEquipment.Washing,

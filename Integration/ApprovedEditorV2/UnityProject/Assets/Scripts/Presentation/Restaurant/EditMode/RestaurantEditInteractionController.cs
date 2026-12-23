@@ -1844,7 +1844,7 @@ public sealed partial class RestaurantEditInteractionController :
         }
         if (activeMember != null && activeMember.TryGetComponent<BistroBuilderDisplayMount>(out var display) && display.Tabletop)
         {
-            bool required = activeMember.GetComponent<RestaurantPlaceableObject>()?.ItemDefinition?.RequiresTabletopSupport == true;
+            var item = activeMember.GetComponent<RestaurantPlaceableObject>()?.ItemDefinition;
             if (TryBuildPointerRay(out var pointer) &&
                 display.Pick(pointer, candidateRotation, useGridSnapping ? effectiveGridSize : 0f, out var onTable))
             {
@@ -1853,9 +1853,9 @@ public sealed partial class RestaurantEditInteractionController :
                 hasCandidatePose = true;
                 return;
             }
-            if (required)
+            if (item != null && item.RequiresTabletopSupport)
             {
-                BlockPointerCandidate("Coloca el equipo sobre una encimera, mesa o barra con espacio suficiente.");
+                BlockPointerCandidate(BistroBuilderRoomUsePlacementRule.TabletopSupportHint(item));
                 return;
             }
         }

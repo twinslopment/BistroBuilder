@@ -2,6 +2,7 @@ using System.Collections;
 using System.Linq;
 using System.IO;
 using BistroBuilder.ConstructionAuthoring;
+using BistroBuilder.CameraSystem;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
@@ -122,6 +123,8 @@ public sealed partial class BistroBuilderApprovedStartupProbe
                 FinishMeetsFacade(single, "skirting", graphite.material, .008f) &&
                 HasStructuralCurve(single, DraftMesh(single)),
                 "A second pair of finishes follows the same structural curve: " + finishError)) yield break;
+            yield return CaptureLiveJoint(single);
+            if (finished) yield break;
             yield return CaptureJoint("zoom-cal-y-grafito.png", single);
             if (finished) yield break;
             if (!ManagementCheck(tool.TryApplyWorkshopSurface("wall", sage.id, out finishError) &&
@@ -232,14 +235,51 @@ public sealed partial class BistroBuilderApprovedStartupProbe
             return samples >= 4;
         }
 
+        IEnumerator CaptureLiveJoint(BistroBuilderWallRecord wall)
+        {
+            var controller = FindFirstObjectByType<BistroBuilderProfessionalCameraController>();
+            var pipeline = UniversalRenderPipeline.asset;
+            if (!ManagementCheck(controller != null && controller.ControlledCamera == camera &&
+                camera == Camera.main && camera.targetTexture == null && camera.allowMSAA &&
+                pipeline != null && pipeline.msaaSampleCount > 1,
+                "The playable camera draws the wall directly to the screen with geometry anti-aliasing")) yield break;
+
+            var original = controller.TargetState;
+            var data = camera.GetUniversalAdditionalCameraData();
+            var aa = data.antialiasing;
+            int samples = pipeline.msaaSampleCount;
+            Vector2 join = Mathf.Abs(Distance(wall.axisStart)) < .001f ? wall.axisStart : wall.axisEnd;
+            Vector2 tangent = (facade.axisEnd - facade.axisStart).normalized;
+            Vector3 intoRoom = new Vector3(inner.x, 0, inner.y);
+            Vector3 alongWall = new Vector3(tangent.x, 0, tangent.y);
+            Vector3 focus = new Vector3(join.x, facade.baseElevation + 1.17f, join.y) + intoRoom * .62f + alongWall * .36f;
+            Vector3 view = -intoRoom * 3.35f - alongWall * 2.55f;
+            float yaw = Mathf.Atan2(view.x, view.z) * Mathf.Rad2Deg;
+            try
+            {
+                controller.SetTargetState(new BistroBuilderCameraNavigationState(focus, yaw, 28f, 4.3f), true);
+                for (int i = 0; i < 10; i++) yield return null;
+                yield return Capture("muro-en-juego.png");
+                if (finished) yield break;
+
+                pipeline.msaaSampleCount = 1;
+                data.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+                for (int i = 0; i < 10; i++) yield return null;
+                yield return Capture("muro-en-juego-smaa.png");
+            }
+            finally
+            {
+                pipeline.msaaSampleCount = samples;
+                data.antialiasing = aa;
+                controller.SetTargetState(original, true);
+            }
+        }
+
         IEnumerator CaptureJoint(string name, BistroBuilderWallRecord wall, bool bare = false)
         {
             yield return new WaitForEndOfFrame();
-            const int width = 1600, height = 900;
-            var target = RenderTexture.GetTemporary(width, height, 24, RenderTextureFormat.ARGB32);
+            const int width = 1920, height = 1080;
             var shot = new GameObject("Perimeter close-up").AddComponent<Camera>();
-            var texture = new Texture2D(width, height, TextureFormat.RGB24, false);
-            var previousTarget = RenderTexture.active;
             var finishes = bare ? FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None)
                 .Where(renderer => renderer.enabled && renderer.name.StartsWith("SurfaceFinish_", System.StringComparison.Ordinal)).ToArray()
                 : System.Array.Empty<MeshRenderer>();
@@ -248,17 +288,10 @@ public sealed partial class BistroBuilderApprovedStartupProbe
                 foreach (var renderer in finishes) renderer.enabled = false;
                 shot.CopyFrom(camera);
                 shot.enabled = false;
-                shot.targetTexture = target;
                 shot.rect = new Rect(0f, 0f, 1f, 1f);
                 shot.aspect = width / (float)height;
                 shot.orthographic = false;
                 shot.fieldOfView = 38f;
-                var sourceSettings = camera.GetUniversalAdditionalCameraData();
-                var shotSettings = shot.GetUniversalAdditionalCameraData();
-                shotSettings.renderPostProcessing = sourceSettings.renderPostProcessing;
-                shotSettings.renderShadows = sourceSettings.renderShadows;
-                shotSettings.volumeLayerMask = sourceSettings.volumeLayerMask;
-
                 Vector2 end = Mathf.Abs(Distance(wall.axisStart)) < .001f ? wall.axisStart : wall.axisEnd;
                 Vector2 tangent = (facade.axisEnd - facade.axisStart).normalized;
                 Vector3 toInterior = new Vector3(inner.x, 0, inner.y);
@@ -267,20 +300,11 @@ public sealed partial class BistroBuilderApprovedStartupProbe
                     toInterior * .62f + alongWall * .26f;
                 Vector3 eye = focus + toInterior * 3.35f + alongWall * 2.55f + Vector3.up * 1.05f;
                 shot.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(focus - eye));
-                shot.Render();
-                RenderTexture.active = target;
-                texture.ReadPixels(new Rect(0f, 0f, width, height), 0, 0);
-                texture.Apply();
-                File.WriteAllBytes(Path.Combine(output, name), texture.EncodeToPNG());
-                report.frames.Add(name);
+                SaveDetailedCloseUp(shot, camera, width, height, name);
             }
             finally
             {
                 foreach (var renderer in finishes) renderer.enabled = true;
-                shot.targetTexture = null;
-                RenderTexture.active = previousTarget;
-                RenderTexture.ReleaseTemporary(target);
-                Destroy(texture);
                 Destroy(shot.gameObject);
             }
             yield return null;

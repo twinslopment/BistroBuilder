@@ -152,6 +152,14 @@ namespace BistroBuilder.Editor.Savic
                     "The source maps to an existing interactive service/bar/pass concept. SAVIC will not duplicate that gameplay authority with a generic static prefab.");
             }
 
+            if (IsRestaurantGasRange(tokens))
+            {
+                return new SavicEquipmentIntegrationDecision(
+                    SavicEquipmentIntegrationMode.PassiveAreaPlaceable,
+                    "KitchenEquipment", FoodProductionCapabilityId, "INSTALLED_KITCHEN_RANGE",
+                    "The published floor asset supplies the existing installed range capability.");
+            }
+
             bool kitchenInteractive =
                 ContainsAny(
                     tokens,
@@ -212,11 +220,19 @@ namespace BistroBuilder.Editor.Savic
                 "No equipment integration evidence.");
         }
 
-        internal static bool IsDishwasher(string semanticName)
+        internal static BistroBuilderKitchenEquipment InstalledKitchenRole(string semanticName)
         {
             var tokens = Tokenize(Path.GetFileNameWithoutExtension(semanticName ?? string.Empty));
-            return tokens.Contains("dishwasher") || tokens.Contains("lavavajillas");
+            if (IsRestaurantGasRange(tokens)) return BistroBuilderKitchenEquipment.Range;
+            if (tokens.Contains("dishwasher") || tokens.Contains("lavavajillas"))
+                return BistroBuilderKitchenEquipment.Washing;
+            return BistroBuilderKitchenEquipment.None;
         }
+
+        private static bool IsRestaurantGasRange(HashSet<string> tokens) =>
+            tokens.Contains("gas") && tokens.Contains("range") &&
+            (tokens.Contains("restaurant") || tokens.Contains("commercial")) &&
+            !tokens.Contains("hood") && !tokens.Contains("extractor");
 
         private static HashSet<string> Tokenize(
             string value)

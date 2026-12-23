@@ -296,30 +296,17 @@ public sealed partial class BistroBuilderApprovedStartupProbe
         yield return new WaitForEndOfFrame();
         int width = slate || oak || lime ? 1792 : 1728;
         int height = slate || oak || lime ? 1344 : 1296;
-        var target = RenderTexture.GetTemporary(width, height, 24, RenderTextureFormat.ARGB32);
         var detail = new GameObject("Camera_ReferenceFinishes").AddComponent<Camera>();
-        var pixels = new Texture2D(width, height, TextureFormat.RGB24, false);
-        var previous = RenderTexture.active;
         try
         {
             detail.CopyFrom(source);
             detail.enabled = false;
-            detail.targetTexture = target;
             detail.rect = new Rect(0, 0, 1, 1);
             detail.aspect = width / (float)height;
             detail.orthographic = false;
             detail.nearClipPlane = .05f;
             detail.fieldOfView = slate || oak || lime ? 49f : 36f;
             detail.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(focus - eye));
-            var sourceSettings = source.GetUniversalAdditionalCameraData();
-            var detailSettings = detail.GetUniversalAdditionalCameraData();
-            detailSettings.renderPostProcessing = sourceSettings.renderPostProcessing;
-            detailSettings.renderShadows = sourceSettings.renderShadows;
-            detailSettings.volumeLayerMask = sourceSettings.volumeLayerMask;
-            detail.Render();
-            RenderTexture.active = target;
-            pixels.ReadPixels(new Rect(0, 0, width, height), 0, 0);
-            pixels.Apply();
             string filename = shot switch
             {
                 FinishShot.Oak => "02-zoom-roble-y-acanalado-al-sol.png",
@@ -328,15 +315,10 @@ public sealed partial class BistroBuilderApprovedStartupProbe
                 FinishShot.Sage => "02-zoom-salvia-y-barro-al-sol.png",
                 _ => "02-zoom-ladrillo-y-hormigon.png"
             };
-            File.WriteAllBytes(Path.Combine(output, filename), pixels.EncodeToPNG());
-            report.frames.Add(filename);
+            SaveDetailedCloseUp(detail, source, width, height, filename);
         }
         finally
         {
-            detail.targetTexture = null;
-            RenderTexture.active = previous;
-            RenderTexture.ReleaseTemporary(target);
-            Destroy(pixels);
             Destroy(detail.gameObject);
         }
     }

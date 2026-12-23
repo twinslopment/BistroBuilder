@@ -24,6 +24,7 @@ public sealed partial class BistroBuilderUiShell
     private BistroBuilderNewGameOpeningPlayerScreen editV2OpeningScreen;
     private BistroBuilderNewGameOpeningService editV2Opening;
     private Button editV2InitialSave, editV2InitialContinue, editV2Fullscreen;
+    internal string InitialDesignRejection { get; private set; }
 
 
     private void BuildEditTopChromeV2(RectTransform root)
@@ -38,7 +39,7 @@ public sealed partial class BistroBuilderUiShell
         var badgeBg = badge.gameObject.AddComponent<Image>();
         BistroBuilderEditorV2BrassArt.Decorate(badgeBg, BistroBuilderEditorV2BrassArt.Style.Dark);
         var badgeButton = badge.gameObject.AddComponent<Button>(); badgeButton.targetGraphic = badgeBg;
-        badgeButton.onClick.AddListener(() => editV2ActionsMenu.gameObject.SetActive(!editV2ActionsMenu.gameObject.activeSelf));
+        badgeButton.onClick.AddListener(() => ToggleEditV2Popup(editV2ActionsMenu));
         ChromeIcon(badge, "EditingMark", Symbol.Tools, new Color32(255,241,208,255), new Vector2(38,29), 43);
         var badgeTitle = ChromeText(badge, "Title", "EDITOR V2", 22, new Color32(255,241,211,255));
         badgeTitle.font = BistroBuilderEditorV2ReferenceLayout.HeadingRegular; badgeTitle.fontStyle = FontStyles.Normal;
@@ -73,7 +74,7 @@ public sealed partial class BistroBuilderUiShell
             else editModeConstructionTool?.TryRedo(out _);
         });
         RightBox((RectTransform)redo.transform,372,14,48,48);
-        var day = ChromeButton(root,"EditDay",Symbol.Sun,"Día",155,48,"Previsualizar la iluminación sin cambiar la hora del restaurante",()=>editV2LightingMenu.gameObject.SetActive(!editV2LightingMenu.gameObject.activeSelf));
+        var day = ChromeButton(root,"EditDay",Symbol.Sun,"Día",155,48,"Previsualizar la iluminación sin cambiar la hora del restaurante",()=>ToggleEditV2Popup(editV2LightingMenu));
         RightBox((RectTransform)day.transform,171,14,155,48);
         // Bind the named text field. The first TMP descendant is the sun's
         // SDF glyph and must never receive the lighting preset's name.
@@ -104,10 +105,10 @@ public sealed partial class BistroBuilderUiShell
         var photo = ChromeButton(root,"EditPhoto",Symbol.Camera,"",51,48,"Guardar una captura",()=>
         {
             string path = System.IO.Path.Combine(Application.persistentDataPath,"EditorV2_"+System.DateTime.Now.ToString("yyyyMMdd_HHmmss")+".png");
-            ScreenCapture.CaptureScreenshot(path); ChromeMessage("Captura guardada: "+path);
+            ScreenCapture.CaptureScreenshot(path, 2); ChromeMessage("Captura guardada: "+path);
         });
         RightBox((RectTransform)photo.transform,85,14,51,48);
-        var options = ChromeButton(root,"EditOptions",Symbol.Settings,"",51,48,"Opciones y acciones de la reforma",()=>editV2ActionsMenu.gameObject.SetActive(!editV2ActionsMenu.gameObject.activeSelf));
+        var options = ChromeButton(root,"EditOptions",Symbol.Settings,"",51,48,"Opciones y acciones de la reforma",()=>ToggleEditV2Popup(editV2ActionsMenu));
         RightBox((RectTransform)options.transform,16,14,51,48);
         editModeMoneyText=ChromeText(root,"EditMoney","",1,Color.clear); editModeMoneyText.gameObject.SetActive(false);
 
@@ -129,8 +130,15 @@ public sealed partial class BistroBuilderUiShell
         });
         ChromeBox((RectTransform)editV2InitialSave.transform,12,171,230,45);
         editV2InitialContinue=ChromeButton(editV2ActionsMenu,"InitialContinue",Symbol.Play,"Validar y continuar",230,45,"Validar el restaurante y continuar",()=>{
-            if(editV2OpeningScreen!=null&&!editV2OpeningScreen.TryValidateInitialDesignFromEditor(out var error))ChromeMessage(error);
-            else editV2ActionsMenu.gameObject.SetActive(false);
+            editV2ActionsMenu.gameObject.SetActive(false);
+            InitialDesignRejection = string.Empty;
+            if (editV2OpeningScreen == null) return;
+            if (!editV2OpeningScreen.TryValidateInitialDesignFromEditor(out var error))
+            {
+                InitialDesignRejection = string.IsNullOrWhiteSpace(error) ? "No se pudo validar el diseño inicial." : error;
+                Debug.LogWarning("Diseño inicial: " + InitialDesignRejection);
+                ChromeMessage(InitialDesignRejection);
+            }
         });
         ChromeBox((RectTransform)editV2InitialContinue.transform,12,224,230,45);
         editV2InitialSave.gameObject.SetActive(false);editV2InitialContinue.gameObject.SetActive(false);
@@ -223,7 +231,7 @@ public sealed partial class BistroBuilderUiShell
             }, false, true);
         ChromeButton(help, "EditViews", Symbol.Plot, "Vistas", 116, 64,
             "Elegir una vista del restaurante",
-            () => editV2ViewMenu.gameObject.SetActive(!editV2ViewMenu.gameObject.activeSelf), false, true);
+            () => ToggleEditV2Popup(editV2ViewMenu), false, true);
         editV2Views=FindFirstObjectByType<BistroBuilder.CameraSystem.BistroBuilderCameraViewService>();
         editV2ViewMenu=ChromeBlock(root,"ViewMenu",210,199);
         RightBox(editV2ViewMenu,16,-207,210,199);
@@ -326,6 +334,14 @@ public sealed partial class BistroBuilderUiShell
         ChromeBox(row,0,0,width,BistroBuilderEditorV2ReferenceLayout.FooterHeight);
         // Explicit measured boxes; the single outer ornamental frame supplies the joins.
         return row;
+    }
+
+    private void ToggleEditV2Popup(RectTransform menu)
+    {
+        bool open = !menu.gameObject.activeSelf;
+        editV2ActionsMenu.gameObject.SetActive(open && menu == editV2ActionsMenu);
+        editV2LightingMenu.gameObject.SetActive(open && menu == editV2LightingMenu);
+        editV2ViewMenu.gameObject.SetActive(open && menu == editV2ViewMenu);
     }
 
     private void UpdateEditChromeResponsiveV2()

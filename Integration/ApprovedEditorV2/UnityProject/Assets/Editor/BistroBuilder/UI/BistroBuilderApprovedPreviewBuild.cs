@@ -84,9 +84,11 @@ public static class BistroBuilderApprovedPreviewBuild
             texture.SaveAndReimport();
         }
         BistroBuilderHudNativeArtBaker.Bake();
+        if (BuildApprovedRelease) BistroBuilderWorldTextureQuality.Prepare();
         PlayerSettings.companyName="BistroBuilder";PlayerSettings.productName=BuildStress?"BistroBuilderStressQA":"BistroBuilderEditorEditorialPreview";
         PlayerSettings.bundleVersion=ReleaseVersion;
-        PlayerSettings.defaultScreenWidth=1280;PlayerSettings.defaultScreenHeight=720;
+        PlayerSettings.defaultScreenWidth = BuildApprovedRelease ? 1600 : 1280;
+        PlayerSettings.defaultScreenHeight = BuildApprovedRelease ? 900 : 720;
         PlayerSettings.fullScreenMode=FullScreenMode.Windowed;PlayerSettings.resizableWindow=true;
         PlayerSettings.runInBackground=true;
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone,ScriptingImplementation.Mono2x);

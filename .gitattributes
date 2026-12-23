@@ -11,3 +11,5 @@
 "Integration/ApprovedEditorV2/UnityProject/Assets/Resources/BistroBuilder/Rendering/Meshes/f797820655966004bb45272974bb5d82_-208029814298811928.asset" filter=lfs diff=lfs merge=lfs -text
 Integration/ApprovedEditorV2/UnityProject/Assets/Generated/BistroBuilder/SAVIC/SourceMirror/2d/2d06411cb92e4863b50770086bc4eab4223da225ed728669b3f328835cab9696/Restaurant_Refrigerator.glb filter=lfs diff=lfs merge=lfs -text
 Integration/ApprovedEditorV2/UnityProject/ContentSource/SHA256/2d/2d06411cb92e4863b50770086bc4eab4223da225ed728669b3f328835cab9696/Restaurant_Refrigerator.glb filter=lfs diff=lfs merge=lfs -text
+Integration/ApprovedEditorV2/UnityProject/Assets/Generated/BistroBuilder/SAVIC/SourceMirror/74/745ba2daa212c32b93f02eafc851b5957b1768b1ba6c0b91b3cf47c5c69be694/Restaurant_Gas_Range.glb filter=lfs diff=lfs merge=lfs -text
+Integration/ApprovedEditorV2/UnityProject/ContentSource/SHA256/74/745ba2daa212c32b93f02eafc851b5957b1768b1ba6c0b91b3cf47c5c69be694/Restaurant_Gas_Range.glb filter=lfs diff=lfs merge=lfs -text

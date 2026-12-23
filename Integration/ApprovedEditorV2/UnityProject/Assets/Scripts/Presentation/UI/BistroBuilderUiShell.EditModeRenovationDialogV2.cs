@@ -86,9 +86,9 @@ public sealed partial class BistroBuilderUiShell
         ChromeBox(editV2ConfirmationPrimary.GetComponent<RectTransform>(),
             310, 237, 143, 54);
         editV2ConfirmationPrimaryText =
-            editV2ConfirmationPrimary.GetComponentInChildren<TMP_Text>();
+            editV2ConfirmationPrimary.transform.Find("Label").GetComponent<TMP_Text>();
         editV2ConfirmationSecondaryText =
-            editV2ConfirmationSecondary.GetComponentInChildren<TMP_Text>();
+            editV2ConfirmationSecondary.transform.Find("Label").GetComponent<TMP_Text>();
 
         editV2ConfirmationRoot = root;
         root.gameObject.SetActive(false);
@@ -107,7 +107,7 @@ public sealed partial class BistroBuilderUiShell
             return;
         }
 
-        if (!editChromeRenovation.HasPendingChanges)
+        if (!editChromeRenovation.HasPendingChanges && !(kind == EditV2Confirmation.Discard && CanDiscardRenovation()))
         {
             if (kind == EditV2Confirmation.Exit)
                 HandleEditModeClicked();
@@ -163,6 +163,11 @@ public sealed partial class BistroBuilderUiShell
         }
     }
 
+    internal bool CanDiscardRenovation() =>
+        editChromeRenovation != null && (editChromeRenovation.HasPendingChanges ||
+            editChromeRenovation.HasProvisionalOperation ||
+            editModeConstructionTool != null && editModeConstructionTool.HasActiveGesture);
+
     private void CloseEditV2Confirmation()
     {
         exitAfterConfirmedDiscard = false;
@@ -201,8 +206,10 @@ public sealed partial class BistroBuilderUiShell
         }
 
         string error = string.Empty;
-        if (editChromeRenovation == null ||
-            !editChromeRenovation.TryDiscardChanges(out error))
+        bool discarded = editModeConstructionTool != null
+            ? editModeConstructionTool.TryCancelDraft(out error)
+            : editChromeRenovation != null && editChromeRenovation.TryDiscardChanges(out error);
+        if (!discarded)
         {
             editV2ConfirmationDetail.text = string.IsNullOrWhiteSpace(error)
                 ? "No ha sido posible descartar la reforma." : error;
@@ -210,6 +217,7 @@ public sealed partial class BistroBuilderUiShell
         }
 
         bool exit = exitAfterConfirmedDiscard;
+        editModeFurnitureController?.ClearSelection();
         CloseEditV2Confirmation();
         ChromeMessage("Reforma descartada. Estado inicial restaurado.");
         if (exit)

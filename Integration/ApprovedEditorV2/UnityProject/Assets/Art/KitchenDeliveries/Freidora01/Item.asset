@@ -35,6 +35,7 @@ MonoBehaviour:
   kitchenEquipment: 16
   providesTabletopSupport: 0
   requiresTabletopSupport: 1
+  requiresKitchenWorkbench: 1
   wallMountBottomMeters: 0
   wallMountFromCenteredRoot: 0
   allowedRoomUses: 2

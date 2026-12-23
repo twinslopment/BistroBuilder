@@ -8,6 +8,7 @@ public sealed class BistroBuilderDisplayMount : MonoBehaviour
     [SerializeField] Transform product;
     [SerializeField] float elevation;
     static RestaurantPlaceableRegistry registry;
+    static RestaurantAreaRegistry areas;
     RestaurantPlacementFootprint footprint;
     Vector3 previousPosition;
     Quaternion previousRotation;
@@ -30,6 +31,18 @@ public sealed class BistroBuilderDisplayMount : MonoBehaviour
         string kind = obj.ItemDefinition.CatalogSubcategory;
         return obj.ItemDefinition.ProvidesTabletopSupport || obj.TryGetComponent<RestaurantTable>(out _) ||
             (kind == "bar" || kind == "counter") && !obj.TryGetComponent<BistroBuilderDisplayMount>(out _);
+    }
+
+    private RestaurantPlaceableItemDefinition MountedItem =>
+        TryGetComponent<RestaurantPlaceableObject>(out var item) ? item.ItemDefinition : null;
+
+    private static bool IsCompatibleSupport(RestaurantPlaceableObject support, RestaurantPlaceableItemDefinition item)
+    {
+        if (item == null || !item.RequiresKitchenWorkbench) return true;
+        if ((support.ItemDefinition.KitchenEquipment & BistroBuilderKitchenEquipment.Workbench) == 0) return false;
+        if (!areas) areas = FindFirstObjectByType<RestaurantAreaRegistry>();
+        return areas && areas.TryFindAreaContainingPosition(support.transform.position, out var area, false) &&
+            area.IsOperational && area.Definition != null && area.Definition.AreaTypeId == "kitchen";
     }
 
     private static float HalfExtent(RestaurantPlacementShape item, Vector3 axis) =>
@@ -57,10 +70,17 @@ public sealed class BistroBuilderDisplayMount : MonoBehaviour
     }
 
     public static bool HasTabletopSupport(RestaurantPlacementFootprint footprint, Vector3 position, Quaternion rotation) =>
-        TryFindSupport(footprint.BuildShapeAtPose(position, rotation), position.y, out _, out _);
+        TryGetTabletopHeight(footprint, position, rotation, out _);
+
+    internal static bool TryGetTabletopHeight(RestaurantPlacementFootprint footprint, Vector3 position,
+        Quaternion rotation, out float height)
+    {
+        var definition = footprint.TryGetComponent<RestaurantPlaceableObject>(out var item) ? item.ItemDefinition : null;
+        return TryFindSupport(footprint.BuildShapeAtPose(position, rotation), position.y, definition, out _, out height);
+    }
 
     private static bool TryFindSupport(RestaurantPlacementShape item, float anchorHeight,
-        out RestaurantPlacementShape support, out float top)
+        RestaurantPlaceableItemDefinition definition, out RestaurantPlacementShape support, out float top)
     {
         if (!registry) registry = FindFirstObjectByType<RestaurantPlaceableRegistry>();
         support = default;
@@ -69,7 +89,8 @@ public sealed class BistroBuilderDisplayMount : MonoBehaviour
         foreach (var obj in registry.RegisteredPlaceables)
         {
             if (!Surface(obj, out var surface, out float height) || height <= top ||
-                Mathf.Abs(obj.transform.position.y - anchorHeight) > .05f || !Inside(surface, item)) continue;
+                Mathf.Abs(obj.transform.position.y - anchorHeight) > .05f || !Inside(surface, item) ||
+                !IsCompatibleSupport(obj, definition)) continue;
             support = surface;
             top = height;
         }
@@ -80,7 +101,7 @@ public sealed class BistroBuilderDisplayMount : MonoBehaviour
     {
         position = transform.position;
         if (!footprint) footprint = GetComponent<RestaurantPlacementFootprint>();
-        return TryFindSupport(footprint.BuildCurrentShape(), position.y, out var surface, out _) &&
+        return TryFindSupport(footprint.BuildCurrentShape(), position.y, MountedItem, out var surface, out _) &&
             FitOnSurface(surface, footprint.BuildShapeAtPose(position, rotation), ref position);
     }
 
@@ -131,15 +152,15 @@ public sealed class BistroBuilderDisplayMount : MonoBehaviour
     public bool Pick(Ray ray, Quaternion rotation, float step, out Vector3 position)
     {
         position = default;
-        bool fitToEdges = TryGetComponent<RestaurantPlaceableObject>(out var itemDefinitionHolder) &&
-            itemDefinitionHolder.ItemDefinition != null && itemDefinitionHolder.ItemDefinition.RequiresTabletopSupport;
+        var definition = MountedItem;
+        bool fitToEdges = definition != null && definition.RequiresTabletopSupport;
         if (!registry) registry = FindFirstObjectByType<RestaurantPlaceableRegistry>();
         if (!registry || !Tabletop || Mathf.Abs(ray.direction.y)<.0001f) return false;
         if (!footprint) footprint = GetComponent<RestaurantPlacementFootprint>();
         float nearest = float.PositiveInfinity;
         foreach (var obj in registry.RegisteredPlaceables)
         {
-            if (!Surface(obj, out var surface, out float height)) continue;
+            if (!Surface(obj, out var surface, out float height) || !IsCompatibleSupport(obj, definition)) continue;
             float distance = (height-ray.origin.y)/ray.direction.y;
             if (distance <= 0 || distance >= nearest) continue;
             var point = ray.GetPoint(distance);
@@ -173,7 +194,8 @@ public sealed class BistroBuilderDisplayMount : MonoBehaviour
         if (!registry) return;
         if (!footprint) footprint = GetComponent<RestaurantPlacementFootprint>();
         var item = footprint.BuildCurrentShape();
-        float lift = TryFindSupport(item, previousPosition.y, out _, out float height) ?
+        // Saved fixtures can keep their original visual height at a legacy pose.
+        float lift = TryFindSupport(item, previousPosition.y, null, out _, out float height) ?
             Mathf.Max(0f, height - previousPosition.y) : 0f;
         var target = Vector3.up * (lift / Mathf.Max(.001f, Mathf.Abs(transform.lossyScale.y)));
         if (product.localPosition == target) return;

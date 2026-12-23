@@ -550,6 +550,11 @@ public sealed partial class BistroBuilderNewGameOpeningService : MonoBehaviour
             return false;
         }
 
+        var wallRule = FindFirstObjectByType<BistroBuilderRoomUsePlacementRule>();
+        var placeables = FindFirstObjectByType<RestaurantPlaceableRegistry>();
+        if (wallRule != null && placeables != null && !wallRule.ValidateWallIntersections(placeables.RegisteredPlaceables, out error))
+            return false;
+
         RestaurantPlacementValidationSummary placement =
             placementValidationService.ValidateAllRegisteredPlacements(false);
         if (!placement.IsValid)
