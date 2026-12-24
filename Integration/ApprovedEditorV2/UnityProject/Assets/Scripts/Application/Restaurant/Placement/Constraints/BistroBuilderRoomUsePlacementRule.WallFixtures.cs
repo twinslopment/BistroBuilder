@@ -109,6 +109,19 @@ public sealed partial class BistroBuilderRoomUsePlacementRule
         return false;
     }
 
+    private bool FrontIsWalled(RestaurantPlaceableObject item, RestaurantPlacementShape shape, Vector3 position)
+    {
+        var access = item.GetComponentInChildren<IBistroBuilderFrontAccess>();
+        if (access == null || access.FrontAccessMeters <= 0f) return false;
+        float half = access.FrontAccessMeters * .5f;
+        var zone = new RestaurantPlacementShape(shape.Center + shape.ForwardAxis * (shape.HalfDepth + half),
+            shape.RightAxis, shape.ForwardAxis, new Vector2(shape.HalfWidth * .8f, half), 0f,
+            BistroBuilderSpatialHeightRange.Between(position.y, position.y + 1.7f));
+        foreach (var wall in wallVolumes)
+            if (RestaurantPlacementCollisionUtility.HasPhysicalOverlap(zone, wall)) return true;
+        return false;
+    }
+
     private static string WallOverlapMessage(RestaurantPlaceableObject item) =>
         "Separa «" + item.DisplayName + "» de la pared. El objeto invade el muro.";
 

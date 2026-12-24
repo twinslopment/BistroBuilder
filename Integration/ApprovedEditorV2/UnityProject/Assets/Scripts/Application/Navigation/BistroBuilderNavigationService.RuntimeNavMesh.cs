@@ -78,6 +78,8 @@ public sealed partial class BistroBuilderNavigationService
             layer = new RuntimeNavMeshLayer { agent = agent, radius = bucketRadius };
             navMeshLayers[key] = layer;
             var clock = Stopwatch.StartNew();
+            // Los muros pueden haberse vuelto a publicar desde la ultima reconstruccion: sus mallas viejas ya no existen.
+            CollectNavMeshBaseSources(out _, out _);
             BuildLayer(layer);
             clock.Stop();
             UnityEngine.Debug.Log("[NAV] Malla para " + agent + " (radio " + bucketRadius.ToString("0.00") + " m) " +

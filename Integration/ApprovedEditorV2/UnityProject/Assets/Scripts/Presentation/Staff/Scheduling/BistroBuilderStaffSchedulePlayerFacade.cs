@@ -77,7 +77,8 @@ public sealed class BistroBuilderStaffSchedulePlayerFacade : MonoBehaviour
                     out BistroBuilderStaffRoleDefinition role) ||
                 role == null ||
                 (role.operationalAdapterId != BistroBuilderStaffOperationalAdapterIds.WaiterAgent &&
-                 role.operationalAdapterId != BistroBuilderStaffOperationalAdapterIds.CookAgent))
+                 role.operationalAdapterId != BistroBuilderStaffOperationalAdapterIds.CookAgent &&
+                 role.operationalAdapterId != BistroBuilderStaffOperationalAdapterIds.KitchenPorterAgent))
                 continue;
 
             built.employees.Add(new BistroBuilderStaffSchedulePlayerRow
@@ -86,6 +87,7 @@ public sealed class BistroBuilderStaffSchedulePlayerFacade : MonoBehaviour
                 displayName = employee.FullName,
                 roleName = role.displayName,
                 isCook = role.operationalAdapterId == BistroBuilderStaffOperationalAdapterIds.CookAgent,
+                isKitchenPorter = role.operationalAdapterId == BistroBuilderStaffOperationalAdapterIds.KitchenPorterAgent,
                 salaryCentsPerService = employee.salaryCentsPerService,
                 available = employee.availability == BistroBuilderEmployeeAvailability.Available,
                 scheduled = scheduleService.IsScheduled(

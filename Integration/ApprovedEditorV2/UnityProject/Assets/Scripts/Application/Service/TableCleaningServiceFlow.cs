@@ -30,6 +30,12 @@ public sealed class TableCleaningServiceFlow : MonoBehaviour
 
     private Coroutine activeRoutine;
 
+    /// <summary>
+    /// Un camarero ha terminado de recoger y limpiar una mesa. No se emite al
+    /// cargar una partida ni al liberar mesas por otras vías.
+    /// </summary>
+    public static event System.Action<RestaurantTable> TableCleaned;
+
     private void OnEnable()
     {
         if (waiterMovementView != null)
@@ -199,6 +205,7 @@ public sealed class TableCleaningServiceFlow : MonoBehaviour
         table.SetState(
             TableState.Free
         );
+        TableCleaned?.Invoke(table);
     }
 
     /// <summary>

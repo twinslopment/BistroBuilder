@@ -238,7 +238,7 @@ public sealed class BistroBuilderStaffScheduleService : MonoBehaviour
         coverage = null;
         if (!EnsureReady(out error)) return false;
 
-        int waiters = 0, cooks = 0;
+        int waiters = 0, cooks = 0, porters = 0;
         long salary = 0L;
         employeeBuffer.Clear();
         staffService.CopyEmployees(employeeBuffer, false);
@@ -259,6 +259,8 @@ public sealed class BistroBuilderStaffScheduleService : MonoBehaviour
                     waiters++;
                 else if (role.operationalAdapterId == BistroBuilderStaffOperationalAdapterIds.CookAgent)
                     cooks++;
+                else if (role.operationalAdapterId == BistroBuilderStaffOperationalAdapterIds.KitchenPorterAgent)
+                    porters++;
                 else continue;
                 salary = checked(salary + employee.salaryCentsPerService);
             }
@@ -277,9 +279,12 @@ public sealed class BistroBuilderStaffScheduleService : MonoBehaviour
             minimumRecommendedWaiters = scheduleProfile.MinimumRecommendedWaiters,
             scheduledCooks = cooks,
             minimumRecommendedCooks = scheduleProfile.MinimumRecommendedCooks(mealService),
+            scheduledKitchenPorters = porters,
+            minimumRecommendedKitchenPorters = scheduleProfile.MinimumRecommendedKitchenPorters,
             projectedSalaryCents = salary,
             isSufficient = waiters >= scheduleProfile.MinimumRecommendedWaiters &&
-                cooks >= scheduleProfile.MinimumRecommendedCooks(mealService)
+                cooks >= scheduleProfile.MinimumRecommendedCooks(mealService) &&
+                porters >= scheduleProfile.MinimumRecommendedKitchenPorters
         };
         error = string.Empty;
         return true;

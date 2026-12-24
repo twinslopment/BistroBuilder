@@ -94,4 +94,11 @@ public static class BistroBuilderStaffOperationalAdapterIds
 {
     public const string WaiterAgent = "waiter.agent";
     public const string CookAgent = "cook.agent";
+    public const string KitchenPorterAgent = "kitchen_porter.agent";
+}
+
+/// <summary>Roles con reglas propias en el juego. El catálogo sigue siendo la fuente de los roles contratables.</summary>
+public static class BistroBuilderStaffRoleIds
+{
+    public const string KitchenPorter = "kitchen_porter";
 }

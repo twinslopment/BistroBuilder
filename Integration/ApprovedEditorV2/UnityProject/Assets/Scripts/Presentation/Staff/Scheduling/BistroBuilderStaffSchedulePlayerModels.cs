@@ -8,6 +8,7 @@ public sealed class BistroBuilderStaffSchedulePlayerRow
     public string displayName = string.Empty;
     public string roleName = string.Empty;
     public bool isCook;
+    public bool isKitchenPorter;
     public long salaryCentsPerService;
     public bool available;
     public bool scheduled;

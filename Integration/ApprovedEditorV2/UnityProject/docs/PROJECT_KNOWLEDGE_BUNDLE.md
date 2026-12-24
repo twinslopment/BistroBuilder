@@ -462,6 +462,8 @@ Category: CANONICAL
 
 ## Integración actual
 
+La versión `0.28.61` (24/12/2026) incorpora el marmitón: puesto contratable en Personal, turnos, nómina y requisito de apertura. En servicio lava la vajilla de cada mesa limpiada, con prioridad del lavavajillas sobre el fregadero. El catálogo de Cocina añade el lavavajillas y un fregadero de una pila, y el fregadero doble existente admite el lavado. [Contrato de servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md).
+
 La revisión `0.28.23-tilos-clima.20261130` añade impactos y salpicaduras sobre el asfalto del Barrio de los Tilos, charcos con reflejo planar y deformación de mallas de hojas y toldos durante las ráfagas. Los efectos consumen el clima canónico. Evidencia en `output/TilosClima`.
 
 La build `0.28.22-tilos-materiales.20261127` vuelve al Barrio de los Tilos con materiales fotográficos en fachadas, cubiertas, aceras, asfalto, madera y vegetación. Los mapas PBR aportan relieve y variación de rugosidad. Los árboles se representan con hojas recortadas y los cristales y metales usan reflejos HDR. Evidencia en `output/TilosMateriales`.
@@ -846,6 +848,7 @@ Category: CANONICAL
 | Estado/preparación de cocina | Kitchen domain | UI, Animation |
 | Empleado, salario, experiencia | Staff | Waiter runtime, Finance |
 | Tarea operativa de camarero | WaiterTaskCoordinator | Staff, UI |
+| Tanda de vajilla por lavar | BistroBuilderKitchenPorterService | Waiter runtime, Animation, UI |
 | Turno planificado | Staff Schedule | Staff roster, Waiter runtime |
 | Caja y ledger | Finance | Staff, Suppliers, UI |
 | Stock/lotes/FEFO | Inventory | Suppliers, Kitchen UI |
@@ -2608,13 +2611,13 @@ En Catálogo, la ficha muestra una fotografía ampliable, precio por paquete, co
 ## Economía (3)
 `BistroBuilderFinanceService` / `finance.runtime` es la única autoridad monetaria. Caja, ledger, ventas, costes, gastos, nóminas, resultados, históricos y financiación convergen en esa autoridad; otros dominios proyectan hechos económicos sin wallets paralelos.
 
-La nómina contabiliza al cerrar una vez por partida, día y servicio. Suma los salarios de los camareros vinculados a la sesión y los cocineros activos y disponibles del turno, con el mismo filtro que usa Cocina al asignar tareas. Las partidas conservan los movimientos históricos ya asentados.
+La nómina contabiliza al cerrar una vez por partida, día y servicio. Suma los salarios de los camareros vinculados a la sesión y los cocineros y marmitones activos y disponibles del turno, con el mismo filtro que usa Cocina al asignar tareas. Las partidas conservan los movimientos históricos ya asentados.
 
 ## Personal (4)
 `EmployeeId` persistente no es `WaiterId`. Personal posee identidad laboral, salario, experiencia, habilidades y estado del empleado; el binding de sesión conecta empleados con agentes operativos. `WaiterTaskCoordinator` conserva autoridad de tareas.
 
 ## Horarios (5)
-`staff.schedule` planifica por día y servicio, calcula la cobertura y el coste proyectado, y filtra los empleados elegibles para la sesión. Los turnos se pueden editar con el local cerrado o en preparación. Desde el modo normal, la apertura exige al menos un camarero y un cocinero disponibles y asignados al turno actual. Si falta alguno, el jugador puede asignar personal, copiar el turno anterior o completar la cobertura desde Personal → Horarios. Antes de admitir clientes el servicio comprueba que la sala utiliza los camareros asignados. Cocina selecciona entre los cocineros disponibles del turno. Los cocineros del turno pueden cambiar de disponibilidad o salir de la plantilla tras el cierre. La recuperación del plan mínimo durante la primera apertura conserva el flujo inicial de las partidas anteriores.
+`staff.schedule` planifica por día y servicio, calcula la cobertura y el coste proyectado, y filtra los empleados elegibles para la sesión. Los turnos se pueden editar con el local cerrado o en preparación. Desde el modo normal, la apertura exige al menos un camarero, un cocinero y un marmitón disponibles y asignados al turno actual. La partida nueva trae camarero y cocinero; el marmitón lo contrata el jugador en Personal → Candidatos y sin él no se abre (D-051). Si a la plantilla le falta un puesto y tampoco hay candidatos, el mercado ofrece uno para que nunca quede bloqueada la apertura. Si falta alguno, el jugador puede asignar personal, copiar el turno anterior o completar la cobertura desde Personal → Horarios. Antes de admitir clientes el servicio comprueba que la sala utiliza los camareros asignados. Cocina selecciona entre los cocineros disponibles del turno. Los cocineros y marmitones del turno pueden cambiar de disponibilidad o salir de la plantilla tras el cierre. La recuperación del plan mínimo durante la primera apertura conserva el flujo inicial de las partidas anteriores.
 
 ## Reservas (6)
 Gestiona capacidad y disponibilidad temporal/lógica de reservas de clientes, integrada con seating y servicio sin apropiarse de las reservas espaciales BBSIS.
@@ -2662,7 +2665,9 @@ La preparación fría y el emplatado usan la mesa de trabajo. Cada ruta caliente
 
 ### Lavado y residuos
 
-El puesto de lavado y el cubo son requisitos de apertura. El fregadero cubre el lavado manual y el lavavajillas cubre la misma función por cargas. La vajilla y los utensilios usados se procesan por tandas durante las pausas y al cierre. Los restos de preparación y recogida se llevan al cubo en esas mismas tandas. Estas tareas se dejan fuera del recorrido de una comanda individual.
+El puesto de lavado y el cubo son requisitos de apertura. El fregadero cubre el lavado manual y el lavavajillas cubre la misma función por cargas. La vajilla la lava el **marmitón** (D-051). Cada mesa que un camarero termina de limpiar deja una tanda de platos y el marmitón del turno la lava en ese momento, una detrás de otra si se juntan varias. Con lavavajillas y fregadero instalados a la vez usa siempre el lavavajillas (abrir, colocar los platos, cerrar); sin lavavajillas usa el fregadero (dejar los platos en la pila y fregarlos con la esponja). Los restos de preparación y recogida se llevan al cubo por tandas.
+
+`BistroBuilderKitchenPorterService` cuenta las tandas a partir de `TableCleaningServiceFlow.TableCleaned`. `BistroBuilderInstalledKitchenEquipment` dice qué puestos de lavado son válidos y Staff Schedule quién trabaja. `MarmitonPresencia` y `MarmitonAgente` solo lo representan. Lavar no bloquea la mesa, la comanda ni el cierre del servicio; una tanda a medias no se guarda en la partida. Cualquier fregadero o lavavajillas nuevo se conecta añadiendo `MuebleMarmiton` a su prefab.
 
 ## Camareros
 Gestión por zonas: comedor interior, terraza, barra y apoyo. Asignación automática considera cercanía, carga y prioridad; jefe de sala opcional. No existen descansos manuales como minijuego. Personal laboral y agentes runtime siguen siendo dominios separados.
@@ -8010,6 +8015,7 @@ Category: CANONICAL
 | D-048 | VIGENTE | El 16/11/2026 el creador aporta una referencia visual completa y exige reproducir el menú de Edición entero: marca lateral oscura, papel mate, catálogo, inspector y barras mínimas. Sustituye la composición visual previa; conserva capacidades y autoridades existentes, sin inventar propiedades del ejemplo ni cambiar D-042. [Referencia](../30_UI_UX/EDITOR_REFERENCE_20261116.md). |
 | D-049 | VIGENTE | El 20/11/2026 el creador elige el modelo **rango + ayudantes** para camareros (concreta D-007). Rango fijo de mesas por camarero dentro de una sola zona, capacidad en comensales según nivel (inicial 16/24, por datos). Recibir, tomar nota, cuenta y cobro: siempre el titular, sin salir de su zona principal. Platos, retirar y limpiar: cualquier libre, preferencia titular y misma zona; solo cruza de zona quien la tenga como secundaria, esté libre y la destino vaya saturada. Zona sin titular: mesas cerradas con aviso en planificación, en servicio y en el resumen del día. Terraza cerrada por clima: su personal pasa a apoyo interior. Detalle en `docs/20_GAME_SYSTEMS/SERVICE_SYSTEMS.md` (Rangos de mesas). |
 | D-050 | VIGENTE | El 16/12/2026 el creador aprueba que el encuentro entre un tabique nuevo y el perímetro se resuelva con un redondeo tangente de la geometría del muro. El criterio visual se verifica con la malla desnuda. Revestimientos y zócalos recorren ese mismo perfil. El alcance comprende Pared y los tabiques de Habitación que conectan con el perímetro. [Contrato](../20_GAME_SYSTEMS/CONSTRUCTION_AUTHORING.md#encuentro-estructural-con-el-perímetro--d-050). |
+| D-051 | VIGENTE | El 24/12/2026 el creador añade el puesto de **marmitón**, contratable en la lista de empleados. Sin marmitón no se puede abrir el restaurante. Lava la vajilla cada vez que se limpia una mesa. Si hay lavavajillas y fregadero instalados a la vez, usa el lavavajillas. Sustituye el lavado por tandas en pausas y cierre. [Servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md#lavado-y-residuos). |
 
 ---
 

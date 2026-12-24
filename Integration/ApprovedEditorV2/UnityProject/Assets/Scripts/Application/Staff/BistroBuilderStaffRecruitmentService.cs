@@ -23,6 +23,8 @@ public sealed class BistroBuilderStaffRecruitmentService : MonoBehaviour
     [SerializeField] private MonoBehaviour sessionAssignmentQuerySource;
 
     private BistroBuilderStaffRecruitmentSnapshot marketState;
+    private readonly HashSet<string> coveredRoles = new HashSet<string>(StringComparer.Ordinal);
+    private readonly List<BistroBuilderEmployeeRecord> roleBuffer = new List<BistroBuilderEmployeeRecord>();
 
     public event Action<long> CandidateMarketChanged;
     public event Action<
@@ -118,10 +120,7 @@ public sealed class BistroBuilderStaffRecruitmentService : MonoBehaviour
         }
 
         if (marketState != null && marketState.generationSequence > 0)
-        {
-            error = string.Empty;
-            return true;
-        }
+            return TryOfferMissingRoles(out error);
 
         if (!BistroBuilderStaffRecruitmentEngine.TryGenerateInitialMarket(
                 recruitmentProfile,
@@ -134,6 +133,22 @@ public sealed class BistroBuilderStaffRecruitmentService : MonoBehaviour
         }
 
         marketState = generated;
+        CandidateMarketChanged?.Invoke(marketState.revision);
+        return true;
+    }
+
+    private bool TryOfferMissingRoles(out string error)
+    {
+        coveredRoles.Clear();
+        roleBuffer.Clear();
+        staffService.CopyEmployees(roleBuffer, false);
+        foreach (var employee in roleBuffer)
+            if (employee != null) coveredRoles.Add(employee.roleId);
+        if (!BistroBuilderStaffRecruitmentEngine.TryOfferMissingRoles(
+                marketState, recruitmentProfile, staffService.RoleCatalog, coveredRoles, out var offered, out error))
+            return false;
+        if (ReferenceEquals(offered, marketState)) return true;
+        marketState = offered;
         CandidateMarketChanged?.Invoke(marketState.revision);
         return true;
     }

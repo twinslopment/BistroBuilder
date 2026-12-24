@@ -196,7 +196,7 @@ public static class BistroBuilderStaffSchedulePlanner
         BistroBuilderStaffScheduleEngine.CopyScheduledEmployeeIds(current, day, meal, existing);
         var selected = new HashSet<string>(existing, StringComparer.Ordinal);
         var eligible = new List<BistroBuilderEmployeeRecord>();
-        int waiters = 0, cooks = 0;
+        int waiters = 0, cooks = 0, porters = 0;
         foreach (var employee in staff.employees)
         {
             if (employee == null || employee.employmentStatus != BistroBuilderEmploymentStatus.Active ||
@@ -205,10 +205,12 @@ public static class BistroBuilderStaffSchedulePlanner
                 continue;
             string adapter = role.operationalAdapterId;
             if (adapter != BistroBuilderStaffOperationalAdapterIds.WaiterAgent &&
-                adapter != BistroBuilderStaffOperationalAdapterIds.CookAgent) continue;
+                adapter != BistroBuilderStaffOperationalAdapterIds.CookAgent &&
+                adapter != BistroBuilderStaffOperationalAdapterIds.KitchenPorterAgent) continue;
             if (selected.Contains(employee.employeeId))
             {
                 if (adapter == BistroBuilderStaffOperationalAdapterIds.CookAgent) cooks++;
+                else if (adapter == BistroBuilderStaffOperationalAdapterIds.KitchenPorterAgent) porters++;
                 else waiters++;
             }
             else eligible.Add(employee);
@@ -224,7 +226,9 @@ public static class BistroBuilderStaffSchedulePlanner
         {
             roles.TryGetRole(employee.roleId, out var role);
             bool cook = role.operationalAdapterId == BistroBuilderStaffOperationalAdapterIds.CookAgent;
-            if (cook ? cooks >= profile.MinimumRecommendedCooks(meal) : waiters >= profile.MinimumRecommendedWaiters)
+            bool porter = role.operationalAdapterId == BistroBuilderStaffOperationalAdapterIds.KitchenPorterAgent;
+            if (cook ? cooks >= profile.MinimumRecommendedCooks(meal) :
+                porter ? porters >= profile.MinimumRecommendedKitchenPorters : waiters >= profile.MinimumRecommendedWaiters)
                 continue;
             if (!BistroBuilderStaffScheduleEngine.TrySetShift(result, staff, profile, employee.employeeId,
                     day, meal, true, out var next, out error))
@@ -234,6 +238,7 @@ public static class BistroBuilderStaffSchedulePlanner
             }
             result = next;
             if (cook) cooks++;
+            else if (porter) porters++;
             else waiters++;
         }
         return true;

@@ -105,6 +105,7 @@ public sealed partial class BistroBuilderApprovedStartupProbe:MonoBehaviour
                 "The normal HUD displays the official Ivory house and fork")) yield break;
 
         clock.TryRestoreState(12, 45, 1f, true, 0f, true);
+        if (!HireKitchenPorter()) yield break;
         if (!PressInterface("RestaurantServiceMenu")) yield break;
         yield return new WaitForSecondsRealtime(.35f);
         if (!PressInterface("OpenRestaurantService")) yield break;
@@ -300,6 +301,13 @@ public sealed partial class BistroBuilderApprovedStartupProbe:MonoBehaviour
             if (!finished) Finish(report.errors.Count == 0, string.Join("; ", report.errors));
             yield break;
         }
+        if (MarmitonRoute)
+        {
+            yield return CheckKitchenDeliveries();
+            if (!finished) yield return CheckMarmiton();
+            if (!finished) Finish(report.errors.Count == 0, string.Join("; ", report.errors));
+            yield break;
+        }
         if (Array.Exists(Environment.GetCommandLineArgs(), a => a == "--bb-dining-collection-qa"))
         {
             yield return CheckDiningCollection();
@@ -397,6 +405,7 @@ public sealed partial class BistroBuilderApprovedStartupProbe:MonoBehaviour
         if(!CheckHeader(header,out error)){Finish(false,"Same-resolution header re-enable: "+error);yield break;}
         report.checks.Add("Normal header remains exclusively V21 after repeated legacy iconography updates");
         yield return Capture("barra-normal-1280.png");if(finished)yield break;
+        if (!HireKitchenPorter()) yield break;
         if (batteryCase.Length != 0)
         {
             yield return RunBatteryCase(batteryCase, header);

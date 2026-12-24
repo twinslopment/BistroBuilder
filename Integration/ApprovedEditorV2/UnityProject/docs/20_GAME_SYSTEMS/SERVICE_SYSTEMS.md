@@ -29,7 +29,9 @@ La preparación fría y el emplatado usan la mesa de trabajo. Cada ruta caliente
 
 ### Lavado y residuos
 
-El puesto de lavado y el cubo son requisitos de apertura. El fregadero cubre el lavado manual y el lavavajillas cubre la misma función por cargas. La vajilla y los utensilios usados se procesan por tandas durante las pausas y al cierre. Los restos de preparación y recogida se llevan al cubo en esas mismas tandas. Estas tareas se dejan fuera del recorrido de una comanda individual.
+El puesto de lavado y el cubo son requisitos de apertura. El fregadero cubre el lavado manual y el lavavajillas cubre la misma función por cargas. La vajilla la lava el **marmitón** (D-051). Cada mesa que un camarero termina de limpiar deja una tanda de platos y el marmitón del turno la lava en ese momento, una detrás de otra si se juntan varias. Con lavavajillas y fregadero instalados a la vez usa siempre el lavavajillas (abrir, colocar los platos, cerrar); sin lavavajillas usa el fregadero (dejar los platos en la pila y fregarlos con la esponja). Los restos de preparación y recogida se llevan al cubo por tandas.
+
+`BistroBuilderKitchenPorterService` cuenta las tandas a partir de `TableCleaningServiceFlow.TableCleaned`. `BistroBuilderInstalledKitchenEquipment` dice qué puestos de lavado son válidos y Staff Schedule quién trabaja. `MarmitonPresencia` y `MarmitonAgente` solo lo representan. Lavar no bloquea la mesa, la comanda ni el cierre del servicio; una tanda a medias no se guarda en la partida. Cualquier fregadero o lavavajillas nuevo se conecta añadiendo `MuebleMarmiton` a su prefab.
 
 ## Camareros
 Gestión por zonas: comedor interior, terraza, barra y apoyo. Asignación automática considera cercanía, carga y prioridad; jefe de sala opcional. No existen descansos manuales como minijuego. Personal laboral y agentes runtime siguen siendo dominios separados.

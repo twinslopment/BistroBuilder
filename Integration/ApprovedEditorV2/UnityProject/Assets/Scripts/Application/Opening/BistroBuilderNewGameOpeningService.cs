@@ -237,18 +237,20 @@ public sealed partial class BistroBuilderNewGameOpeningService : MonoBehaviour
         staffService.CopyEmployees(employeeBuffer, false);
         int waiterCount = 0;
         int cookCount = 0;
+        int porterCount = 0;
         for (int i = 0; i < employeeBuffer.Count; i++)
         {
             BistroBuilderEmployeeRecord employee = employeeBuffer[i];
             if (employee == null || employee.availability != BistroBuilderEmployeeAvailability.Available) continue;
             if (string.Equals(employee.roleId, "waiter", StringComparison.Ordinal)) waiterCount++;
             if (string.Equals(employee.roleId, "cook", StringComparison.Ordinal)) cookCount++;
+            if (string.Equals(employee.roleId, BistroBuilderStaffRoleIds.KitchenPorter, StringComparison.Ordinal)) porterCount++;
         }
-        bool staffOk = waiterCount >= 1 && cookCount >= 1;
+        bool staffOk = waiterCount >= 1 && cookCount >= 1 && porterCount >= 1;
         BistroBuilderNewGameEngine.AddCheck(report, "staff", "Personal suficiente",
             staffOk ? BistroBuilderOpeningCheckLevel.Passed : BistroBuilderOpeningCheckLevel.Blocker,
-            staffOk ? "Plantilla inicial: " + waiterCount + " camarero(s) y " + cookCount + " cocinero(s)." :
-                "Hace falta al menos un camarero y un cocinero disponibles.");
+            staffOk ? "Plantilla inicial: " + waiterCount + " camarero(s), " + cookCount + " cocinero(s) y " + porterCount + " marmitón(es)." :
+                waiterCount < 1 || cookCount < 1 ? "Hace falta al menos un camarero y un cocinero disponibles." : MissingPorterMessage);
 
         string menuError = "La carta inicial no es válida.";
         bool menuOk = menuService.ItemCount > 0 && menuService.ValidateConfiguration(out _);
@@ -282,7 +284,7 @@ public sealed partial class BistroBuilderNewGameOpeningService : MonoBehaviour
         BistroBuilderNewGameEngine.AddCheck(report, "schedule", "Horarios iniciales",
             scheduleOk ? BistroBuilderOpeningCheckLevel.Passed : BistroBuilderOpeningCheckLevel.Blocker,
             scheduleOk ? "El primer servicio tiene cobertura de sala y cocina." :
-                coverage != null ? $"Turno de comida: sala {coverage.scheduledWaiters}/{coverage.minimumRecommendedWaiters}, cocina {coverage.scheduledCooks}/{coverage.minimumRecommendedCooks}." :
+                coverage != null ? $"Turno de comida: sala {coverage.scheduledWaiters}/{coverage.minimumRecommendedWaiters}, cocina {coverage.scheduledCooks}/{coverage.minimumRecommendedCooks}, marmitón {coverage.scheduledKitchenPorters}/{coverage.minimumRecommendedKitchenPorters}." :
                 scheduleError);
 
         RestaurantPlacementValidationSummary placement = placementValidationService.ValidateAllRegisteredPlacements(false);
@@ -357,6 +359,9 @@ public sealed partial class BistroBuilderNewGameOpeningService : MonoBehaviour
         return true;
     }
 
+    private const string MissingPorterMessage =
+        "Sin marmitón no se puede abrir. Contrata uno en Personal → Candidatos.";
+
     private static string OpeningBlockers(BistroBuilderOpeningPreflightReport report) =>
         string.Join("\n", report.checks.Where(check => check.level == BistroBuilderOpeningCheckLevel.Blocker)
             .Select(check => check.message));
@@ -425,6 +430,15 @@ public sealed partial class BistroBuilderNewGameOpeningService : MonoBehaviour
                 meal == BistroBuilderMealServiceAvailability.Breakfast ? "Desayuno" : "Comida";
             error = $"Día {day} · {mealName}: {coverage.scheduledWaiters} en sala y {coverage.scheduledCooks} en cocina. " +
                 "Asigna al menos un camarero y un cocinero en Personal → Horarios.";
+            return false;
+        }
+        if (coverage.scheduledKitchenPorters < 1)
+        {
+            employeeBuffer.Clear();
+            staffService.CopyEmployees(employeeBuffer, false);
+            error = employeeBuffer.Exists(employee => employee != null &&
+                    string.Equals(employee.roleId, BistroBuilderStaffRoleIds.KitchenPorter, StringComparison.Ordinal))
+                ? "Falta el marmitón en este turno. Asígnalo en Personal → Horarios." : MissingPorterMessage;
             return false;
         }
 
@@ -584,9 +598,10 @@ public sealed partial class BistroBuilderNewGameOpeningService : MonoBehaviour
              !installedKitchen.TryCheckMenu(BistroBuilderMealServiceAvailability.Lunch, out error)))
             return false;
 
-        if (!HasActiveStaffRole("waiter") || !HasActiveStaffRole("cook"))
+        if (!HasActiveStaffRole("waiter") || !HasActiveStaffRole("cook") ||
+            !HasActiveStaffRole(BistroBuilderStaffRoleIds.KitchenPorter))
         {
-            error = "La preparación inicial necesita los roles activos de camarero y cocinero.";
+            error = "La preparación inicial necesita los roles activos de camarero, cocinero y marmitón.";
             return false;
         }
 

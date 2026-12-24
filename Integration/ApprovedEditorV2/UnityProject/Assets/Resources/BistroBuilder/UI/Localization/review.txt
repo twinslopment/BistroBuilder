@@ -569,3 +569,17 @@ ud.	units	u.	Stk.
 €/servicio	€/service	€/service	€/Schicht
 €/ud	€/unit	€/u	€/Stk.
 ✓ Habilitada	✓ Enabled	✓ Activée	✓ Aktiviert
+Marmitón	Kitchen porter	Plongeur	Spülkraft
+Marmitones	Kitchen porters	Plongeurs	Spülkräfte
+Lavavajillas	Dishwasher	Lave-vaisselle	Spülmaschine
+Fregadero de una pila	Single sink	Évier un bac	Einzelspüle
+Lavavajillas industrial de puerta abatible. El marmitón lo usa antes que el fregadero.	Under-counter dishwasher with a drop-down door. The kitchen porter uses it before the sink.	Lave-vaisselle à porte rabattable. Le plongeur l'utilise avant l'évier.	Untertisch-Spülmaschine mit Klapptür. Die Spülkraft nutzt sie vor dem Spülbecken.
+Fregadero de una pila para lavar a mano. Se coloca junto a una pared.	Single sink for washing by hand. Place it against a wall.	Évier un bac pour laver à la main. À placer contre un mur.	Einzelspüle für den Abwasch von Hand. An einer Wand aufstellen.
+Sin marmitón contratado	No kitchen porter hired	Aucun plongeur engagé	Keine Spülkraft eingestellt
+Sin marmitón no se puede abrir. Contrata uno en Personal → Candidatos.	You cannot open without a kitchen porter. Hire one in Staff → Candidates.	Impossible d'ouvrir sans plongeur. Engagez-en un dans Personnel → Candidats.	Ohne Spülkraft kann nicht geöffnet werden. Stelle unter Personal → Bewerber eine ein.
+Falta el marmitón en este turno. Asígnalo en Personal → Horarios.	This shift has no kitchen porter. Assign one in Staff → Schedule.	Il manque le plongeur dans ce service. Affectez-le dans Personnel → Horaires.	In dieser Schicht fehlt die Spülkraft. Teile sie unter Personal → Dienstplan ein.
+Para abrir hacen falta al menos un camarero, un cocinero y un marmitón.	To open you need at least one server, one cook and one kitchen porter.	Pour ouvrir, il faut au moins un serveur, un cuisinier et un plongeur.	Zum Öffnen brauchst du mindestens eine Servicekraft, einen Koch und eine Spülkraft.
+Esta persona está asignada al servicio en curso.	This person is assigned to the current service.	Cette personne est affectée au service en cours.	Diese Person ist dem laufenden Service zugeteilt.
+La disponibilidad se puede cambiar después del servicio.	Availability can be changed after service.	La disponibilité peut être modifiée après le service.	Die Verfügbarkeit kann nach dem Service geändert werden.
+Deja sitio delante de «Lavavajillas» para trabajar: la pared está demasiado cerca.	Leave room to work in front of the dishwasher: the wall is too close.	Laissez de la place devant le lave-vaisselle : le mur est trop proche.	Lass vor der Spülmaschine Platz zum Arbeiten: Die Wand ist zu nah.
+La preparación inicial necesita los roles activos de camarero, cocinero y marmitón.	The initial setup needs the server, cook and kitchen porter roles.	La préparation initiale nécessite les rôles de serveur, cuisinier et plongeur.	Die Ersteinrichtung braucht die Rollen Servicekraft, Koch und Spülkraft.

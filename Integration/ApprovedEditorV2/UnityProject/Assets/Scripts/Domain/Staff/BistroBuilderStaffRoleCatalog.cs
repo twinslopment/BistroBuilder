@@ -22,7 +22,7 @@ public sealed class BistroBuilderStaffRoleDefinition
 }
 
 /// <summary>
-/// Catálogo de roles dirigido por datos. V1 garantiza Camarero/a y Cocinero/a;
+/// Catálogo de roles dirigido por datos. V1 garantiza Camarero/a, Cocinero/a y Marmitón;
 /// nuevos roles pueden añadirse como datos sin modificar el núcleo Employee.
 /// </summary>
 [CreateAssetMenu(
@@ -43,6 +43,9 @@ public sealed class BistroBuilderStaffRoleCatalog : ScriptableObject
             "waiter", "Camarero/a", BistroBuilderStaffOperationalAdapterIds.WaiterAgent);
         EnsureDefaultRole(
             "cook", "Cocinero/a", BistroBuilderStaffOperationalAdapterIds.CookAgent);
+        EnsureDefaultRole(
+            BistroBuilderStaffRoleIds.KitchenPorter, "Marmitón",
+            BistroBuilderStaffOperationalAdapterIds.KitchenPorterAgent);
     }
 
     private void EnsureDefaultRole(string roleId, string displayName, string adapterId)

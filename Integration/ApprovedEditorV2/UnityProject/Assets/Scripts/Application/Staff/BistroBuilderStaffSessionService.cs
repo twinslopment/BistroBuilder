@@ -223,9 +223,9 @@ public sealed class BistroBuilderStaffSessionService :
 
     public bool CanDismissEmployee(string employeeId, out string error)
     {
-        if (IsCookOnDuty(employeeId))
+        if (IsKitchenStaffOnDuty(employeeId))
         {
-            error = "El cocinero está asignado al servicio en curso.";
+            error = "Esta persona está asignada al servicio en curso.";
             return false;
         }
         if (TryGetActiveAssignment(employeeId, out string assignment))
@@ -260,9 +260,9 @@ public sealed class BistroBuilderStaffSessionService :
             return true;
         }
 
-        if (IsCookOnDuty(employeeId))
+        if (IsKitchenStaffOnDuty(employeeId))
         {
-            error = "La disponibilidad del cocinero se puede cambiar después del servicio.";
+            error = "La disponibilidad se puede cambiar después del servicio.";
             return false;
         }
 
@@ -278,13 +278,15 @@ public sealed class BistroBuilderStaffSessionService :
         return true;
     }
 
-    private bool IsCookOnDuty(string employeeId) =>
+    // Cocineros y marmitones no tienen binding de sala: trabajan según el turno.
+    private bool IsKitchenStaffOnDuty(string employeeId) =>
         (restaurantServiceStateService?.CurrentState is RestaurantServiceState.Open or RestaurantServiceState.Closing) &&
         scheduleService != null && orderIntegration != null &&
         scheduleService.IsScheduled(employeeId, generalGameStateService.DayIndex, orderIntegration.CurrentMealService) &&
         staffService.TryGetEmployee(employeeId, out var employee) &&
         staffService.TryGetRoleDefinition(employee.roleId, out var role) &&
-        role?.operationalAdapterId == BistroBuilderStaffOperationalAdapterIds.CookAgent;
+        role?.operationalAdapterId is BistroBuilderStaffOperationalAdapterIds.CookAgent
+            or BistroBuilderStaffOperationalAdapterIds.KitchenPorterAgent;
 
     public bool TryEnsureSessionStarted(out string error)
     {

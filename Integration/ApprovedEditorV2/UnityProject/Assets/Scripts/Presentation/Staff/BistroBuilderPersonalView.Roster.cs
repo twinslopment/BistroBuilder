@@ -32,10 +32,11 @@ public sealed partial class BistroBuilderPersonalView
             () => Open(Tab.Candidates), ButtonStyle.Gold, textSize: 21);
 
         int x = 277;
-        foreach (var filter in new[] { "", "waiter", "cook" })
+        foreach (var filter in new[] { "", "waiter", "cook", BistroBuilderStaffRoleIds.KitchenPorter })
         {
             string text = filter.Length == 0 ? "Todos" :
-                (filter == "cook" ? "Cocina" : "Sala") + " (" + roles.Count(role => role == filter) + ")";
+                (filter == "cook" ? "Cocina" : filter == "waiter" ? "Sala" : "Marmitón") +
+                " (" + roles.Count(role => role == filter) + ")";
             Button(body, "Filtro " + text, text, x, 75, 116, 41, () =>
             {
                 filters[filterIndex] = filter;

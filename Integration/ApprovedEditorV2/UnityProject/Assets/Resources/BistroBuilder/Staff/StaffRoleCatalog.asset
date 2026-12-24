@@ -21,3 +21,7 @@ MonoBehaviour:
     displayName: Cocinero/a
     active: 1
     operationalAdapterId: cook.agent
+  - roleId: kitchen_porter
+    displayName: "Marmit\xF3n"
+    active: 1
+    operationalAdapterId: kitchen_porter.agent

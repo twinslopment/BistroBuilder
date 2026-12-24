@@ -93,6 +93,10 @@ public sealed partial class BistroBuilderRoomUsePlacementRule : MonoBehaviour, I
             IntersectsWall(item, context.CandidateFootprint, shape.Value, context.CandidateRootPosition, context.CandidateRootRotation))
             return RestaurantPlacementConstraintEvaluation.Invalid("wall-overlap", WallOverlapMessage(placeable),
                 "The candidate intersects the solid volume of a wall.", shouldOverrideGenericConflicts: true);
+        if (shape.HasValue && context.Member != restoringSavedMember && FrontIsWalled(placeable, shape.Value, context.CandidateRootPosition))
+            return RestaurantPlacementConstraintEvaluation.Invalid("front-access",
+                "Deja sitio delante de «" + placeable.DisplayName + "» para trabajar: la pared está demasiado cerca.",
+                "The working side of the equipment faces a wall.", shouldOverrideGenericConflicts: true);
         foreach (var room in rooms)
         {
             if (!BistroBuilderRoomUses.Overlaps(room.Room.boundary, context.CandidateRootPosition, shape, out bool contained))

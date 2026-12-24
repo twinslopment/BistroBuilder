@@ -18,6 +18,7 @@ MonoBehaviour:
   minimumRecommendedWaiters: 1
   minimumLunchCooks: 1
   minimumDinnerCooks: 2
+  minimumKitchenPorters: 1
   lunchStartMinute: 720
   lunchEndMinute: 960
   dinnerStartMinute: 1140

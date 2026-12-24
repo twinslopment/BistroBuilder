@@ -262,12 +262,12 @@ public sealed partial class BistroBuilderApprovedStartupProbe
         if (!PressInterface("CloseRestaurantServiceMenu")) yield break;
 
         var crew = new List<BistroBuilderEmployeeRecord>();
-        foreach (string role in new[] { "waiter", "cook" })
+        foreach (string role in new[] { "waiter", "cook", BistroBuilderStaffRoleIds.KitchenPorter })
         {
             var example = staff.CreateSnapshot().employees.First(employee => employee.roleId == role);
             var request = new BistroBuilderEmployeeCreateRequest
             {
-                firstName = role == "waiter" ? "Noa" : "Teo",
+                firstName = role == "waiter" ? "Noa" : role == "cook" ? "Teo" : "Pau",
                 lastName = "Prueba",
                 roleId = role,
                 salaryCentsPerService = example.salaryCentsPerService,
@@ -296,6 +296,8 @@ public sealed partial class BistroBuilderApprovedStartupProbe
         if (!PressInterface("Horarios")) yield break;
         yield return new WaitForSecondsRealtime(.35f);
         if (!PressInterface("Asignar " + crew[1].FullName)) yield break;
+        yield return new WaitForSecondsRealtime(.25f);
+        if (!PressInterface("Asignar " + crew[2].FullName)) yield break;
         yield return new WaitForSecondsRealtime(.25f);
         if (!schedule.TryBuildCoverage(2, meal, out var selectedCoverage, out error))
         { Finish(false, error); yield break; }

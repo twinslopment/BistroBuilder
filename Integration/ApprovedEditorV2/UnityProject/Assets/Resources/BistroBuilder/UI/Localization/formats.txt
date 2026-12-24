@@ -2340,3 +2340,6 @@ zone.{0}	zone.{0}	zone{0}	Gebiet.{0}
 • {0} → {1} · {2} × {3} · {4} · {5} · riesgo {6}	• {0} → {1} · {2} × {3} · {4} · {5} · risk {6}	• {0} → {1} · {2} × {3} · {4} · {5} · risque {6}	• {0} → {1} · {2} × {3} · {4} · {5} · Risiko {6}
 … y {0} más.	... and {0} more.	... et {0} de plus.	... und {0} mehr.
 ✓ Entrada de cocina: {0}	∞ Kitchen entrance: {0}	Entrée de la cuisine: {0}	Kücheneingang: {0}
+Marmitón ({0})	Porters ({0})	Plongeurs ({0})	Spülkräfte ({0})
+Turno de comida: sala {0}/{1}, cocina {2}/{3}, marmitón {4}/{5}.	Lunch shift: floor {0}/{1}, kitchen {2}/{3}, porter {4}/{5}.	Service du midi : salle {0}/{1}, cuisine {2}/{3}, plongeur {4}/{5}.	Mittagsschicht: Service {0}/{1}, Küche {2}/{3}, Spülkraft {4}/{5}.
+Plantilla inicial: {0} camarero(s), {1} cocinero(s) y {2} marmitón(es).	Starting team: {0} server(s), {1} cook(s) and {2} kitchen porter(s).	Équipe initiale : {0} serveur(s), {1} cuisinier(s) et {2} plongeur(s).	Startteam: {0} Servicekraft/-kräfte, {1} Koch/Köche und {2} Spülkraft/-kräfte.

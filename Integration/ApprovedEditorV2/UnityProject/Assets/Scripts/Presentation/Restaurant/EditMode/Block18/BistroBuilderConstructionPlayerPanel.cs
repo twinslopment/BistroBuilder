@@ -189,11 +189,11 @@ public sealed class BistroBuilderConstructionPlayerPanel : MonoBehaviour
         if (!tool.TryCommitDraft(out var error) || !opening.TryCompleteInitialDesign(out error))
         { actionStatus = error; return; }
         // Continue through the existing opening flow only after its validation succeeds.
-        if (!opening.TryAcknowledgeBriefing(out error) || !opening.TryOpenFirstService(out error) ||
-            !opening.TryTransitionToNormalPlay(out error)) { actionStatus = error; return; }
+        // If staff is still missing the player lands in management, hires and opens from there.
+        actionStatus = opening.TryAcknowledgeBriefing(out error) && opening.TryOpenFirstService(out error) &&
+            opening.TryTransitionToNormalPlay(out error) ? string.Empty : error;
         tool.SetMode(BistroBuilderConstructionRuntimeMode.Furniture);
         FindFirstObjectByType<BistroBuilderNewGameOpeningPlayerScreen>()?.Hide();
-        actionStatus = string.Empty;
     }
     private void Mode(Transform parent, string label, BistroBuilderConstructionRuntimeMode mode, string icon)
     {

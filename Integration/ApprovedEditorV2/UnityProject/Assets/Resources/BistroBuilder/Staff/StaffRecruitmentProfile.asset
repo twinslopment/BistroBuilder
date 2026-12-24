@@ -25,6 +25,7 @@ MonoBehaviour:
   enabledRoleIds:
   - waiter
   - cook
+  - kitchen_porter
   firstNames:
   - Lucía
   - Marta

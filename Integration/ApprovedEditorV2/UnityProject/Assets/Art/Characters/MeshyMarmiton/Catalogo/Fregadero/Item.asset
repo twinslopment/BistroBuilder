@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03676899ed839945b85f2e453586ea7, type: 3}
+  m_Name: Item
+  m_EditorClassIdentifier: Assembly-CSharp::RestaurantPlaceableItemDefinition
+  itemId: bb_kitchen_fregadero_01
+  displayName: Fregadero de una pila
+  category: 4
+  placementScope: 1
+  description: Fregadero de una pila para lavar a mano. Se coloca junto a una pared.
+  catalogIcon: {fileID: 21300000, guid: c48ed2585572447449e50056c4e5e300, type: 3}
+  inspectorPreview: {fileID: 21300000, guid: c48ed2585572447449e50056c4e5e300, type: 3}
+  dimensionsCentimeters: {x: 120.00003, y: 131.65076, z: 60.000015}
+  finishProfile: {fileID: 0}
+  inspectorRules: 0
+  snapProfile: {fileID: 0}
+  prefab: {fileID: 4065371849264810506, guid: 1aa5754bbd1c4c6419ef2d07000e9ef2, type: 3}
+  editableDefinition: {fileID: 11400000, guid: e402b5a57701e6e45a00e07544748501, type: 2}
+  purchasePrice: 320
+  disposalMode: 0
+  resaleBasisPoints: 5000
+  removalCost: 0
+  demolitionBasisPoints: 1500
+  catalogSubcategory: support
+  kitchenEquipment: 2
+  providesTabletopSupport: 0
+  requiresTabletopSupport: 0
+  requiresKitchenWorkbench: 0
+  wallMountBottomMeters: 0
+  wallMountFromCenteredRoot: 1
+  allowedRoomUses: 2
+  originalAppearance: 1

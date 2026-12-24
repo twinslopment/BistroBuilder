@@ -223,8 +223,13 @@ public sealed partial class BistroBuilderNewGameOpeningPlayerScreen : MonoBehavi
     private bool TryValidateAndEnterGame(out string error)
     {
         if (!openingService.TryCompleteInitialDesign(out error)) return false;
-        if (!openingService.TryAcknowledgeBriefing(out error)) return false;
-        if (!openingService.TryOpenFirstService(out error)) return false;
+        // Con el diseño ya confirmado se entra en gestión aunque falte personal: ahí se contrata y se abre.
+        if (!openingService.TryAcknowledgeBriefing(out error) || !openingService.TryOpenFirstService(out error))
+        {
+            Debug.Log("Apertura pendiente: " + error, this);
+            error = string.Empty;
+            return true;
+        }
         return openingService.TryTransitionToNormalPlay(out error);
     }
 

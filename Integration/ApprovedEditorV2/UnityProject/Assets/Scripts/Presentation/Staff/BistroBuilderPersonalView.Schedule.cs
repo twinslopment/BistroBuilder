@@ -71,47 +71,53 @@ public sealed partial class BistroBuilderPersonalView
             ButtonStyle.Gold, observedEditable, 15);
 
         var paper = Box(assignment, "Asignaciones marfil", 2, 59, 620, 147, 12, Cream, Paper, Ivory);
-        Label(paper, "Camareros", "Camareros", 14, 3, 278, 32, 18, Ink, bold: true);
-        Label(paper, "Cocineros", "Cocineros", 323, 3, 278, 32, 18, Ink, bold: true);
+        string[] groups = { "Camareros", "Cocineros", "Marmitones" };
+        const float column = 201;
+        for (int group = 0; group < groups.Length; group++)
+            Label(paper, groups[group], groups[group], 14 + column * group, 3, 186, 32, 18, Ink, bold: true);
         var viewport = Place(paper, "Lista de asignaciones", 12, 36, 596, 106);
         viewport.gameObject.AddComponent<RectMask2D>();
         var scroll = viewport.gameObject.AddComponent<ScrollRect>();
         scroll.viewport = viewport;
         scroll.horizontal = false;
         scroll.movementType = ScrollRect.MovementType.Clamped;
-        int left = 0, right = 0;
+        var listed = new int[groups.Length];
         var employees = Place(viewport, "Empleados", 0, 0, 596, 106);
         scroll.content = employees;
         foreach (var employee in plan.employees)
         {
-            float x = employee.isCook ? 309 : 0;
-            int index = employee.isCook ? right++ : left++;
-            var entry = Button(employees, "Asignar " + employee.displayName, "", x, index * 26, 286, 25, () =>
+            int group = employee.isKitchenPorter ? 2 : employee.isCook ? 1 : 0;
+            int index = listed[group]++;
+            var entry = Button(employees, "Asignar " + employee.displayName, "", column * group, index * 26, 193, 25, () =>
                 Report(schedule.TryToggleEmployee(employee.employeeId, day, meal, out var assignError),
                     assignError, "Asignación actualizada."),
                 ButtonStyle.Paper, observedEditable && (employee.available || employee.scheduled));
             Color color = employee.available ? Ink : Edge;
-            Label(entry, "Casilla", employee.scheduled ? "✓" : "□", 3, 0, 19, 25, 17, color, TextAlignmentOptions.Center);
-            Label(entry, "Empleado", employee.displayName, 26, 0, 158, 25, 16, color);
+            Label(entry, "Casilla", employee.scheduled ? "✓" : "□", 2, 0, 18, 25, 16, color, TextAlignmentOptions.Center);
+            Label(entry, "Empleado", employee.displayName, 21, 0, employee.available ? 118 : 104, 25, 15, color);
             Label(entry, "Salario", employee.available ? Money(employee.salaryCentsPerService) : "No disponible",
-                184, 0, 94, 25, 15, color, TextAlignmentOptions.MidlineRight, true);
+                employee.available ? 139 : 125, 0, employee.available ? 50 : 64, 25, employee.available ? 14 : 11, color,
+                TextAlignmentOptions.MidlineRight, true);
         }
-        employees.sizeDelta = new Vector2(employees.sizeDelta.x, Mathf.Max(106, Mathf.Max(left, right) * 26) * sy);
-        if (left == 0) Label(employees, "Sin camareros", "Sin camareros contratados", 3, 0, 286, 27, 16, Edge);
-        if (right == 0) Label(employees, "Sin cocineros", "Sin cocineros contratados", 313, 0, 280, 27, 16, Edge);
+        employees.sizeDelta = new Vector2(employees.sizeDelta.x, Mathf.Max(106, Mathf.Max(listed) * 26) * sy);
+        string[] vacancies = { "Sin camareros contratados", "Sin cocineros contratados", "Sin marmitón contratado" };
+        for (int group = 0; group < vacancies.Length; group++)
+            if (listed[group] == 0)
+                Label(employees, "Vacante " + groups[group], vacancies[group], 3 + column * group, 0, 192, 27, 15, Edge);
 
         var coverage = plan.coverage;
         var forecast = Frame("Previsión del turno", 899, 324, 362, 213);
         Badge(forecast, coverage.isSufficient ? "Cubierto" : "Falta personal", 226, 10, 121, 31,
             coverage.isSufficient ? Green : GoldInk);
         var result = Box(forecast, "Previsión marfil", 2, 47, 358, 159, 12, Cream, Paper, Ivory);
-        CoverageLine(result, 10, "Camareros", coverage.scheduledWaiters, coverage.minimumRecommendedWaiters);
-        CoverageLine(result, 48, "Cocineros", coverage.scheduledCooks, coverage.minimumRecommendedCooks);
+        CoverageLine(result, 6, "Camareros", coverage.scheduledWaiters, coverage.minimumRecommendedWaiters);
+        CoverageLine(result, 35, "Cocineros", coverage.scheduledCooks, coverage.minimumRecommendedCooks);
+        CoverageLine(result, 64, "Marmitones", coverage.scheduledKitchenPorters, coverage.minimumRecommendedKitchenPorters);
         Label(result, "Coste", "Coste laboral previsto", 13, 94, 201, 30, 16, Ink);
         Label(result, "Importe", Money(coverage.projectedSalaryCents), 221, 89, 123, 39, 28, Ink,
             TextAlignmentOptions.MidlineRight, true);
-        var note = Label(result, "Ayuda", "Para abrir se necesita al menos una persona en sala y otra en cocina.",
-            13, 124, 332, 31, 14, Edge);
+        var note = Label(result, "Ayuda", "Para abrir hacen falta al menos un camarero, un cocinero y un marmitón.",
+            13, 121, 332, 36, 14, Edge);
         note.textWrappingMode = TextWrappingModes.Normal;
     }
 
@@ -127,7 +133,7 @@ public sealed partial class BistroBuilderPersonalView
     private void WeekCell(RectTransform calendar, int target, Meal service, float x, float y, float w)
     {
         bool exists = schedule.TryCoverage(target, service, out var coverage, out _);
-        int count = exists ? coverage.scheduledWaiters + coverage.scheduledCooks : 0;
+        int count = exists ? coverage.scheduledWaiters + coverage.scheduledCooks + coverage.scheduledKitchenPorters : 0;
         bool covered = exists && coverage.isSufficient;
         bool selected = target == day && service == meal;
         var cell = Button(calendar, "Turno " + target + " " + MealLabel(service), "", x, y, w, 48, () =>
@@ -148,9 +154,9 @@ public sealed partial class BistroBuilderPersonalView
 
     private void CoverageLine(RectTransform parent, int y, string role, int count, int minimum)
     {
-        var line = Box(parent, role, 13, y, 331, 33, 4, Cream, Paper, new Color32(196, 172, 138, 255));
-        Label(line, "Puesto", role, 9, 0, 237, 33, 17, Ink);
-        Label(line, "Cobertura", count + " / " + minimum, 247, 0, 74, 33, 17,
+        var line = Box(parent, role, 13, y, 331, 26, 4, Cream, Paper, new Color32(196, 172, 138, 255));
+        Label(line, "Puesto", role, 9, 0, 237, 26, 16, Ink);
+        Label(line, "Cobertura", count + " / " + minimum, 247, 0, 74, 26, 16,
             count >= minimum ? Green : GoldInk, TextAlignmentOptions.MidlineRight);
     }
 

@@ -89,11 +89,11 @@ public sealed partial class BistroBuilderApprovedStartupProbe
             "Day 1 confirms a real purchase for day 2 without crediting stock or debiting cash early")) yield break;
 
         var secondCrew = new List<BistroBuilderEmployeeRecord>();
-        foreach (string role in new[] { "waiter", "cook" })
+        foreach (string role in new[] { "waiter", "cook", BistroBuilderStaffRoleIds.KitchenPorter })
         {
             var request = new BistroBuilderEmployeeCreateRequest
             {
-                firstName = role == "waiter" ? "Noa" : "Teo",
+                firstName = role == "waiter" ? "Noa" : role == "cook" ? "Teo" : "Pau",
                 lastName = "Prueba",
                 roleId = role,
                 salaryCentsPerService = role == "waiter" ? 8400 : 11000,
@@ -123,9 +123,9 @@ public sealed partial class BistroBuilderApprovedStartupProbe
             long salary = crew.Sum(employee => employee.salaryCentsPerService);
             var cookIds = crew.Where(employee => employee.roleId == "cook").Select(employee => employee.employeeId);
             if (!schedule.TryBuildCoverage(day, meal, out var coverage, out error)) { Finish(false, error); yield break; }
-            if (!ManagementCheck(calendar.DayIndex == day && coverage.isSufficient && crew.Length == 2 &&
-                coverage.projectedSalaryCents == salary && coverage.scheduledWaiters == 1 && coverage.scheduledCooks == 1,
-                $"Day {day} begins with one waiter and one cook, scheduled payroll {salary} cents")) yield break;
+            if (!ManagementCheck(calendar.DayIndex == day && coverage.isSufficient && crew.Length == 3 &&
+                coverage.projectedSalaryCents == salary && coverage.scheduledWaiters == 1 && coverage.scheduledCooks == 1 && coverage.scheduledKitchenPorters == 1,
+                $"Day {day} begins with one waiter, one cook and one kitchen porter, scheduled payroll {salary} cents")) yield break;
 
             if (day == 2)
             {

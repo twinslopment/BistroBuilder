@@ -19,6 +19,7 @@ public sealed class BistroBuilderStaffScheduleProfile : ScriptableObject
     [SerializeField, Range(1, 12)] private int minimumRecommendedWaiters = 1;
     [SerializeField, Range(1, 12)] private int minimumLunchCooks = 1;
     [SerializeField, Range(1, 12)] private int minimumDinnerCooks = 2;
+    [SerializeField, Range(1, 12)] private int minimumKitchenPorters = 1;
 
     [Header("Comida")]
     [SerializeField, Range(0, 1439)] private int lunchStartMinute = 720;
@@ -32,6 +33,7 @@ public sealed class BistroBuilderStaffScheduleProfile : ScriptableObject
     public int MinimumRecommendedWaiters => minimumRecommendedWaiters;
     public int MinimumRecommendedCooks(BistroBuilderMealServiceAvailability service) =>
         service == BistroBuilderMealServiceAvailability.Dinner ? minimumDinnerCooks : minimumLunchCooks;
+    public int MinimumRecommendedKitchenPorters => minimumKitchenPorters;
 
     public bool TryGetDefaultWindow(
         BistroBuilderMealServiceAvailability mealService,
@@ -64,6 +66,7 @@ public sealed class BistroBuilderStaffScheduleProfile : ScriptableObject
             minimumRecommendedWaiters < 1 || minimumRecommendedWaiters > 12 ||
             minimumLunchCooks < 1 || minimumLunchCooks > 12 ||
             minimumDinnerCooks < 1 || minimumDinnerCooks > 12 ||
+            minimumKitchenPorters < 1 || minimumKitchenPorters > 12 ||
             !IsValidWindow(lunchStartMinute, lunchEndMinute) ||
             !IsValidWindow(dinnerStartMinute, dinnerEndMinute))
         {
@@ -90,6 +93,7 @@ public sealed class BistroBuilderStaffScheduleProfile : ScriptableObject
         minimumRecommendedWaiters = Mathf.Clamp(minimumRecommendedWaiters, 1, 12);
         minimumLunchCooks = Mathf.Clamp(minimumLunchCooks, 1, 12);
         minimumDinnerCooks = Mathf.Clamp(minimumDinnerCooks, 1, 12);
+        minimumKitchenPorters = Mathf.Clamp(minimumKitchenPorters, 1, 12);
         lunchStartMinute = Mathf.Clamp(lunchStartMinute, 0, 1439);
         lunchEndMinute = Mathf.Clamp(lunchEndMinute, lunchStartMinute + 1, 1440);
         dinnerStartMinute = Mathf.Clamp(dinnerStartMinute, 0, 1439);

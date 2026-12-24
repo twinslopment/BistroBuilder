@@ -147,6 +147,16 @@ public static class BistroBuilderNewGame16PlayModeSelfTest
                     Timeout(stageStarted, 12d, "guardado del diseño inicial");
                     return;
                 }
+                if (service.TryOpenFromManagement(out string porterError) || !porterError.Contains("marmitón"))
+                    throw new InvalidOperationException("Sin marmitón la apertura debe bloquearse: " + porterError);
+                var recruitment = UnityEngine.Object.FindFirstObjectByType<BistroBuilderStaffRecruitmentService>();
+                var schedule = UnityEngine.Object.FindFirstObjectByType<BistroBuilderStaffScheduleService>();
+                var candidates = new System.Collections.Generic.List<BistroBuilderStaffCandidateRecord>();
+                recruitment.CopyCandidates(candidates);
+                var porter = candidates.Find(candidate => candidate.roleId == BistroBuilderStaffRoleIds.KitchenPorter);
+                if (porter == null || !recruitment.TryHireCandidate(porter.candidateId, out _, out porterError) ||
+                    !schedule.TryCompleteMinimumPlan(1, BistroBuilderMealServiceAvailability.Lunch, out porterError))
+                    throw new InvalidOperationException("No pudo contratarse el marmitón: " + porterError);
                 if (!service.TryRunOpeningPreflight(out BistroBuilderOpeningPreflightReport report, out string preflightError))
                     throw new InvalidOperationException("Preflight tras diseño inicial fallo: " + preflightError);
                 if (!report.CanOpen || report.blockerCount != 0)

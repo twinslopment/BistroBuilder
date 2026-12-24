@@ -71,6 +71,8 @@ public sealed class BistroBuilderStaffScheduleCoverage
     public int minimumRecommendedWaiters;
     public int scheduledCooks;
     public int minimumRecommendedCooks;
+    public int scheduledKitchenPorters;
+    public int minimumRecommendedKitchenPorters;
     public long projectedSalaryCents;
     public bool isSufficient;
 }

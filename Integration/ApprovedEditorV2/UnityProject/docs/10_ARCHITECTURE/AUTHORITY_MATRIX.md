@@ -11,6 +11,7 @@
 | Estado/preparación de cocina | Kitchen domain | UI, Animation |
 | Empleado, salario, experiencia | Staff | Waiter runtime, Finance |
 | Tarea operativa de camarero | WaiterTaskCoordinator | Staff, UI |
+| Tanda de vajilla por lavar | BistroBuilderKitchenPorterService | Waiter runtime, Animation, UI |
 | Turno planificado | Staff Schedule | Staff roster, Waiter runtime |
 | Caja y ledger | Finance | Staff, Suppliers, UI |
 | Stock/lotes/FEFO | Inventory | Suppliers, Kitchen UI |

@@ -23,6 +23,7 @@ public sealed class BistroBuilderStaffPayrollFinanceBridge : MonoBehaviour
     [SerializeField] private BistroBuilderSaveGameService saveGameService;
 
     private readonly List<string> scheduledCookIds = new List<string>();
+    private readonly List<string> scheduledPorterIds = new List<string>();
     private string activeSessionId = string.Empty;
     private int activeDayIndex;
     private BistroBuilderMealServiceAvailability activeMealService;
@@ -217,6 +218,9 @@ public sealed class BistroBuilderStaffPayrollFinanceBridge : MonoBehaviour
         BistroBuilderMealServiceAvailability mealService = orderIntegration.CurrentMealService;
         scheduleService.CopyScheduledForAdapter(dayIndex, mealService,
             BistroBuilderStaffOperationalAdapterIds.CookAgent, scheduledCookIds);
+        scheduleService.CopyScheduledForAdapter(dayIndex, mealService,
+            BistroBuilderStaffOperationalAdapterIds.KitchenPorterAgent, scheduledPorterIds);
+        scheduledCookIds.AddRange(scheduledPorterIds);
 
         int employeeCount = 0;
         long total = 0L;
@@ -245,7 +249,7 @@ public sealed class BistroBuilderStaffPayrollFinanceBridge : MonoBehaviour
             {
                 if (!staffService.TryGetEmployee(cookId, out var cook) || cook == null)
                 {
-                    error = "Un cocinero del turno no resuelve su EmployeeId en Staff.";
+                    error = "Un empleado de cocina del turno no resuelve su EmployeeId en Staff.";
                     return false;
                 }
 

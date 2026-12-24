@@ -54,7 +54,8 @@ public sealed partial class BistroBuilderApprovedStartupProbe
         var meal = FindFirstObjectByType<BistroBuilderMenuOfferService>().CurrentMealService;
         var roster = staff.CreateSnapshot().employees
             .Where(item => item.employmentStatus == BistroBuilderEmploymentStatus.Active).ToList();
-        foreach (var target in new[] { (role: "waiter", count: waiters), (role: "cook", count: cooks) })
+        foreach (var target in new[] { (role: "waiter", count: waiters), (role: "cook", count: cooks),
+            (role: BistroBuilderStaffRoleIds.KitchenPorter, count: 1) })
         {
             var crew = roster.Where(item => item.roleId == target.role).ToList();
             if (!ManagementCheck(crew.Count > 0, "Hay un empleado base de " + target.role)) yield break;

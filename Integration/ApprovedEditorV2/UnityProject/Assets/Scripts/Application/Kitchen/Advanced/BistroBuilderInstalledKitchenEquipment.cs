@@ -25,6 +25,7 @@ public sealed class BistroBuilderInstalledKitchenEquipment : MonoBehaviour
 
     private readonly List<(RestaurantPlaceableObject item, RestaurantArea area)> fryers = new();
     private readonly List<(RestaurantPlaceableObject item, RestaurantArea area)> extractors = new();
+    private readonly List<RestaurantPlaceableObject> washing = new();
     private readonly List<string> route = new(3);
     private readonly List<BistroBuilderMenuOfferItemSnapshot> offer = new(64);
     private RestaurantPlaceableRegistry placeables;
@@ -144,6 +145,15 @@ public sealed class BistroBuilderInstalledKitchenEquipment : MonoBehaviour
         return missing == BistroBuilderKitchenEquipment.None;
     }
 
+    /// <summary>Fregaderos y lavavajillas confirmados dentro de una Cocina operativa.</summary>
+    public void CopyWashingStations(List<RestaurantPlaceableObject> destination)
+    {
+        Refresh();
+        destination.Clear();
+        foreach (var item in washing)
+            if (item != null) destination.Add(item);
+    }
+
     public bool TryCheckMenu(BistroBuilderMealServiceAvailability mealService, out string reason)
     {
         if (!menu.TryGetOffer(mealService, BistroBuilderServiceMode.TableService, false, offer, out reason))
@@ -219,6 +229,7 @@ public sealed class BistroBuilderInstalledKitchenEquipment : MonoBehaviour
         equipment = BistroBuilderKitchenEquipment.None;
         fryers.Clear();
         extractors.Clear();
+        washing.Clear();
         foreach (var item in placeables.RegisteredPlaceables)
         {
             if (item == null || !item.isActiveAndEnabled || item.ItemDefinition == null) continue;
@@ -235,6 +246,8 @@ public sealed class BistroBuilderInstalledKitchenEquipment : MonoBehaviour
                 fryers.Add((item, area));
             if ((role & BistroBuilderKitchenEquipment.Extractor) != 0)
                 extractors.Add((item, area));
+            if ((role & BistroBuilderKitchenEquipment.Washing) != 0)
+                washing.Add(item);
             equipment |= role & ~BistroBuilderKitchenEquipment.Fryer;
         }
 

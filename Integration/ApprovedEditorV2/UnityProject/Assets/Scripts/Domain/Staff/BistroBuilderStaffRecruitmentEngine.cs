@@ -148,6 +148,59 @@ public static class BistroBuilderStaffRecruitmentEngine
         return TryValidateSnapshot(expanded, profile, roles, false, out error);
     }
 
+    /// <summary>
+    /// Garantiza que el mercado ofrece al menos un candidato de cada rol que falta en la plantilla.
+    /// Sin esto, quien se queda sin un puesto obligatorio y ya renovó el mercado no podría volver a abrir.
+    /// </summary>
+    public static bool TryOfferMissingRoles(BistroBuilderStaffRecruitmentSnapshot snapshot,
+        BistroBuilderStaffRecruitmentProfile profile, BistroBuilderStaffRoleCatalog roles,
+        ICollection<string> coveredRoles, out BistroBuilderStaffRecruitmentSnapshot result, out string error)
+    {
+        result = snapshot;
+        error = string.Empty;
+        if (snapshot == null || snapshot.generationSequence == 0) return true;
+        var missing = new List<string>();
+        foreach (string enabled in profile.EnabledRoleIds)
+        {
+            string roleId = BistroBuilderStaffStableIdUtility.Normalize(enabled);
+            if (!coveredRoles.Contains(roleId) && !snapshot.candidates.Exists(candidate => candidate.roleId == roleId))
+                missing.Add(roleId);
+        }
+        if (missing.Count == 0) return true;
+
+        int variation = unchecked(snapshot.generationSequence * 397 ^ (int)snapshot.revision);
+        if (!TryGenerateCandidates(profile, roles, snapshot.lastRefreshDayIndex, variation,
+                out var generated, out error, snapshot.candidates))
+            return false;
+        var offered = snapshot.DeepClone();
+        foreach (string roleId in missing)
+        {
+            var candidate = generated.Find(item => item.roleId == roleId);
+            if (candidate == null) continue;
+            if (offered.candidates.Count >= profile.CandidateCount)
+            {
+                // Mercado lleno: cede el sitio el último candidato del rol más repetido.
+                int replaced = -1, most = 1;
+                for (int index = 0; index < offered.candidates.Count; index++)
+                {
+                    string repeated = offered.candidates[index].roleId;
+                    int count = offered.candidates.FindAll(item => item.roleId == repeated).Count;
+                    if (count < most || count == 1) continue;
+                    most = count;
+                    replaced = index;
+                }
+                if (replaced < 0) continue;
+                offered.candidates.RemoveAt(replaced);
+            }
+            offered.candidates.Add(candidate);
+        }
+        try { offered.revision = checked(offered.revision + 1L); }
+        catch (OverflowException) { error = "La revisión del mercado no puede incrementarse."; return false; }
+        if (!TryValidateSnapshot(offered, profile, roles, false, out error)) return false;
+        result = offered;
+        return true;
+    }
+
     public static bool TryRemoveCandidate(
         BistroBuilderStaffRecruitmentSnapshot snapshot,
         string candidateId,
