@@ -204,6 +204,8 @@ public sealed partial class BistroBuilderNavigationService
     /// </summary>
     private void PruneServiceQueue(List<string> queue)
     {
+        // Si el juego entero se ha quedado congelado un momento, nadie ha podido dar señales: no se echa a nadie de la cola.
+        if (Time.unscaledDeltaTime > .3f) return;
         float now = Time.unscaledTime;
         for (int i = queue.Count - 1; i >= 0; i--)
         {

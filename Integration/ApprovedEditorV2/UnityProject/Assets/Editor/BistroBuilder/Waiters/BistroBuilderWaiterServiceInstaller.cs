@@ -90,6 +90,7 @@ public static class BistroBuilderWaiterServiceInstaller
         var recipes = catalog.Recipes.Where(r => r != null && !r.MotionId.StartsWith("waiter.service.", StringComparison.Ordinal)).ToList();
         foreach (BistroBuilderWaiterGesture gesture in Enum.GetValues(typeof(BistroBuilderWaiterGesture)))
         {
+            if (gesture > BistroBuilderWaiterGesture.StowTray) continue;   // solo existen en BB Anim Studio (los conecta su instalador)
             string id = "waiter.service." + gesture.ToString().ToLowerInvariant();
             var recipe = LoadOrCreate<BistroBuilderMotionRecipe>(Root + "/" + gesture + ".asset");
             var variant = new BistroBuilderMotionRecipeVariant();

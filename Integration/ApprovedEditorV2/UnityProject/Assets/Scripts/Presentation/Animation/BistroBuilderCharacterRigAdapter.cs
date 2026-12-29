@@ -216,6 +216,22 @@ public sealed class BistroBuilderCharacterRigAdapter : MonoBehaviour
             lower.rotation = Quaternion.AngleAxis(Vector3.SignedAngle(current, target, axis) * fraction, axis) * lower.rotation;
     }
 
+    /// <summary>Inclina el tronco hacia delante repartiendo el giro por la columna; la cabeza se mantiene atenta.</summary>
+    public void Lean(float degrees)
+    {
+        if (!IsReady || degrees <= .01f) return;
+        Vector3 axis = animator.transform.right;
+        void Turn(HumanBodyBones id, float share)
+        {
+            var bone = animator.GetBoneTransform(id);
+            if (bone != null) bone.rotation = Quaternion.AngleAxis(degrees * share, axis) * bone.rotation;
+        }
+        bool upper = animator.GetBoneTransform(HumanBodyBones.UpperChest) != null;
+        Turn(HumanBodyBones.Spine, .45f); Turn(HumanBodyBones.Chest, upper ? .30f : .55f);
+        if (upper) Turn(HumanBodyBones.UpperChest, .25f);
+        Turn(HumanBodyBones.Neck, -.35f); Turn(HumanBodyBones.Head, -.35f);
+    }
+
     public void ApplyServiceStance(float surfaceHeight, float weight)
     {
         if (!IsReady || weight <= 0f) return;
@@ -224,9 +240,12 @@ public sealed class BistroBuilderCharacterRigAdapter : MonoBehaviour
         Vector3 leftPosition = leftFoot.position, rightPosition = rightFoot.position;
         Quaternion leftRotation = leftFoot.rotation, rightRotation = rightFoot.rotation;
         float shoulder = animator.GetBoneTransform(HumanBodyBones.RightUpperArm).position.y;
-        float drop = Mathf.Clamp(shoulder - surfaceHeight - .39f, 0f, .25f) * weight;
+        // Una persona se inclina desde la cintura; apenas dobla las rodillas (antes bajaba la cadera hasta 25 cm).
+        float needed = Mathf.Clamp(shoulder - surfaceHeight - .39f, 0f, .30f);
+        float drop = 0f;
+        Lean(Mathf.InverseLerp(.04f, .28f, needed) * 22f * weight);
         hips.position -= Vector3.up * drop;
-        hips.position += animator.transform.forward * (.10f * weight);
+        hips.position -= animator.transform.forward * (.015f * weight);   // la cadera compensa hacia atrás
         Plant(false, leftPosition, leftRotation); Plant(true, rightPosition, rightRotation);
 
         void Plant(bool rightSide, Vector3 target, Quaternion rotation)

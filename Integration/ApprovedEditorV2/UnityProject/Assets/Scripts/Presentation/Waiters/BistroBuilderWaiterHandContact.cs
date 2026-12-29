@@ -5,7 +5,7 @@ using UnityEngine;
 /// It changes only presentation bones and props; gameplay and navigation keep their authorities.</summary>
 public sealed class BistroBuilderWaiterHandContact
 {
-    public enum Shape { Relaxed, Tray, Device, Point, Plate, Glass }
+    public enum Shape { Relaxed, Tray, Device, Point, Plate, Glass, Authored }
     private sealed class Joint
     {
         public Transform bone;
@@ -26,6 +26,7 @@ public sealed class BistroBuilderWaiterHandContact
     private Vector3 leftForward, rightForward, leftNormal, rightNormal;
     private Transform spine, chest, leftLower;
     private Vector3 homeLocal;
+    private Animator source;
     private Quaternion homeRotation;
     public float IndexError { get; private set; }
     public float TabletPenetration { get; private set; }
@@ -47,7 +48,7 @@ public sealed class BistroBuilderWaiterHandContact
 
     public void Configure(Animator animator, BistroBuilderWaiterServiceProfile profile)
     {
-        actor = animator.transform;
+        actor = animator.transform; source = animator;
         left = animator.GetBoneTransform(HumanBodyBones.LeftHand);
         right = animator.GetBoneTransform(HumanBodyBones.RightHand);
         spine = animator.GetBoneTransform(HumanBodyBones.Spine);
@@ -132,11 +133,12 @@ public sealed class BistroBuilderWaiterHandContact
         normal = hand.InverseTransformDirection(palm);
     }
 
-    public void Fingers(Shape leftShape, Shape rightShape, float grip)
+    public void Fingers(Shape leftShape, Shape rightShape, float grip, bool evaluateSkin = true)
     {
         foreach (var joint in joints)
         {
             Shape shape = joint.left ? leftShape : rightShape;
+            if (shape == Shape.Authored) { joint.velocity = 0f; continue; }   // los dedos del propio gesto
             float desired = Angle(shape, joint.finger, joint.segment);
             if (!joint.left && (shape == Shape.Glass || shape == Shape.Plate))
                 desired = Mathf.Lerp(Angle(Shape.Relaxed, joint.finger, joint.segment), desired, grip);
@@ -147,7 +149,7 @@ public sealed class BistroBuilderWaiterHandContact
         // Thumb opposition, with a separate joint axis from finger flexion.
         foreach (var joint in joints)
         {
-            if (joint.finger != 0 || joint.segment != 0) continue;
+            if (joint.finger != 0 || joint.segment != 0 || (joint.left ? leftShape : rightShape) == Shape.Authored) continue;
             Transform hand = joint.left ? left : right;
             Vector3 normal = hand.TransformDirection(joint.left ? leftNormal : rightNormal);
             Vector3 forward = hand.TransformDirection(joint.left ? leftForward : rightForward);
@@ -156,7 +158,7 @@ public sealed class BistroBuilderWaiterHandContact
             float fraction = 0.25f;
             joint.bone.rotation = Quaternion.AngleAxis(opposition * fraction, normal) * joint.bone.rotation;
         }
-        Refresh();
+        if (evaluateSkin) Refresh();
     }
 
     public void Anticipate(float time)
@@ -214,7 +216,8 @@ public sealed class BistroBuilderWaiterHandContact
         prop.rotation = Quaternion.LookRotation(forward, normal);
         Vector3 half = BodyHalf(prop);
         // Keep the tray's rear edge beyond the shirt cuff when the forearm slopes down.
-        Vector3 center = left.position + forward * (device ? .105f : .16f);
+        // (23/12) la bandeja real de varios platos es mayor: se adelanta para no meterse en la manga
+        Vector3 center = left.position + forward * (device ? .105f : Mathf.Max(.16f, half.z - .03f));
         float surface = Vector3.Dot(left.position, normal);
         foreach (var sample in samples)
         {
@@ -333,9 +336,13 @@ public sealed class BistroBuilderWaiterHandContact
         return best;
     }
 
-    public void Transfer(Transform item, bool drink, Vector3 position, float time, BistroBuilderCharacterRigAdapter rig)
+    public void Transfer(BistroBuilderWaiterServiceItemVisual item, Vector3 position, float time, BistroBuilderCharacterRigAdapter rig,
+        BistroBuilderWaiterGrips.Grip plateGrip, float towardsTray)
     {
         if (item == null || right == null) return;
+        bool drink = item.IsDrink, authored = false;
+        float radius = item.Radius, height = item.Height;
+        Vector3 approach = Vector3.zero;
         Vector3 forward = drink ? actor.forward : (actor.forward - actor.right).normalized;
         Vector3 normal = drink ? -actor.right : (actor.forward + actor.right).normalized;
         Quaternion rotation = Orientation(false, forward, normal);
@@ -346,20 +353,32 @@ public sealed class BistroBuilderWaiterHandContact
         {
             // Palm at the near side of the glass; curled phalanges wrap around its cylindrical wall.
             // Fitted in Blender against the actual Meshy hand surface and the 55 mm glass.
-            wrist += actor.right * .075f + actor.up * .09f;
-            wrist = FitGlassContact(wrist, delta, position);
+            wrist += actor.right * (.0475f + radius) + actor.up * Mathf.Min(.09f, height * .55f);
+            wrist = FitGlassContact(wrist, delta, position, radius, height);
+        }
+        else if (plateGrip != null && BistroBuilderWaiterGrips.TryHandFrame(source, true, out _, out Quaternion frame))
+        {
+            // Agarre aprobado del plato real: dedos bajo el ala y pulgar encima. La mano entra y sale de lado, sin atravesar el ala.
+            authored = true;
+            Quaternion handInPlate = Quaternion.Inverse(plateGrip.rot);
+            Vector3 heading = Vector3.Slerp(actor.forward * .95f - actor.right * .30f, actor.forward * .50f - actor.right * .86f, towardsTray);
+            Vector3 flat = Vector3.ProjectOnPlane(handInPlate * Vector3.forward, Vector3.up);
+            Quaternion wanted = Quaternion.AngleAxis(Vector3.SignedAngle(flat, Vector3.ProjectOnPlane(heading, Vector3.up), Vector3.up), Vector3.up) * handInPlate;
+            wrist = position + Vector3.up * (height * .5f) - wanted * plateGrip.pos;
+            rotation = wanted * Quaternion.Inverse(frame) * right.rotation;
+            approach = Vector3.ProjectOnPlane(heading, Vector3.up).normalized;
         }
         else
         {
             // Vertical rim grip: palm stays beside the dish, the fingertips close over its rim.
-            wrist = position - forward * .23f - normal * .03f;
+            wrist = position - forward * (radius + .135f) - normal * .03f;
             float lowest = float.PositiveInfinity;
             foreach (var sample in samples)
             {
                 if (sample.left) continue;
                 Vector3 offset = delta * (World(sample) - right.position);
                 Vector3 relative = wrist + offset - position;
-                if (new Vector2(relative.x, relative.z).magnitude < .096f)
+                if (new Vector2(relative.x, relative.z).magnitude < radius + .001f)
                     lowest = Mathf.Min(lowest, offset.y);
             }
             if (float.IsPositiveInfinity(lowest)) lowest = -.045f;
@@ -377,7 +396,7 @@ public sealed class BistroBuilderWaiterHandContact
             // el plato estuviera delante o a la izquierda: un rodeo visible en el video.)
             Vector3 home = actor.TransformPoint(homeLocal);
             Vector3 lift = home + (wrist - home) * .35f + actor.up * .08f + actor.right * .04f;
-            Vector3 overGrip = wrist + actor.up * .14f;
+            Vector3 overGrip = authored ? wrist - approach * .14f + actor.up * .03f : wrist + actor.up * .14f;
             wrist = Bezier(home, lift, overGrip, wrist, Smooth(time / .30f));
             rotation = Quaternion.Slerp(actor.rotation * homeRotation, rotation, Smooth(time / .22f));
         }
@@ -386,7 +405,7 @@ public sealed class BistroBuilderWaiterHandContact
             // Retirada: suelta, sube despejando lo que hay en la bandeja/mesa y vuelve a reposo
             // en un solo arco.
             Vector3 home = actor.TransformPoint(homeLocal);
-            Vector3 clear = wrist + actor.up * .16f + actor.right * .10f;
+            Vector3 clear = authored ? wrist - approach * .15f + actor.up * .05f : wrist + actor.up * .16f + actor.right * .10f;
             Vector3 side = home + actor.right * .19f - actor.forward * .04f + actor.up * .04f;
             wrist = Bezier(wrist, clear, side, home, Smooth((time - .64f) / .36f));
             rotation = Quaternion.Slerp(rotation, actor.rotation * homeRotation, Smooth((time - .70f) / .30f));
@@ -395,7 +414,7 @@ public sealed class BistroBuilderWaiterHandContact
         Refresh();
         WristGoal = wrist;
         ReachError = Vector3.Distance(right.position, wrist);
-        ItemPenetration = CylinderPenetration(position, drink ? .0275f : .095f, drink ? .14f : .024f);
+        ItemPenetration = CylinderPenetration(position, radius, height);
     }
 
     public static Vector3 Bezier(Vector3 a, Vector3 b, Vector3 c, Vector3 d, float s)
@@ -413,16 +432,16 @@ public sealed class BistroBuilderWaiterHandContact
         rotation = Quaternion.Slerp(rotation, actor.rotation * homeRotation, Smooth((time - from) / (1f - from)));
     }
 
-    private Vector3 FitGlassContact(Vector3 wrist, Quaternion rotationDelta, Vector3 glass)
+    private Vector3 FitGlassContact(Vector3 wrist, Quaternion rotationDelta, Vector3 glass, float radius, float height)
     {
         float closest = float.PositiveInfinity; Vector3 direction = Vector3.zero;
         foreach (var sample in samples)
         {
             if (sample.left || sample.finger < 0 || !sample.hand) continue;
             Vector3 p = wrist + rotationDelta * (World(sample) - right.position) - glass;
-            if (p.y < .012f || p.y > .128f) continue;
+            if (p.y < .012f || p.y > height - .012f) continue;
             Vector3 radial = new Vector3(p.x, 0f, p.z);
-            float gap = radial.magnitude - .0275f;
+            float gap = radial.magnitude - radius;
             if (gap < closest) { closest = gap; direction = -radial.normalized; }
         }
         if (float.IsPositiveInfinity(closest) || closest <= .0015f) return wrist;
@@ -435,8 +454,8 @@ public sealed class BistroBuilderWaiterHandContact
             {
                 if (sample.left || !sample.hand) continue;
                 Vector3 p = wrist + shift * fraction + rotationDelta * (World(sample) - right.position) - glass;
-                if (p.y <= 0f || p.y >= .14f) continue;
-                if (new Vector2(p.x, p.z).magnitude < .0283f) { safe = false; break; }
+                if (p.y <= 0f || p.y >= height) continue;
+                if (new Vector2(p.x, p.z).magnitude < radius + .0008f) { safe = false; break; }
             }
             if (safe) low = fraction; else high = fraction;
         }
@@ -479,15 +498,15 @@ public sealed class BistroBuilderWaiterHandContact
         }
     }
 
-    public void CheckItem(Transform item, bool drink)
+    public void CheckItem(BistroBuilderWaiterServiceItemVisual item)
     {
-        ItemPenetration = CylinderPenetration(item.position, drink ? .0275f : .095f, drink ? .14f : .024f);
-        float radius = drink ? .0275f : .095f, halfHeight = drink ? .07f : .012f;
+        float radius = item.Radius, halfHeight = item.Height * .5f;
+        ItemPenetration = CylinderPenetration(item.transform.position, radius, item.Height);
         GripSurfaceGap = float.PositiveInfinity;
         foreach (var sample in samples)
         {
             if (sample.left || sample.finger < 0) continue;
-            Vector3 p = World(sample) - item.position;
+            Vector3 p = World(sample) - item.transform.position;
             float radial = new Vector2(p.x, p.z).magnitude - radius;
             float vertical = Mathf.Abs(p.y - halfHeight) - halfHeight;
             float outside = new Vector2(Mathf.Max(radial, 0f), Mathf.Max(vertical, 0f)).magnitude;

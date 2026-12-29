@@ -115,6 +115,9 @@ public static class BistroBuilderSkinWeightOverride
         return best;
     }
 
+    private static Vector3 Map(Vector3 v, int[] perm, Vector3 sign, float scale) =>
+        new Vector3(v[perm[0]] * sign.x, v[perm[1]] * sign.y, v[perm[2]] * sign.z) * scale;
+
     private static Mesh Build(Mesh source, Transform[] smrBones, Data data)
     {
         if (!source.isReadable)
@@ -125,23 +128,48 @@ public static class BistroBuilderSkinWeightOverride
         Vector3[] vertices = source.vertices;
         if (vertices.Length == 0 || smrBones == null) return null;
 
-        // Unity puede invertir X (mano derecha -> izquierda) y escalar; se elige la variante que encaja.
-        Vector3[] scales = { new Vector3(1, 1, 1), new Vector3(-1, 1, 1), new Vector3(0.01f, 0.01f, 0.01f), new Vector3(-0.01f, 0.01f, 0.01f),
-                             new Vector3(100, 100, 100), new Vector3(-100, 100, 100) };
-        Vector3 chosen = Vector3.zero; int bestHits = -1;
+        // Unity puede invertir X, escalar y cambiar el eje vertical (Z arriba en Blender, Y arriba en Unity): se prueban todas
+        // las permutaciones de ejes con sus signos y tres escalas, y se elige la que encaja (17/12: con solo X/escala no encajaba
+        // la malla del prefab y los pesos corregidos no se aplicaban).
         int probe = Mathf.Min(400, vertices.Length);
-        foreach (Vector3 s in scales)
-        {
-            int hits = 0;
-            for (int i = 0; i < probe; i++)
-                if (Nearest(data, Vector3.Scale(vertices[i * vertices.Length / probe], s)) >= 0) hits++;
-            if (hits > bestHits) { bestHits = hits; chosen = s; }
-        }
+        int[][] perms = { new[] { 0, 1, 2 }, new[] { 0, 2, 1 }, new[] { 1, 0, 2 }, new[] { 1, 2, 0 }, new[] { 2, 0, 1 }, new[] { 2, 1, 0 } };
+
+        int[] bestPerm = perms[0]; Vector3 bestSign = Vector3.one; float bestScale = 1f; int bestHits = -1;
+        // el origen de la malla puede no coincidir (centro o pies): se alinean los centros de las cajas
+        Vector3 dMin = data.points[0], dMax = data.points[0];
+        foreach (Vector3 q in data.points) { dMin = Vector3.Min(dMin, q); dMax = Vector3.Max(dMax, q); }
+        Vector3 dataCenter = (dMin + dMax) * 0.5f;
+        Vector3 meshCenter = source.bounds.center;
+        // escala deducida de las cajas: el FBX del prefab se importa con globalScale 0,89921 (camarero igualado en altura a la
+        // camarera), así que la malla de Unity no está ni a 1 ni a 0,01 de los puntos guardados
+        float meshSize = source.bounds.size.magnitude;
+        float autoScale = meshSize > 1e-9f ? (dMax - dMin).magnitude / meshSize : 1f;
+        float[] scales = { 1f, 0.01f, 100f, autoScale };
+        Vector3 bestOffset = Vector3.zero;
+        foreach (int[] perm in perms)
+            for (int sg = 0; sg < 8; sg++)
+            {
+                var sign = new Vector3((sg & 1) != 0 ? -1f : 1f, (sg & 2) != 0 ? -1f : 1f, (sg & 4) != 0 ? -1f : 1f);
+                foreach (float sc in scales)
+                {
+                    for (int withOffset = 0; withOffset < 2; withOffset++)
+                    {
+                        Vector3 off = withOffset == 1 ? dataCenter - Map(meshCenter, perm, sign, sc) : Vector3.zero;
+                        int hits = 0;
+                        for (int i = 0; i < probe; i++)
+                            if (Nearest(data, Map(vertices[i * vertices.Length / probe], perm, sign, sc) + off) >= 0) hits++;
+                        if (hits > bestHits) { bestHits = hits; bestPerm = perm; bestSign = sign; bestScale = sc; bestOffset = off; }
+                    }
+                }
+            }
         if (bestHits < probe * 0.95f)
         {
-            Debug.Log("[PIEL] " + source.name + " no es la malla del camarero corregida (" + bestHits + "/" + probe + "); sin cambios.");
+            Debug.Log("[PIEL] " + source.name + " no es la malla del camarero corregida (" + bestHits + "/" + probe + "; caja malla " + source.bounds +
+                      " caja datos " + dMin + "-" + dMax + "; v0 " + vertices[0].ToString("F5") + " v1 " + vertices[1].ToString("F5") +
+                      " n " + vertices.Length + " mejor " + bestPerm[0] + bestPerm[1] + bestPerm[2] + bestSign + bestScale + "); sin cambios.");
             return null;
         }
+        string chosen = "ejes " + bestPerm[0] + bestPerm[1] + bestPerm[2] + " signo " + bestSign + " escala " + bestScale + " desplazamiento " + bestOffset;
 
         var boneSlot = new int[data.bones.Length];
         for (int b = 0; b < data.bones.Length; b++)
@@ -155,7 +183,7 @@ public static class BistroBuilderSkinWeightOverride
         int matched = 0, skipped = 0;
         for (int v = 0; v < vertices.Length; v++)
         {
-            int p = Nearest(data, Vector3.Scale(vertices[v], chosen));
+            int p = Nearest(data, Map(vertices[v], bestPerm, bestSign, bestScale) + bestOffset);
             if (p < 0) { skipped++; continue; }
             var bw = new BoneWeight();
             bool ok = true;

@@ -41,8 +41,22 @@ public static class BistroBuilderBBASWaiterGesturesInstaller
         new GestureInfo("DejarCuenta", 90, false, 44),
         new GestureInfo("Cobrar", 120, true, 44),
         new GestureInfo("EntregarCarta", 96, false, 48),
-        new GestureInfo("LimpiarMesa", 73, true, 1),
+        new GestureInfo("LimpiarMesa", 96, true, 48),   // (21/12) limpiar hecho desde cero: 96 f, dos pasadas en zigzag (la 2.ª desde el f48)
     };
+
+    // (17/12/2026) Gestos rehechos solo para un camarero (la camarera conserva los suyos): duración y contacto propios.
+    // Clave "<waiterId>/<gesto>". Plato del pase a la bandeja del camarero: 84 f, coge el plato en el f24.
+    public static readonly Dictionary<string, GestureInfo> WaiterOverrides = new Dictionary<string, GestureInfo>
+    {
+        { "meshywaiter_servicerig/PaseABandeja", new GestureInfo("PaseABandeja", 84, false, 24) },
+        { "meshywaiter_servicerig/RecogerPlato", new GestureInfo("RecogerPlato", 84, false, 24) },   // el camarero recoge con el gesto del pase
+        // (21/12/2026) la camarera usa ya el limpiar nuevo (96 f, la 2.ª pasada desde el f48), como el camarero
+    };
+
+    public static GestureInfo For(GestureInfo g, string waiterId)
+    {
+        return waiterId != null && WaiterOverrides.TryGetValue(waiterId + "/" + g.Gesture, out GestureInfo o) ? o : g;
+    }
 
     // Un FBX por camarero del juego (carpeta Root). Para un camarero nuevo: hornear con
     // Tools/BBAnimStudio/EJECUTAR_GESTOS_CAMAREROS.cmd y copiar su FBX aquí con el mismo patrón de nombre.
@@ -78,8 +92,9 @@ public static class BistroBuilderBBASWaiterGesturesInstaller
             var clips = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<AnimationClip>().Where(c => !c.name.StartsWith("__", StringComparison.Ordinal)).ToList();
             string folder = Root + "/Recipes_" + waiterId;
             if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder(Root, "Recipes_" + waiterId);
-            foreach (GestureInfo g in Gestures)
+            foreach (GestureInfo g0 in Gestures)
             {
+                GestureInfo g = For(g0, waiterId);
                 AnimationClip clip = clips.FirstOrDefault(c => c.name == "BBAS_" + g.Gesture);
                 if (clip == null) throw new InvalidOperationException(fbx + " no tiene el clip BBAS_" + g.Gesture);
                 string path = folder + "/" + g.Gesture + ".asset";
@@ -148,7 +163,10 @@ public static class BistroBuilderBBASWaiterGesturesInstaller
             { BistroBuilderWaiterGesture.Serve, new KeyValuePair<string, int>("ServirDesdeBandeja", 86) },
             { BistroBuilderWaiterGesture.PresentBill, new KeyValuePair<string, int>("DejarCuenta", 44) },
             { BistroBuilderWaiterGesture.CollectPayment, new KeyValuePair<string, int>("Cobrar", 60) },
-            { BistroBuilderWaiterGesture.ClearTable, new KeyValuePair<string, int>("RecogerPlato", 41) },
+            { BistroBuilderWaiterGesture.DeliverMenu, new KeyValuePair<string, int>("EntregarCarta", 48) },
+            { BistroBuilderWaiterGesture.PourWater, new KeyValuePair<string, int>("ServirAgua", 44) },
+            { BistroBuilderWaiterGesture.PourWine, new KeyValuePair<string, int>("ServirVino", 46) },
+            { BistroBuilderWaiterGesture.ClearTable, new KeyValuePair<string, int>("LimpiarMesa", 48) },   // (17/12) limpiar = pasar el paño; los platos se desvanecen
         };
 
     public static readonly string[] ServiceProfiles =
@@ -183,9 +201,12 @@ public static class BistroBuilderBBASWaiterGesturesInstaller
             bool changed = false;
             foreach (var pair in ServiceMap)
             {
-                GestureInfo info = Gestures.First(g => g.Gesture == pair.Value.Key);
+                GestureInfo baseInfo = Gestures.First(g => g.Gesture == pair.Value.Key);
+                GestureInfo info = For(baseInfo, waiterId);
                 string id = MotionId(info.Gesture, waiterId);
-                float contact = (pair.Value.Value - 1f) / (info.Frames - 1f);
+                int contactFrame = pair.Value.Value == baseInfo.ContactFrame ? info.ContactFrame
+                    : Mathf.RoundToInt(1f + (pair.Value.Value - 1f) * (info.Frames - 1f) / (baseInfo.Frames - 1f));
+                float contact = (contactFrame - 1f) / (info.Frames - 1f);
                 var definition = profile.gestures.FirstOrDefault(d => d != null && d.gesture == pair.Key);
                 if (definition == null) { definition = new BistroBuilderWaiterGestureDefinition { gesture = pair.Key }; profile.gestures.Add(definition); changed = true; }
                 if (definition.motionId != id || Mathf.Abs(definition.contactTime - contact) > 1e-4f)
@@ -225,8 +246,9 @@ public static class BistroBuilderBBASWaiterGesturesInstaller
             Avatar avatar = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<Avatar>().FirstOrDefault();
             if (avatar == null || !avatar.isValid || !avatar.isHuman) errors.Add(waiterId + ": avatar Humanoid no válido");
             var clips = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<AnimationClip>().ToDictionary(c => c.name, c => c);
-            foreach (GestureInfo g in Gestures)
+            foreach (GestureInfo g0 in Gestures)
             {
+                GestureInfo g = For(g0, waiterId);
                 if (!clips.TryGetValue("BBAS_" + g.Gesture, out AnimationClip clip)) { errors.Add(waiterId + ": falta el clip BBAS_" + g.Gesture); continue; }
                 float expected = (g.Frames - 1) / Fps;
                 if (Mathf.Abs(clip.length - expected) > 1.5f / Fps) errors.Add(waiterId + "/" + g.Gesture + ": dura " + clip.length + " s, se esperaban " + expected);

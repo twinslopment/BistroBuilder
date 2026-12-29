@@ -47,6 +47,14 @@ public sealed class BistroBuilderRenderResolution : MonoBehaviour
         runtimePipeline = Instantiate(source);
         runtimePipeline.name = "Bistro Builder · resolución 3D";
         runtimePipeline.hideFlags = HideFlags.DontSave;
+        // Gráficas integradas: las sombras a 96 m en 4 cascadas redibujan media ciudad varias veces por fotograma (medido el
+        // 23/12: 25-55 ms). Dentro del restaurante no se aprecia la diferencia; con gráfica dedicada no cambia nada.
+        if (SystemInfo.graphicsDeviceVendorID == 0x8086)
+        {
+            runtimePipeline.shadowDistance = Mathf.Min(runtimePipeline.shadowDistance, 45f);
+            runtimePipeline.shadowCascadeCount = Mathf.Min(runtimePipeline.shadowCascadeCount, 2);
+            QualitySettings.meshLodThreshold = Mathf.Max(QualitySettings.meshLodThreshold, 1.5f);
+        }
         QualitySettings.renderPipeline = runtimePipeline;
     }
 

@@ -144,10 +144,10 @@ public sealed class BistroBuilderCharacterAnimationServiceV1 : MonoBehaviour, IB
                 normalizedTime = 0f,
                 qualityTier = quality,
                 protectedQualityWindow = request.protectedQualityWindow,
-                lastProgressUnscaledTime = Time.unscaledTime
+                lastProgressUnscaledTime = BistroBuilderWaiterClock.Now
             },
-            startedAt = Time.unscaledTime,
-            watchdogDeadline = Time.unscaledTime + Mathf.Max(0.1f, request.watchdogTimeoutSeconds)
+            startedAt = BistroBuilderWaiterClock.Now,
+            watchdogDeadline = BistroBuilderWaiterClock.Now + Mathf.Max(0.1f, request.watchdogTimeoutSeconds)
         };
         sessions.Add(handle.ToString(), session);
         activeByActor[request.actorId] = handle;
@@ -206,12 +206,12 @@ public sealed class BistroBuilderCharacterAnimationServiceV1 : MonoBehaviour, IB
     private IEnumerator RunSession(Session session)
     {
         SetProgress(session, BistroBuilderMotionExecutionState.Running, BistroBuilderInteractionPhase.Acquire, 0f, string.Empty);
-        yield return null;
+        if (!session.request.startImmediately) yield return null;
         SetProgress(session, BistroBuilderMotionExecutionState.Running, BistroBuilderInteractionPhase.Approach, 0f, string.Empty);
-        yield return null;
+        if (!session.request.startImmediately) yield return null;
         SetProgress(session, BistroBuilderMotionExecutionState.Running, BistroBuilderInteractionPhase.Align, 0f, string.Empty);
         ApplyPresentationTargets(session);
-        yield return null;
+        if (!session.request.startImmediately) yield return null;
 
         if (session.actor.RecipePlayer == null || !session.actor.RecipePlayer.TryPlay(session.recipe, session.variant, session.request.tempo, out session.duration))
         {
@@ -220,14 +220,14 @@ public sealed class BistroBuilderCharacterAnimationServiceV1 : MonoBehaviour, IB
         }
 
         session.duration = Mathf.Max(0.05f, session.duration);
-        session.motionStartedAt = Time.unscaledTime;
+        session.motionStartedAt = BistroBuilderWaiterClock.Now;
         session.watchdogDeadline = Mathf.Max(session.watchdogDeadline, session.motionStartedAt + session.duration + session.request.commitTimeoutSeconds + 1f);
         float commitAt = Mathf.Clamp01(session.request.commitNormalizedTime);
         bool committed = !session.request.requiresAuthoritativeCommit;
 
         while (true)
         {
-            float elapsed = Time.unscaledTime - session.motionStartedAt;
+            float elapsed = BistroBuilderWaiterClock.Now - session.motionStartedAt;
             float normalized = Mathf.Clamp01(elapsed / session.duration);
             string marker = ResolveCrossedMarker(session.recipe, session.progress.normalizedTime, normalized);
             SetProgress(session, session.commitRequested && !session.commitAcknowledged ? BistroBuilderMotionExecutionState.AwaitingAuthoritativeCommit : BistroBuilderMotionExecutionState.Running, BistroBuilderInteractionPhase.Operate, normalized, marker);
@@ -243,7 +243,7 @@ public sealed class BistroBuilderCharacterAnimationServiceV1 : MonoBehaviour, IB
                 if (!session.commitRequested)
                 {
                     session.commitRequested = true;
-                    session.commitRequestedAt = Time.unscaledTime;
+                    session.commitRequestedAt = BistroBuilderWaiterClock.Now;
                     SetProgress(session, BistroBuilderMotionExecutionState.AwaitingAuthoritativeCommit, BistroBuilderInteractionPhase.Operate, normalized, "commit.frontier");
                     AuthoritativeCommitRequested?.Invoke(session.handle);
                 }
@@ -256,14 +256,14 @@ public sealed class BistroBuilderCharacterAnimationServiceV1 : MonoBehaviour, IB
                     }
                     committed = true;
                 }
-                else if (Time.unscaledTime - session.commitRequestedAt >= session.request.commitTimeoutSeconds)
+                else if (BistroBuilderWaiterClock.Now - session.commitRequestedAt >= session.request.commitTimeoutSeconds)
                 {
                     yield return RecoverAndFinish(session, BistroBuilderMotionResultCode.CommitTimeout, "Authoritative commit timed out.", false);
                     yield break;
                 }
             }
 
-            if (Time.unscaledTime >= session.watchdogDeadline)
+            if (BistroBuilderWaiterClock.Now >= session.watchdogDeadline)
             {
                 yield return RecoverAndFinish(session, BistroBuilderMotionResultCode.WatchdogTimeout, "Animation watchdog expired.", committed);
                 yield break;
@@ -336,7 +336,7 @@ public sealed class BistroBuilderCharacterAnimationServiceV1 : MonoBehaviour, IB
         session.progress.phase = phase;
         session.progress.normalizedTime = Mathf.Clamp01(normalized);
         session.progress.markerId = marker ?? string.Empty;
-        session.progress.lastProgressUnscaledTime = Time.unscaledTime;
+        session.progress.lastProgressUnscaledTime = BistroBuilderWaiterClock.Now;
         ProgressChanged?.Invoke(CloneProgress(session.progress));
     }
 
@@ -359,7 +359,7 @@ public sealed class BistroBuilderCharacterAnimationServiceV1 : MonoBehaviour, IB
             session.progress.state = BistroBuilderMotionExecutionState.Failed;
             session.progress.phase = BistroBuilderInteractionPhase.Failed;
         }
-        session.progress.lastProgressUnscaledTime = Time.unscaledTime;
+        session.progress.lastProgressUnscaledTime = BistroBuilderWaiterClock.Now;
         ProgressChanged?.Invoke(CloneProgress(session.progress));
         sessions.Remove(session.handle.ToString());
         activeByActor.Remove(session.request.actorId);

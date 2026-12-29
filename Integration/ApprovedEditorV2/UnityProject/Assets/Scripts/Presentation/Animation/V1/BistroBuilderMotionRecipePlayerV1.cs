@@ -23,6 +23,19 @@ public sealed class BistroBuilderMotionRecipePlayerV1 : MonoBehaviour
 
     public Animator Animator => animator != null ? animator : GetComponentInChildren<Animator>(true);
 
+    /// <summary>Segundos de entrada y salida de los gestos de cuerpo entero sobre el AnimatorController. 0 = como siempre:
+    /// el gesto sustituye al controller y su última postura se mantiene (los clientes sentados cuentan con ello). Lo activa el camarero.</summary>
+    public float FullBodyBlendSeconds { get; set; }
+    /// <summary>Ritmo del próximo gesto (se consume al reproducirlo). Sin él, el clip va a su velocidad de siempre.</summary>
+    public BistroBuilderMotionTiming NextTiming { get; set; }
+    /// <summary>Hay un gesto mandando sobre el Animator (si no, manda el controlador: estar de pie y andar).</summary>
+    public bool IsDriving => graphActive;
+    private BistroBuilderMotionTiming timing;
+    /// <summary>Los gestos con ritmo propio los hace BistroBuilderWaiterChoreography sobre la animación de base: aquí solo cuenta el tiempo.</summary>
+    public bool Choreographed { get; set; }
+    private float timingStartedAt, timingClipLength;
+    private float activeBlendSeconds;
+
     private void Awake()
     {
         if (animator == null) animator = GetComponentInChildren<Animator>(true);
@@ -36,7 +49,9 @@ public sealed class BistroBuilderMotionRecipePlayerV1 : MonoBehaviour
     {
         duration = 0.6f;
         Stop();
+        BistroBuilderMotionTiming requested = NextTiming; NextTiming = null;
         Animator targetAnimator = Animator;
+        if (Choreographed && requested != null) { duration = requested.Seconds; return true; }
         if (variant == null || targetAnimator == null) return false;
         if(variant.NativePoseClip!=null && (recipe==null || recipe.BodyMode!=BistroBuilderAnimationBodyMode.FullBody || !variant.ValidateConfiguration(out _)))return false;
         float safeTempo = Mathf.Clamp(tempo, 0.5f, 1.5f);
@@ -73,8 +88,18 @@ public sealed class BistroBuilderMotionRecipePlayerV1 : MonoBehaviour
         playable.SetApplyFootIK(false);
         playable.SetSpeed(safeTempo);
 
+        bool partial = recipe != null && (recipe.BodyMode != BistroBuilderAnimationBodyMode.FullBody || variant.AvatarMask != null);
+        // Cuerpo entero: el gesto manda del todo desde el principio; la transición la hace BistroBuilderWaiterFluidMotion.
+        activeBlendSeconds = partial ? defaultBlendSeconds : 0f;
+        if (requested != null)
+        {
+            timing = requested; timingStartedAt = BistroBuilderWaiterClock.Now; timingClipLength = clip.length;
+            duration = requested.Seconds;
+            playable.SetSpeed(0);
+            playable.SetTime(requested.Clip(0f) * clip.length);
+        }
         bool needsLayerMixer = recipe != null &&
-            (recipe.BodyMode != BistroBuilderAnimationBodyMode.FullBody || variant.AvatarMask != null) &&
+            (partial || (FullBodyBlendSeconds > 0f && variant.NativePoseClip == null)) &&
             targetAnimator.runtimeAnimatorController != null;
         if (needsLayerMixer)
         {
@@ -106,7 +131,7 @@ public sealed class BistroBuilderMotionRecipePlayerV1 : MonoBehaviour
     public void Stop()
     {
         if(nativePosePlayer!=null)nativePosePlayer.weight=0;
-        nativePosePlayer=null;activeClip=default;
+        nativePosePlayer=null;activeClip=default;timing=null;
         if (graphActive && graph.IsValid()) graph.Destroy();
         graphActive = false;
         serviceMixer = default;
@@ -119,10 +144,12 @@ public sealed class BistroBuilderMotionRecipePlayerV1 : MonoBehaviour
     private void Update()
     {
         if (graphActive && externalRig != null) externalRig.SyncLayers();
-        if (graphActive && serviceMixer.IsValid() && defaultBlendSeconds > 0f)
+        if (graphActive && timing != null && activeClip.IsValid())
+            activeClip.SetTime(timing.Clip((BistroBuilderWaiterClock.Now - timingStartedAt) / timing.Seconds) * timingClipLength);
+        if (graphActive && serviceMixer.IsValid() && activeBlendSeconds > 0f)
         {
             float elapsed = Time.time - blendStartedAt;
-            float weight = Mathf.Clamp01(Mathf.Min(elapsed, blendDuration - elapsed) / defaultBlendSeconds);
+            float weight = Mathf.Clamp01(Mathf.Min(elapsed, blendDuration - elapsed) / activeBlendSeconds);
             serviceMixer.SetInputWeight(1, Mathf.SmoothStep(0f, 1f, weight));
         }
     }

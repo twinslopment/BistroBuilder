@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BistroBuilderOrderCompositionProfile
   coordinationPolicy: 0
   rules:
-  - enabled: 1
+  - enabled: 0
     courseIndex: 1
     compositionMode: 0
     menuDisplayOffset: 0
     sharedGroupSize: 2
   - enabled: 1
-    courseIndex: 2
+    courseIndex: 1
     compositionMode: 1
     menuDisplayOffset: 1
     sharedGroupSize: 2

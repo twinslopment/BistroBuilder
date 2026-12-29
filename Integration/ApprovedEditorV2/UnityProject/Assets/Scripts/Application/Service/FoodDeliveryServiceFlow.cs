@@ -465,6 +465,7 @@ public sealed class FoodDeliveryServiceFlow : MonoBehaviour
                 this
             );
 
+            yield return BistroBuilderWaiterServicePresentation.PourPendingDrinks(waiter, stop.Table);
             yield return ReturnEmptyTray(deliveryRun.SourceKitchen);
             activeRoutine = null;
             waiter.ClearAssignment();
@@ -618,6 +619,7 @@ public sealed class FoodDeliveryServiceFlow : MonoBehaviour
         CompleteOrCancelTaskWithoutRetry(order, orderLineId);
         NotifyDiningLineServed(order, orderLineId);
 
+        yield return BistroBuilderWaiterServicePresentation.PourPendingDrinks(waiter, order.Table);
         yield return ReturnEmptyTray(FindFirstObjectByType<KitchenSystem>());
         activeRoutine = null;
         waiter.ClearAssignment();

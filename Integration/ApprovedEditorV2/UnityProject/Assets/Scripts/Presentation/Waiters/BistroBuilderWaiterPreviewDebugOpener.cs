@@ -18,10 +18,16 @@ public static class BistroBuilderWaiterPreviewDebugBootstrap
         // 20261119w: sin bypass. La cola del pase (Navigation) debe bastar por si sola.
         BistroBuilderWaiterServicePresentation.PreviewAllowPassWithoutLease = false;
         BistroBuilderPerfProbe.Enabled = true;
+        // En la prueba, dos de los cuatro son camareras (2 y 4). "-camareras:1,2,3,4" elige otras; "-camareras:0", ninguna.
+        string ids = "2,4";
+        foreach (string arg in System.Environment.GetCommandLineArgs()) if (arg.StartsWith("-camareras:")) ids = arg.Substring(11);
+        var women = new HashSet<string>(ids.Split(','));
+        BistroBuilderWaiterServicePresentation.IsWaitress = id => women.Contains(id.ToString());
         var go = new GameObject("BB_PreviewDebugOpener");
         Object.DontDestroyOnLoad(go);
         go.AddComponent<BistroBuilderWaiterPreviewDebugOpener>();
         go.AddComponent<BistroBuilderWaiterPreviewRecorder>();
+        if (BistroBuilderWaiterClipProbe.Requested) go.AddComponent<BistroBuilderWaiterClipProbe>();
     }
 }
 
@@ -62,7 +68,7 @@ public sealed class BistroBuilderWaiterPreviewDebugOpener : MonoBehaviour
     private static readonly string[] TraceKeywords =
     {
         "Camarero", "camarero", "Ronda", "ronda", "Grupo", "Mesa ", "Comanda", "sirve", "servida",
-        "PRUEBA", "[COLA]", "[NAV]", "[VIDEO]", "[PIEL]", "[COSTE]", "[COSTE CPU]", "No se pudo", "sin ruta", "atrapado", "Punto de servicio", "Hora del juego",
+        "PRUEBA", "[COLA]", "[NAV]", "[VIDEO]", "[PIEL]", "[MESA]", "[COSTE]", "[COSTE CPU]", "No se pudo", "sin ruta", "atrapado", "Punto de servicio", "Hora del juego",
         "Estado del servicio", "Tarea", "Cliente"
     };
 
@@ -226,13 +232,15 @@ public sealed class BistroBuilderWaiterPreviewDebugOpener : MonoBehaviour
     private bool TryOpenSoloService()
     {
         ConfigureSoloCustomers();
-        bool opened = service.TryOpenService();
+        // Solo en esta build de prueba: la cocina de la escena no lleva equipo comprado y, desde la 0.28.5x, sin él no se abre.
+        service.BindInstalledKitchen(null);
+        bool opened = service.TryOpenService(out string openError);
         if (opened)
         {
             soloServiceOpened = true;
             ForceSoloWaiter();
         }
-        Trace(opened ? "Servicio abierto en modo prueba." : "No se pudo abrir el servicio (estado " + service.CurrentState + ").");
+        Trace(opened ? "Servicio abierto en modo prueba." : "No se pudo abrir el servicio (estado " + service.CurrentState + "): " + openError);
         return opened;
     }
 
@@ -474,6 +482,12 @@ public sealed class BistroBuilderWaiterPreviewDebugOpener : MonoBehaviour
             new Vector3(0f, legHeight * 0.5f, 0f), new Vector3(width - 0.1f, legHeight, depth - 0.1f), woodMaterial);
         GameObject top = CreateBox("Tablero", testServiceTable.transform,
             new Vector3(0f, legHeight + topThickness * 0.5f, 0f), new Vector3(width, topThickness, depth), woodMaterial);
+
+        // Que Navigation la rodee como a cualquier mueble alto: sin esto los camareros cruzaban por dentro de la mesa de pase.
+        var block = new GameObject("BB_NavPase"); block.transform.SetParent(testServiceTable.transform, false); block.transform.localPosition = new Vector3(0f, .65f, 0f);
+        block.AddComponent<BoxCollider>().size = new Vector3(width, 1.3f, depth);
+        Physics.SyncTransforms();
+        FindFirstObjectByType<BistroBuilderNavigationService>()?.RebuildNavigationTopology();
 
         // La superficie de transferencia (donde aparece el plato) pasa a apoyarse en el tablero,
         // cerca del borde que mira al camarero. Asi el mueble de referencia del gesto es esta mesa.

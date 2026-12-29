@@ -28,6 +28,15 @@ public sealed class TableCleaningServiceFlow : MonoBehaviour
     [SerializeField, Min(0.1f)]
     private float cleaningDuration = 3f;
 
+    [Header("Limpieza visible (17/12)")]
+    [Tooltip("Progreso del gesto LimpiarMesa (0-1) en que empieza la segunda pasada del paño.")]
+    [SerializeField, Range(0f, 1f)]
+    private float secondPassStart = 0.5f;
+
+    [Tooltip("Segundos que tardan los platos y bebidas de la mesa en desvanecerse durante la segunda pasada.")]
+    [SerializeField, Min(0.1f)]
+    private float fadeDuration = 0.8f;
+
     private Coroutine activeRoutine;
 
     /// <summary>
@@ -156,9 +165,26 @@ public sealed class TableCleaningServiceFlow : MonoBehaviour
             this
         );
 
-        yield return new WaitForSeconds(
-            cleaningDuration
-        );
+        // (17/12) El camarero pasa el paño (gesto LimpiarMesa: dos idas y vueltas). En la segunda pasada los platos y
+        // bebidas que quedaron en la mesa se desvanecen (solo esos objetos, con fundido de opacidad), sin recogerlos.
+        var items = BistroBuilderTableItemsFade.ItemsOn(table);
+        var presenter = waiter.GetComponent<BistroBuilderWaiterServicePresentation>();
+        bool animated = presenter != null && presenter.IsConfigured;
+        Coroutine fade = StartCoroutine(FadeOnSecondPass(presenter, animated, items));
+        var wipe = new BistroBuilderWaiterGestureResult();
+        yield return BistroBuilderWaiterServicePresentation.Perform(
+            waiter, BistroBuilderWaiterGesture.ClearTable, table.gameObject, cleaningDuration, wipe);
+        if (animated && !wipe.Completed)
+        {
+            // Si el gesto no se pudo reproducir, la mesa se limpia igualmente en el tiempo de siempre.
+            Debug.LogWarning($"Camarero {waiter.WaiterId}: no se pudo reproducir LimpiarMesa ({wipe.Error}); limpieza sin gesto.", this);
+            if (fade != null) StopCoroutine(fade);
+            fade = StartCoroutine(FadeOnSecondPass(presenter, false, items));
+            yield return new WaitForSeconds(cleaningDuration);
+        }
+        if (fade != null) StopCoroutine(fade);
+        for (int i = 0; i < items.Count; i++)
+            if (items[i] != null) items[i].gameObject.SetActive(false);
 
         // Comprobamos que la tarea no haya cambiado mientras
         // transcurría el tiempo de limpieza.
@@ -206,6 +232,32 @@ public sealed class TableCleaningServiceFlow : MonoBehaviour
             TableState.Free
         );
         TableCleaned?.Invoke(table);
+    }
+
+    /// <summary>
+    /// Espera a la segunda pasada del paño y desvanece los platos y bebidas de la mesa.
+    /// </summary>
+    private IEnumerator FadeOnSecondPass(BistroBuilderWaiterServicePresentation presenter, bool animated,
+        System.Collections.Generic.List<BistroBuilderWaiterServiceItemVisual> items)
+    {
+        if (items.Count == 0) yield break;
+        if (animated)
+        {
+            float limit = Time.time + 20f;
+            while (Time.time < limit)
+            {
+                var props = presenter.Props;
+                if (props != null && props.HasVisualContact && props.Gesture == BistroBuilderWaiterGesture.ClearTable &&
+                    props.GestureProgress >= secondPassStart)
+                    break;
+                yield return null;
+            }
+        }
+        else
+        {
+            yield return new WaitForSeconds(cleaningDuration * secondPassStart);
+        }
+        yield return BistroBuilderTableItemsFade.FadeOut(items, fadeDuration);
     }
 
     /// <summary>

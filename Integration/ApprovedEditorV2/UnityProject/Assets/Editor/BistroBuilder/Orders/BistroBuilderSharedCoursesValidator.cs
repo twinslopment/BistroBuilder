@@ -374,9 +374,10 @@ public static class BistroBuilderSharedCoursesValidator
 
         result.Correct("Perfil de composición validado.");
 
-        HashSet<int> courses = new HashSet<int>();
+        // D-053: cada comensal recibe un plato y una bebida. Los pases múltiples y el plato de centro siguen
+        // existiendo como capacidad (los prueba el autotest con su propio perfil), pero la carta de sala no los usa.
         bool hasShared = false;
-        bool hasIndividual = false;
+        int individualRules = 0;
 
         for (int index = 0; index < profile.Rules.Count; index++)
         {
@@ -387,42 +388,32 @@ public static class BistroBuilderSharedCoursesValidator
                 continue;
             }
 
-            courses.Add(rule.CourseIndex);
             hasShared |= rule.CompositionMode ==
                          BistroBuilderOrderLineCompositionMode
                              .SharedAllCustomers ||
                          rule.CompositionMode ==
                          BistroBuilderOrderLineCompositionMode.SharedGroups;
-            hasIndividual |= rule.CompositionMode ==
-                             BistroBuilderOrderLineCompositionMode
-                                 .IndividualPerCustomer;
+            if (rule.CompositionMode ==
+                BistroBuilderOrderLineCompositionMode.IndividualPerCustomer)
+                individualRules++;
         }
 
-        if (courses.Count >= 2)
+        if (!hasShared)
         {
-            result.Correct("El perfil contiene al menos dos pases reales.");
+            result.Correct("El perfil no añade platos de más a la mesa.");
         }
         else
         {
-            result.Error("El perfil necesita al menos dos pases para 367F.");
+            result.Error("El perfil añade un plato de centro: cada comensal debe recibir uno solo (D-053).");
         }
 
-        if (hasShared)
+        if (individualRules == 1)
         {
-            result.Correct("El perfil genera platos compartidos.");
+            result.Correct("El perfil da un plato a cada comensal.");
         }
         else
         {
-            result.Error("El perfil no genera platos compartidos.");
-        }
-
-        if (hasIndividual)
-        {
-            result.Correct("El perfil conserva platos individuales.");
-        }
-        else
-        {
-            result.Error("El perfil no conserva platos individuales.");
+            result.Error("El perfil debe dar exactamente un plato a cada comensal (D-053).");
         }
     }
 

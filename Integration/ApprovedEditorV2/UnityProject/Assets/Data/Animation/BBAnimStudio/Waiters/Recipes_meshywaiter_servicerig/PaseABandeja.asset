@@ -21,7 +21,7 @@ MonoBehaviour:
   fallbackMotionId: 
   syncPoints:
   - markerId: contact
-    normalizedTime: 0.28440368
+    normalizedTime: 0.27710843
     kind: 1
   variants:
   - variantId: primary

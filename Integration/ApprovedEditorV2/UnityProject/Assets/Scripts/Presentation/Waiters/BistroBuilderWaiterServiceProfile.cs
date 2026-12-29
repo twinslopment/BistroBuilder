@@ -4,7 +4,9 @@ using UnityEngine;
 
 public enum BistroBuilderWaiterGesture
 {
-    TakeOrder, Pickup, Serve, PresentBill, CollectPayment, ClearTable, Unload, TakeTray, StowTray
+    TakeOrder, Pickup, Serve, PresentBill, CollectPayment, ClearTable, Unload, TakeTray, StowTray,
+    // (23/12) gestos de BB Anim Studio que faltaban por conectar; siempre al final: los números están guardados en los perfiles
+    DeliverMenu, PourWater, PourWine
 }
 
 [Serializable]
@@ -29,13 +31,22 @@ public sealed class BistroBuilderWaiterServiceProfile : ScriptableObject
 {
     public const string ResourcePath = "BistroBuilder/WaiterService/DefaultProfile";
     public GameObject characterPrefab;
+    /// <summary>La misma presentación con el cuerpo de la camarera (vacío si no hay).</summary>
+    public BistroBuilderWaiterServiceProfile waitress;
     public RuntimeAnimatorController controller;
     public GameObject trayPrefab;
     public GameObject tabletPrefab;
     public GameObject terminalPrefab;
     public GameObject platePrefab;
     public GameObject drinkPrefab;
+    public GameObject wineGlassPrefab;
+    public GameObject menuPrefab;
+    public GameObject billPrefab;
+    public GameObject jugPrefab;
+    public GameObject bottlePrefab;
     [Min(0.1f)] public float walkSpeed = 0.85f;
+    /// <summary>Velocidad a la que el clip de andar no patina; el paso se acelera o frena según lo que avance de verdad.</summary>
+    [Min(0.1f)] public float walkClipSpeed = 1.4f;
     [Min(0.1f)] public float acceleration = 1.7f;
     public Vector3 trayLocalPosition = new Vector3(0f, 0.035f, 0.035f);
     public Vector3 trayLocalEuler;

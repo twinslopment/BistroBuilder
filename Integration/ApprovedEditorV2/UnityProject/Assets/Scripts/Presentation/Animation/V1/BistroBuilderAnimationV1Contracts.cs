@@ -51,6 +51,8 @@ public sealed class BistroBuilderAnimationExecutionRequest
     [Range(0f, 1f)] public float commitNormalizedTime = 0.5f;
     [Min(0.1f)] public float commitTimeoutSeconds = 2f;
     [Min(0.1f)] public float watchdogTimeoutSeconds = 8f;
+    /// <summary>Empieza en este mismo fotograma, sin las tres fases de espera previas.</summary>
+    public bool startImmediately;
     public bool requiresAuthoritativeCommit = true;
     public bool protectedQualityWindow;
     public BistroBuilderMotionRecoveryMode recoveryMode = BistroBuilderMotionRecoveryMode.SemanticSafePose;

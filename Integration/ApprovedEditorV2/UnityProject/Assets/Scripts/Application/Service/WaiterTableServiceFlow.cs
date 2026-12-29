@@ -139,7 +139,28 @@ public sealed class WaiterTableServiceFlow : MonoBehaviour
         table.SetState(TableState.TakingOrder);
         customerGroup.SetState(CustomerGroupState.Ordering);
 
-        yield return new WaitForSeconds(takingOrderDuration);
+        // (23/12) Gestos reales: entrega la carta y, sin soltar el movimiento, toma nota con la tablet. La carta se retira
+        // sola al terminar el pedido (BistroBuilderTableServiceProp). Sin personaje animado se conserva la espera de siempre.
+        var presentation = waiter.GetComponent<BistroBuilderWaiterServicePresentation>();
+        if (presentation != null && presentation.IsConfigured)
+        {
+            var deliverMenu = new BistroBuilderWaiterGestureResult();
+            yield return BistroBuilderWaiterServicePresentation.Perform(waiter, BistroBuilderWaiterGesture.DeliverMenu, table.gameObject, 0.1f, deliverMenu);
+            if (!deliverMenu.Completed) Debug.LogWarning("Camarero " + waiter.WaiterId + ": no pudo entregar la carta (" + deliverMenu.Error + ").", this);
+        }
+        var takeOrder = new BistroBuilderWaiterGestureResult();
+        yield return BistroBuilderWaiterServicePresentation.Perform(waiter, BistroBuilderWaiterGesture.TakeOrder, table.gameObject, takingOrderDuration, takeOrder);
+        if (!takeOrder.Completed)
+        {
+            Debug.LogWarning("Camarero " + waiter.WaiterId + ": no pudo reproducir TomarNota (" + takeOrder.Error + ").", this);
+            yield return new WaitForSeconds(takingOrderDuration);
+        }
+        if (waiter.AssignedTable != table || table.AssignedCustomerGroup != customerGroup)
+        {
+            Debug.LogWarning("La asignación cambió mientras se tomaba nota.", this);
+            activeServiceRoutine = null;
+            yield break;
+        }
 
         RestaurantOrder order =
             orderSystem.CreateOrder(table, waiter);

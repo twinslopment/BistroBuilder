@@ -462,6 +462,8 @@ Category: CANONICAL
 
 ## Integración actual
 
+El 29/12/2026 se integra el servicio de camareros con gestos naturales y vajilla real: carta, comanda en tableta, pase, servicio, agua, vino, cuenta, cobro y limpieza, además del nuevo andar y del orden en el pase. Cada comensal recibe un plato y una bebida (D-053). Quedan roces breves de piernas y antebrazos con las sillas al llegar a la mesa. [Contrato de servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md).
+
 La versión `0.28.63` (29/12/2026) pone al cocinero a trabajar en los puestos reales de la cocina, resuelve las comandas sin existencias y avisa al jugador cuando la despensa está vacía (D-052). [Contrato de servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md).
 
 La versión `0.28.61` (24/12/2026) incorpora el marmitón: puesto contratable en Personal, turnos, nómina y requisito de apertura. En servicio lava la vajilla de cada mesa limpiada, con prioridad del lavavajillas sobre el fregadero. El catálogo de Cocina añade el lavavajillas y un fregadero de una pila, y el fregadero doble existente admite el lavado. [Contrato de servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md).
@@ -2649,9 +2651,13 @@ La comanda canónica soporta líneas, consumidores múltiples y pases. En compar
 
 Paella valenciana, arroz negro, arroz del senyoret y fideuá requieren que al menos dos clientes de la misma mesa elijan el mismo plato. Cada preparación cubre de dos a seis personas. Si lo eligen más de seis y hay existencias, la comanda reparte las raciones entre varias preparaciones equilibradas (siete dan cuatro y tres). Quien quede sin un grupo válido elige otro plato disponible. La carta muestra el rango y el precio por persona. Se conserva la receta de un comensal y la comanda multiplica el precio y la reserva de ingredientes por las raciones de cada preparación. El arroz con leche se pide por raciones individuales. Solo se activa esta regla en fichas de platos configurados para compartir.
 
+### Un plato y una bebida por comensal (D-053)
+
+Cada comensal pide **un plato y una bebida**. La mesa no pide un plato de centro aparte ni un segundo pase, así que el camarero nunca deja un plato encima de otro. Los platos para varios (paella, fideuá) siguen contando como el plato de quienes los eligen. El reparto se define en `BB_Default_Order_Composition_367F`. Durante la comida no se retira nada. Cuando el grupo paga y se va, el camarero limpia y los platos y las bebidas se desvanecen a la segunda pasada del paño.
+
 ### Falta de existencias (D-052)
 
-La mesa pide solo lo que la despensa cubre para **todo** el grupo. `BistroBuilderOrderCompositionService` descuenta cada línea en `BistroBuilderOrderStockLedger` con la misma regla que usa después la reserva de inventario. Si la comanda completa no cabe, renuncia por este orden al plato compartido del centro, a los platos para varios y, por último, reparte aquello de lo que quedan más raciones. Una bebida agotada no impide la comanda.
+La mesa pide solo lo que la despensa cubre para **todo** el grupo. `BistroBuilderOrderCompositionService` descuenta cada línea en `BistroBuilderOrderStockLedger` con la misma regla que usa después la reserva de inventario. Si la comanda completa no cabe, renuncia primero a los platos para varios y, después, reparte aquello de lo que quedan más raciones. Una bebida agotada no impide la comanda.
 
 Si no hay comida para todos, el grupo se marcha sin pedir. La mesa queda `Free` porque no se ha usado, `OrderSystem.GroupLeftWithoutOrder` lo comunica y cuenta como grupo perdido en el cierre, aviso en Actividad y mala valoración de la visita. Cualquier otro fallo al tomar nota se reintenta como máximo tres veces y después el grupo también se marcha: un camarero nunca queda en bucle en una mesa.
 
@@ -2689,6 +2695,8 @@ El puesto de lavado y el cubo son requisitos de apertura. El fregadero cubre el 
 `CocinaDemostracion` monta una cocina amueblada para revisión. Solo se activa con `--bb-demo-cocina` o con el archivo `DEMO_COCINA.txt` junto al ejecutable, y guarda en una carpeta propia.
 
 ## Camareros
+Los camareros recorren la sala a 1,45 m/s con pasos de unos 70 cm. `BistroBuilderWaiterGait` coloca cadera, piernas y brazo libre sobre la captura. El pie que pisa no patina y quien se detiene a ceder el paso espera de pie. `BistroBuilderWaiterChoreography` y `BistroBuilderWaiterBody` hacen los gestos de servicio con la vajilla real y no alargan el tiempo por mesa. En el pase se respeta la cola aunque el juego sufra un tirón y quien va de vacío se aparta del que sale con la bandeja cargada. El camarero que se queda libre entre las mesas vuelve a su sitio junto a la cocina para no tapar los pasillos.
+
 Gestión por zonas: comedor interior, terraza, barra y apoyo. Asignación automática considera cercanía, carga y prioridad; jefe de sala opcional. No existen descansos manuales como minijuego. Personal laboral y agentes runtime siguen siendo dominios separados.
 
 ### Rangos de mesas (D-049)
@@ -8036,6 +8044,7 @@ Category: CANONICAL
 | D-050 | VIGENTE | El 16/12/2026 el creador aprueba que el encuentro entre un tabique nuevo y el perímetro se resuelva con un redondeo tangente de la geometría del muro. El criterio visual se verifica con la malla desnuda. Revestimientos y zócalos recorren ese mismo perfil. El alcance comprende Pared y los tabiques de Habitación que conectan con el perímetro. [Contrato](../20_GAME_SYSTEMS/CONSTRUCTION_AUTHORING.md#encuentro-estructural-con-el-perímetro--d-050). |
 | D-051 | VIGENTE | El 24/12/2026 el creador añade el puesto de **marmitón**, contratable en la lista de empleados. Sin marmitón no se puede abrir el restaurante. Lava la vajilla cada vez que se limpia una mesa. Si hay lavavajillas y fregadero instalados a la vez, usa el lavavajillas. Sustituye el lavado por tandas en pausas y cierre. [Servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md#lavado-y-residuos). |
 | D-052 | VIGENTE | El 29/12/2026 el creador pide que una mesa sin existencias no deje al camarero en bucle y que el jugador reciba un **aviso cuando la despensa está vacía**. La mesa pide lo que alcanza para todo el grupo; si no hay para todos, se marcha. [Servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md#falta-de-existencias-d-052). |
+| D-053 | VIGENTE | El 29/12/2026 el creador confirma que cada comensal recibe **un solo plato y una sola bebida**. Se retira de la comanda de sala el plato de centro compartido, que acababa encima del plato de un comensal. Nada se retira durante la comida; platos y bebidas se desvanecen a la segunda pasada del paño, con la mesa ya vacía. [Servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md#un-plato-y-una-bebida-por-comensal-d-053). |
 
 ---
 

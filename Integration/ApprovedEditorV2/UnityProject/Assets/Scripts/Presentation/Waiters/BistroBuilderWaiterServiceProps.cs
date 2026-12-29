@@ -14,6 +14,14 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
     private GameObject tray;
     private GameObject tablet;
     private GameObject terminal;
+    // (17/12) Paño de limpiar mesa (gesto LimpiarMesa): va apoyado en la mesa bajo la palma derecha.
+    private GameObject cloth;
+    private GameObject menu, bill, jug, bottle;
+    private BistroBuilderWaiterGrips.Grip plateGrip;
+    private GameObject authoredProp, gestureTarget;
+    private bool leftOnTable;
+    private readonly List<BistroBuilderWaiterServiceItemVisual> pouring = new List<BistroBuilderWaiterServiceItemVisual>();
+    private const float ClothLength = 0.20f, ClothThickness = 0.031f;
     private BistroBuilderWaiterServiceItemVisual currentItem;
     private readonly List<Transform> traySlots = new List<Transform>();
     private readonly List<BistroBuilderWaiterServiceItemVisual> carried = new List<BistroBuilderWaiterServiceItemVisual>();
@@ -22,30 +30,35 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
     private Vector3 destinationPoint;
     private bool transferredToHand;
     private bool contactConfirmed;
-    private BistroBuilderWaiterHandContact handContact;
+    // Tronco, brazos, manos y objetos: un único sistema (ver BistroBuilderWaiterChoreography).
+    private BistroBuilderWaiterBody body;
+    private BistroBuilderWaiterChoreography play;
+    private readonly BistroBuilderWaiterChoreography.Scene scene = new BistroBuilderWaiterChoreography.Scene();
+    private bool approaching;
+    public BistroBuilderWaiterBody Body => body;
     private BistroBuilderWaiterGesture activeGesture;
     private float gestureTime;
     private bool gestureActive;
-    private Transform destinationSlot;
-    private float contactSurfaceHeight;
+    private Transform destinationSlot, traySlot;
     private Transform originalItemParent;
     private Vector3 originalItemPosition;
     private Quaternion originalItemRotation;
     private float maxCarryReachError;
-    private Quaternion grabRotation = Quaternion.identity;
-    private Transform gazeTarget;
-    public float TabletPenetration => handContact != null && ((tablet != null && tablet.activeSelf) || (terminal != null && terminal.activeSelf)) ? handContact.TabletPenetration : 0f;
-    public float TrayPenetration => handContact != null && HasTray ? handContact.TrayPenetration : 0f;
-    public float ItemPenetration => handContact != null && currentItem != null ? handContact.ItemPenetration : 0f;
-    public int HandSurfaceSamples => handContact != null ? handContact.SkinSampleCount : 0;
+    // Medidas que leían las pruebas antiguas de contacto por piel; el sistema nuevo coloca el objeto desde la propia mano.
+    public float TabletPenetration => 0f;
+    public float TrayPenetration => 0f;
+    public float ItemPenetration => 0f;
+    public int HandSurfaceSamples => 0;
     public bool HasVisualContact => gestureActive;
     public float GestureProgress => gestureTime;
+    /// <summary>Cuánto está trabajando el brazo (0-1): marca cómo acompañan la cadera, el tronco y el hombro.</summary>
+    public float Reach => play != null ? play.Reach : 0f;
     public BistroBuilderWaiterGesture Gesture => activeGesture;
-    public string ContactDiagnostic => handContact != null ? handContact.CollisionDetail : string.Empty;
-    public float ContactReachError => handContact != null ? handContact.ReachError : 0f;
-    public Vector3 ContactWristGoal => handContact != null ? handContact.WristGoal : Vector3.zero;
-    public float GripSurfaceGap => handContact != null ? handContact.GripSurfaceGap : float.PositiveInfinity;
-    public float LastIndexContactError { get; private set; } = float.PositiveInfinity;
+    public string ContactDiagnostic => string.Empty;
+    public float ContactReachError => play != null ? play.ReachError : 0f;
+    public Vector3 ContactWristGoal => play != null ? play.RightWrist : Vector3.zero;
+    public float GripSurfaceGap => 0f;
+    public float LastIndexContactError => 0f;
     public float IndexContactWeight { get; private set; }
 
     public bool HasTray => tray != null && tray.activeSelf;
@@ -54,6 +67,8 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
     public bool TabletVisible => tablet != null && tablet.activeSelf;
     public Transform Tablet => tablet != null ? tablet.transform : null;
     public BistroBuilderWaiterServiceItemVisual CurrentItem => currentItem;
+    /// <summary>Carta, cuenta, tableta, datáfono, jarra, botella o paño que tiene ahora en la mano.</summary>
+    public Transform ShownProp => authoredProp != null && authoredProp.activeSelf ? authoredProp.transform : null;
 
     public void AttachRecovered(BistroBuilderWaiterServiceItemVisual item)
     {
@@ -84,7 +99,7 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
             {
                 if (item == null || item == candidate) continue;
                 Vector3 p = tray.transform.InverseTransformPoint(item.transform.position);
-                float clearance = (candidate != null && candidate.IsDrink ? .0275f : .095f) + (item.IsDrink ? .0275f : .095f) + .008f;
+                float clearance = (candidate != null ? candidate.Radius : BistroBuilderWaiterServiceItemVisual.PlateRadius) + item.Radius + .005f;
                 if (Vector2.Distance(new Vector2(p.x, p.z), new Vector2(slot.localPosition.x, slot.localPosition.z)) < clearance) { fits = false; break; }
             }
             if (!fits) continue;
@@ -92,9 +107,7 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
             // corner is outside this character's right-arm reach. Drinks start at right/front.
             bool rightSide = slot.localPosition.x >= .05f;
             bool front = slot.localPosition.z <= -.05f, back = slot.localPosition.z >= .05f;
-            bool drink = candidate != null && candidate.IsDrink;
-            float score = drink ? (rightSide && front ? 0f : rightSide && back ? 1f : rightSide ? 2f : 3f) :
-                (!rightSide && front ? 0f : rightSide && back ? 1f : rightSide && front ? 2f : 3f);
+            float score = !rightSide && front ? 0f : back ? 1f : rightSide && front ? 2f : 3f;   // el de la mano derecha, el último: nunca se pasa el brazo por encima
             score += Mathf.Abs(slot.localPosition.x) * .01f + Mathf.Abs(slot.localPosition.z) * .001f;
             if (score < best) { selected = slot; best = score; }
         }
@@ -112,54 +125,284 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
         if (leftHand == null || rightHand == null) return;
         if (tray == null)
         {
-            tray = Instantiate(profile.trayPrefab, leftHand);
+            // Cuelga del camarero, no de la mano: la animación de base recoloca la mano cada fotograma antes de que el gesto la ponga en su sitio.
+            tray = Instantiate(profile.trayPrefab, transform);
             tray.name = "ServiceTrayLeft";
             tray.transform.SetLocalPositionAndRotation(profile.trayLocalPosition, Quaternion.Euler(profile.trayLocalEuler));
+            PreservePropSize(tray.transform);
             tray.SetActive(false);
             int capacity = Mathf.Max(1, waiter.FoodDeliveryCapacity);
-            int columns = Mathf.CeilToInt(Mathf.Sqrt(capacity));
-            int rows = Mathf.CeilToInt(capacity / (float)columns);
-            var trayMesh = tray.GetComponentInChildren<MeshRenderer>();
-            if (trayMesh != null)
-                // Bandeja de servicio real: ~38 cm para 2x2 platos (antes 44 cm, parecia un tablero).
-                trayMesh.transform.localScale = new Vector3(Mathf.Max(0.36f, columns * TraySlotSpacing + 0.02f), 0.018f, Mathf.Max(0.28f, rows * TraySlotSpacing + 0.02f));
-            for (int i = 0; i < columns * rows; i++)
+            // Platos reales de Ø27 cm: van en corona, con los pies (Ø8 cm) sobre la bandeja y las alas asomando por fuera,
+            // como se llevan de verdad. La bandeja crece lo justo para que apoyen todos (3 platos: Ø45 cm).
+            float ring = capacity == 1 ? 0f : capacity == 2 ? .141f : .1405f / Mathf.Sin(Mathf.PI / capacity);
+            Transform body = tray.transform.Find("TrayBody"), model = tray.transform.Find("Model");
+            float surface = .009f;
+            if (body != null && model != null)
             {
+                float factor = Mathf.Max(1f, (ring + .055f) / .172f);
+                body.localScale *= factor;
+                model.localScale *= factor;
+                model.localPosition *= factor;
+                surface = body.localScale.y * .5f;
+            }
+            for (int i = 0; i < capacity; i++)
+            {
+                // El primero a la derecha y cerca (bebidas), los demás alrededor: ninguno al fondo a la izquierda.
+                float angle = (capacity == 2 ? 0f : -30f) * Mathf.Deg2Rad + i * 2f * Mathf.PI / capacity;
                 var slot = new GameObject("Load_" + i).transform;
                 slot.SetParent(tray.transform, false);
-                slot.localPosition = new Vector3((i % columns - (columns - 1) * 0.5f) * TraySlotSpacing, 0.014f, (i / columns - (rows - 1) * 0.5f) * TraySlotSpacing);
+                slot.localPosition = new Vector3(Mathf.Cos(angle) * ring, surface + .001f, Mathf.Sin(angle) * ring);
                 traySlots.Add(slot);
-            }
-            for (int row = 0; row < rows - 1; row++)
-            {
-                var slot = new GameObject("GlassLoad_" + row).transform;
-                slot.SetParent(tray.transform, false);
-                slot.localPosition = new Vector3((columns - 1) * TraySlotSpacing * .5f, .014f, (row + .5f - (rows - 1) * .5f) * TraySlotSpacing);
-                traySlots.Add(slot);
-            }
-            if (columns == 1 && rows == 1)
-            {
-                var slot = new GameObject("GlassLoad_0").transform; slot.SetParent(tray.transform, false);
-                slot.localPosition = new Vector3(.10f, .014f, 0f); traySlots.Add(slot);
             }
         }
-        if (tablet == null) tablet = Device(profile.tabletPrefab, "OrderTablet");
+        if (tablet == null) { tablet = Device(profile.tabletPrefab, "OrderTablet"); DressTablet(tablet); }
         if (terminal == null) terminal = Device(profile.terminalPrefab, "PaymentTerminal");
+        if (menu == null && profile.menuPrefab != null) menu = Device(profile.menuPrefab, "Menu");
+        if (bill == null && profile.billPrefab != null) bill = Device(profile.billPrefab, "BillFolder");
+        if (jug == null && profile.jugPrefab != null) jug = Device(profile.jugPrefab, "WaterJug");
+        if (bottle == null && profile.bottlePrefab != null) bottle = Device(profile.bottlePrefab, "WineBottle");
+        plateGrip = BistroBuilderWaiterGrips.Find(animator, "Plate");
+        if (cloth == null) cloth = CreateCloth();
         rig = GetComponent<BistroBuilderCharacterRigAdapter>();
         if (rig == null) rig = gameObject.AddComponent<BistroBuilderCharacterRigAdapter>();
-        handContact = new BistroBuilderWaiterHandContact();
-        handContact.Configure(animator, profile);
+        if (body == null) { body = new BistroBuilderWaiterBody(animator, profile); play = new BistroBuilderWaiterChoreography(body); }
+    }
+
+    /// <summary>A dónde mira el camarero en cada momento del gesto: al cliente y a lo que tiene entre manos.</summary>
+    public bool TryGetAttention(out Vector3 point)
+    {
+        point = default;
+        if (!gestureActive || activeGesture == BistroBuilderWaiterGesture.TakeTray || activeGesture == BistroBuilderWaiterGesture.StowTray) return false;
+        if (activeGesture == BistroBuilderWaiterGesture.ClearTable) { if (cloth == null) return false; point = cloth.transform.position; return true; }
+        if (currentItem != null)
+        {
+            // Mira lo que va a coger, lo sigue y suelta la mirada cuando ya está en su sitio.
+            if (gestureTime > .74f) return false;
+            point = gestureTime > .40f ? destinationPoint : currentItem.transform.position; return true;
+        }
+        if (pouring.Count > 0 && pouring[0] != null) { point = pouring[0].transform.position; return true; }
+        bool object_ = activeGesture == BistroBuilderWaiterGesture.TakeOrder ? gestureTime > .34f && gestureTime < .72f :
+            activeGesture == BistroBuilderWaiterGesture.CollectPayment ? gestureTime > .20f && gestureTime < .48f : gestureTime < .44f;
+        if (object_ && authoredProp != null) { point = leftOnTable ? scene.spot : authoredProp.transform.position; return true; }
+        return TryGetDiner(out point);
+    }
+
+    private bool TryGetDiner(out Vector3 point)
+    {
+        point = default;
+        var seating = gestureTarget != null ? gestureTarget.GetComponent<RestaurantTableSeatingConfiguration>() : null;
+        if (seating == null) return false;
+        dinerSlots.Clear(); seating.WriteCurrentSlots(dinerSlots);
+        float best = float.PositiveInfinity;
+        foreach (var slot in dinerSlots)
+        {
+            Vector3 toSeat = slot.AssociationPosition - transform.position; toSeat.y = 0f;
+            float cost = toSeat.magnitude + (Vector3.Dot(toSeat.normalized, transform.forward) < .2f ? 2f : 0f);
+            if (cost < best) { best = cost; point = slot.AssociationPosition; point.y = transform.position.y; }
+        }
+        if (animator != null) point.y = animator.transform.position.y + 1.15f;
+        return best < 10f;
+    }
+    private readonly List<RestaurantTableSeatSlot> dinerSlots = new List<RestaurantTableSeatSlot>();
+
+    private void PrepareAuthored(BistroBuilderWaiterGesture gesture, GameObject target)
+    {
+        authoredProp = null; gestureTarget = target; leftOnTable = false;
+        pouring.Clear(); scene.hasGlass = false; scene.obstacles.Clear();
+        authoredProp = gesture == BistroBuilderWaiterGesture.TakeOrder ? tablet : gesture == BistroBuilderWaiterGesture.CollectPayment ? terminal :
+            gesture == BistroBuilderWaiterGesture.PresentBill ? bill : gesture == BistroBuilderWaiterGesture.DeliverMenu ? menu :
+            gesture == BistroBuilderWaiterGesture.PourWater ? jug : gesture == BistroBuilderWaiterGesture.PourWine ? bottle :
+            gesture == BistroBuilderWaiterGesture.ClearTable ? cloth : null;
+        if (authoredProp == null) return;
+        scene.hasDiner = TryGetDiner(out scene.diner);
+        if (gesture == BistroBuilderWaiterGesture.TakeOrder || gesture == BistroBuilderWaiterGesture.CollectPayment) return;
+        scene.surfaceY = TryResolveSurface(target, out Transform surface) ? surface.position.y : animator.transform.position.y + .75f;
+        Vector3 forward = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized, right = Vector3.Cross(Vector3.up, forward);
+        TryGetServiceContact(gesture, target, null, null, out _, out Renderer furniture);
+        Vector3 edge = transform.position + forward * .40f; float width = .8f, depth = .6f;
+        if (furniture != null)
+        {
+            Bounds b = furniture.bounds; Vector3 origin = transform.position; origin.y = b.center.y;
+            if (b.IntersectRay(new Ray(origin, forward), out float hit)) edge = origin + forward * hit;
+            width = Mathf.Abs(right.x) * b.size.x + Mathf.Abs(right.z) * b.size.z; depth = Mathf.Abs(forward.x) * b.size.x + Mathf.Abs(forward.z) * b.size.z;
+        }
+        edge.y = scene.surfaceY;
+        if (gesture == BistroBuilderWaiterGesture.PourWater || gesture == BistroBuilderWaiterGesture.PourWine)
+        {
+            foreach (var glass in BistroBuilderTableItemsFade.ItemsOn(target != null ? target.GetComponent<RestaurantTable>() : null))
+                if (glass.NeedsPour && IsPouredBy(glass, gesture)) pouring.Add(glass);
+            pouring.Sort((a, c) => Vector3.Distance(transform.position, a.transform.position).CompareTo(Vector3.Distance(transform.position, c.transform.position)));
+            if (pouring.Count > 0) { scene.hasGlass = true; scene.glass = pouring[0].transform.position; scene.glassHeight = pouring[0].Height; }
+            else { scene.glass = edge + forward * .15f; scene.glassHeight = .12f; }
+            return;
+        }
+        if (gesture == BistroBuilderWaiterGesture.ClearTable)
+        {
+            scene.wipeEdge = edge; scene.wipeForward = forward; scene.wipeRight = right; scene.wipeWidth = width; scene.wipeDepth = depth;
+            foreach (var item in BistroBuilderTableItemsFade.ItemsOn(target != null ? target.GetComponent<RestaurantTable>() : null))
+                scene.obstacles.Add(new Vector4(item.transform.position.x, item.transform.position.z, item.Radius, 1f));
+            return;
+        }
+        // Carta y cuenta: el hueco libre se elige antes de moverse y la mano lo deja justo ahí.
+        foreach (var item in BistroBuilderTableItemsFade.ItemsOn(target != null ? target.GetComponent<RestaurantTable>() : null)) scene.obstacles.Add(new Vector4(item.transform.position.x, item.transform.position.z, item.Radius, 1f));
+        bool isMenu = gesture == BistroBuilderWaiterGesture.DeliverMenu; Vector3 square = Mathf.Abs(forward.x) > Mathf.Abs(forward.z) ? new Vector3(Mathf.Sign(forward.x), 0f, 0f) : new Vector3(0f, 0f, Mathf.Sign(forward.z));
+        float halfWide = isMenu ? .21f : .12f, halfDeep = isMenu ? .146f : .081f;
+        Vector3 half = Mathf.Abs(square.x) > .5f ? new Vector3(halfDeep, .01f, halfWide) : new Vector3(halfWide, .01f, halfDeep);
+        Vector3 wantedSpot = edge + forward * (halfDeep + .035f) + right * .10f;
+        scene.spot = furniture != null && target != null ? BistroBuilderTableServiceProp.FreeSpot(target.GetComponent<RestaurantTable>(), wantedSpot, half, furniture.bounds) : wantedSpot;
+        scene.spot.y = scene.surfaceY + .001f; scene.spotRotation = Quaternion.LookRotation(square, Vector3.up);
+    }
+
+    /// <summary>Echa a andar hacia la mesa con el objeto del gesto ya en la mano (no aparece de golpe al llegar).</summary>
+    public void BeginApproach(BistroBuilderWaiterGesture gesture)
+    {
+        if (gestureActive || HasTray || play == null) return;
+        GameObject prop = gesture == BistroBuilderWaiterGesture.PresentBill ? bill : gesture == BistroBuilderWaiterGesture.DeliverMenu ? menu : gesture == BistroBuilderWaiterGesture.PourWater ? jug :
+            gesture == BistroBuilderWaiterGesture.PourWine ? bottle : gesture == BistroBuilderWaiterGesture.ClearTable ? cloth : null;
+        if (prop == null) return;
+        HideDevices(); play.ForgetProp(); activeGesture = gesture; authoredProp = prop; approaching = true;
+    }
+    public void EndApproach() { if (approaching && !gestureActive) { HideDevices(); authoredProp = null; } approaching = false; }
+
+    public bool HasGlassToPour(GameObject table, BistroBuilderWaiterGesture gesture) => NearestGlassToPour(table, gesture) != null;
+
+    private static bool IsPouredBy(BistroBuilderWaiterServiceItemVisual glass, BistroBuilderWaiterGesture gesture) =>
+        glass.DrinkKind == (gesture == BistroBuilderWaiterGesture.PourWine ? BistroBuilderDrinkVisualKind.Wine : BistroBuilderDrinkVisualKind.Water);
+
+    private BistroBuilderWaiterServiceItemVisual NearestGlassToPour(GameObject target, BistroBuilderWaiterGesture gesture)
+    {
+        BistroBuilderWaiterServiceItemVisual nearest = null; float best = float.PositiveInfinity;
+        foreach (var glass in BistroBuilderTableItemsFade.ItemsOn(target != null ? target.GetComponent<RestaurantTable>() : null))
+        {
+            if (!glass.NeedsPour || !IsPouredBy(glass, gesture)) continue;
+            float distance = Vector3.Distance(transform.position, glass.transform.position);
+            if (distance < best) { best = distance; nearest = glass; }
+        }
+        return nearest;
+    }
+
+    private void LeaveOnTable(BistroBuilderWaiterGesture gesture, GameObject target)
+    {
+        var table = target != null ? target.GetComponent<RestaurantTable>() : null;
+        if (table == null || !TryResolveSurface(target, out Transform surface)) return;
+        var copy = Instantiate(authoredProp, authoredProp.transform.position, authoredProp.transform.rotation);
+        copy.name = gesture == BistroBuilderWaiterGesture.PresentBill ? "TableBill" : "TableMenu";
+        copy.transform.localScale = Vector3.one;
+        copy.SetActive(true);
+        leftOnTable = true;
+        authoredProp.SetActive(false);
+        TryGetServiceContact(gesture, target, null, null, out _, out Renderer furniture);
+        copy.AddComponent<BistroBuilderTableServiceProp>().Settle(table, furniture, surface.position.y, gesture == BistroBuilderWaiterGesture.PresentBill, scene.spot);
     }
 
     private GameObject Device(GameObject prefab, string deviceName)
     {
-        var device = Instantiate(prefab, leftHand);
+        var device = Instantiate(prefab, transform);
         device.name = deviceName;
         device.transform.SetLocalPositionAndRotation(profile.tabletLocalPosition, Quaternion.Euler(profile.tabletLocalEuler));
+        PreservePropSize(device.transform);
         device.SetActive(false);
         return device;
     }
 
+    /// <summary>La tableta es un modelo de 6 mm con la pantalla en negro: de lejos no se ve. Se le pone una funda de goma y una comanda en pantalla.</summary>
+    public static void DressTablet(GameObject device)
+    {
+        MeshFilter source = null; foreach (var f in device.GetComponentsInChildren<MeshFilter>(true)) if (f.sharedMesh != null && (source == null || f.sharedMesh.vertexCount > source.sharedMesh.vertexCount)) source = f;
+        Shader lit = Shader.Find("Universal Render Pipeline/Lit"); if (source == null || lit == null) return;
+        const float half = BistroBuilderWaiterChoreography.TabletHalf;
+        var rubber = new Material(lit); rubber.SetColor("_BaseColor", new Color(.05f, .40f, .62f)); rubber.SetFloat("_Smoothness", .22f);
+        var cover = new GameObject("Case"); cover.transform.SetParent(device.transform, false);
+        cover.AddComponent<MeshFilter>().sharedMesh = source.sharedMesh; cover.AddComponent<MeshRenderer>().sharedMaterial = rubber;
+        Bounds b = source.sharedMesh.bounds; cover.transform.localScale = new Vector3(.142f / b.size.x, (half * 2f - .001f) / b.size.y, .206f / b.size.z);
+        cover.transform.localPosition = new Vector3(0f, -.0005f, 0f) - Vector3.Scale(b.center, cover.transform.localScale);
+        var glass = new Material(lit); glass.SetTexture("_BaseMap", OrderScreen()); glass.SetColor("_BaseColor", Color.white); glass.SetFloat("_Smoothness", .35f);
+        var quad = new Mesh { name = "OrderScreen" }; const float x = .062f, z = .093f;
+        quad.vertices = new[] { new Vector3(-x, 0f, -z), new Vector3(-x, 0f, z), new Vector3(x, 0f, z), new Vector3(x, 0f, -z) }; quad.uv = new[] { new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(1f, 0f) };
+        quad.triangles = new[] { 0, 1, 2, 0, 2, 3 }; quad.RecalculateNormals(); quad.RecalculateBounds();
+        var screen = new GameObject("OrderScreen"); screen.transform.SetParent(device.transform, false); screen.transform.localPosition = new Vector3(0f, half + .0004f, 0f);
+        screen.AddComponent<MeshFilter>().sharedMesh = quad; var shown = screen.AddComponent<MeshRenderer>(); shown.sharedMaterial = glass; shown.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+    }
+    private static Texture2D orderScreen;
+    /// <summary>Comanda sencilla: cabecera de la mesa, líneas con su cantidad y botón de enviar.</summary>
+    private static Texture2D OrderScreen()
+    {
+        if (orderScreen != null) return orderScreen;
+        const int w = 128, h = 256; var t = new Texture2D(w, h, TextureFormat.RGB24, true) { name = "OrderScreen", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear, anisoLevel = 4 };
+        var p = new Color32[w * h]; Color32 paper = new Color32(246, 242, 232, 255), ink = new Color32(70, 66, 60, 255), soft = new Color32(196, 188, 172, 255), head = new Color32(30, 92, 84, 255), go = new Color32(222, 128, 46, 255), white = new Color32(255, 255, 255, 255);
+        void Fill(int x0, int y0, int x1, int y1, Color32 c) { for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++) p[y * w + x] = c; }
+        Fill(0, 0, w, h, paper); Fill(0, h - 40, w, h, head); Fill(12, h - 26, 66, h - 15, white); Fill(98, h - 28, 116, h - 12, go);
+        int[] length = { 62, 48, 70, 40, 56 };
+        for (int i = 0; i < 5; i++) { int y = h - 68 - i * 27; Fill(12, y, 26, y + 13, i < 3 ? head : soft); Fill(34, y + 3, 34 + length[i], y + 10, i < 3 ? ink : soft); Fill(12, y - 8, 116, y - 7, soft); }
+        Fill(12, 12, 116, 40, go); Fill(42, 22, 86, 30, white);
+        t.SetPixels32(p); t.Apply(true, true); return orderScreen = t;
+    }
+
+    /// <summary>Paño doblado (modelo de Meshy en Resources; si falta, una caja de 20 x 3 x 15 cm del mismo color).</summary>
+    private GameObject CreateCloth()
+    {
+        GameObject prefab = Resources.Load<GameObject>("BistroBuilder/WaiterService/WaiterCleaningCloth");
+        GameObject go;
+        if (prefab != null) go = Instantiate(prefab);
+        else
+        {
+            go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var col = go.GetComponent<Collider>(); if (col != null) Destroy(col);
+            go.transform.localScale = new Vector3(ClothLength, ClothThickness, 0.154f);
+        }
+        go.name = "CleaningCloth";
+        foreach (var c in go.GetComponentsInChildren<Collider>(true)) Destroy(c);
+        Shader lit = Shader.Find("Universal Render Pipeline/Lit");
+        if (lit != null)
+        {
+            var mat = new Material(lit);
+            Texture2D tex = Resources.Load<Texture2D>("BistroBuilder/WaiterService/WaiterCleaningCloth_color");
+            if (tex != null) mat.SetTexture("_BaseMap", tex);
+            mat.SetColor("_BaseColor", tex != null ? UnityEngine.Color.white : new Color(0.914f, 0.894f, 0.839f));
+            mat.SetFloat("_Smoothness", 0.15f);
+            foreach (var r in go.GetComponentsInChildren<Renderer>(true)) { var arr = r.sharedMaterials; for (int i = 0; i < arr.Length; i++) arr[i] = mat; r.sharedMaterials = arr; }
+        }
+        if (prefab != null)
+        {
+            // El modelo de Meshy viene a otra escala y con giro de importación: va dentro de un contenedor, tumbado
+            // (lado fino en vertical, lado largo a lo ancho del camarero), centrado y con 20 cm de largo.
+            var holder = new GameObject("CleaningCloth");
+            go.name = "Mesh";
+            go.transform.position = Vector3.zero;
+            go.transform.SetParent(holder.transform, true);
+            Bounds b = RendererBounds(go);
+            if (b.size.z < b.size.y && b.size.z <= b.size.x) go.transform.Rotate(Vector3.right, 90f, Space.World);
+            else if (b.size.x < b.size.y && b.size.x < b.size.z) go.transform.Rotate(Vector3.forward, 90f, Space.World);
+            b = RendererBounds(go);
+            if (b.size.z > b.size.x) go.transform.Rotate(Vector3.up, 90f, Space.World);
+            b = RendererBounds(go);
+            if (b.size.x > 1e-4f) go.transform.localScale *= ClothLength / b.size.x;
+            b = RendererBounds(go);
+            go.transform.position -= b.center;
+            Debug.Log("[MESA] Paño: " + b.size.ToString("0.000") + " m (ancho, alto, fondo).", this);
+            go = holder;
+        }
+        go.transform.SetParent(transform, true);
+        go.SetActive(false);
+        return go;
+    }
+
+    private static Bounds RendererBounds(GameObject root)
+    {
+        var rs = root.GetComponentsInChildren<Renderer>(true);
+        if (rs.Length == 0) return default;
+        Bounds b = rs[0].bounds; for (int i = 1; i < rs.Length; i++) b.Encapsulate(rs[i].bounds);
+        return b;
+    }
+
+    /// <summary>El tablero de una mesa: en las mesas reales el objeto de la mesa no tiene dibujo propio, lo tiene el mueble que cuelga de él.</summary>
+    public static Renderer TableTop(RestaurantTable table)
+    {
+        if (table == null) return null;
+        var r = table.GetComponent<Renderer>();
+        if (r == null && TryResolveSurface(table.gameObject, out Transform surface)) r = surface.GetComponentInParent<Renderer>();
+        return r != null ? r : table.GetComponentInChildren<Renderer>();
+    }
     public static bool TryResolveSurface(GameObject target, out Transform surface)
     {
         surface = null;
@@ -181,13 +424,14 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
     {
         currentItem = null; transferredToHand = false; contactConfirmed = false;
         activeGesture = gesture; gestureTime = 0f; gestureActive = true; destinationSlot = null;
+        scene.chained = !approaching; if (!approaching) play?.ForgetProp(); approaching = false;
+        PrepareAuthored(gesture, target);
         rig?.SetServiceContactOwnership(true);
-        handContact?.BeginGesture();
         rig?.SetRightHandTarget(null, 0f);
-        if (gesture == BistroBuilderWaiterGesture.TakeOrder || gesture == BistroBuilderWaiterGesture.PresentBill || gesture == BistroBuilderWaiterGesture.CollectPayment)
+        if (authoredProp != null)
         {
             if (tray != null) tray.SetActive(false);
-            HideDevices();
+            var shown = authoredProp; bool visible = shown.activeSelf; HideDevices(); shown.SetActive(visible);
             return;
         }
         HideDevices();
@@ -206,6 +450,7 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
         else if (gesture == BistroBuilderWaiterGesture.Unload && carried.Count > 0) currentItem = carried[0];
         if (currentItem == null || rightHand == null) return;
         currentItem.InInteraction = true;
+        traySlot = gesture != BistroBuilderWaiterGesture.Pickup && traySlots.Contains(currentItem.transform.parent) ? currentItem.transform.parent : null;
         originalItemParent = currentItem.transform.parent;
         originalItemPosition = currentItem.transform.localPosition;
         originalItemRotation = currentItem.transform.localRotation;
@@ -217,8 +462,7 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
             currentItem.TableSupport = tableSurface;
             destinationPoint = tableSurface.TransformPoint(TableOffset(currentItem));
         }
-        else if (FreeTraySlot(currentItem) != null) { destinationSlot = FreeTraySlot(currentItem); destinationPoint = destinationSlot.position; }
-        contactSurfaceHeight = Mathf.Min(sourcePoint.y, destinationPoint.y);
+        else if (FreeTraySlot(currentItem) != null) { destinationSlot = FreeTraySlot(currentItem); destinationPoint = destinationSlot.position; traySlot = destinationSlot; }
     }
 
     public bool TryGetServiceContact(BistroBuilderWaiterGesture gesture, GameObject target, RestaurantOrder order, string lineId, out Vector3 point, out Renderer furniture)
@@ -235,6 +479,13 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
         if (furniture == null && kitchen != null && kitchen.PickupPoint != null) furniture = kitchen.PickupPoint.GetComponentInParent<Renderer>();
         if (furniture == null) furniture = target.GetComponentInChildren<Renderer>();
         point = surface.position;
+        if (gesture == BistroBuilderWaiterGesture.PourWater || gesture == BistroBuilderWaiterGesture.PourWine)
+        {
+            var glass = NearestGlassToPour(target, gesture);
+            if (glass == null) return false;
+            point = glass.transform.position;
+            return furniture != null;
+        }
         var item = gesture == BistroBuilderWaiterGesture.Pickup ? FindOrCreateItem(order, lineId, target) : FindItem(order, lineId);
         if (gesture == BistroBuilderWaiterGesture.ClearTable)
             foreach (var candidate in FindObjectsByType<BistroBuilderWaiterServiceItemVisual>(FindObjectsSortMode.InstanceID))
@@ -258,33 +509,21 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
     public void UpdateGesture(BistroBuilderWaiterGesture gesture, float time)
     {
         gestureTime = time;
-        if (gesture == BistroBuilderWaiterGesture.TakeTray) { if (tray != null) tray.SetActive(time > 0.24f); return; }
-        if (gesture == BistroBuilderWaiterGesture.StowTray) { if (tray != null) tray.SetActive(time < 0.64f); return; }
-        if (gesture == BistroBuilderWaiterGesture.TakeOrder || gesture == BistroBuilderWaiterGesture.PresentBill)
+        if (authoredProp != null)
         {
-            if (tablet != null) tablet.SetActive(time > 0.12f && time < 0.88f);
-            if (gesture == BistroBuilderWaiterGesture.TakeOrder) UpdateIndexContact(tablet, time);
+            // El líquido sube mientras la jarra o la botella está inclinada.
+            float level = Mathf.Clamp01((time - .38f) / .30f);
+            for (int i = 0; i < pouring.Count; i++) if (pouring[i] != null) pouring[i].SetLevel(level);
             return;
         }
-        if (gesture == BistroBuilderWaiterGesture.CollectPayment)
-        { if (terminal != null) terminal.SetActive(time > 0.12f && time < 0.88f); UpdateIndexContact(terminal, time); return; }
-        // Hand/prop contacts are evaluated together in LateUpdate, after the native animation graph.
-    }
-
-    private void UpdateIndexContact(GameObject device, float time)
-    {
-        if (device == null || rightHand == null || rig == null) return;
-        Transform screen = device.transform.Find("ScreenContact");
-        if (screen == null) return;
-        float weight = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((time - 0.20f) / 0.12f)) *
-            (1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((time - 0.72f) / 0.12f)));
-        IndexContactWeight = weight;
-        rig.SetLookTarget(device.transform, 0.22f * weight);
+        if (gesture == BistroBuilderWaiterGesture.TakeTray) { if (tray != null) tray.SetActive(time > .12f); return; }
+        if (gesture == BistroBuilderWaiterGesture.StowTray && tray != null) tray.SetActive(time < .86f);
     }
 
     public void ConfirmContact(BistroBuilderWaiterGesture gesture, GameObject target, RestaurantOrder order, string lineId)
     {
         contactConfirmed = true;
+        if (authoredProp != null && (gesture == BistroBuilderWaiterGesture.PresentBill || gesture == BistroBuilderWaiterGesture.DeliverMenu)) LeaveOnTable(gesture, target);
         if (currentItem == null) return;
         if (gesture == BistroBuilderWaiterGesture.Unload)
         {
@@ -299,6 +538,7 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
             {
                 currentItem.transform.SetParent(currentItem.TableSupport, false);
                 currentItem.transform.localPosition = TableOffset(currentItem);
+                if (play != null) currentItem.transform.position += play.Landing;
                 currentItem.transform.localRotation = Quaternion.identity;
                 PreservePropSize(currentItem.transform);
             }
@@ -324,19 +564,21 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
                 " m de su objetivo (" + (contactConfirmed ? "dejado en su sitio" : "sin confirmar") + ").", this);
         maxCarryReachError = 0f;
         if (currentItem != null) currentItem.InInteraction = false;
+        for (int i = 0; i < pouring.Count; i++) if (pouring[i] != null) pouring[i].SetLevel(1f);
+        pouring.Clear();
         HideDevices();
         rig?.SetRightHandTarget(null, 0f);
         if (!contactConfirmed) ReconcileCommittedItems();
         if (gesture == BistroBuilderWaiterGesture.Unload && contactConfirmed && currentItem != null) { currentItem.gameObject.SetActive(false); Destroy(currentItem.gameObject); }
         currentItem = null;
-        gestureActive = false;
+        gestureActive = false; authoredProp = null;
         rig?.SetServiceContactOwnership(false);
     }
 
     public void AbortContact()
     {
         if (currentItem != null) currentItem.InInteraction = false;
-        currentItem = null; gestureActive = false;
+        currentItem = null; gestureActive = false; approaching = false; authoredProp = null;
         rig?.SetServiceContactOwnership(false);
         rig?.ClearInteractionTargetsImmediate();
     }
@@ -346,160 +588,51 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
         IndexContactWeight = 0f;
         if (tablet != null) tablet.SetActive(false);
         if (terminal != null) terminal.SetActive(false);
+        if (cloth != null) cloth.SetActive(false);
+        if (menu != null) menu.SetActive(false);
+        if (bill != null) bill.SetActive(false);
+        if (jug != null) jug.SetActive(false);
+        if (bottle != null) bottle.SetActive(false);
         rig?.SetLookTarget(null, 0f);
     }
+
+    /// <summary>Andar del que toma el braceo del brazo libre.</summary>
+    public BistroBuilderWaiterGait Gait { get; set; }
 
     private void LateUpdate()
     {
         long __perf = BistroBuilderPerfProbe.Begin();
         try
         {
-        if (handContact == null) return;
-        if (gestureActive && currentItem != null)
+        if (play == null || body == null || !body.Ready) return;
+        scene.gesture = activeGesture; scene.active = gestureActive; scene.approaching = approaching; scene.t = gestureTime;
+        var timing = BistroBuilderWaiterGestureTimings.For(activeGesture); scene.seconds = timing != null ? timing.Seconds : 1f;
+        scene.hasTray = HasTray; scene.tray = tray != null ? tray.transform : null; scene.trayLoaded = HasTray && CarriedCount > 0; LookAround();
+        Transform plate = tray != null ? tray.transform.Find("TrayBody") : null; if (plate != null) scene.trayHalf = plate.localScale * .5f;
+        scene.prop = authoredProp != null ? authoredProp.transform : null; scene.propReleased = leftOnTable;
+        if (authoredProp != null) authoredProp.SetActive(!leftOnTable && (approaching || gestureActive));
+        scene.item = gestureActive && currentItem != null ? currentItem.transform : null;
+        if (scene.item != null)
         {
-            float posture = BistroBuilderWaiterHandContact.Smooth(gestureTime / .24f) * (1f - BistroBuilderWaiterHandContact.Smooth((gestureTime - .72f) / .25f));
-            rig.ApplyServiceStance(contactSurfaceHeight, posture);
-            handContact.Anticipate(gestureTime);
+            scene.drink = currentItem.IsDrink; scene.wine = currentItem.DrinkKind == BistroBuilderDrinkVisualKind.Wine; scene.itemRadius = currentItem.Radius; scene.itemHeight = currentItem.Height;
+            scene.plateGrip = plateGrip; scene.confirmed = contactConfirmed; scene.tallestCarried = TallestCarriedHeight();
+            if (gestureTime < .30f && !contactConfirmed) sourcePoint = currentItem.transform.position;
+            if (destinationSlot != null) destinationPoint = destinationSlot.position;
+            else if (currentItem.TableSupport != null && activeGesture == BistroBuilderWaiterGesture.Serve && !contactConfirmed && !transferredToHand)
+            { destinationPoint = currentItem.TableSupport.TransformPoint(TableOffset(currentItem)); transferredToHand = gestureTime >= .30f; }
+            scene.hasSlot = traySlot != null; if (traySlot != null) scene.slot = traySlot.localPosition;
+            scene.fit = activeGesture == BistroBuilderWaiterGesture.Serve ? (System.Func<Vector3, Vector3>)FitOnTable : null;
+            scene.source = sourcePoint; scene.destination = destinationPoint; scene.destinationRotation = DestinationRotation();
         }
-        var device = gestureActive && (activeGesture == BistroBuilderWaiterGesture.TakeOrder || activeGesture == BistroBuilderWaiterGesture.PresentBill) ? tablet :
-            gestureActive && activeGesture == BistroBuilderWaiterGesture.CollectPayment ? terminal : null;
-        var leftShape = device != null ? BistroBuilderWaiterHandContact.Shape.Device : HasTray ? BistroBuilderWaiterHandContact.Shape.Tray : BistroBuilderWaiterHandContact.Shape.Relaxed;
-        bool pointing = gestureActive && device != null && activeGesture != BistroBuilderWaiterGesture.PresentBill;
-        var rightShape = pointing ? BistroBuilderWaiterHandContact.Shape.Point : currentItem != null ?
-            (currentItem.IsDrink ? BistroBuilderWaiterHandContact.Shape.Glass : BistroBuilderWaiterHandContact.Shape.Plate) : BistroBuilderWaiterHandContact.Shape.Relaxed;
-        // Los dedos llegan abiertos y se cierran al tocar (0,24-0,32); se abren al soltar (0,62-0,70).
-        // Antes se cerraban al empezar el gesto, con la mano aun lejos del plato.
-        float grip = currentItem != null
-            ? BistroBuilderWaiterHandContact.Smooth((gestureTime - .24f) / .08f) * (1f - BistroBuilderWaiterHandContact.Smooth((gestureTime - .62f) / .08f))
-            : BistroBuilderWaiterHandContact.Smooth((gestureTime - .02f) / .12f) * (1f - BistroBuilderWaiterHandContact.Smooth((gestureTime - .66f) / .13f));
-        handContact.Fingers(leftShape, rightShape, grip);
-        if (device != null) handContact.SupportLeft(device.transform, true);
-        else if (HasTray) ApplyTrayCarry();
-        if (pointing)
+        if (activeGesture == BistroBuilderWaiterGesture.ClearTable && gestureActive)
         {
-            handContact.Point(device.transform, gestureTime, rig);
-            LastIndexContactError = handContact.IndexError;
+            float alpha = 1f - Mathf.SmoothStep(0f, 1f, (gestureTime - .5f) * scene.seconds / .8f);
+            for (int i = 0; i < scene.obstacles.Count; i++) { var o = scene.obstacles[i]; o.w = alpha; scene.obstacles[i] = o; }
         }
-        if (device != null && device.activeSelf) handContact.CheckDevice(device.transform);
-        if (!gestureActive || currentItem == null) { if (HasTray) handContact.CheckTray(tray.transform); return; }
-        if (!transferredToHand && !contactConfirmed) sourcePoint = currentItem.transform.position;
-        if (destinationSlot != null) destinationPoint = destinationSlot.position;
-        else if (currentItem.TableSupport != null && activeGesture == BistroBuilderWaiterGesture.Serve)
-            destinationPoint = currentItem.TableSupport.TransformPoint(TableOffset(currentItem));
-        // Un unico arco continuo (Bezier con salida y llegada verticales) recorrido con perfil de
-        // minimo tiron entre 0,30 y 0,62: despega en vertical, cruza sin pararse y se posa en
-        // vertical. Antes eran 3 tramos rectos con parada en seco en el aire entre cada uno.
-        // La altura de paso despeja lo mas alto que ya va en la bandeja (un vaso mide 14 cm).
-        float clearance = .07f + TallestCarriedHeight();
-        float cruiseY = Mathf.Max(sourcePoint.y, destinationPoint.y) + clearance;
-        // Con ambos puntos de control a la misma altura, el vertice de la curva queda al 75 %.
-        float controlY = Mathf.Max(sourcePoint.y, destinationPoint.y) + clearance / .75f;
-        float carry = BistroBuilderWaiterHandContact.Smooth((gestureTime - .30f) / .32f);
-        Vector3 path = BistroBuilderWaiterHandContact.Bezier(
-            sourcePoint,
-            new Vector3(sourcePoint.x, controlY, sourcePoint.z),
-            new Vector3(destinationPoint.x, controlY, destinationPoint.z),
-            destinationPoint,
-            carry);
-        if (contactConfirmed) path = currentItem.transform.position;
-        UpdateGaze(carry);
-        handContact.Transfer(currentItem.transform, currentItem.IsDrink, path, gestureTime, rig);
-        if (!contactConfirmed && gestureTime >= .30f)
-        {
-            if (!transferredToHand) { currentItem.transform.SetParent(null, true); transferredToHand = true; grabRotation = currentItem.transform.rotation; }
-            // El plato va pegado a la mano: si el brazo no llega al objetivo (camarero algo lejos, limite de
-            // alcance), el plato se desplaza con el error real de la muneca en vez de volar por delante de ella.
-            // Se agarra suavemente (0,30-0,36) y se suelta asentandolo en su destino exacto (0,56-0,64), de modo
-            // que en el instante de contacto ya esta donde debe y no hay salto.
-            Vector3 held = path;
-            if (rightHand != null)
-            {
-                float hold = BistroBuilderWaiterHandContact.Smooth((gestureTime - .30f) / .06f) *
-                    (1f - BistroBuilderWaiterHandContact.Smooth((gestureTime - .56f) / .08f));
-                held = path + (rightHand.position - handContact.WristGoal) * hold;
-                maxCarryReachError = Mathf.Max(maxCarryReachError, handContact.ReachError);
-            }
-            // El plato gira con suavidad hasta la orientacion de su destino (la bandeja va inclinada
-            // con la mano): antes viajaba con rotacion de mundo fija y daba un salto al apoyarse.
-            currentItem.transform.SetPositionAndRotation(held, Quaternion.Slerp(grabRotation, DestinationRotation(), carry));
+        scene.gait = Gait; play.Update(scene, Time.deltaTime);
+        if (scene.item != null) maxCarryReachError = Mathf.Max(maxCarryReachError, play.ReachError);
         }
-        if (HasTray) handContact.CheckTray(tray.transform);
-        handContact.CheckItem(currentItem.transform, currentItem.IsDrink);
-            }
         finally { BistroBuilderPerfProbe.End("Camareros: manos y platos", __perf); }
-    }
-
-    // Porte de bandeja al andar o estar de pie (fuera de los gestos, que llevan su propia animacion).
-    // Con platos: antebrazo horizontal hacia delante, codo pegado al costado, bandeja plana a la
-    // altura del pecho y algo hacia la izquierda, como un camarero real. Vacia: colgando de canto
-    // junto al muslo, sujeta por el borde, con el brazo balanceandose al ritmo de la pierna contraria.
-    // No hace falta animacion nueva: piernas y brazo derecho siguen la de andar; el brazo izquierdo
-    // lo coloca la IK analitica en el mismo frame (sin retraso), y las transiciones duran ~0,4 s.
-    private const float TraySlotSpacing = 0.18f;
-    private float trayCarryWeight;
-    private float trayLoadedBlend;
-    private float trayWorkBlend;
-
-    private void ApplyTrayCarry()
-    {
-        float dt = Time.deltaTime;
-        // Al cargar o descargar (recoger, servir, retirar, descargar) la bandeja se aparta a la
-        // izquierda, fuera de la encimera o la mesa donde trabaja la mano derecha: antes quedaba
-        // justo encima del pase y el plato la atravesaba al subir. Solo coger o dejar la bandeja
-        // (TakeTray/StowTray) se queda con la animacion del gesto.
-        bool trayGesture = gestureActive && (activeGesture == BistroBuilderWaiterGesture.TakeTray || activeGesture == BistroBuilderWaiterGesture.StowTray);
-        bool working = gestureActive && !trayGesture;
-        trayCarryWeight = Mathf.MoveTowards(trayCarryWeight, trayGesture ? 0f : 1f, dt / .35f);
-        trayLoadedBlend = Mathf.MoveTowards(trayLoadedBlend, CarriedCount > 0 || working ? 1f : 0f, dt / .45f);
-        trayWorkBlend = Mathf.MoveTowards(trayWorkBlend, working ? 1f : 0f, dt / .30f);
-        float carry = BistroBuilderWaiterHandContact.Smooth(trayCarryWeight);
-        float loaded = BistroBuilderWaiterHandContact.Smooth(trayLoadedBlend);
-        float work = BistroBuilderWaiterHandContact.Smooth(trayWorkBlend);
-
-        Transform actor = animator != null ? animator.transform : transform;
-        Transform shoulder = animator != null ? animator.GetBoneTransform(HumanBodyBones.LeftUpperArm) : null;
-        Transform hips = animator != null ? animator.GetBoneTransform(HumanBodyBones.Hips) : null;
-        Transform leftFoot = animator != null ? animator.GetBoneTransform(HumanBodyBones.LeftFoot) : null;
-        Quaternion animatedHand = leftHand != null ? leftHand.rotation : Quaternion.identity;
-
-        if (carry > 0.001f && rig != null && shoulder != null && leftHand != null)
-        {
-            Vector3 up = Vector3.up;
-            Vector3 forward = Vector3.ProjectOnPlane(actor.forward, up).normalized;
-            Vector3 outward = -Vector3.ProjectOnPlane(actor.right, up).normalized;
-            // Con platos: muneca bajo el pecho, antebrazo hacia delante (la bandeja queda 16 cm por
-            // delante de la mano, ver SupportLeft).
-            Vector3 loadedWrist = shoulder.position - up * .24f + forward * .24f + outward * .06f;
-            // Vacia: mano junto al muslo; el balanceo sale del pie izquierdo real (brazo contrario).
-            float swing = 0f;
-            if (hips != null && leftFoot != null)
-                swing = Mathf.Clamp(-Vector3.Dot(leftFoot.position - hips.position, forward) * .35f, -.10f, .10f);
-            Vector3 emptyWrist = shoulder.position - up * .50f + outward * .07f + forward * (.03f + swing);
-            // Trabajando: bandeja a la izquierda del cuerpo, algo mas baja y abierta hacia fuera;
-            // su borde derecho queda a la altura del hombro izquierdo, lejos de la zona de trabajo.
-            Vector3 workWrist = shoulder.position - up * .30f + forward * .10f + outward * .24f;
-            Vector3 wrist = Vector3.Lerp(Vector3.Lerp(emptyWrist, loadedWrist, loaded), workWrist, work);
-            // Codo hacia abajo, algo hacia fuera y atras, pegado al costado.
-            Vector3 pole = -up * .8f + outward * .45f - forward * .25f;
-            rig.ApplyServiceContact(false, wrist, leftHand.rotation, carry, pole);
-        }
-
-        // Bandeja plana sobre la palma (postura de "con platos").
-        handContact.SupportLeft(tray.transform, false);
-
-        // Hacia la postura vacia: mano con su giro natural y bandeja de canto colgando del borde.
-        float hang = carry * (1f - loaded);
-        if (hang > 0.001f && leftHand != null)
-        {
-            Vector3 forward = Vector3.ProjectOnPlane(actor.forward, Vector3.up).normalized;
-            Vector3 outward = -Vector3.ProjectOnPlane(actor.right, Vector3.up).normalized;
-            leftHand.rotation = Quaternion.Slerp(leftHand.rotation, animatedHand, hang);
-            Vector3 hangPosition = leftHand.position - Vector3.up * .18f + outward * .035f;
-            Quaternion hangRotation = Quaternion.LookRotation(forward, outward);
-            tray.transform.SetPositionAndRotation(
-                Vector3.Lerp(tray.transform.position, hangPosition, hang),
-                Quaternion.Slerp(tray.transform.rotation, hangRotation, hang));
-        }
     }
 
     private float TallestCarriedHeight()
@@ -509,7 +642,7 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
         {
             var item = carried[i];
             if (item == null || item == currentItem) continue;
-            tallest = Mathf.Max(tallest, item.IsDrink ? .14f : .03f);
+            tallest = Mathf.Max(tallest, item.IsDrink ? item.Height : .085f);
         }
         return tallest;
     }
@@ -520,25 +653,6 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
         if (activeGesture == BistroBuilderWaiterGesture.Serve && currentItem != null && currentItem.TableSupport != null)
             return currentItem.TableSupport.rotation;
         return Quaternion.identity;
-    }
-
-    /// <summary>
-    /// La mirada acompana a la mano: mira el plato al ir a cogerlo, lo sigue hasta su destino
-    /// (bandeja o mesa) y se libera al soltarlo.
-    /// </summary>
-    private void UpdateGaze(float carry)
-    {
-        if (rig == null || currentItem == null) return;
-        if (gazeTarget == null)
-        {
-            gazeTarget = new GameObject("BB_ServiceGaze").transform;
-            gazeTarget.SetParent(transform, false);
-        }
-        Vector3 focus = contactConfirmed ? destinationPoint : Vector3.Lerp(sourcePoint, destinationPoint, carry);
-        gazeTarget.position = focus;
-        float weight = BistroBuilderWaiterHandContact.Smooth(gestureTime / .14f) *
-            (1f - BistroBuilderWaiterHandContact.Smooth((gestureTime - .66f) / .14f));
-        rig.SetLookTarget(gazeTarget, .55f * weight);
     }
 
     public void ReconcileCommittedItems()
@@ -606,6 +720,76 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
         if (tray != null) tray.SetActive(false);
     }
 
+    /// <summary>Lo que rodea al camarero en este fotograma: para que los codos lo esquiven y la bandeja pase por encima.</summary>
+    private void LookAround()
+    {
+        body.Around.Clear(); body.Carried.Clear(); float clear = 0f;
+        if (HasTray && gestureActive)
+            foreach (var s in BistroBuilderWaiterObstacles.Items)
+                if (s.owner is BistroBuilderWaiterServiceItemVisual mine && mine != currentItem && carried.Contains(mine)) body.Carried.Add(s);
+        Vector3 here = animator.transform.position;
+        Vector3 under = tray != null && tray.activeSelf ? tray.transform.position : here, drift = (here - lastHere) * 12f; lastHere = here; drift.y = 0f; if (drift.magnitude > .3f) drift = drift.normalized * .3f;
+        void Look(List<BistroBuilderWaiterObstacles.Shape> shapes, bool arms, float margin)
+        {
+            for (int i = 0; i < shapes.Count; i++)
+            {
+                var s = shapes[i]; float reach = Mathf.Max(s.half.x, s.half.z) + 1.1f;
+                if (Mathf.Abs(s.center.x - here.x) > reach || Mathf.Abs(s.center.z - here.z) > reach) continue;
+                if (arms) body.Around.Add(s);
+                if (s.kind == BistroBuilderWaiterObstacles.Kind.Table || s.kind == BistroBuilderWaiterObstacles.Kind.Counter || !HasTray) continue;
+                if (s.kind == BistroBuilderWaiterObstacles.Kind.Item && s.owner is BistroBuilderWaiterServiceItemVisual v && (v.CarrierId != 0 || v == currentItem)) continue;
+                float r = scene.trayHalf.x + margin;
+                if (Apart(s, under) < r || Apart(s, under + drift) < r) clear = Mathf.Max(clear, s.Top + .035f);
+            }
+        }
+        Look(BistroBuilderWaiterObstacles.Still, true, .03f); Look(BistroBuilderWaiterObstacles.People, true, .07f);
+        if (HasTray) Look(BistroBuilderWaiterObstacles.Items, false, .02f);
+        scene.trayClear = clear;
+        // Un compañero cerca: recoge la bandeja contra el pecho si viene por ese lado, o la aparta si pasa por la derecha.
+        scene.trayPull = Vector3.zero; scene.closeRight = scene.closeLeft = 0f;
+        if (view == null) view = GetComponent<WaiterMovementView>();
+        Transform me = animator.transform;
+        foreach (var other in WaiterMovementView.OnDuty)
+        {
+            if (other == null || other == view) continue;
+            Vector3 d = other.BodyPosition - here; d.y = 0f; if (d.magnitude > 2.4f) continue;
+            Vector3 soon = d + (other.Drift - (view != null ? view.Drift : Vector3.zero)) * .35f; if (soon.magnitude > d.magnitude) soon = d;
+            float x = Vector3.Dot(soon, me.right), z = Vector3.Dot(soon, me.forward); if (z < -.45f) continue;
+            // El brazo libre del lado del compañero se recoge delante de la cintura mientras se cruzan.
+            float beside = Mathf.InverseLerp(.98f, .74f, soon.magnitude) * Mathf.InverseLerp(-.45f, -.15f, z);
+            if (x > 0f) scene.closeRight = Mathf.Max(scene.closeRight, beside * Mathf.InverseLerp(.05f, .25f, x)); else scene.closeLeft = Mathf.Max(scene.closeLeft, beside * Mathf.InverseLerp(-.05f, -.25f, x));
+            if (!HasTray) continue;
+            float w = Mathf.InverseLerp(1.40f, .85f, soon.magnitude), left = w * Mathf.InverseLerp(.30f, -.05f, x), right = w - left;
+            var pull = new Vector3(.17f * left - .15f * right, .05f * left, .015f * left - .04f * right);
+            if (pull.sqrMagnitude > scene.trayPull.sqrMagnitude) scene.trayPull = pull;
+        }
+    }
+    private WaiterMovementView view;
+    private Vector3 lastHere;
+    /// <summary>Distancia en planta de un punto al borde de la forma.</summary>
+    private static float Apart(BistroBuilderWaiterObstacles.Shape s, Vector3 p)
+    {
+        float x = Mathf.Abs(p.x - s.center.x), z = Mathf.Abs(p.z - s.center.z);
+        return s.round ? new Vector2(x, z).magnitude - s.radius : new Vector2(Mathf.Max(0f, x - s.half.x), Mathf.Max(0f, z - s.half.z)).magnitude;
+    }
+
+    /// <summary>Parte de un desvío (en horizontal) que se puede aplicar al dejar un plato o un vaso sin salirse de la mesa ni pisar otro.</summary>
+    private Vector3 FitOnTable(Vector3 miss)
+    {
+        if (currentItem == null || miss.sqrMagnitude < .000004f) return Vector3.zero;
+        var top = TableTop(currentItem.Table); var others = BistroBuilderTableItemsFade.ItemsOn(currentItem.Table);
+        for (float k = 1f; k > .05f; k -= .1f)
+        {
+            Vector3 p = destinationPoint + miss * k; float margin = currentItem.Radius + .004f; bool free = true;
+            if (top != null) { Bounds b = top.bounds; free = p.x > b.min.x + margin && p.x < b.max.x - margin && p.z > b.min.z + margin && p.z < b.max.z - margin; }
+            foreach (var other in others)
+                if (free && other != null && other != currentItem)
+                { Vector2 d = new Vector2(other.transform.position.x - p.x, other.transform.position.z - p.z); free = d.magnitude > other.Radius + currentItem.Radius + .004f; }
+            if (free) return miss * k;
+        }
+        return Vector3.zero;
+    }
+
     public static Vector3 TableOffset(BistroBuilderWaiterServiceItemVisual item)
     {
         // Use the table's actual seating slots and the line's consumer, not a second seating configuration.
@@ -620,17 +804,23 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
             seating.WriteCurrentSlots(slots);
             if (slots.Count > 0)
             {
-                var renderer = item.Table.GetComponent<Renderer>();
+                var renderer = TableTop(item.Table);
                 if (renderer != null)
                 {
                     Vector3 direction = slots[index % slots.Count].AssociationPosition - renderer.bounds.center; direction.y = 0f;
                     if (direction.sqrMagnitude > .001f)
                     {
-                        direction.Normalize();
-                        Vector3 point = SurfaceEdge(renderer.bounds, direction) - direction * .11f;
-                        if (item.IsDrink) point += Vector3.Cross(direction, Vector3.up) * .13f;
-                        point.x = Mathf.Clamp(point.x, renderer.bounds.min.x + .04f, renderer.bounds.max.x - .04f);
-                        point.z = Mathf.Clamp(point.z, renderer.bounds.min.z + .04f, renderer.bounds.max.z - .04f);
+                        // Justo delante de la silla: el plato entero dentro de la mesa y el vaso a su derecha, sin tocarse.
+                        Bounds top = renderer.bounds;
+                        Vector3 seat = slots[index % slots.Count].AssociationPosition; seat.y = top.center.y;
+                        Vector3 edge = top.ClosestPoint(seat), away = seat - edge; away.y = 0f;
+                        if (away.sqrMagnitude < .0004f) { edge = SurfaceEdge(top, direction); away = direction; }
+                        away = Mathf.Abs(away.x) > Mathf.Abs(away.z) ? new Vector3(Mathf.Sign(away.x), 0f, 0f) : new Vector3(0f, 0f, Mathf.Sign(away.z));
+                        Vector3 point = edge - away * (item.IsDrink ? .11f : .148f);
+                        if (item.IsDrink) point += Vector3.Cross(away, Vector3.up) * (BistroBuilderWaiterServiceItemVisual.PlateRadius + item.Radius + .012f);
+                        float margin = item.Radius + .008f;
+                        point.x = Mathf.Clamp(point.x, Mathf.Min(top.center.x, top.min.x + margin), Mathf.Max(top.center.x, top.max.x - margin));
+                        point.z = Mathf.Clamp(point.z, Mathf.Min(top.center.z, top.min.z + margin), Mathf.Max(top.center.z, top.max.z - margin));
                         point.y = item.TableSupport.position.y + .006f;
                         return item.TableSupport.InverseTransformPoint(point);
                     }
@@ -642,15 +832,15 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
                 return local;
             }
         }
-        Vector3 offset = new Vector3(item.IsDrink ? 0.12f : -0.06f, 0.01f, item.IsDrink ? 0.12f : 0f);
+        Vector3 offset = new Vector3(item.IsDrink ? 0.14f : -0.06f, 0.01f, item.IsDrink ? 0.12f : 0f);
         if (item.Table != null && item.TableSupport != null && item.Order != null && item.Order.AssignedWaiter != null)
         {
-            var renderer = item.Table.GetComponent<Renderer>();
+            var renderer = TableTop(item.Table);
             if (renderer != null)
             {
                 Vector3 direction = item.Order.AssignedWaiter.transform.position - renderer.bounds.center; direction.y = 0f; direction.Normalize();
-                Vector3 point = SurfaceEdge(renderer.bounds, direction) - direction * .11f;
-                if (item.IsDrink) point += Vector3.Cross(direction, Vector3.up) * .13f;
+                Vector3 point = SurfaceEdge(renderer.bounds, direction) - direction * .148f;
+                if (item.IsDrink) point += Vector3.Cross(direction, Vector3.up) * .19f;
                 point.y = item.TableSupport.position.y + .006f;
                 return item.TableSupport.InverseTransformPoint(point);
             }
@@ -675,18 +865,17 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
     {
         var existing = FindItem(order, lineId);
         if (existing != null) return existing;
-        bool drink = false;
+        bool drink = false; string dishId = string.Empty;
         var canonical = FindFirstObjectByType<BistroBuilderCanonicalOrderService>();
         var catalog = FindFirstObjectByType<BistroBuilderDishCatalogService>();
         if (canonical != null && catalog != null && canonical.TryGetOrderAndLineSnapshot(order.CanonicalOrderId, lineId, out _, out var line) && catalog.TryGetDefinition(line.DishId, out var dish))
-            drink = dish.Category == BistroBuilderDishCategory.Beverage;
+        { drink = dish.Category == BistroBuilderDishCategory.Beverage; dishId = line.DishId; }
         if (!TryResolveSurface(source, out Transform support)) return null;
-        GameObject visual = Instantiate(drink ? profile.drinkPrefab : profile.platePrefab, support);
-        PreservePropSize(visual.transform);
-        var item = visual.AddComponent<BistroBuilderWaiterServiceItemVisual>();
+        var item = BistroBuilderWaiterServiceItemVisual.Create(profile, support, dishId, drink, order.BarSpot != null);
         item.CanonicalOrderId = order.CanonicalOrderId; item.LineId = lineId ?? string.Empty; item.Order = order;
-        item.Table = order.Table; item.BarSpot = order.BarSpot; item.Source = support; item.IsDrink = drink;
+        item.Table = order.Table; item.BarSpot = order.BarSpot; item.Source = support;
         item.name = "ServiceItem_" + order.OrderId + "_" + lineId;
+        if (source != null && source.GetComponent<KitchenSystem>() != null) item.transform.localPosition = item.PassOffset(support);
         return item;
     }
 

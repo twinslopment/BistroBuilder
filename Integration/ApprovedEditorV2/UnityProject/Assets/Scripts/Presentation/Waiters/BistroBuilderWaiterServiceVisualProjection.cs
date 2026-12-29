@@ -75,10 +75,8 @@ public sealed class BistroBuilderWaiterServiceVisualProjection : MonoBehaviour
                 if (view == null && support != null)
                 {
                     bool drink = catalog != null && catalog.TryGetDefinition(line.DishId, out var definition) && definition.Category == BistroBuilderDishCategory.Beverage;
-                    var visual = Instantiate(drink ? profile.drinkPrefab : profile.platePrefab, support);
-                    BistroBuilderWaiterServiceProps.PreservePropSize(visual.transform);
-                    view = visual.AddComponent<BistroBuilderWaiterServiceItemVisual>();
-                    view.CanonicalOrderId = order.OrderId; view.LineId = line.LineId; view.Table = table; view.BarSpot = bar; view.IsDrink = drink;
+                    view = BistroBuilderWaiterServiceItemVisual.Create(profile, support, line.DishId, drink, bar != null || onTable);
+                    view.CanonicalOrderId = order.OrderId; view.LineId = line.LineId; view.Table = table; view.BarSpot = bar;
                     view.name = "ServiceItem_" + line.LineId; view.Source = support; view.TableSupport = onTable ? support : null;
                     views[line.LineId] = view;
                 }
@@ -94,6 +92,7 @@ public sealed class BistroBuilderWaiterServiceVisualProjection : MonoBehaviour
                 }
                 if (carrier != null && carrier.Props != null)
                 {
+                    view.LeavePass();
                     if (view.CarrierId == 0 || view.transform.parent == null) carrier.Props.AttachRecovered(view);
                 }
                 else if (support != null)
@@ -103,7 +102,7 @@ public sealed class BistroBuilderWaiterServiceVisualProjection : MonoBehaviour
                     view.transform.SetParent(support, false);
                     BistroBuilderWaiterServiceProps.PreservePropSize(view.transform);
                     view.TableSupport = onTable ? support : view.TableSupport;
-                    view.transform.localPosition = onTable ? BistroBuilderWaiterServiceProps.TableOffset(view) : Vector3.zero;
+                    view.transform.localPosition = onTable ? BistroBuilderWaiterServiceProps.TableOffset(view) : view.PassOffset(support);
                 }
             }
         }

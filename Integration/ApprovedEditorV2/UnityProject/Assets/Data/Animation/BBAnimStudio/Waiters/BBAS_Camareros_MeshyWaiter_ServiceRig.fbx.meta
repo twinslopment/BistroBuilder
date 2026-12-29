@@ -36,7 +36,7 @@ ModelImporter:
       takeName: Waiter_Service_Rig_REV|BBAS_G_Camarero_PaseABandeja
       internalID: -8775481806013776660
       firstFrame: 0
-      lastFrame: 109
+      lastFrame: 83
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -210,7 +210,7 @@ ModelImporter:
       takeName: Waiter_Service_Rig_REV|BBAS_G_Camarero_RecogerPlato
       internalID: -8948883739951992909
       firstFrame: 0
-      lastFrame: 125
+      lastFrame: 83
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -326,7 +326,7 @@ ModelImporter:
       takeName: Waiter_Service_Rig_REV|BBAS_G_Camarero_LimpiarMesa
       internalID: -7824339996500174724
       firstFrame: 0
-      lastFrame: 72
+      lastFrame: 95
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

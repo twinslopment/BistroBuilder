@@ -206,7 +206,13 @@ public sealed class BillServiceFlow : MonoBehaviour
             this
         );
 
-        yield return new WaitForSeconds(billDeliveryDuration);
+        var deliverBill = new BistroBuilderWaiterGestureResult();
+        yield return BistroBuilderWaiterServicePresentation.Perform(waiter, BistroBuilderWaiterGesture.PresentBill, table.gameObject, billDeliveryDuration, deliverBill);
+        if (!deliverBill.Completed)
+        {
+            Debug.LogWarning("Camarero " + waiter.WaiterId + ": no pudo reproducir DejarCuenta (" + deliverBill.Error + ").", this);
+            yield return new WaitForSeconds(billDeliveryDuration);
+        }
 
         if (!customerDiningService.TryValidateBillReady(
                 order,
@@ -228,7 +234,13 @@ public sealed class BillServiceFlow : MonoBehaviour
             this
         );
 
-        yield return new WaitForSeconds(paymentDuration);
+        var collectPayment = new BistroBuilderWaiterGestureResult();
+        yield return BistroBuilderWaiterServicePresentation.Perform(waiter, BistroBuilderWaiterGesture.CollectPayment, table.gameObject, paymentDuration, collectPayment);
+        if (!collectPayment.Completed)
+        {
+            Debug.LogWarning("Camarero " + waiter.WaiterId + ": no pudo reproducir Cobrar (" + collectPayment.Error + ").", this);
+            yield return new WaitForSeconds(paymentDuration);
+        }
 
         if (!customerDiningService.TryValidateBillReady(
                 order,

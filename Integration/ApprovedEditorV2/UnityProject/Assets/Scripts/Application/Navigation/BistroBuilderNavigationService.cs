@@ -968,6 +968,8 @@ public sealed partial class BistroBuilderNavigationService : MonoBehaviour
 
     private void CleanupTransientState()
     {
+        // Tras un tirón largo nadie ha podido dar señales todavía: darlos por desaparecidos vaciaba la cola del pase y se amontonaban.
+        if (Time.unscaledDeltaTime > .3f) return;
         float now = Time.unscaledTime;
         var staleAgents = new List<string>();
         foreach (KeyValuePair<string, AgentPresence> pair in presences)

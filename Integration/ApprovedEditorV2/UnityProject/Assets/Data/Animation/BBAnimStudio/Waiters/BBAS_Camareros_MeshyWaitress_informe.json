@@ -1,8 +1,8 @@
 {
   "phase": "3",
   "character_id": "MeshyWaitress",
-  "blender": "5.1.1",
-  "started": "2026-11-30 13:33:16",
+  "blender": "5.3.0",
+  "started": "2026-12-22 13:39:40",
   "tolerances": {
     "reach_mm": 1.0,
     "foot_mm": 0.5,
@@ -21,7 +21,7 @@
       "name": "pies fijos en apoyo (<0.5 mm)",
       "ok": true,
       "before_mm": 17.36,
-      "after_mm": 0.0004
+      "after_mm": 0.0016
     },
     {
       "name": "velocidad natural de los andares medida (para Navigation)",
@@ -58,17 +58,17 @@
       "name": "la mano llega a cada objetivo (<1 mm)",
       "ok": true,
       "per": {
-        "Camarero_PaseABandeja": 0.0026,
-        "Camarero_ServirDesdeBandeja": 0.0026,
+        "Camarero_PaseABandeja": 0.0019,
+        "Camarero_ServirDesdeBandeja": 0.0016,
         "Camarero_TomarNota": 0.0003,
-        "Camarero_AndarConBandeja": 0.0002,
-        "Camarero_ServirAgua": 0.001,
-        "Camarero_ServirVino": 0.0015,
-        "Camarero_RecogerPlato": 0.0017,
-        "Camarero_DejarCuenta": 0.0013,
-        "Camarero_Cobrar": 0.0017,
-        "Camarero_EntregarCarta": 0.0013,
-        "Camarero_LimpiarMesa": 0.0012
+        "Camarero_AndarConBandeja": 0.0005,
+        "Camarero_ServirAgua": 0.0017,
+        "Camarero_ServirVino": 0.002,
+        "Camarero_RecogerPlato": 0.0018,
+        "Camarero_DejarCuenta": 0.0016,
+        "Camarero_Cobrar": 0.0019,
+        "Camarero_EntregarCarta": 0.0018,
+        "Camarero_LimpiarMesa": 0.0042
       }
     },
     {
@@ -92,26 +92,27 @@
       "name": "pies quietos durante los gestos (<0.5 mm)",
       "ok": true,
       "per": {
-        "Camarero_PaseABandeja": 0.0006,
+        "Camarero_PaseABandeja": 0.0005,
         "Camarero_ServirDesdeBandeja": 0.0015,
-        "Camarero_TomarNota": 0.0006,
+        "Camarero_TomarNota": 0.0005,
         "Camarero_AndarConBandeja": null,
-        "Camarero_ServirAgua": 0.0011,
-        "Camarero_ServirVino": 0.001,
-        "Camarero_RecogerPlato": 0.0013,
+        "Camarero_ServirAgua": 0.0012,
+        "Camarero_ServirVino": 0.0011,
+        "Camarero_RecogerPlato": 0.0012,
         "Camarero_DejarCuenta": 0.0016,
-        "Camarero_Cobrar": 0.001,
-        "Camarero_EntregarCarta": 0.0012,
-        "Camarero_LimpiarMesa": 0.0011
-      }
+        "Camarero_Cobrar": 0.0007,
+        "Camarero_EntregarCarta": 0.0013,
+        "Camarero_LimpiarMesa": 0.0014
+      },
+      "mueven_los_pies": []
     },
     {
       "name": "codos en rango natural (5°–150°, nunca rectos ni cerrados del todo)",
       "ok": true,
       "per": {
         "Camarero_PaseABandeja": [
-          34.7,
-          106.4
+          34.8,
+          106.2
         ],
         "Camarero_ServirDesdeBandeja": [
           28.2,
@@ -150,8 +151,8 @@
           68.8
         ],
         "Camarero_LimpiarMesa": [
-          28.0,
-          35.1
+          40.0,
+          88.3
         ]
       }
     },
@@ -161,10 +162,10 @@
       "per": {
         "Camarero_PaseABandeja": [
           7.826,
-          "RightHandIndex3"
+          "RightHandRing3"
         ],
         "Camarero_ServirDesdeBandeja": [
-          6.61,
+          6.609,
           "RightArm"
         ],
         "Camarero_TomarNota": [
@@ -177,18 +178,18 @@
         ],
         "Camarero_ServirAgua": [
           1.404,
-          "RightHandRing3"
+          "RightHandMiddle2"
         ],
         "Camarero_ServirVino": [
           0.986,
-          "RightHandMiddle2"
+          "RightHandMiddle1"
         ],
         "Camarero_RecogerPlato": [
-          6.854,
+          6.855,
           "RightArm"
         ],
         "Camarero_DejarCuenta": [
-          6.679,
+          6.255,
           "RightHandIndex3"
         ],
         "Camarero_Cobrar": [
@@ -196,11 +197,11 @@
           "RightArm"
         ],
         "Camarero_EntregarCarta": [
-          7.527,
+          6.997,
           "RightHandIndex3"
         ],
         "Camarero_LimpiarMesa": [
-          0.575,
+          3.574,
           "RightArm"
         ]
       }
@@ -210,7 +211,7 @@
       "ok": true,
       "per": {
         "Camarero_TomarNota": 0.0,
-        "Camarero_AndarConBandeja": 0.0002,
+        "Camarero_AndarConBandeja": 0.0006,
         "Camarero_ServirAgua": 0.0,
         "Camarero_ServirVino": 0.0,
         "Camarero_Cobrar": 0.0,
@@ -234,43 +235,43 @@
     {
       "name": "guardado .blend con gestos y objetos de prueba",
       "ok": true,
-      "path": "C:\\Users\\mruperez\\ProyectoBB\\BistroBuilder\\output\\BBAnimStudio\\CamarerosProyecto_20261130_133314\\MeshyWaitress\\BBAS_Fase3_MeshyWaitress_gestos.blend"
+      "path": "C:\\Users\\mruperez\\ProyectoBB\\BistroBuilder\\output\\BBAnimStudio\\Camareros_20261222\\MeshyWaitress\\BBAS_Fase3_MeshyWaitress_gestos.blend"
     }
   ],
   "measurements": {
     "foot_lock": {
       "Idle_Loop": {
         "Left": {
-          "locked_frames": 76,
-          "drift_before_mm": 4.478,
-          "drift_after_mm": 0.0002
+          "locked_frames": 75,
+          "drift_before_mm": 4.525,
+          "drift_after_mm": 0.0004
         },
         "Right": {
-          "locked_frames": 76,
-          "drift_before_mm": 5.207,
-          "drift_after_mm": 0.0003
+          "locked_frames": 75,
+          "drift_before_mm": 5.275,
+          "drift_after_mm": 0.0004
         }
       },
       "Sitting_Enter": {
         "Left": {
           "locked_frames": 11,
           "drift_before_mm": 7.438,
-          "drift_after_mm": 0.0004
+          "drift_after_mm": 0.0009
         },
         "Right": {
           "locked_frames": 13,
           "drift_before_mm": 9.142,
-          "drift_after_mm": 0.0003
+          "drift_after_mm": 0.0014
         }
       },
       "Sitting_Idle_Loop": {
         "Left": {
-          "locked_frames": 51,
+          "locked_frames": 50,
           "drift_before_mm": 0.0,
           "drift_after_mm": 0.0
         },
         "Right": {
-          "locked_frames": 51,
+          "locked_frames": 50,
           "drift_before_mm": 0.0,
           "drift_after_mm": 0.0
         }
@@ -279,12 +280,36 @@
         "Left": {
           "locked_frames": 6,
           "drift_before_mm": 11.83,
-          "drift_after_mm": 0.0001
+          "drift_after_mm": 0.0016
         },
         "Right": {
           "locked_frames": 8,
           "drift_before_mm": 17.358,
-          "drift_after_mm": 0.0002
+          "drift_after_mm": 0.0006
+        }
+      },
+      "Crouch_Idle_Loop": {
+        "Left": {
+          "locked_frames": 88,
+          "drift_before_mm": 3.701,
+          "drift_after_mm": 0.0009
+        },
+        "Right": {
+          "locked_frames": 88,
+          "drift_before_mm": 8.998,
+          "drift_after_mm": 0.0006
+        }
+      },
+      "Fixing_Kneeling": {
+        "Left": {
+          "locked_frames": 115,
+          "drift_before_mm": 19.182,
+          "drift_after_mm": 0.0011
+        },
+        "Right": {
+          "locked_frames": 120,
+          "drift_before_mm": 18.271,
+          "drift_after_mm": 1.7056
         }
       }
     },
@@ -300,14 +325,14 @@
     },
     "gestures": {
       "Camarero_PaseABandeja": {
-        "max_reach_error_mm": 0.0026,
-        "max_foot_drift_mm": 0.0006,
+        "max_reach_error_mm": 0.0019,
+        "max_foot_drift_mm": 0.0005,
         "elbow_flex_deg_range": [
-          34.7,
-          106.4
+          34.8,
+          106.2
         ],
         "max_angular_accel_deg_per_frame2": 7.826,
-        "worst_bone_accel": "RightHandIndex3",
+        "worst_bone_accel": "RightHandRing3",
         "unreachable_frames": 0,
         "max_lean_deg": 0.0,
         "max_drop_m": 0.0,
@@ -344,19 +369,19 @@
             }
           }
         },
-        "max_wrist_twist_deg": 152.4517
+        "max_wrist_twist_deg": 140.0922
       },
       "Camarero_ServirDesdeBandeja": {
-        "max_reach_error_mm": 0.0026,
+        "max_reach_error_mm": 0.0016,
         "max_foot_drift_mm": 0.0015,
         "elbow_flex_deg_range": [
           28.2,
           111.5
         ],
-        "max_angular_accel_deg_per_frame2": 6.61,
+        "max_angular_accel_deg_per_frame2": 6.609,
         "worst_bone_accel": "RightArm",
         "unreachable_frames": 0,
-        "max_lean_deg": 4.8973,
+        "max_lean_deg": 4.8974,
         "max_drop_m": 0.1017,
         "contacts": {
           "contact:plato": {
@@ -391,11 +416,11 @@
             }
           }
         },
-        "max_wrist_twist_deg": 168.899
+        "max_wrist_twist_deg": 168.8989
       },
       "Camarero_TomarNota": {
         "max_reach_error_mm": 0.0003,
-        "max_foot_drift_mm": 0.0006,
+        "max_foot_drift_mm": 0.0005,
         "elbow_flex_deg_range": [
           77.3,
           106.3
@@ -442,14 +467,14 @@
         "max_wrist_twist_deg": 81.9874
       },
       "Camarero_AndarConBandeja": {
-        "max_reach_error_mm": 0.0002,
+        "max_reach_error_mm": 0.0005,
         "elbow_flex_deg_range": [
           15.4,
           82.3
         ],
         "max_angular_accel_deg_per_frame2": 7.273,
         "worst_bone_accel": "LeftToeBase",
-        "loop_gap_mm": 0.0002,
+        "loop_gap_mm": 0.0006,
         "unreachable_frames": 0,
         "max_lean_deg": 0.0,
         "max_drop_m": 0.0,
@@ -457,14 +482,14 @@
         "max_wrist_twist_deg": 91.4333
       },
       "Camarero_ServirAgua": {
-        "max_reach_error_mm": 0.001,
-        "max_foot_drift_mm": 0.0011,
+        "max_reach_error_mm": 0.0017,
+        "max_foot_drift_mm": 0.0012,
         "elbow_flex_deg_range": [
           28.4,
           91.7
         ],
         "max_angular_accel_deg_per_frame2": 1.404,
-        "worst_bone_accel": "RightHandRing3",
+        "worst_bone_accel": "RightHandMiddle2",
         "loop_gap_mm": 0.0,
         "unreachable_frames": 0,
         "max_lean_deg": 12.0,
@@ -473,44 +498,44 @@
           "contact:jarra": {
             "Right": {
               "Thumb": {
-                "g": 0.28,
+                "g": 0.22,
                 "toca": true,
-                "holgura_mm": 1.0
+                "holgura_mm": 3.4
               },
               "Index": {
-                "g": 0.84,
+                "g": 0.8,
                 "toca": true,
-                "holgura_mm": 0.6
+                "holgura_mm": 3.5
               },
               "Middle": {
-                "g": 0.83,
-                "toca": true,
-                "holgura_mm": 1.0
-              },
-              "Ring": {
                 "g": 0.78,
                 "toca": true,
-                "holgura_mm": 0.6
+                "holgura_mm": 3.2
+              },
+              "Ring": {
+                "g": 0.74,
+                "toca": true,
+                "holgura_mm": 3.5
               },
               "Little": {
-                "g": 0.86,
+                "g": 0.81,
                 "toca": true,
-                "holgura_mm": 1.0
+                "holgura_mm": 3.1
               }
             }
           }
         },
-        "max_wrist_twist_deg": 38.0079
+        "max_wrist_twist_deg": 38.0078
       },
       "Camarero_ServirVino": {
-        "max_reach_error_mm": 0.0015,
-        "max_foot_drift_mm": 0.001,
+        "max_reach_error_mm": 0.002,
+        "max_foot_drift_mm": 0.0011,
         "elbow_flex_deg_range": [
           28.4,
           114.4
         ],
         "max_angular_accel_deg_per_frame2": 0.986,
-        "worst_bone_accel": "RightHandMiddle2",
+        "worst_bone_accel": "RightHandMiddle1",
         "loop_gap_mm": 0.0,
         "unreachable_frames": 0,
         "max_lean_deg": 12.0,
@@ -519,46 +544,46 @@
           "contact:botella": {
             "Right": {
               "Thumb": {
-                "g": 0.7,
+                "g": 0.54,
                 "toca": true,
-                "holgura_mm": 1.0
+                "holgura_mm": 3.5
               },
               "Index": {
-                "g": 0.4,
+                "g": 0.37,
                 "toca": true,
-                "holgura_mm": 0.4
+                "holgura_mm": 3.5
               },
               "Middle": {
-                "g": 0.39,
+                "g": 0.37,
                 "toca": true,
-                "holgura_mm": 0.7
+                "holgura_mm": 3.1
               },
               "Ring": {
-                "g": 0.36,
+                "g": 0.33,
                 "toca": true,
-                "holgura_mm": 0.3
+                "holgura_mm": 3.0
               },
               "Little": {
-                "g": 0.36,
+                "g": 0.3,
                 "toca": true,
-                "holgura_mm": 0.6
+                "holgura_mm": 3.1
               }
             }
           }
         },
-        "max_wrist_twist_deg": 103.2673
+        "max_wrist_twist_deg": 103.2674
       },
       "Camarero_RecogerPlato": {
-        "max_reach_error_mm": 0.0017,
-        "max_foot_drift_mm": 0.0013,
+        "max_reach_error_mm": 0.0018,
+        "max_foot_drift_mm": 0.0012,
         "elbow_flex_deg_range": [
           28.2,
           112.0
         ],
-        "max_angular_accel_deg_per_frame2": 6.854,
+        "max_angular_accel_deg_per_frame2": 6.855,
         "worst_bone_accel": "RightArm",
         "unreachable_frames": 0,
-        "max_lean_deg": 8.2066,
+        "max_lean_deg": 8.2064,
         "max_drop_m": 0.1024,
         "contacts": {
           "contact:plato": {
@@ -593,19 +618,19 @@
             }
           }
         },
-        "max_wrist_twist_deg": 169.3457
+        "max_wrist_twist_deg": 169.3462
       },
       "Camarero_DejarCuenta": {
-        "max_reach_error_mm": 0.0013,
+        "max_reach_error_mm": 0.0016,
         "max_foot_drift_mm": 0.0016,
         "elbow_flex_deg_range": [
           28.2,
           86.1
         ],
-        "max_angular_accel_deg_per_frame2": 6.679,
+        "max_angular_accel_deg_per_frame2": 6.255,
         "worst_bone_accel": "RightHandIndex3",
         "unreachable_frames": 0,
-        "max_lean_deg": 22.8642,
+        "max_lean_deg": 22.8641,
         "max_drop_m": 0.1005,
         "contacts": {
           "contact:cuenta": {
@@ -618,9 +643,9 @@
                 "punta_sobre_centro_mm": 13.1
               },
               "Index": {
-                "g": 0.78,
+                "g": 0.74,
                 "toca": true,
-                "holgura_mm": 0.4
+                "holgura_mm": 3.0
               },
               "Middle": {
                 "g": 0.2,
@@ -646,8 +671,8 @@
         "max_wrist_twist_deg": 59.7197
       },
       "Camarero_Cobrar": {
-        "max_reach_error_mm": 0.0017,
-        "max_foot_drift_mm": 0.001,
+        "max_reach_error_mm": 0.0019,
+        "max_foot_drift_mm": 0.0007,
         "elbow_flex_deg_range": [
           28.2,
           58.7
@@ -662,29 +687,29 @@
           "contact:datafono": {
             "Right": {
               "Thumb": {
-                "g": 0.34,
+                "g": 0.19,
                 "toca": true,
-                "holgura_mm": 0.6
+                "holgura_mm": 3.4
               },
               "Index": {
-                "g": 0.89,
+                "g": 0.86,
                 "toca": true,
-                "holgura_mm": 0.5
+                "holgura_mm": 2.8
               },
               "Middle": {
-                "g": 0.72,
+                "g": 0.69,
                 "toca": true,
-                "holgura_mm": 0.3
+                "holgura_mm": 3.3
               },
               "Ring": {
-                "g": 0.67,
+                "g": 0.63,
                 "toca": true,
-                "holgura_mm": 0.5
+                "holgura_mm": 3.4
               },
               "Little": {
-                "g": 0.58,
+                "g": 0.53,
                 "toca": true,
-                "holgura_mm": 0.8
+                "holgura_mm": 3.3
               }
             }
           }
@@ -692,13 +717,13 @@
         "max_wrist_twist_deg": 126.7372
       },
       "Camarero_EntregarCarta": {
-        "max_reach_error_mm": 0.0013,
-        "max_foot_drift_mm": 0.0012,
+        "max_reach_error_mm": 0.0018,
+        "max_foot_drift_mm": 0.0013,
         "elbow_flex_deg_range": [
           28.2,
           68.8
         ],
-        "max_angular_accel_deg_per_frame2": 7.527,
+        "max_angular_accel_deg_per_frame2": 6.997,
         "worst_bone_accel": "RightHandIndex3",
         "unreachable_frames": 0,
         "max_lean_deg": 27.9668,
@@ -714,9 +739,9 @@
                 "punta_sobre_centro_mm": 54.4
               },
               "Index": {
-                "g": 0.86,
+                "g": 0.81,
                 "toca": true,
-                "holgura_mm": 0.5
+                "holgura_mm": 3.4
               },
               "Middle": {
                 "g": 0.2,
@@ -742,20 +767,23 @@
         "max_wrist_twist_deg": 62.2384
       },
       "Camarero_LimpiarMesa": {
-        "max_reach_error_mm": 0.0012,
-        "max_foot_drift_mm": 0.0011,
+        "max_reach_error_mm": 0.0042,
+        "max_foot_drift_mm": 0.0014,
         "elbow_flex_deg_range": [
-          28.0,
-          35.1
+          40.0,
+          88.3
         ],
-        "max_angular_accel_deg_per_frame2": 0.575,
+        "max_angular_accel_deg_per_frame2": 3.574,
         "worst_bone_accel": "RightArm",
         "loop_gap_mm": 0.0,
         "unreachable_frames": 0,
-        "max_lean_deg": 35.9033,
-        "max_drop_m": 0.1205,
+        "max_lean_deg": 36.9986,
+        "max_drop_m": 0.0805,
         "contacts": {},
-        "max_wrist_twist_deg": 41.0549
+        "max_turn_deg": 7.0,
+        "max_wrist_twist_deg": 68.7892,
+        "max_arm_roll_deg": 37.2661,
+        "max_shoulder_reach_m": 0.02
       }
     },
     "objects_tilt_at_end_deg": {
@@ -766,5 +794,5 @@
   },
   "ok": true,
   "role": "camarero",
-  "finished": "2026-11-30 13:36:37"
+  "finished": "2026-12-22 13:44:47"
 }

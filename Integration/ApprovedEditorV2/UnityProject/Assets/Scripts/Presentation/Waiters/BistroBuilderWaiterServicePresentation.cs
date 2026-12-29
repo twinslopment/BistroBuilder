@@ -29,7 +29,23 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
     /// BistroBuilderWaiterPreviewDebugBootstrap; en el juego normal sigue valiendo false.
     /// </summary>
     public static bool PreviewAllowPassWithoutLease;
+    /// <summary>Quién de la plantilla es camarera. Sin asignar, todos llevan el cuerpo de siempre.</summary>
+    public static Func<int, bool> IsWaitress;
     private Transform characterVisual;
+    // Gestos de mesa: están hechos con el borde a 11-18 cm del cuerpo y la navegación deja al camarero a unos 40.
+    // El cuerpo visual (no la posición lógica) se acerca lo que falta mientras dura el gesto. x = derecha, y = delante.
+    private const float MaxTableStep = 0.32f;
+    private Vector3 tableStep, tableStepWanted, tableStepVelocity;
+    private float approachStep;
+    private float visualTurn, visualTurnVelocity; private bool visualTurnPrimed; private Quaternion visualTurnBase;
+    private static readonly int WalkRate = Animator.StringToHash("WalkRate");
+    private bool hasWalkRate;
+    private BistroBuilderWaiterFluidMotion fluid;
+    private WaiterMovementView movementView;
+    // Entre dos gestos seguidos no se vuelve a la postura de reposo: se espera un instante por si llega el siguiente.
+    private float releasePoseAt = -1f;
+    private GameObject lastTarget; private float lastFinishedAt = -10f;
+    private const float StandOff = .405f;   // distancia a la que deja la navegación (radio de paso + 12,5 cm)
     private float visualFloorY;
     // Correccion medida sobre los huesos de los pies: el cuerpo visual se dibujaba por encima del suelo.
     private float footGroundOffset;
@@ -53,13 +69,17 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
         if (FindFirstObjectByType<BistroBuilderCharacterAnimationServiceV1>() == null) return null;
         var defaults = Resources.Load<BistroBuilderWaiterServiceProfile>(BistroBuilderWaiterServiceProfile.ResourcePath);
         if (defaults == null) return null;
+        if (defaults.waitress != null && IsWaitress != null && IsWaitress(source.WaiterId)) defaults = defaults.waitress;
         current = source.gameObject.AddComponent<BistroBuilderWaiterServicePresentation>();
         current.Configure(defaults);
         return current;
     }
 
     private void Awake() { waiter = GetComponent<Waiter>(); }
-    private void Start() { if (profile != null && !IsConfigured) Configure(profile); }
+    private void Start()
+    {
+        if (profile != null && !IsConfigured) Configure(profile.waitress != null && waiter != null && IsWaitress != null && IsWaitress(waiter.WaiterId) ? profile.waitress : profile);
+    }
     private void OnDisable() { Cancel("Waiter disabled."); }
 
     public void Configure(BistroBuilderWaiterServiceProfile configuredProfile)
@@ -115,6 +135,17 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
         var player = GetComponent<BistroBuilderMotionRecipePlayerV1>();
         if (player == null) player = gameObject.AddComponent<BistroBuilderMotionRecipePlayerV1>();
         player.ConfigureRuntime(animator, GetComponent<BistroBuilderCharacterAnimationDriver>());
+        player.FullBodyBlendSeconds = 0.3f;
+        player.Choreographed = true;
+        fluid = GetComponent<BistroBuilderWaiterFluidMotion>();
+        if (fluid == null) fluid = gameObject.AddComponent<BistroBuilderWaiterFluidMotion>();
+        fluid.Configure(animator);
+        fluid.ControllerDriven = () => !player.IsDriving;
+        hasWalkRate = false;
+        foreach (var parameter in animator.parameters) if (parameter.nameHash == WalkRate) hasWalkRate = true;
+        // Cada camarero empieza la espera en un punto distinto: si no, todos respiran a la vez.
+        if (hasWalkRate) animator.Play("MocapIdle", 0, Mathf.Repeat(waiter.WaiterId * .37f, 1f));
+        movementView = GetComponent<WaiterMovementView>();
         var binding = GetComponent<BistroBuilderAnimationActorBinding>();
         if (binding == null) binding = gameObject.AddComponent<BistroBuilderAnimationActorBinding>();
         binding.ConfigureRuntime(string.Empty, GetComponent<BistroBuilderCharacterAnimationDriver>(), player, GetComponent<BistroBuilderCharacterRigAdapter>(), GetComponent<BistroBuilderCarryPresenter>());
@@ -125,6 +156,7 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
         props = GetComponent<BistroBuilderWaiterServiceProps>();
         if (props == null) props = gameObject.AddComponent<BistroBuilderWaiterServiceProps>();
         props.Configure(profile, animator, waiter);
+        fluid.Body = props.Body; props.Gait = fluid.Gait;
         // Some prototype waiters only had order-taking. Materialize the existing flows, not a parallel service system.
         if (FindFirstObjectByType<OrderSystem>(FindObjectsInactive.Include) != null)
         {
@@ -151,11 +183,49 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
         {
             Vector3 position = characterVisual.position;
             position.y = visualFloorY + footGroundOffset;
+            // El acercamiento a la mesa se hace andando, en el último medio metro; parado no se desliza. Se deshace al echar a andar.
+            bool working = IsBusy && props != null && props.HasVisualContact, moving = movementView != null && movementView.IsMoving;
+            Vector3 stepGoal = tableStep;
+            if (working) stepGoal = tableStepWanted;
+            else if (approachStep > 0f && movementView != null && movementView.ServiceApproachDistance < .55f) stepGoal = movementView.ServiceFacing * (approachStep * .6f);   // el resto, ya parado: con la pierna en el aire la rodilla daría en el mueble
+            else if (moving)
+            {
+                Vector3 root = transform.position; root.y = characterVisual.position.y;
+                // Lo que falte para pasar limpio junto a un compañero lo pone el cuerpo, abriéndose un poco más.
+                Vector3 aside = Vector3.ClampMagnitude(movementView.Sidestep(root, true) * .75f, .24f);
+                stepGoal = Vector3.ClampMagnitude(aside + BistroBuilderWaiterObstacles.Push(root + aside, .17f, true), .30f);
+            }
+            else stepGoal = tableStep + BistroBuilderWaiterObstacles.Push(characterVisual.position, BistroBuilderWaiterObstacles.Body, false);   // parado, tampoco dentro de una silla
+            tableStep = Vector3.SmoothDamp(tableStep, stepGoal, ref tableStepVelocity, .15f, 1.2f, Mathf.Max(.0001f, Time.deltaTime));
+            Vector3 ahead = tableStep;
+            if (releasePoseAt >= 0f && !IsBusy && (moving || BistroBuilderWaiterClock.Now >= releasePoseAt)) ReleasePose(.42f);
+            if (fluid != null)
+            {
+                fluid.Walking = moving && movementView.CurrentSpeed > .22f && fluid.Speed > (fluid.Walking ? .13f : .22f);   // cediendo el paso no se queda con la pierna en el aire
+                // mientras se gira en el sitio da pasos, no patina
+                fluid.InGesture = false; fluid.Reach = props != null ? props.Reach : 0f;
+                float clipSpeed = Mathf.Max(.3f, profile.walkClipSpeed), rate = Mathf.Clamp(fluid.Speed / (clipSpeed * .88f), .62f, 1.6f);
+                fluid.Floor = visualFloorY; if (fluid.Gait != null && fluid.Gait.Weight > 0f) rate = fluid.Gait.ClipRate;
+                if (hasWalkRate) animator.SetFloat(WalkRate, rate, .08f, Time.deltaTime);
+                fluid.Stride = Mathf.Clamp01(fluid.Speed / (clipSpeed * rate));   // despacio da pasos cortos, no zancadas a cámara lenta
+                fluid.KeepsTall = working && props.Gesture != BistroBuilderWaiterGesture.ClearTable;
+                fluid.CarryingTray = props != null && props.HasTray;
+                fluid.Liveliness = working ? .45f : moving ? .5f : 1f;
+                fluid.LookAt(props != null && props.TryGetAttention(out Vector3 attention) ? attention : (Vector3?)null);
+            }
+            position.x = transform.position.x + ahead.x; position.z = transform.position.z + ahead.z;
             characterVisual.position = position;
+            // Si se está abriendo de lado mientras anda, mira hacia donde va de verdad: no se desliza de costado.
+            if (!visualTurnPrimed) { visualTurnPrimed = true; visualTurnBase = characterVisual.localRotation; }
+            float lateral = moving && !working && approachStep <= 0f ? Vector3.Dot(tableStepVelocity, transform.right) : 0f;
+            float turn = Mathf.Clamp(Mathf.Atan2(lateral, Mathf.Max(.6f, movementView != null ? movementView.CurrentSpeed : 0f)) * Mathf.Rad2Deg * .8f, -24f, 24f);
+            visualTurn = Mathf.SmoothDamp(visualTurn, Mathf.Abs(turn) > 2f ? turn : 0f, ref visualTurnVelocity, .14f, 160f, Mathf.Max(.0001f, Time.deltaTime));
+            characterVisual.localRotation = Quaternion.AngleAxis(visualTurn, Vector3.up) * visualTurnBase;
+            if (movementView != null) { movementView.BodyPosition = characterVisual.position; movementView.CarriesTray = props != null && props.HasTray && props.CarriedCount > 0; }
             GroundFeetOnFloor();
         }
         carryWeight = Mathf.MoveTowards(carryWeight, props != null && props.HasTray ? 1f : 0f, Time.deltaTime * 4f);
-        if (carryLayer >= 0) animator.SetLayerWeight(carryLayer, carryWeight);
+        if (carryLayer >= 0) animator.SetLayerWeight(carryLayer, 0f);   // la bandeja la lleva BistroBuilderWaiterChoreography
             }
         finally { BistroBuilderPerfProbe.End("Camareros: presentacion", __perf); }
     }
@@ -180,13 +250,20 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
         position.y += footGroundOffset - previous;
         characterVisual.position = position;
 
-        if (Time.unscaledTime < nextFootLogAt) return;
+        if (BistroBuilderWaiterClock.Now < nextFootLogAt) return;
         if (!float.IsNaN(lastLoggedFootOffset) && Mathf.Abs(footGroundOffset - lastLoggedFootOffset) < 0.05f) return;
-        nextFootLogAt = Time.unscaledTime + 2f;
+        nextFootLogAt = BistroBuilderWaiterClock.Now + 2f;
         lastLoggedFootOffset = footGroundOffset;
         Debug.Log("[SUELO] Camarero " + (waiter != null ? waiter.WaiterId.ToString() : name) + ": suelo y=" +
             visualFloorY.ToString("0.00") + " (detectado sobre '" + floorSourceName + "'), las suelas estaban a " +
             (sole - visualFloorY).ToString("0.00") + " m; correccion visual aplicada=" + footGroundOffset.ToString("0.00") + " m.", this);
+    }
+
+    private void ReleasePose(float seconds)
+    {
+        releasePoseAt = -1f;
+        fluid?.Bridge(seconds);
+        GetComponent<BistroBuilderMotionRecipePlayerV1>()?.ReturnToBaselinePose();
     }
 
     public void Cancel(string reason)
@@ -200,7 +277,7 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
         props?.HideDevices();
         props?.ReconcileCommittedItems();
         props?.AbortContact();
-        GetComponent<BistroBuilderMotionRecipePlayerV1>()?.ReturnToBaselinePose();
+        ReleasePose(.35f);
     }
 
     /// <summary>Fallback retains legacy headless actors; configured actors require the real recipe to succeed.</summary>
@@ -217,15 +294,30 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
             yield break;
         }
         if (gesture == BistroBuilderWaiterGesture.Pickup || gesture == BistroBuilderWaiterGesture.Serve || gesture == BistroBuilderWaiterGesture.ClearTable ||
-            gesture == BistroBuilderWaiterGesture.TakeOrder || gesture == BistroBuilderWaiterGesture.PresentBill || gesture == BistroBuilderWaiterGesture.CollectPayment || gesture == BistroBuilderWaiterGesture.Unload)
+            gesture == BistroBuilderWaiterGesture.TakeOrder || gesture == BistroBuilderWaiterGesture.PresentBill || gesture == BistroBuilderWaiterGesture.CollectPayment || gesture == BistroBuilderWaiterGesture.Unload ||
+            gesture == BistroBuilderWaiterGesture.DeliverMenu || gesture == BistroBuilderWaiterGesture.PourWater || gesture == BistroBuilderWaiterGesture.PourWine)
         {
             var movement = source.GetComponent<WaiterMovementView>();
-            if (movement != null && presenter.Props.TryGetServiceContact(gesture, target, order, lineId, out var point, out var furniture))
+            // Segundo gesto en la misma mesa (carta y nota, cuenta y cobro): ya está en su sitio, encadena sin recolocarse.
+            bool chained = target != null && presenter.lastTarget == target && BistroBuilderWaiterClock.Now - presenter.lastFinishedAt < 1f &&
+                (gesture == BistroBuilderWaiterGesture.TakeOrder || gesture == BistroBuilderWaiterGesture.CollectPayment);
+            float edge = WantedEdge(gesture);
+            presenter.approachStep = edge > 0f ? StandOff - edge : 0f;
+            // Lo que va a dejar o usar lo lleva ya en la mano al acercarse; la bandeja vacía la guarda antes.
+            bool carriesProp = !chained && (gesture == BistroBuilderWaiterGesture.DeliverMenu || gesture == BistroBuilderWaiterGesture.PresentBill || gesture == BistroBuilderWaiterGesture.PourWater ||
+                gesture == BistroBuilderWaiterGesture.PourWine || gesture == BistroBuilderWaiterGesture.ClearTable);
+            if (carriesProp && presenter.Props.HasTray && presenter.Props.CarriedCount == 0)
+            {
+                var stow = new BistroBuilderWaiterGestureResult();
+                yield return presenter.Play(BistroBuilderWaiterGesture.StowTray, target, stow);
+            }
+            if (carriesProp) presenter.Props.BeginApproach(gesture);
+            if (!chained && movement != null && presenter.Props.TryGetServiceContact(gesture, target, order, lineId, out var point, out var furniture))
             {
                 // The service flow requests its final approach through the existing navigation authority.
                 // The animation itself still preserves the logical root and cannot stretch a two-metre arm.
                 yield return movement.MoveToSurfaceContact(point, furniture);
-                if (!movement.HasReachedDestination) { result.Error = "No native navigation route reaches this furniture contact."; yield break; }
+                if (!movement.HasReachedDestination) { presenter.Props.EndApproach(); result.Error = "No native navigation route reaches this furniture contact."; yield break; }
             }
         }
         yield return presenter.Play(gesture, target, result, confirm, order, lineId);
@@ -235,13 +327,16 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
         BistroBuilderWaiterGestureResult result, Func<bool> confirm = null,
         RestaurantOrder order = null, string lineId = null)
     {
-        if ((gesture == BistroBuilderWaiterGesture.Pickup || gesture == BistroBuilderWaiterGesture.ClearTable) && props != null && !props.HasTray)
+        // (17/12) Limpiar la mesa ya no recoge platos en la bandeja: el camarero pasa el paño y los platos y bebidas se desvanecen.
+        if (gesture == BistroBuilderWaiterGesture.Pickup && props != null && !props.HasTray)
         {
             var takeTray = new BistroBuilderWaiterGestureResult();
             yield return Play(BistroBuilderWaiterGesture.TakeTray, target, takeTray);
             if (!takeTray.Succeeded) { result.Error = takeTray.Error; yield break; }
         }
-        bool deviceGesture = gesture == BistroBuilderWaiterGesture.TakeOrder || gesture == BistroBuilderWaiterGesture.PresentBill || gesture == BistroBuilderWaiterGesture.CollectPayment;
+        bool deviceGesture = gesture == BistroBuilderWaiterGesture.TakeOrder || gesture == BistroBuilderWaiterGesture.PresentBill || gesture == BistroBuilderWaiterGesture.CollectPayment ||
+            gesture == BistroBuilderWaiterGesture.DeliverMenu || gesture == BistroBuilderWaiterGesture.PourWater || gesture == BistroBuilderWaiterGesture.PourWine ||
+            gesture == BistroBuilderWaiterGesture.ClearTable;   // con el paño en la mano no lleva la bandeja
         if (deviceGesture && props != null && props.HasTray)
         {
             if (props.CarriedCount > 0) { result.Error = "Cannot use a tablet while carrying a loaded tray."; yield break; }
@@ -253,13 +348,17 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
         { result.Error = "Waiter presentation unavailable or already occupied."; yield break; }
         ResolveService();
         if (service == null) { result.Error = "Animation V1 service is missing."; yield break; }
-        if (props != null && (gesture == BistroBuilderWaiterGesture.Pickup || gesture == BistroBuilderWaiterGesture.ClearTable) && props.CarriedCount >= waiter.FoodDeliveryCapacity)
+        if (props != null && gesture == BistroBuilderWaiterGesture.Pickup && props.CarriedCount >= waiter.FoodDeliveryCapacity)
         { result.Error = "Tray has no free load slot."; yield break; }
         uint run = ++generation;
         activeResult = result;
         props?.Prepare(gesture, target, order, lineId);
+        bool keepsPlace = gesture == BistroBuilderWaiterGesture.TakeOrder || gesture == BistroBuilderWaiterGesture.CollectPayment || gesture == BistroBuilderWaiterGesture.StowTray;
+        tableStepWanted = keepsPlace ? tableStep : MissingTableStep(gesture, target, order, lineId);
+        approachStep = 0f;
+        BistroBuilderMotionTiming timing = BistroBuilderWaiterGestureTimings.For(gesture);
 
-        var family = gesture == BistroBuilderWaiterGesture.Pickup || gesture == BistroBuilderWaiterGesture.Serve || gesture == BistroBuilderWaiterGesture.ClearTable || gesture == BistroBuilderWaiterGesture.Unload
+        var family = gesture == BistroBuilderWaiterGesture.Pickup || gesture == BistroBuilderWaiterGesture.Serve || gesture == BistroBuilderWaiterGesture.Unload
             ? BistroBuilderInteractionFamily.Transfer : BistroBuilderInteractionFamily.Social;
         BistroBuilderAnimationTargetBinding targetBinding = target != null ? target.GetComponent<BistroBuilderAnimationTargetBinding>() : null;
         string slotId = string.Empty;
@@ -275,7 +374,8 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
             requestedMotionId = definition.motionId,
             target = targetBinding != null && slotId.Length > 0 ? targetBinding.Handle : default,
             slotId = slotId,
-            commitNormalizedTime = definition.contactTime,
+            commitNormalizedTime = timing != null ? timing.Contact : definition.contactTime,
+            startImmediately = true,
             requiresAuthoritativeCommit = true,
             protectedQualityWindow = true,
             watchdogTimeoutSeconds = 15f,
@@ -308,13 +408,13 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
                 passOwner = "waiter:" + waiter.WaiterId;
                 if (passCoordinator == null)
                 { result.Error = "The kitchen's BBSIS coordinator is unavailable."; yield break; }
-                float passWaitUntil = Time.unscaledTime + 12f;
+                float passWaitUntil = BistroBuilderWaiterClock.Now + 12f;
                 BistroBuilderSpatialLeaseDecision decision;
                 while (!passCoordinator.TryAcquirePassTransfer(passOwner, 8f, out decision))
                 {
                     // Pase ocupado por otro camarero: se espera turno en vez de abortar la ronda.
                     if (run != generation) { result.Error = decision.message; yield break; }
-                    if (Time.unscaledTime >= passWaitUntil)
+                    if (BistroBuilderWaiterClock.Now >= passWaitUntil)
                     {
                         string blocker = DescribePassBlocker(target);
                         if (!PreviewAllowPassWithoutLease) { result.Error = decision.message + " " + blocker; yield break; }
@@ -326,19 +426,23 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
                     yield return new WaitForSecondsRealtime(0.25f);
                 }
             }
+            releasePoseAt = -1f;
+            fluid?.Bridge(.38f);
+            var player = GetComponent<BistroBuilderMotionRecipePlayerV1>();
+            if (player != null) player.NextTiming = timing;
             if (!service.TryStart(request, out activeHandle, out string error)) { result.Error = error; yield break; }
             float remainingWatchdog = request.watchdogTimeoutSeconds + 4f;
-            float nextPassRefresh = Time.unscaledTime + 1f;
+            float nextPassRefresh = BistroBuilderWaiterClock.Now + 1f;
             while (finished == null && run == generation && remainingWatchdog > 0f)
             {
                 if (target == null && gesture != BistroBuilderWaiterGesture.Unload) { Cancel("Interaction target removed."); break; }
-                if (!string.IsNullOrEmpty(passOwner) && Time.unscaledTime >= nextPassRefresh)
+                if (!string.IsNullOrEmpty(passOwner) && BistroBuilderWaiterClock.Now >= nextPassRefresh)
                 {
                     if (passCoordinator == null || !passCoordinator.TryAcquirePassTransfer(passOwner, 8f, out _)) { Cancel("Kitchen pass reservation expired."); break; }
-                    nextPassRefresh = Time.unscaledTime + 1f;
+                    nextPassRefresh = BistroBuilderWaiterClock.Now + 1f;
                 }
                 if (service.TryGetProgress(activeHandle, out var progress)) props?.UpdateGesture(gesture, progress.normalizedTime);
-                if (Time.deltaTime > 0f) remainingWatchdog -= Time.unscaledDeltaTime;
+                if (Time.deltaTime > 0f) remainingWatchdog -= BistroBuilderWaiterClock.Delta;
                 yield return null;
             }
             if (finished == null && run == generation) Cancel("Gesture watchdog expired.");
@@ -355,8 +459,72 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
                 activeHandle = default;
                 activeResult = null;
                 props?.Finish(gesture);
-                if (!result.Completed) GetComponent<BistroBuilderMotionRecipePlayerV1>()?.ReturnToBaselinePose();
+                // (23/12) También al completarse: el grafo de un gesto de cuerpo entero seguía mandando sobre el Animator y el
+                // camarero caminaba con la última postura (agachado tras limpiar la mesa).
+                lastTarget = target; lastFinishedAt = BistroBuilderWaiterClock.Now;
+                // Solo carta y cuenta tienen otro gesto justo detrás.
+                bool followed = gesture == BistroBuilderWaiterGesture.DeliverMenu || gesture == BistroBuilderWaiterGesture.PresentBill;
+                if (result.Completed && followed) releasePoseAt = BistroBuilderWaiterClock.Now + .30f; else ReleasePose(.42f);
             }
+        }
+    }
+
+    /// <summary>Paso que falta (derecha, delante) para tener la mesa, o el vaso que se llena, donde lo tiene el gesto aprobado.</summary>
+    private Vector3 MissingTableStep(BistroBuilderWaiterGesture gesture, GameObject table, RestaurantOrder order, string lineId)
+    {
+        bool pour = gesture == BistroBuilderWaiterGesture.PourWater || gesture == BistroBuilderWaiterGesture.PourWine;
+        float wantedEdge = WantedEdge(gesture);
+        if (wantedEdge < 0f) return Vector3.zero;
+        if (props == null || !props.TryGetServiceContact(gesture, table, order, lineId, out Vector3 point, out Renderer furniture)) return Vector3.zero;
+        Vector3 origin = transform.position; origin.y = furniture.bounds.center.y;
+        Vector3 forward = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized, right = Vector3.Cross(Vector3.up, forward);
+        float edge = furniture.bounds.IntersectRay(new Ray(origin, forward), out float hit) ? hit : -1f;
+        if (edge < 0f) return Vector3.zero;
+        Vector2 step = new Vector2(0f, Mathf.Clamp(edge - wantedEdge, 0f, MaxTableStep));
+        if (gesture == BistroBuilderWaiterGesture.Pickup || gesture == BistroBuilderWaiterGesture.Serve)
+        {
+            // Un pasito de lado para tener el plato o el vaso delante de la mano derecha en vez de estirarse.
+            float limit = gesture == BistroBuilderWaiterGesture.Pickup ? .26f : .20f, wantedSide = Vector3.Dot(point - transform.position, right) - .14f;
+            step.x = Mathf.Clamp(wantedSide, -limit, limit);
+            if (gesture == BistroBuilderWaiterGesture.Serve) step.x = Mathf.Clamp(wantedSide, -.50f, .50f);
+        }
+        if (pour)
+        {
+            // Se vierte con el vaso delante, un poco a la derecha, a unos 38 cm; el cuerpo nunca entra en la mesa.
+            Vector3 glass = point - transform.position;
+            step.x = Mathf.Clamp(Vector3.Dot(glass, right) - 0.05f, -0.30f, 0.30f);
+            step.y = Mathf.Clamp(Vector3.Dot(glass, forward) - 0.38f, 0f, Mathf.Clamp(edge - wantedEdge, 0f, MaxTableStep));
+        }
+        // De lado, hasta donde quepa el cuerpo: nunca dentro de una silla ni de un comensal.
+        if (gesture != BistroBuilderWaiterGesture.Pickup)
+        {
+            float body = BistroBuilderWaiterObstacles.Body + (step.x > 0f ? .055f : 0f);   // hacia la derecha cuenta también el codo que trabaja: no se arrima al comensal de ese lado
+            float free = 0f, sign = Mathf.Sign(step.x); Vector3 stand = transform.position + forward * step.y; float now = Mathf.Min(0f, BistroBuilderWaiterObstacles.Room(stand, body));
+            while (free < Mathf.Abs(step.x) && BistroBuilderWaiterObstacles.Room(stand + right * (sign * Mathf.Min(free + .02f, Mathf.Abs(step.x))), body) >= now - .001f) free += .02f;
+            step.x = sign * Mathf.Min(free, Mathf.Abs(step.x));
+        }
+        Debug.Log("[MESA] Camarero " + waiter.WaiterId + " " + gesture + ": objeto a " + Vector3.Dot(point - transform.position, right).ToString("0.00") + " m de lado y " + Vector3.Dot(point - transform.position, forward).ToString("0.00") + " de frente, borde a " + edge.ToString("0.00") + " m, paso " + step.ToString("0.00") +
+ " m; superficie a " + (point.y - visualFloorY).ToString("0.00") + " m del suelo.", this);
+        return forward * step.y + right * step.x;
+    }
+
+    /// <summary>Distancia del cuerpo al borde de la mesa con la que se hizo cada gesto (negativa: no se acerca).</summary>
+    private static float WantedEdge(BistroBuilderWaiterGesture gesture) => 
+        gesture == BistroBuilderWaiterGesture.ClearTable || gesture == BistroBuilderWaiterGesture.PourWater || gesture == BistroBuilderWaiterGesture.PourWine ||
+        gesture == BistroBuilderWaiterGesture.PresentBill || gesture == BistroBuilderWaiterGesture.DeliverMenu || gesture == BistroBuilderWaiterGesture.Serve ? 0.25f :
+        gesture == BistroBuilderWaiterGesture.Pickup ? 0.31f : -1f;   // el pase llega hasta el suelo: con menos, la rodilla da en él
+
+    /// <summary>Al vaciar la bandeja en una mesa: llena los vasos con la jarra y las copas con la botella (un gesto por bebida).</summary>
+    public static IEnumerator PourPendingDrinks(Waiter source, RestaurantTable table)
+    {
+        var presenter = source != null ? source.GetComponent<BistroBuilderWaiterServicePresentation>() : null;
+        if (table == null || presenter == null || !presenter.IsConfigured || presenter.props == null || presenter.props.CarriedCount > 0) yield break;
+        foreach (var gesture in new[] { BistroBuilderWaiterGesture.PourWater, BistroBuilderWaiterGesture.PourWine })
+        {
+            if (!presenter.profile.TryGet(gesture, out _) || !presenter.props.HasGlassToPour(table.gameObject, gesture)) continue;
+            var result = new BistroBuilderWaiterGestureResult();
+            yield return Perform(source, gesture, table.gameObject, 0.1f, result);
+            if (!result.Completed) Debug.LogWarning("[MESA] Camarero " + source.WaiterId + ": no pudo servir la bebida (" + result.Error + ").", source);
         }
     }
 
@@ -370,7 +538,7 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
             return "[sin lease bloqueante ahora]";
         return "[bloquea owner=" + lease.ownerId + " tipo=" + lease.kind + " puerto=" + lease.portId +
             " subject=" + lease.subjectId + " centro=" + lease.volume.center + " expiraEn=" +
-            (lease.expiresAtUnscaled > 0f ? (lease.expiresAtUnscaled - Time.unscaledTime).ToString("0.0") + "s" : "nunca") + "]";
+            (lease.expiresAtUnscaled > 0f ? (lease.expiresAtUnscaled - BistroBuilderWaiterClock.Now).ToString("0.0") + "s" : "nunca") + "]";
     }
 
     private void ReleasePass()

@@ -10,9 +10,13 @@ La comanda canónica soporta líneas, consumidores múltiples y pases. En compar
 
 Paella valenciana, arroz negro, arroz del senyoret y fideuá requieren que al menos dos clientes de la misma mesa elijan el mismo plato. Cada preparación cubre de dos a seis personas. Si lo eligen más de seis y hay existencias, la comanda reparte las raciones entre varias preparaciones equilibradas (siete dan cuatro y tres). Quien quede sin un grupo válido elige otro plato disponible. La carta muestra el rango y el precio por persona. Se conserva la receta de un comensal y la comanda multiplica el precio y la reserva de ingredientes por las raciones de cada preparación. El arroz con leche se pide por raciones individuales. Solo se activa esta regla en fichas de platos configurados para compartir.
 
+### Un plato y una bebida por comensal (D-053)
+
+Cada comensal pide **un plato y una bebida**. La mesa no pide un plato de centro aparte ni un segundo pase, así que el camarero nunca deja un plato encima de otro. Los platos para varios (paella, fideuá) siguen contando como el plato de quienes los eligen. El reparto se define en `BB_Default_Order_Composition_367F`. Durante la comida no se retira nada. Cuando el grupo paga y se va, el camarero limpia y los platos y las bebidas se desvanecen a la segunda pasada del paño.
+
 ### Falta de existencias (D-052)
 
-La mesa pide solo lo que la despensa cubre para **todo** el grupo. `BistroBuilderOrderCompositionService` descuenta cada línea en `BistroBuilderOrderStockLedger` con la misma regla que usa después la reserva de inventario. Si la comanda completa no cabe, renuncia por este orden al plato compartido del centro, a los platos para varios y, por último, reparte aquello de lo que quedan más raciones. Una bebida agotada no impide la comanda.
+La mesa pide solo lo que la despensa cubre para **todo** el grupo. `BistroBuilderOrderCompositionService` descuenta cada línea en `BistroBuilderOrderStockLedger` con la misma regla que usa después la reserva de inventario. Si la comanda completa no cabe, renuncia primero a los platos para varios y, después, reparte aquello de lo que quedan más raciones. Una bebida agotada no impide la comanda.
 
 Si no hay comida para todos, el grupo se marcha sin pedir. La mesa queda `Free` porque no se ha usado, `OrderSystem.GroupLeftWithoutOrder` lo comunica y cuenta como grupo perdido en el cierre, aviso en Actividad y mala valoración de la visita. Cualquier otro fallo al tomar nota se reintenta como máximo tres veces y después el grupo también se marcha: un camarero nunca queda en bucle en una mesa.
 
@@ -50,6 +54,8 @@ El puesto de lavado y el cubo son requisitos de apertura. El fregadero cubre el 
 `CocinaDemostracion` monta una cocina amueblada para revisión. Solo se activa con `--bb-demo-cocina` o con el archivo `DEMO_COCINA.txt` junto al ejecutable, y guarda en una carpeta propia.
 
 ## Camareros
+Los camareros recorren la sala a 1,45 m/s con pasos de unos 70 cm. `BistroBuilderWaiterGait` coloca cadera, piernas y brazo libre sobre la captura. El pie que pisa no patina y quien se detiene a ceder el paso espera de pie. `BistroBuilderWaiterChoreography` y `BistroBuilderWaiterBody` hacen los gestos de servicio con la vajilla real y no alargan el tiempo por mesa. En el pase se respeta la cola aunque el juego sufra un tirón y quien va de vacío se aparta del que sale con la bandeja cargada. El camarero que se queda libre entre las mesas vuelve a su sitio junto a la cocina para no tapar los pasillos.
+
 Gestión por zonas: comedor interior, terraza, barra y apoyo. Asignación automática considera cercanía, carga y prioridad; jefe de sala opcional. No existen descansos manuales como minijuego. Personal laboral y agentes runtime siguen siendo dominios separados.
 
 ### Rangos de mesas (D-049)

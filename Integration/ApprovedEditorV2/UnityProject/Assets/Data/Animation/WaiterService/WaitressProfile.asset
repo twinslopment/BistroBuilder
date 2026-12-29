@@ -19,7 +19,13 @@ MonoBehaviour:
   terminalPrefab: {fileID: 541850280845577155, guid: ee3522546ea7a78449c76b5f5cb7186b, type: 3}
   platePrefab: {fileID: 4959390305030133068, guid: dce1d66a4603a0a47b45414d0fccffd9, type: 3}
   drinkPrefab: {fileID: 6747923029665418596, guid: 0f3ce09fcf054c443a06f8372d6c33fe, type: 3}
+  wineGlassPrefab: {fileID: 5495658207778115935, guid: e02b71aab1dbd384fada1368a3a4b61a, type: 3}
+  menuPrefab: {fileID: 8809659340243563395, guid: 1bc5f89d9bb9e334395cb2cd15d7a349, type: 3}
+  billPrefab: {fileID: 2384579892419251749, guid: 551dc404b17cff644b6148ce9ba21771, type: 3}
+  jugPrefab: {fileID: 8407585301041207187, guid: f76af131ef889824b8cff7c396c3f4b8, type: 3}
+  bottlePrefab: {fileID: 2732727057391773982, guid: b637ef0945bd0014ba665069c78cea35, type: 3}
   walkSpeed: 1.3641877
+  walkClipSpeed: 0.982491
   acceleration: 1.7
   trayLocalPosition: {x: -0.04542501, y: -0.030422997, z: 0.025710173}
   trayLocalEuler: {x: 46.52872, y: 323.052, z: 56.506393}
@@ -42,8 +48,8 @@ MonoBehaviour:
     motionId: waiter.bbas.cobrar.meshywaitress
     contactTime: 0.49579832
   - gesture: 5
-    motionId: waiter.bbas.recogerplato.meshywaitress
-    contactTime: 0.32
+    motionId: waiter.bbas.limpiarmesa.meshywaitress
+    contactTime: 0.49473685
   - gesture: 6
     motionId: waiter.service.unload
     contactTime: 0.64
@@ -53,4 +59,13 @@ MonoBehaviour:
   - gesture: 8
     motionId: waiter.service.stowtray
     contactTime: 0.64
+  - gesture: 9
+    motionId: waiter.bbas.entregarcarta.meshywaitress
+    contactTime: 0.49473685
+  - gesture: 10
+    motionId: waiter.bbas.serviragua.meshywaitress
+    contactTime: 0.39449543
+  - gesture: 11
+    motionId: waiter.bbas.servirvino.meshywaitress
+    contactTime: 0.37815127
   fingerRest: []

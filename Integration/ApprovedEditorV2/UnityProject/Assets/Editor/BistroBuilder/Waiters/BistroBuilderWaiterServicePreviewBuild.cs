@@ -16,13 +16,16 @@ public static class BistroBuilderWaiterServicePreviewBuild
     {
         try
         {
+            if (!BistroBuilderWaiterRealPropsInstaller.Validate()) throw new InvalidOperationException("La build de prueba usa piezas provisionales en vez de los modelos reales.");
+            BistroBuilderBuildMeshLods.EnableWaiterLods();
+            BistroBuilderWaiterMocapInstaller.EnsureForBuild();
             EditorSceneManager.OpenScene(Scene);
             // Ensures the V1 animation engine (service + bootstrap) is instantiated in the scene before
             // building; the waiter service installer authors the recipes/catalog but never did this step,
             // so every certified gesture (Pickup/Serve/etc.) would otherwise fail silently at runtime.
             BistroBuilderAnimationSystemInstaller.Install();
             string repo = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../.."));
-            string output = Path.Combine(repo, "Builds/BistroBuilder_WaiterServicePreview_20261124d");
+            string output = Path.Combine(repo, "Builds/BistroBuilder_Camarero_0.28.60");
             Directory.CreateDirectory(output);
 
             PlayerSettings.companyName = "BistroBuilder";

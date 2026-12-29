@@ -362,7 +362,7 @@ public static class BistroBuilderSharedCoursesInstaller
 
         ConfigureRule(
             rules.GetArrayElementAtIndex(0),
-            true,
+            false,   // D-053: un plato y una bebida por comensal, sin plato de centro
             1,
             BistroBuilderOrderLineCompositionMode.SharedAllCustomers,
             0,
@@ -372,7 +372,7 @@ public static class BistroBuilderSharedCoursesInstaller
         ConfigureRule(
             rules.GetArrayElementAtIndex(1),
             true,
-            2,
+            1,
             BistroBuilderOrderLineCompositionMode.IndividualPerCustomer,
             1,
             2
