@@ -62,6 +62,7 @@ public static class BistroBuilderActivityRuntimeBootstrap
         ActivityFeedService feed =
             GetOrAdd<ActivityFeedService>(host);
         GetOrAdd<BistroBuilderActivityRuntimeBridge>(host);
+        GetOrAdd<BistroBuilderPantryWatch>(host);
         GetOrAdd<ActivityTargetRouter>(host);
         GetOrAdd<ActivityPanelController>(host);
 

@@ -69,6 +69,9 @@ public sealed class BistroBuilderDishAvailabilityService : MonoBehaviour
 
     public int DishCount => snapshotsByDishId.Count;
 
+    public BistroBuilderRecipeCatalogService RecipeCatalogService => recipeCatalogService;
+    public BistroBuilderInventoryService InventoryService => inventoryService;
+
     public int LowStockPortionThreshold =>
         Mathf.Max(1, lowStockPortionThreshold);
 

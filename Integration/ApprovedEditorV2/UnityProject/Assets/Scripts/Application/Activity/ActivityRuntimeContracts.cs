@@ -104,6 +104,7 @@ public readonly struct ActivityEventId : IEquatable<ActivityEventId>
     public static readonly ActivityEventId TableFinished = new ActivityEventId("table.finished");
     public static readonly ActivityEventId TableCustomerUnhappy = new ActivityEventId("table.customer_unhappy");
     public static readonly ActivityEventId TableCustomerRecovered = new ActivityEventId("table.customer_recovered");
+    public static readonly ActivityEventId TableLeftNoFood = new ActivityEventId("table.left_no_food");
 
     public static readonly ActivityEventId OrderCreated = new ActivityEventId("order.created");
     public static readonly ActivityEventId OrderReady = new ActivityEventId("order.ready");
@@ -143,6 +144,7 @@ public readonly struct ActivityEventId : IEquatable<ActivityEventId>
     public static readonly ActivityEventId InventoryLow = new ActivityEventId("inventory.low");
     public static readonly ActivityEventId InventoryCritical = new ActivityEventId("inventory.critical");
     public static readonly ActivityEventId InventoryOut = new ActivityEventId("inventory.out");
+    public static readonly ActivityEventId InventoryPantryEmpty = new ActivityEventId("inventory.pantry_empty");
     public static readonly ActivityEventId InventoryUpdated = new ActivityEventId("inventory.updated");
     public static readonly ActivityEventId SupplierDeliveryReceived = new ActivityEventId("supplier.delivery_received");
     public static readonly ActivityEventId SupplierIssue = new ActivityEventId("supplier.issue");

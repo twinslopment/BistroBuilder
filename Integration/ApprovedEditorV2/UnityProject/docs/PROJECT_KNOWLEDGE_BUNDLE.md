@@ -462,6 +462,8 @@ Category: CANONICAL
 
 ## Integración actual
 
+La versión `0.28.63` (29/12/2026) pone al cocinero a trabajar en los puestos reales de la cocina, resuelve las comandas sin existencias y avisa al jugador cuando la despensa está vacía (D-052). [Contrato de servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md).
+
 La versión `0.28.61` (24/12/2026) incorpora el marmitón: puesto contratable en Personal, turnos, nómina y requisito de apertura. En servicio lava la vajilla de cada mesa limpiada, con prioridad del lavavajillas sobre el fregadero. El catálogo de Cocina añade el lavavajillas y un fregadero de una pila, y el fregadero doble existente admite el lavado. [Contrato de servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md).
 
 La revisión `0.28.23-tilos-clima.20261130` añade impactos y salpicaduras sobre el asfalto del Barrio de los Tilos, charcos con reflejo planar y deformación de mallas de hojas y toldos durante las ráfagas. Los efectos consumen el clima canónico. Evidencia en `output/TilosClima`.
@@ -849,6 +851,7 @@ Category: CANONICAL
 | Empleado, salario, experiencia | Staff | Waiter runtime, Finance |
 | Tarea operativa de camarero | WaiterTaskCoordinator | Staff, UI |
 | Tanda de vajilla por lavar | BistroBuilderKitchenPorterService | Waiter runtime, Animation, UI |
+| Aviso de despensa vacía | BistroBuilderPantryWatch (lectura de Menu Offer) | Inventory, UI |
 | Turno planificado | Staff Schedule | Staff roster, Waiter runtime |
 | Caja y ledger | Finance | Staff, Suppliers, UI |
 | Stock/lotes/FEFO | Inventory | Suppliers, Kitchen UI |
@@ -2646,6 +2649,16 @@ La comanda canónica soporta líneas, consumidores múltiples y pases. En compar
 
 Paella valenciana, arroz negro, arroz del senyoret y fideuá requieren que al menos dos clientes de la misma mesa elijan el mismo plato. Cada preparación cubre de dos a seis personas. Si lo eligen más de seis y hay existencias, la comanda reparte las raciones entre varias preparaciones equilibradas (siete dan cuatro y tres). Quien quede sin un grupo válido elige otro plato disponible. La carta muestra el rango y el precio por persona. Se conserva la receta de un comensal y la comanda multiplica el precio y la reserva de ingredientes por las raciones de cada preparación. El arroz con leche se pide por raciones individuales. Solo se activa esta regla en fichas de platos configurados para compartir.
 
+### Falta de existencias (D-052)
+
+La mesa pide solo lo que la despensa cubre para **todo** el grupo. `BistroBuilderOrderCompositionService` descuenta cada línea en `BistroBuilderOrderStockLedger` con la misma regla que usa después la reserva de inventario. Si la comanda completa no cabe, renuncia por este orden al plato compartido del centro, a los platos para varios y, por último, reparte aquello de lo que quedan más raciones. Una bebida agotada no impide la comanda.
+
+Si no hay comida para todos, el grupo se marcha sin pedir. La mesa queda `Free` porque no se ha usado, `OrderSystem.GroupLeftWithoutOrder` lo comunica y cuenta como grupo perdido en el cierre, aviso en Actividad y mala valoración de la visita. Cualquier otro fallo al tomar nota se reintenta como máximo tres veces y después el grupo también se marcha: un camarero nunca queda en bucle en una mesa.
+
+`BistroBuilderPantryWatch` vigila si queda género para servir algún plato de la carta. Cuando no queda, el juego muestra el aviso **Despensa vacía** con acceso a Proveedores y lo fija como crítico en Actividad. El aviso se retira al reponer. Si el jugador lo cierra, vuelve a salir la próxima vez que se vacíe o al abrir el servicio. Los clientes siguen llegando aunque no haya género.
+
+### Catálogo de platos
+
 La primera tanda del 25/11 llevó el catálogo canónico a 25 platos. Incorporó pan con tomate, tortilla de patatas, flan, merluza al horno, croquetas de bacalao, calamares a la romana, pollo al ajillo y sepia a la plancha. Mercado Central y Hostelería Express añadieron calamar, perejil y vino blanco para cocinar.
 
 La segunda tanda lleva el catálogo a 33 fichas con boquerones en vinagre, queso manchego, albóndigas en salsa, merluza a la marinera, croquetas de merluza, secreto a la plancha, natillas y champiñones al ajillo. Los platos conservan la fotografía, el precio y la receta para un comensal del Catálogo Maestro. La selección aprovecha merluza, patata, leche, huevo, perejil y vino ya disponibles. Los platos recorren su estación de preparación y el emplatado. En las partidas existentes se añaden a la carta desde Platos. Los ingredientes nuevos se compran antes de ofrecer los platos que los necesitan.
@@ -2668,6 +2681,12 @@ La preparación fría y el emplatado usan la mesa de trabajo. Cada ruta caliente
 El puesto de lavado y el cubo son requisitos de apertura. El fregadero cubre el lavado manual y el lavavajillas cubre la misma función por cargas. La vajilla la lava el **marmitón** (D-051). Cada mesa que un camarero termina de limpiar deja una tanda de platos y el marmitón del turno la lava en ese momento, una detrás de otra si se juntan varias. Con lavavajillas y fregadero instalados a la vez usa siempre el lavavajillas (abrir, colocar los platos, cerrar); sin lavavajillas usa el fregadero (dejar los platos en la pila y fregarlos con la esponja). Los restos de preparación y recogida se llevan al cubo por tandas.
 
 `BistroBuilderKitchenPorterService` cuenta las tandas a partir de `TableCleaningServiceFlow.TableCleaned`. `BistroBuilderInstalledKitchenEquipment` dice qué puestos de lavado son válidos y Staff Schedule quién trabaja. `MarmitonPresencia` y `MarmitonAgente` solo lo representan. Lavar no bloquea la mesa, la comanda ni el cierre del servicio; una tanda a medias no se guarda en la partida. Cualquier fregadero o lavavajillas nuevo se conecta añadiendo `MuebleMarmiton` a su prefab.
+
+### Cocinero en la cocina
+
+`CocineroPresencia` y `CocineroAgente` representan a los cocineros del turno en los puestos reales: corta en la mesa de trabajo y sofríe, remueve y sazona en los fogones, según las tareas de `BistroBuilderAdvancedKitchenService`. No deciden tiempos, asignaciones ni estados. El salteado se representa siempre con la misma pieza y todavía no hay gesto de nevera ni de horno. `CocineroMontaje.Montar` regenera sus prefabs desde `Art/Characters/MeshyCook`.
+
+`CocinaDemostracion` monta una cocina amueblada para revisión. Solo se activa con `--bb-demo-cocina` o con el archivo `DEMO_COCINA.txt` junto al ejecutable, y guarda en una carpeta propia.
 
 ## Camareros
 Gestión por zonas: comedor interior, terraza, barra y apoyo. Asignación automática considera cercanía, carga y prioridad; jefe de sala opcional. No existen descansos manuales como minijuego. Personal laboral y agentes runtime siguen siendo dominios separados.
@@ -8016,6 +8035,7 @@ Category: CANONICAL
 | D-049 | VIGENTE | El 20/11/2026 el creador elige el modelo **rango + ayudantes** para camareros (concreta D-007). Rango fijo de mesas por camarero dentro de una sola zona, capacidad en comensales según nivel (inicial 16/24, por datos). Recibir, tomar nota, cuenta y cobro: siempre el titular, sin salir de su zona principal. Platos, retirar y limpiar: cualquier libre, preferencia titular y misma zona; solo cruza de zona quien la tenga como secundaria, esté libre y la destino vaya saturada. Zona sin titular: mesas cerradas con aviso en planificación, en servicio y en el resumen del día. Terraza cerrada por clima: su personal pasa a apoyo interior. Detalle en `docs/20_GAME_SYSTEMS/SERVICE_SYSTEMS.md` (Rangos de mesas). |
 | D-050 | VIGENTE | El 16/12/2026 el creador aprueba que el encuentro entre un tabique nuevo y el perímetro se resuelva con un redondeo tangente de la geometría del muro. El criterio visual se verifica con la malla desnuda. Revestimientos y zócalos recorren ese mismo perfil. El alcance comprende Pared y los tabiques de Habitación que conectan con el perímetro. [Contrato](../20_GAME_SYSTEMS/CONSTRUCTION_AUTHORING.md#encuentro-estructural-con-el-perímetro--d-050). |
 | D-051 | VIGENTE | El 24/12/2026 el creador añade el puesto de **marmitón**, contratable en la lista de empleados. Sin marmitón no se puede abrir el restaurante. Lava la vajilla cada vez que se limpia una mesa. Si hay lavavajillas y fregadero instalados a la vez, usa el lavavajillas. Sustituye el lavado por tandas en pausas y cierre. [Servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md#lavado-y-residuos). |
+| D-052 | VIGENTE | El 29/12/2026 el creador pide que una mesa sin existencias no deje al camarero en bucle y que el jugador reciba un **aviso cuando la despensa está vacía**. La mesa pide lo que alcanza para todo el grupo; si no hay para todos, se marcha. [Servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md#falta-de-existencias-d-052). |
 
 ---
 

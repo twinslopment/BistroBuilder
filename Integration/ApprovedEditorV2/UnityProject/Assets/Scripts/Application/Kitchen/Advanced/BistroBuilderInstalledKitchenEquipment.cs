@@ -25,7 +25,7 @@ public sealed class BistroBuilderInstalledKitchenEquipment : MonoBehaviour
 
     private readonly List<(RestaurantPlaceableObject item, RestaurantArea area)> fryers = new();
     private readonly List<(RestaurantPlaceableObject item, RestaurantArea area)> extractors = new();
-    private readonly List<RestaurantPlaceableObject> washing = new();
+    private readonly List<(RestaurantPlaceableObject item, BistroBuilderKitchenEquipment role)> installed = new();
     private readonly List<string> route = new(3);
     private readonly List<BistroBuilderMenuOfferItemSnapshot> offer = new(64);
     private RestaurantPlaceableRegistry placeables;
@@ -146,12 +146,16 @@ public sealed class BistroBuilderInstalledKitchenEquipment : MonoBehaviour
     }
 
     /// <summary>Fregaderos y lavavajillas confirmados dentro de una Cocina operativa.</summary>
-    public void CopyWashingStations(List<RestaurantPlaceableObject> destination)
+    public void CopyWashingStations(List<RestaurantPlaceableObject> destination) =>
+        CopyInstalled(BistroBuilderKitchenEquipment.Washing, destination);
+
+    /// <summary>Muebles de ese tipo confirmados dentro de una Cocina operativa.</summary>
+    public void CopyInstalled(BistroBuilderKitchenEquipment role, List<RestaurantPlaceableObject> destination)
     {
         Refresh();
         destination.Clear();
-        foreach (var item in washing)
-            if (item != null) destination.Add(item);
+        foreach (var entry in installed)
+            if (entry.item != null && (entry.role & role) != 0) destination.Add(entry.item);
     }
 
     public bool TryCheckMenu(BistroBuilderMealServiceAvailability mealService, out string reason)
@@ -229,7 +233,7 @@ public sealed class BistroBuilderInstalledKitchenEquipment : MonoBehaviour
         equipment = BistroBuilderKitchenEquipment.None;
         fryers.Clear();
         extractors.Clear();
-        washing.Clear();
+        installed.Clear();
         foreach (var item in placeables.RegisteredPlaceables)
         {
             if (item == null || !item.isActiveAndEnabled || item.ItemDefinition == null) continue;
@@ -246,8 +250,7 @@ public sealed class BistroBuilderInstalledKitchenEquipment : MonoBehaviour
                 fryers.Add((item, area));
             if ((role & BistroBuilderKitchenEquipment.Extractor) != 0)
                 extractors.Add((item, area));
-            if ((role & BistroBuilderKitchenEquipment.Washing) != 0)
-                washing.Add(item);
+            installed.Add((item, role));
             equipment |= role & ~BistroBuilderKitchenEquipment.Fryer;
         }
 

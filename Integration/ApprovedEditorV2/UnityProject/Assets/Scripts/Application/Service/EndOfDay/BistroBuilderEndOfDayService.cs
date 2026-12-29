@@ -476,6 +476,7 @@ public sealed class BistroBuilderEndOfDayService : MonoBehaviour
     }
 
     private void HandleAbandoned(int _) { if (sessionCaptured) abandonedCount++; }
+    private void HandleGroupLeftWithoutOrder(CustomerGroup group, RestaurantTable table, bool outOfStock) => HandleAbandoned(group.GroupId);
     private void HandleAdvancedOrdersChanged() => CollectIncidentLines();
     private void HandleServiceOpened() => CaptureServiceOpening();
 
@@ -490,6 +491,8 @@ public sealed class BistroBuilderEndOfDayService : MonoBehaviour
             experienceTrackingService.AdvancedVisitOutcomeCompleted += HandleOutcome;
         if (frontOfHouseService != null)
             frontOfHouseService.GroupAbandoned += HandleAbandoned;
+        if (orderSystem != null)
+            orderSystem.GroupLeftWithoutOrder += HandleGroupLeftWithoutOrder;
         if (advancedOrderService != null)
             advancedOrderService.AdvancedOrdersChanged += HandleAdvancedOrdersChanged;
     }
@@ -505,6 +508,8 @@ public sealed class BistroBuilderEndOfDayService : MonoBehaviour
             experienceTrackingService.AdvancedVisitOutcomeCompleted -= HandleOutcome;
         if (frontOfHouseService != null)
             frontOfHouseService.GroupAbandoned -= HandleAbandoned;
+        if (orderSystem != null)
+            orderSystem.GroupLeftWithoutOrder -= HandleGroupLeftWithoutOrder;
         if (advancedOrderService != null)
             advancedOrderService.AdvancedOrdersChanged -= HandleAdvancedOrdersChanged;
     }

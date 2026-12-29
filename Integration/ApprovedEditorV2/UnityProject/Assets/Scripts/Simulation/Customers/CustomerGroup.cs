@@ -81,6 +81,11 @@ public sealed class CustomerGroup : MonoBehaviour
 
     public float WaitingTime => waitingTime;
 
+    /// <summary>Veces que se le ha intentado tomar nota sin conseguir una comanda.</summary>
+    public int FailedOrderAttempts { get; private set; }
+
+    public int RegisterFailedOrderAttempt() => ++FailedOrderAttempts;
+
     /// <summary>
     /// Indica si el grupo ya tiene una mesa asignada.
     /// </summary>
@@ -173,6 +178,7 @@ public sealed class CustomerGroup : MonoBehaviour
                 ? BistroBuilderServiceMode.BarService
                 : BistroBuilderServiceMode.TableService;
         assignedBarSpot = null;
+        FailedOrderAttempts = 0;
 
         // Todo grupo generado comienza entrando al restaurante
         // y sin haber acumulado tiempo de espera.

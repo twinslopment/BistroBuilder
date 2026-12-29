@@ -19,8 +19,8 @@ public static class BistroBuilderActivityRuntimeSelfTest
         {
             Check(ActivityEventCatalog.Validate(out string catalogError),
                 "Catálogo válido: " + catalogError, ref passed, ref failed, log);
-            Check(ActivityEventCatalog.All.Count == 63,
-                "63 eventos V1 activos registrados", ref passed, ref failed, log);
+            Check(ActivityEventCatalog.All.Count == 65,
+                "65 eventos V1 activos registrados", ref passed, ref failed, log);
 
             var eventFamilies = new HashSet<string>(StringComparer.Ordinal);
             for (int i = 0; i < ActivityEventCatalog.All.Count; i++)

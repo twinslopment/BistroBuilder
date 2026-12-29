@@ -112,16 +112,16 @@ public sealed class CustomerExitFlow : MonoBehaviour
         int finishedGroupId =
             customerGroup.GroupId;
 
-        // Un cliente de BarService nunca recibe una RestaurantTable. Su
-        // visita puede terminar correctamente desde la barra sin ensuciar ni
-        // liberar una mesa ficticia.
+        // Un cliente de BarService nunca recibe una RestaurantTable, y un grupo
+        // que se marcha sin pedir ya la ha soltado. Su visita termina sin
+        // ensuciar ni liberar una mesa ficticia.
         if (previousTable == null)
         {
             customerGroup.SetState(CustomerGroupState.Finished);
 
             Debug.Log(
                 $"Grupo {finishedGroupId} ha abandonado el restaurante " +
-                "después de completar su servicio de barra.",
+                "sin mesa que recoger.",
                 this
             );
 

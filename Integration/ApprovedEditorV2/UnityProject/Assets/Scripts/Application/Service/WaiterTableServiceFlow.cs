@@ -17,6 +17,9 @@ public sealed class WaiterTableServiceFlow : MonoBehaviour
     [SerializeField, Min(0.1f)]
     private float takingOrderDuration = 3f;
 
+    // Un grupo al que no se consigue tomar nota no puede retener al camarero para siempre.
+    private const int MaximumOrderAttempts = 3;
+
     private Coroutine activeServiceRoutine;
 
     private void OnEnable()
@@ -141,6 +144,13 @@ public sealed class WaiterTableServiceFlow : MonoBehaviour
         RestaurantOrder order =
             orderSystem.CreateOrder(table, waiter);
 
+        if (order == null && orderSystem.LastOrderRanOutOfStock)
+        {
+            LetGroupLeave(table, customerGroup, waiter, true);
+            activeServiceRoutine = null;
+            yield break;
+        }
+
         if (order == null)
         {
             Debug.LogError(
@@ -213,7 +223,7 @@ public sealed class WaiterTableServiceFlow : MonoBehaviour
 
     // Inventory can cancel synchronously inside OrderCreated if another
     // table reserved the last portion. Never dispatch or cancel that order again.
-    private static bool RecoverIfCancelledOnCreation(RestaurantOrder order)
+    private bool RecoverIfCancelledOnCreation(RestaurantOrder order)
     {
         if (order.CurrentState != OrderState.Cancelled) return false;
         RecoverFailedOrderTaking(order.Table, order.CustomerGroup, order.AssignedWaiter);
@@ -226,12 +236,18 @@ public sealed class WaiterTableServiceFlow : MonoBehaviour
     ///
     /// Antes de 367C el flujo podía quedar bloqueado en TakingOrder.
     /// </summary>
-    private static void RecoverFailedOrderTaking(
+    private void RecoverFailedOrderTaking(
         RestaurantTable table,
         CustomerGroup customerGroup,
         Waiter waiter
     )
     {
+        if (customerGroup != null && customerGroup.RegisterFailedOrderAttempt() >= MaximumOrderAttempts)
+        {
+            LetGroupLeave(table, customerGroup, waiter, false);
+            return;
+        }
+
         if (table != null &&
             table.AssignedCustomerGroup == customerGroup)
         {
@@ -251,6 +267,26 @@ public sealed class WaiterTableServiceFlow : MonoBehaviour
         {
             waiter.ClearAssignment();
         }
+    }
+
+    /// <summary>
+    /// El grupo se levanta sin haber pedido. La mesa no se ha usado, así que queda libre al momento y no hay nada que
+    /// recoger ni que fregar.
+    /// </summary>
+    private void LetGroupLeave(RestaurantTable table, CustomerGroup customerGroup, Waiter servingWaiter, bool outOfStock)
+    {
+        if (servingWaiter != null && servingWaiter.AssignedTable == table) servingWaiter.ClearAssignment();
+        if (customerGroup == null || customerGroup.AssignedTable != table) return;
+
+        Debug.Log("Grupo " + customerGroup.GroupId + ": se marcha de la mesa " + table.TableId +
+            (outOfStock ? " porque no queda comida para todos." : " porque no se le ha podido tomar nota."), this);
+        orderSystem.ReportGroupLeftWithoutOrder(customerGroup, table, outOfStock);
+        var bar = FindFirstObjectByType<BistroBuilderBarServiceSystem>();
+        if (bar != null) bar.TrySettleTransferredCharges(customerGroup, out _);
+
+        customerGroup.SetState(CustomerGroupState.Leaving);
+        customerGroup.ClearAssignedTable();
+        table.SetState(TableState.Free);
     }
 
     private void ValidateConfiguration()

@@ -139,6 +139,7 @@ public static class ActivityEventCatalog
         Add(ActivityEventId.TableFinished, "Mesa {table}", "Servicio finalizado", ActivitySeverity.Info, "activity.table.complete", ActivityTargetType.Table);
         Add(ActivityEventId.TableCustomerUnhappy, "Cliente descontento", "Mesa {table}", ActivitySeverity.Attention, "activity.reputation.negative", ActivityTargetType.Table);
         Add(ActivityEventId.TableCustomerRecovered, "Incidencia resuelta", "Mesa {table} recuperada", ActivitySeverity.Positive, "activity.reputation.recovered", ActivityTargetType.Table);
+        Add(ActivityEventId.TableLeftNoFood, "Mesa {table}", "Se marchan: no queda comida para todos", ActivitySeverity.Attention, "activity.wait.left", ActivityTargetType.Table);
 
         Add(ActivityEventId.OrderCreated, "Nuevo pedido", "Mesa {table} · {lines} platos", ActivitySeverity.Info, "activity.order.new", ActivityTargetType.Order);
         Add(ActivityEventId.OrderReady, "Pedido listo", "Mesa {table}", ActivitySeverity.Info, "activity.order.ready", ActivityTargetType.Order);
@@ -178,6 +179,7 @@ public static class ActivityEventCatalog
         Add(ActivityEventId.InventoryLow, "Inventario bajo", "{ingredient}", ActivitySeverity.Attention, "activity.stock.low", ActivityTargetType.Ingredient, featureGate: "inventory", isStateEvent: true);
         Add(ActivityEventId.InventoryCritical, "Stock crítico", "{ingredient}", ActivitySeverity.Critical, "activity.stock.critical", ActivityTargetType.Ingredient, featureGate: "inventory", isStateEvent: true);
         Add(ActivityEventId.InventoryOut, "Stock agotado", "{ingredient}", ActivitySeverity.Critical, "activity.stock.out", ActivityTargetType.Ingredient, featureGate: "inventory", isStateEvent: true);
+        Add(ActivityEventId.InventoryPantryEmpty, "Despensa vacía", "No queda género para ningún plato", ActivitySeverity.Critical, "activity.stock.out", ActivityTargetType.Inventory, featureGate: "inventory", isStateEvent: true);
         Add(ActivityEventId.InventoryUpdated, "Inventario actualizado", "{source}", ActivitySeverity.Info, "activity.stock.updated", ActivityTargetType.Inventory, featureGate: "inventory");
         Add(ActivityEventId.SupplierDeliveryReceived, "Entrega recibida", "{supplier}", ActivitySeverity.Positive, "activity.supplier.delivery", ActivityTargetType.Supplier, featureGate: "suppliers");
         Add(ActivityEventId.SupplierIssue, "Problema de suministro", "{supplier}", ActivitySeverity.Attention, "activity.supplier.issue", ActivityTargetType.Supplier, featureGate: "suppliers");

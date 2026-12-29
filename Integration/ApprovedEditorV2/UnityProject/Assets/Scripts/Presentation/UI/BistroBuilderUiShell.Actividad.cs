@@ -12,6 +12,7 @@ public sealed partial class BistroBuilderUiShell
         RefreshReadModels(); RefreshActivityText(); RefreshIconNavigation();
         return true;
     }
+    internal void OpenApprovedSuppliers() => OpenDirectNavigation("Proveedores");
     internal void ManageApprovedTable(RestaurantTable table) => HandleTableActivated(table);
     internal static string ApprovedTableState(TableState state) => TableStateLabel(state);
 }

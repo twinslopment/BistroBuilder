@@ -15,6 +15,7 @@ public sealed class BistroBuilderActivityRuntimeBridge : MonoBehaviour
     [SerializeField] private BistroBuilderAdvancedKitchenService kitchen;
     [SerializeField] private BistroBuilderAdvancedFrontOfHouseService frontOfHouse;
     [SerializeField] private TableAssignmentSystem tableAssignments;
+    [SerializeField] private OrderSystem orders;
 
     private readonly List<BistroBuilderFrontOfHouseQueueEntry> queue =
         new List<BistroBuilderFrontOfHouseQueueEntry>(24);
@@ -23,6 +24,7 @@ public sealed class BistroBuilderActivityRuntimeBridge : MonoBehaviour
     private bool kitchenSubscribed;
     private bool frontOfHouseSubscribed;
     private bool tablesSubscribed;
+    private bool ordersSubscribed;
     private float nextResolveAt;
 
     private void Awake() => ResolveDependencies();
@@ -57,6 +59,8 @@ public sealed class BistroBuilderActivityRuntimeBridge : MonoBehaviour
             frontOfHouse = FindFirstObjectByType<BistroBuilderAdvancedFrontOfHouseService>(FindObjectsInactive.Include);
         if (tableAssignments == null)
             tableAssignments = FindFirstObjectByType<TableAssignmentSystem>(FindObjectsInactive.Include);
+        if (orders == null)
+            orders = FindFirstObjectByType<OrderSystem>(FindObjectsInactive.Include);
     }
 
     private void SubscribeAvailable()
@@ -91,6 +95,12 @@ public sealed class BistroBuilderActivityRuntimeBridge : MonoBehaviour
             tableAssignments.TableAssigned += HandleTableAssigned;
             tablesSubscribed = true;
         }
+
+        if (!ordersSubscribed && orders != null)
+        {
+            orders.GroupLeftWithoutOrder += HandleGroupLeftWithoutOrder;
+            ordersSubscribed = true;
+        }
     }
 
     private void Unsubscribe()
@@ -113,11 +123,14 @@ public sealed class BistroBuilderActivityRuntimeBridge : MonoBehaviour
             tableAssignments.CustomerGroupRegistered -= HandleGroupRegistered;
             tableAssignments.TableAssigned -= HandleTableAssigned;
         }
+        if (ordersSubscribed && orders != null)
+            orders.GroupLeftWithoutOrder -= HandleGroupLeftWithoutOrder;
 
         inventorySubscribed = false;
         kitchenSubscribed = false;
         frontOfHouseSubscribed = false;
         tablesSubscribed = false;
+        ordersSubscribed = false;
     }
 
     private void HandleInventoryAlertActivated(BistroBuilderInventoryAlertSnapshot alert)
@@ -303,6 +316,17 @@ public sealed class BistroBuilderActivityRuntimeBridge : MonoBehaviour
 
         feed.Publish(
             ActivityEventId.TableGroupSeated,
+            new ActivityEventPayload().Set("table", table.TableId),
+            new ActivityTargetRef(ActivityTargetType.Table, table.TableId));
+    }
+
+    private void HandleGroupLeftWithoutOrder(CustomerGroup group, RestaurantTable table, bool outOfStock)
+    {
+        if (feed == null || table == null || !outOfStock)
+            return;
+
+        feed.Publish(
+            ActivityEventId.TableLeftNoFood,
             new ActivityEventPayload().Set("table", table.TableId),
             new ActivityTargetRef(ActivityTargetType.Table, table.TableId));
     }

@@ -1668,6 +1668,7 @@ Despedir	Farewell	Adieu	Abschied
 Despedir a	Farewell to	Adieu à	Abschied von
 Despeja este paso o separa los muebles que lo invaden.	Clear this step or separate the furniture that invades it.	Effacer cette étape ou séparer les meubles qui l'envahissent.	Löschen Sie diesen Schritt oder trennen Sie die Möbel, die in ihn eindringen.
 Despensa Profesional	Professional retirement	Retraite professionnelle	Berufliche Altersversorgung
+Despensa vacía	The pantry is empty	Le garde-manger est vide	Die Speisekammer ist leer
 Despensa del Carnicero	Butcher's pantry	Le garde-manger du boucher	Metzgerei
 Desplazamiento	Movement	Mouvement	Bewegung
 Desplazamiento local del centro de la huella respecto	Local movement of the centre of print with respect to	Mouvement local du centre d'impression	Lokale Bewegung des Druckzentrums in Bezug auf
@@ -5347,6 +5348,8 @@ No puede transferirse Custody sin destino y camarero válidos.	Custody cannot be
 No puede validarse la identidad de un par nulo.	The nil pair's identity cannot be validated.	L'identité de la paire zéro ne peut pas être validée.	Die Identität des Nil-Paares kann nicht validiert werden.
 No puede validarse la identidad de una receta nula.	The identity of a nil recipe cannot be validated.	L'identité d'une recette nulle ne peut être validée.	Die Identität eines Rezepts mit Null kann nicht validiert werden.
 No puede validarse una receta nula.	A nil recipe cannot be validated.	Une recette nulle ne peut pas être validée.	Eine Null-Rezeptur kann nicht validiert werden.
+No queda género para ningún plato	No ingredients left for any dish	Plus d’ingrédients pour aucun plat	Keine Zutaten mehr für irgendein Gericht
+No queda género para ningún plato.\nLos clientes se irán sin comer.	No ingredients left for any dish.\nCustomers will leave without eating.	Plus d’ingrédients pour aucun plat.\nLes clients partiront sans manger.	Keine Zutaten mehr für irgendein Gericht.\nDie Gäste gehen, ohne zu essen.
 No quedan líneas cancelables.	No canceling lines left.	Il ne reste plus de lignes d'annulation.	Es bleiben keine Stornierungslinien übrig.
 No reembolso	Non-reimbursement	Non-remboursement	Nichterstattung
 No resuelta	Unsolved	Non résolu	Ungelöst
@@ -6563,6 +6566,7 @@ Se eliminará	To be deleted	À supprimer	Zu streichen
 Se está cansando de esperar para pedir.	He's getting tired of waiting to ask.	Il en a marre d'attendre pour demander.	Er ist es leid, zu warten, um zu fragen.
 Se generó una identidad de comanda duplicada.	A dual-track identity was generated.	Une identité à double voie a été générée.	Es wurde eine zweigleisige Identität generiert.
 Se ha alcanzado el límite de identificadores	The range of identifiers has been reached	La gamme d'identificateurs a été atteinte	Die Bandbreite der Identifikatoren wurde erreicht
+Se marchan: no queda comida para todos	They leave: there is not enough food for everyone	Ils partent : il ne reste pas assez à manger pour tous	Sie gehen: Es ist nicht genug Essen für alle da
 Se ha alcanzado el límite de secuencias	The range of sequences have been reached	L'étendue des séquences a été atteinte	Der Sequenzenbereich ist erreicht
 Se ha aplicado un retraso explicable por la fiabilidad del proveedor. El PurchaseOrder sigue activo y conserva su LogisticsPlanId.	A delay that can be explained by the reliability of the supplier has been applied. The PurchaseOrder remains active and retains its LogisticsPlanid.	Un retard qui peut s'expliquer par la fiabilité du fournisseur a été appliqué. L'AcheterCommander reste actif et conserve son LogisticsPlanid.	Eine Verzögerung, die durch die Zuverlässigkeit des Lieferanten erklärt werden kann, wurde angewendet. Der PurchaseOrder bleibt aktiv und behält seinen LogisticsPlanid.
 Se ha restaurado una colocación provisional que había	A temporary placement with	Un placement temporaire avec	Eine vorübergehende Platzierung mit

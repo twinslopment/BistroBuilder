@@ -11,7 +11,6 @@ namespace BistroBuilder.Marmiton
     public sealed class MarmitonPresencia : MonoBehaviour
     {
         private const float Intervalo = 0.5f;
-        private const float Cuerpo = 0.12f;
 
         private readonly Dictionary<string, MarmitonAgente> _agentes = new Dictionary<string, MarmitonAgente>();
         private readonly Dictionary<MuebleMarmiton, MarmitonAgente> _ocupados = new Dictionary<MuebleMarmiton, MarmitonAgente>();
@@ -29,6 +28,8 @@ namespace BistroBuilder.Marmiton
         private float _siguiente;
 
         public MarmitonPerfil Perfil { get; private set; }
+        /// <summary>Solo para demostraciones: friega a mano aunque haya lavavajillas.</summary>
+        public bool SoloFregadero { get; set; }
         public BistroBuilderNavigationService Navegacion { get; private set; }
         public BistroBuilderKitchenPorterService Lavado => _lavado;
         public IReadOnlyCollection<MarmitonAgente> Agentes => _agentes.Values;
@@ -110,7 +111,8 @@ namespace BistroBuilder.Marmiton
             }
             // Un puesto tapado por otro mueble solo se usa si no hay otro mejor.
             if (_puestos.Exists(SePuedeUsar)) _puestos.RemoveAll(m => !SePuedeUsar(m));
-            if (_puestos.Exists(m => m.EsLavavajillas)) _puestos.RemoveAll(m => !m.EsLavavajillas);
+            // Con los dos instalados se usa el lavavajillas; la demostracion puede pedir ver el lavado a mano.
+            if (_puestos.Exists(m => m.EsLavavajillas != SoloFregadero)) _puestos.RemoveAll(m => m.EsLavavajillas == SoloFregadero);
         }
 
         private bool SePuedeUsar(MuebleMarmiton m)
@@ -131,19 +133,11 @@ namespace BistroBuilder.Marmiton
         {
             var gestos = Perfil.Personaje.GetComponent<MarmitonGestos>();
             Vector3 pies = gestos.DondePonerse(m.EsLavavajillas ? GestoMarmiton.AbrirLavavajillas : GestoMarmiton.PlatosAlFregadero, m).position;
-            if (_zonas != null && _zonas.TryFindAreaContainingPosition(m.transform.position, out RestaurantArea suya, false) &&
-                (!_zonas.TryFindAreaContainingPosition(pies, out RestaurantArea zona, false) || zona != suya)) return false;
-            if (_muebles == null) return true;
-            foreach (RestaurantPlaceableObject o in _muebles.RegisteredPlaceables)
-            {
-                if (o == null || !o.isActiveAndEnabled || m.transform.IsChildOf(o.transform) || !o.TryGetComponent(out RestaurantPlacementFootprint huella) ||
-                    !huella.BlocksOtherPlacements || (o.ItemDefinition != null && o.ItemDefinition.WallMountBottomMeters > 1f)) continue;
-                RestaurantPlacementShape s = huella.BuildCurrentShape();
-                Vector3 d = pies - s.Center;
-                if (Mathf.Abs(Vector3.Dot(d, s.RightAxis)) < s.HalfWidth + Cuerpo && Mathf.Abs(Vector3.Dot(d, s.ForwardAxis)) < s.HalfDepth + Cuerpo) return false;
-            }
-            return true;
+            return SitioPersonal.Libre(pies, m.transform, _zonas, _muebles);
         }
+
+        /// <summary>Si alguien cabe de pie en ese punto, en la misma cocina que el puesto.</summary>
+        public bool CabeEn(Vector3 punto, MuebleMarmiton m) => SitioPersonal.Libre(punto, m.transform, _zonas, _muebles);
 
         /// <summary>El puesto preferente mas cercano que no usa otro companero.</summary>
         public MuebleMarmiton Puesto(MarmitonAgente quien)

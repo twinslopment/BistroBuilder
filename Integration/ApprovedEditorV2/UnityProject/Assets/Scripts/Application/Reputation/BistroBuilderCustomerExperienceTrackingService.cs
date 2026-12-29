@@ -648,6 +648,23 @@ public sealed class BistroBuilderCustomerExperienceTrackingService : MonoBehavio
         }
     }
 
+    // Sentarse, esperar y marcharse sin comer es una mala visita aunque la espera fuese corta.
+    private const int LeftWithoutEatingPenaltyBasisPoints = 5000;
+
+    private void HandleGroupLeftWithoutOrder(CustomerGroup group, RestaurantTable table, bool outOfStock)
+    {
+        RegisterGroup(group);
+        if (!visitsByGroup.TryGetValue(group.GroupId, out var visit) || visit.finalized) return;
+
+        // Una comanda anulada al nacer no cuenta como servida: la visita se cierra al salir por la puerta.
+        if (!string.IsNullOrWhiteSpace(visit.canonicalOrderId)) groupByOrderId.Remove(visit.canonicalOrderId);
+        visit.canonicalOrderId = string.Empty;
+        visit.referenceAmountCents = 0L;
+        visit.serviceIncidentPenaltyBasisPoints = LeftWithoutEatingPenaltyBasisPoints;
+        visit.serviceIncidentApologyRecoveryBasisPoints = 0;
+        ExperienceRuntimeChanged?.Invoke();
+    }
+
     private void HandleOrderCreated(RestaurantOrder order)
     {
         if (order?.CustomerGroup == null || !order.HasCanonicalOrder) return;
@@ -1004,6 +1021,7 @@ public sealed class BistroBuilderCustomerExperienceTrackingService : MonoBehavio
         {
             orderSystem.OrderCreated += HandleOrderCreated;
             orderSystem.OrderCompleted += HandleOrderCompleted;
+            orderSystem.GroupLeftWithoutOrder += HandleGroupLeftWithoutOrder;
         }
         if (financeService != null)
             financeService.TransactionPosted += HandleFinanceTransaction;
@@ -1017,6 +1035,7 @@ public sealed class BistroBuilderCustomerExperienceTrackingService : MonoBehavio
         {
             orderSystem.OrderCreated -= HandleOrderCreated;
             orderSystem.OrderCompleted -= HandleOrderCompleted;
+            orderSystem.GroupLeftWithoutOrder -= HandleGroupLeftWithoutOrder;
         }
         if (financeService != null)
             financeService.TransactionPosted -= HandleFinanceTransaction;

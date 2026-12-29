@@ -103,7 +103,7 @@ namespace BistroBuilder.Marmiton.Editor
                 Textura(Efecto + "/" + n + ".png", t => { t.alphaIsTransparency = true; t.wrapMode = TextureWrapMode.Clamp; });
         }
 
-        private static void Textura(string ruta, System.Action<TextureImporter> cambio)
+        internal static void Textura(string ruta, System.Action<TextureImporter> cambio)
         {
             var t = (TextureImporter)AssetImporter.GetAtPath(ruta);
             cambio(t);
@@ -112,7 +112,7 @@ namespace BistroBuilder.Marmiton.Editor
 
         private static Material Guardar(string nombre, Shader shader)
         {
-            string ruta = Mat + "/" + nombre + ".mat";
+            string ruta = (nombre.StartsWith("Assets/") ? nombre : Mat + "/" + nombre) + ".mat";
             var m = AssetDatabase.LoadAssetAtPath<Material>(ruta);
             if (m == null)
             {
@@ -123,7 +123,7 @@ namespace BistroBuilder.Marmiton.Editor
             return m;
         }
 
-        private static Material Lit(string nombre, string color, string metal, string normal, float metalico, float liso, Color? tinte = null, bool transparente = false)
+        internal static Material Lit(string nombre, string color, string metal, string normal, float metalico, float liso, Color? tinte = null, bool transparente = false)
         {
             Material m = Guardar(nombre, Shader.Find("Universal Render Pipeline/Lit"));
             m.SetColor("_BaseColor", tinte ?? Color.white);
@@ -145,7 +145,7 @@ namespace BistroBuilder.Marmiton.Editor
             return m;
         }
 
-        private static Material Particula(string nombre, string textura)
+        internal static Material Particula(string nombre, string textura)
         {
             Material m = Guardar(nombre, Shader.Find("Universal Render Pipeline/Particles/Unlit"));
             m.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(textura));

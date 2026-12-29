@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b57954a2159029b408010b644875f18d, type: 3}
+  m_Name: CocineroPerfil
+  m_EditorClassIdentifier: Assembly-CSharp::BistroBuilder.Cocinero.CocineroPerfil
+  personaje: {fileID: 5780600080240740683, guid: 4e12d51263e9e5842af5b42103a09192, type: 3}
+  datos: {fileID: 11400000, guid: d5beb9c7a39f848468f7e6ba8679a84a, type: 2}
+  objetos:
+  - nombre: plato
+    prefab: {fileID: 4644449474912075058, guid: ebec669f914f1af4f9615d889effd6a4, type: 3}
+  - nombre: cucharon
+    prefab: {fileID: 8569675026746314648, guid: 23954739f2f5bf74e95aab57fdda228f, type: 3}
+  - nombre: cuchillo
+    prefab: {fileID: 8537336963444253659, guid: 5f3c93b2f3153fb468930d0b2723bfe3, type: 3}
+  - nombre: espatula
+    prefab: {fileID: 4056454876134102826, guid: c4fec203f63e3c44b8ffc9a0ba9fcc64, type: 3}
+  - nombre: mando
+    prefab: {fileID: 5665662302281055633, guid: 1e4e54a754ec6614fbaffd03aeb968fa, type: 3}
+  - nombre: olla
+    prefab: {fileID: 6538732502537317666, guid: 646a6e400da172d4d9dadada79706c56, type: 3}
+  - nombre: pieza
+    prefab: {fileID: 686372130512564803, guid: 61e12d6bd546248468b6590d2a1ab794, type: 3}
+  - nombre: salero
+    prefab: {fileID: 2293592323543122108, guid: 13df8c554b18bef4ab9c5bf3a717ad6f, type: 3}
+  - nombre: sarten
+    prefab: {fileID: 5166459636489842479, guid: 574b6498661b280489fce57caebf9d68, type: 3}
+  - nombre: tabla
+    prefab: {fileID: 193313794071525378, guid: 31782a2ea4feae0478e3a8ee6511d031, type: 3}
+  - nombre: zanahoria
+    prefab: {fileID: 2790676288808353723, guid: 5873a57f924187742be567d37d5dd5c7, type: 3}
+  vapor: {fileID: 2100000, guid: 0ef5cd2ab969bd044bfbc5c21d53b945, type: 2}
+  llama: {fileID: 2100000, guid: b121750d41509b64d879ca96f53ded00, type: 2}
+  escala: 1.0347
+  velocidad: 0.95
+  velocidadAnimacion: 0.564
+  radio: 0.25

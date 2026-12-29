@@ -514,7 +514,7 @@ public sealed class BistroBuilderOrderInventoryLifecycleService : MonoBehaviour
         return true;
     }
 
-    private bool TryBuildReservationLines(
+    internal static bool TryBuildReservationLines(
         BistroBuilderRecipeDefinition recipe,
         int portions,
         out List<BistroBuilderInventoryQuantityLine> quantities,

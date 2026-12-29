@@ -8,13 +8,10 @@ namespace BistroBuilder.Marmiton
     [DisallowMultipleComponent]
     public sealed class MarmitonAgente : MonoBehaviour
     {
-        private const float GiroPorSegundo = 260f;
-        private const float EsperaMaxima = 3f;
-        private const int IntentosDeLlegar = 3;
-
         private readonly List<Vector3> _ruta = new List<Vector3>();
         private MarmitonPresencia _grupo;
         private MarmitonGestos _gestos;
+        private CaminoPersonal _camino;
         private MuebleMarmiton _espera;
         private string _id;
         private bool _tanda;
@@ -28,6 +25,7 @@ namespace BistroBuilder.Marmiton
             _grupo = grupo;
             _id = "marmiton:" + empleado;
             _gestos = GetComponent<MarmitonGestos>();
+            _camino = new CaminoPersonal(transform, _id, () => _grupo.Navegacion, grupo.Perfil.Radio, grupo.Perfil.Velocidad, grupo.Perfil.Ritmo, _gestos.Andar);
             _espera = grupo.PuestoDeReferencia;
             Pose p = SitioDeEspera(_espera);
             transform.SetPositionAndRotation(p.position, p.rotation);
@@ -117,66 +115,14 @@ namespace BistroBuilder.Marmiton
             foreach (Vector3 d in new[] { lado * 0.9f, -lado * 0.9f, lado * 0.7f + atras * 0.5f, atras * 0.5f - lado * 0.7f, atras * 0.8f, lado * 1.4f, -lado * 1.4f })
             {
                 Vector3 q = p.position + d;
-                if (!nav.IsFreeWaiterStart(q, _grupo.Perfil.Radio)) continue;
+                // La navegacion acerca la ruta al punto libre mas proximo: sin esto podia esperar al otro lado del tabique.
+                if (!_grupo.CabeEn(q, m) || !nav.IsFreeWaiterStart(q, _grupo.Perfil.Radio)) continue;
                 if (nav.TryBuildRoute(_id + ":probe", BistroBuilderNavigationAgentMask.Staff, q, p.position, _grupo.Perfil.Radio, _ruta, out float metros, out _) && metros < 2.5f)
                     return new Pose(q, p.rotation);
             }
             return p;
         }
 
-        private IEnumerator Ir(Pose destino)
-        {
-            for (int intento = 0; intento < IntentosDeLlegar; intento++)
-            {
-                if (Distancia(destino.position) < 0.03f) break;
-                BistroBuilderNavigationService nav = _grupo.Navegacion;
-                bool hayRuta = nav != null && nav.TryBuildRoute(_id, BistroBuilderNavigationAgentMask.Staff, transform.position, destino.position,
-                    _grupo.Perfil.Radio, _ruta, out _, out _) && _ruta.Count > 0;
-                if (!hayRuta) _ruta.Clear();
-                // La ruta acaba lo mas cerca posible del mueble; el ultimo paso es al sitio exacto del gesto.
-                _ruta.Add(destino.position);
-                float parado = 0f;
-                int i = 0;
-                while (i < _ruta.Count && parado < EsperaMaxima)
-                {
-                    Vector3 punto = _ruta[i];
-                    punto.y = destino.position.y;
-                    Vector3 falta = punto - transform.position;
-                    falta.y = 0f;
-                    if (falta.magnitude < 0.03f) { i++; continue; }
-                    Quaternion mira = Quaternion.LookRotation(falta);
-                    if (falta.magnitude > 0.15f) transform.rotation = Quaternion.RotateTowards(transform.rotation, mira, GiroPorSegundo * Time.deltaTime);
-                    // Primero se gira y luego anda: no se desplaza de lado.
-                    bool encarado = falta.magnitude <= 0.15f || Quaternion.Angle(transform.rotation, mira) < 60f;
-                    Vector3 paso = Vector3.MoveTowards(transform.position, new Vector3(punto.x, transform.position.y, punto.z), _grupo.Perfil.Velocidad * Time.deltaTime);
-                    if (encarado && (nav == null || intento == IntentosDeLlegar - 1 || nav.CanAdvance(_id, BistroBuilderNavigationAgentMask.Staff, paso, _grupo.Perfil.Radio)))
-                    {
-                        transform.position = paso;
-                        parado = 0f;
-                        _gestos.Andar(true, _grupo.Perfil.Ritmo);
-                    }
-                    else
-                    {
-                        if (encarado) parado += Time.deltaTime;
-                        _gestos.Andar(false);
-                    }
-                    yield return null;
-                }
-                if (i >= _ruta.Count) break;
-            }
-            _gestos.Andar(false);
-            Vector3 desde = transform.position;
-            float faltaba = Distancia(destino.position);
-            for (float t = 0f; t < 1f || Quaternion.Angle(transform.rotation, destino.rotation) > 0.5f;)
-            {
-                t = Mathf.Min(1f, t + Time.deltaTime * 5f);
-                if (faltaba < 0.2f) transform.position = Vector3.Lerp(desde, new Vector3(destino.position.x, desde.y, destino.position.z), t);
-                transform.rotation = Quaternion.RotateTowards(transform.rotation, destino.rotation, GiroPorSegundo * Time.deltaTime);
-                yield return null;
-            }
-            transform.SetPositionAndRotation(new Vector3(destino.position.x, desde.y, destino.position.z), destino.rotation);
-        }
-
-        private float Distancia(Vector3 p) => Vector2.Distance(new Vector2(transform.position.x, transform.position.z), new Vector2(p.x, p.z));
+        private IEnumerator Ir(Pose destino) => _camino.Ir(destino);
     }
 }

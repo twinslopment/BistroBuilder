@@ -26,6 +26,20 @@ public sealed class OrderSystem : MonoBehaviour
     public event Action<RestaurantOrder> OrderCompleted;
     public event Action<RestaurantOrder> OrderCancelled;
 
+    /// <summary>
+    /// Un grupo sentado se marcha sin haber pedido. El último dato es verdadero si fue porque no quedaba comida.
+    /// Se publica antes de que el grupo suelte la mesa.
+    /// </summary>
+    public event Action<CustomerGroup, RestaurantTable, bool> GroupLeftWithoutOrder;
+
+    /// <summary>La última comanda de mesa no se creó porque no quedaba comida para todos.</summary>
+    public bool LastOrderRanOutOfStock { get; private set; }
+
+    public void ReportGroupLeftWithoutOrder(CustomerGroup group, RestaurantTable table, bool outOfStock)
+    {
+        if (group != null) GroupLeftWithoutOrder?.Invoke(group, table, outOfStock);
+    }
+
     public IReadOnlyList<RestaurantOrder> ActiveOrders =>
         activeOrders;
 
@@ -255,6 +269,8 @@ public sealed class OrderSystem : MonoBehaviour
         Waiter waiter
     )
     {
+        LastOrderRanOutOfStock = false;
+
         if (table == null)
         {
             Debug.LogError(
@@ -336,6 +352,15 @@ public sealed class OrderSystem : MonoBehaviour
                 out string creationError
             ))
         {
+            BistroBuilderOrderCompositionService composition = canonicalIntegrationService.OrderCompositionService;
+            if (composition != null && composition.LastFailureWasOutOfStock)
+            {
+                // Quedarse sin género es una situación normal del servicio, no un fallo del juego.
+                LastOrderRanOutOfStock = true;
+                Debug.Log("Mesa " + table.TableId + ": no hay comida para los " + customerGroup.GroupSize + ". " + creationError, this);
+                return null;
+            }
+
             Debug.LogError(
                 "No se pudo crear la comanda canónica para la mesa " +
                 table.TableId + ". " + creationError,

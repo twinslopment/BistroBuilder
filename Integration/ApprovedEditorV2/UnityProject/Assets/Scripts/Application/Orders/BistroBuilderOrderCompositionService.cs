@@ -65,6 +65,21 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
     private readonly List<string> consumerBuffer =
         new List<string>(32);
 
+    // (29/12) La comanda se compone con lo que queda de verdad en la despensa para TODO el grupo. Si la composición de
+    // la carta no cabe, se renuncia al plato compartido, luego a los platos para varios y por último se reparte lo que
+    // más queda. Solo si ni así come todo el mundo se da la comanda por imposible.
+    private enum StockPlan { FullMenu, WithoutSharedCourse, IndividualDishesOnly, MostAvailableFirst }
+
+    private readonly BistroBuilderOrderStockLedger ledger = new BistroBuilderOrderStockLedger();
+    private readonly Dictionary<string, long> initialSharedPortions = new Dictionary<string, long>(StringComparer.Ordinal);
+    private readonly HashSet<string> excludedDishIds = new HashSet<string>(StringComparer.Ordinal);
+    private readonly List<BistroBuilderMenuOfferItemSnapshot> soldOutBuffer = new List<BistroBuilderMenuOfferItemSnapshot>();
+    private StockPlan plan;
+    private bool ranOut;
+
+    /// <summary>La última comanda no se pudo componer porque no queda comida para todos los comensales.</summary>
+    public bool LastFailureWasOutOfStock { get; private set; }
+
     public BistroBuilderRestaurantMenuService MenuService => menuService;
     public BistroBuilderMenuOfferService OfferService => offerService;
     public BistroBuilderMenuSelectionService SelectionService =>
@@ -145,6 +160,8 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
     )
     {
         request = null;
+        LastFailureWasOutOfStock = false;
+        ranOut = false;
 
         if (!CheckConfiguration(false, out error))
         {
@@ -168,9 +185,42 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
 
         if (!TryBuildOrderableDishList(mealService, out error))
         {
+            LastFailureWasOutOfStock = ranOut;
             return false;
         }
 
+        var availability = selectionService != null && offerService != null ? offerService.AvailabilityService : null;
+        ledger.Begin(availability != null ? availability.RecipeCatalogService : null,
+            availability != null ? availability.InventoryService : null);
+        initialSharedPortions.Clear();
+        foreach (var pair in remainingSharedPortions) initialSharedPortions.Add(pair.Key, pair.Value);
+
+        StockPlan last = ledger.IsActive ? StockPlan.MostAvailableFirst : StockPlan.FullMenu;
+        for (plan = StockPlan.FullMenu; plan <= last; plan++)
+        {
+            ranOut = false;
+            ledger.Rewind();
+            remainingSharedPortions.Clear();
+            foreach (var pair in initialSharedPortions) remainingSharedPortions.Add(pair.Key, pair.Value);
+            if (TryCompose(externalReferenceId, tableReferenceId, customerGroupReferenceId, mealService, out request, out error))
+                return true;
+            if (!ranOut) return false;
+        }
+
+        LastFailureWasOutOfStock = true;
+        return false;
+    }
+
+    private bool TryCompose(
+        string externalReferenceId,
+        string tableReferenceId,
+        string customerGroupReferenceId,
+        BistroBuilderMealServiceAvailability mealService,
+        out BistroBuilderCanonicalOrderCreationRequest request,
+        out string error)
+    {
+        request = null;
+        error = string.Empty;
         BistroBuilderCanonicalOrderCreationRequest candidate =
             new BistroBuilderCanonicalOrderCreationRequest
             {
@@ -198,7 +248,7 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
             {
                 case BistroBuilderOrderLineCompositionMode
                     .SharedAllCustomers:
-                    if (selectionService != null && foodOfferBuffer.Count > 0 && groupFood.Count == 0)
+                    if (selectionService != null && foodOfferBuffer.Count > 0 && groupFood.Count == 0 || plan != StockPlan.FullMenu)
                         break;
                     consumerBuffer.Clear();
                     consumerBuffer.AddRange(normalizedCustomerIds);
@@ -210,6 +260,8 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
                             out error
                         ))
                     {
+                        // Sin género para el plato del centro, la mesa sigue pidiendo sus platos.
+                        if (ranOut) break;
                         return false;
                     }
 
@@ -243,7 +295,7 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
                     break;
 
                 case BistroBuilderOrderLineCompositionMode.SharedGroups:
-                    if (selectionService != null && foodOfferBuffer.Count > 0 && groupFood.Count == 0)
+                    if (selectionService != null && foodOfferBuffer.Count > 0 && groupFood.Count == 0 || plan != StockPlan.FullMenu)
                         break;
                     int groupSize = Math.Max(2, rule.SharedGroupSize);
 
@@ -276,6 +328,7 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
                                 out error
                             ))
                         {
+                            if (ranOut) break;
                             return false;
                         }
 
@@ -308,7 +361,11 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
                 consumerBuffer.Clear();
                 consumerBuffer.Add(normalizedCustomerIds[customerIndex]);
                 if (!TryAddLine(candidate, firstCourse, 0, customerIndex, consumerBuffer, drinkOfferBuffer, out error))
+                {
+                    // Una bebida agotada no deja a nadie sin comer: ese comensal no la pide.
+                    if (ranOut) break;
                     return false;
+                }
             }
             if (candidate.lines.Count > BistroBuilderCourseAndSharingPolicy.MaximumLinesPerOrder)
             {
@@ -365,6 +422,9 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
             if (remainingSharedPortions.ContainsKey(request.lines[i].dishId))
                 request.lines.RemoveAt(i);
 
+        // Las raciones elegidas de una en una vuelven a la cuenta y se descuentan al formar los grupos.
+        foreach (var group in selectedGroups) ledger.Return(group.Key, group.Count());
+
         foreach (var group in selectedGroups)
         {
             if (!menuService.CatalogService.TryGetDefinition(group.Key, out var dish))
@@ -391,6 +451,7 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
                     assigned += size;
                 }
                 remainingSharedPortions[group.Key] -= portions;
+                ledger.Take(group.Key, portions);
             }
 
             for (int i = assigned; i < consumers.Count; i++)
@@ -418,7 +479,7 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
     )
     {
         var candidates = foodOfferBuffer.Count == 0 ? offerBuffer :
-            collectIndividualChoices ? (normalizedCustomerIds.Count > 1 ? foodOfferBuffer : individualFood) : groupFood;
+            collectIndividualChoices ? (normalizedCustomerIds.Count > 1 && plan != StockPlan.IndividualDishesOnly ? foodOfferBuffer : individualFood) : groupFood;
         return TryAddLine(request, rule.CourseIndex, rule.MenuDisplayOffset, selectionOrdinal, consumers,
             candidates, out error);
     }
@@ -439,6 +500,13 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
                 : string.Empty;
         string dishId;
 
+        if (ledger.IsActive && !TryExcludeSoldOut(candidates))
+        {
+            ranOut = true;
+            error = "No queda género suficiente para servir a todo el grupo.";
+            return false;
+        }
+
         if (selectionService != null)
         {
             string selectionReferenceId =
@@ -458,7 +526,7 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
             if (!selectionService.TrySelectFromCandidates(
                     context,
                     candidates,
-                    null,
+                    ledger.IsActive && excludedDishIds.Count > 0 ? excludedDishIds : null,
                     out BistroBuilderMenuSelectionResult selection,
                     out error
                 ))
@@ -485,6 +553,7 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
                 courseIndex
             )
         );
+        ledger.Take(dishId, 1);
 
         for (int index = 0; index < consumers.Count; index++)
         {
@@ -492,6 +561,29 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
         }
 
         error = string.Empty;
+        return true;
+    }
+
+    /// <summary>
+    /// Aparta los platos que ya no caben en lo que queda. Falso si no cabe ninguno. En el último intento deja solo el
+    /// plato del que quedan más raciones, para no gastar en uno el ingrediente que necesita otro comensal.
+    /// </summary>
+    private bool TryExcludeSoldOut(List<BistroBuilderMenuOfferItemSnapshot> candidates)
+    {
+        excludedDishIds.Clear();
+        string best = null;
+        long most = 0L;
+        for (int index = 0; index < candidates.Count; index++)
+        {
+            string id = candidates[index].DishId;
+            long left = candidates[index].IsOrderable ? ledger.PortionsLeft(id) : 0L;
+            if (left < 1L) excludedDishIds.Add(id);
+            else if (left > most) { most = left; best = id; }
+        }
+        if (best == null) return false;
+        if (plan == StockPlan.MostAvailableFirst)
+            for (int index = 0; index < candidates.Count; index++)
+                if (candidates[index].DishId != best) excludedDishIds.Add(candidates[index].DishId);
         return true;
     }
 
@@ -625,8 +717,24 @@ public sealed class BistroBuilderOrderCompositionService : MonoBehaviour
             }
         }
 
+        // Quedan bebidas pero la comida se ha agotado: con eso no se atiende una mesa. Una carta solo de bebidas sí vale.
+        if (offerService != null && selectionService != null && foodOfferBuffer.Count == 0 && orderableDishIds.Count > 0 &&
+            offerService.TryGetOffer(mealService, BistroBuilderServiceMode.TableService, true, soldOutBuffer, out _))
+        {
+            for (int index = 0; index < soldOutBuffer.Count && !ranOut; index++)
+                ranOut = soldOutBuffer[index].CategoryId != BistroBuilderDishCategoryIdUtility.Beverage &&
+                    soldOutBuffer[index].Availability.State is BistroBuilderDishAvailabilityState.OutOfStock or
+                        BistroBuilderDishAvailabilityState.LowStock;
+            if (ranOut)
+            {
+                error = "Solo quedan bebidas: no hay comida para la mesa.";
+                return false;
+            }
+        }
+
         if (orderableDishIds.Count == 0)
         {
+            ranOut = true;
             error = "No existen platos pedibles para componer la comanda " +
                     "de mesa.";
             return false;

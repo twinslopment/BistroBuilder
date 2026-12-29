@@ -10,6 +10,16 @@ La comanda canónica soporta líneas, consumidores múltiples y pases. En compar
 
 Paella valenciana, arroz negro, arroz del senyoret y fideuá requieren que al menos dos clientes de la misma mesa elijan el mismo plato. Cada preparación cubre de dos a seis personas. Si lo eligen más de seis y hay existencias, la comanda reparte las raciones entre varias preparaciones equilibradas (siete dan cuatro y tres). Quien quede sin un grupo válido elige otro plato disponible. La carta muestra el rango y el precio por persona. Se conserva la receta de un comensal y la comanda multiplica el precio y la reserva de ingredientes por las raciones de cada preparación. El arroz con leche se pide por raciones individuales. Solo se activa esta regla en fichas de platos configurados para compartir.
 
+### Falta de existencias (D-052)
+
+La mesa pide solo lo que la despensa cubre para **todo** el grupo. `BistroBuilderOrderCompositionService` descuenta cada línea en `BistroBuilderOrderStockLedger` con la misma regla que usa después la reserva de inventario. Si la comanda completa no cabe, renuncia por este orden al plato compartido del centro, a los platos para varios y, por último, reparte aquello de lo que quedan más raciones. Una bebida agotada no impide la comanda.
+
+Si no hay comida para todos, el grupo se marcha sin pedir. La mesa queda `Free` porque no se ha usado, `OrderSystem.GroupLeftWithoutOrder` lo comunica y cuenta como grupo perdido en el cierre, aviso en Actividad y mala valoración de la visita. Cualquier otro fallo al tomar nota se reintenta como máximo tres veces y después el grupo también se marcha: un camarero nunca queda en bucle en una mesa.
+
+`BistroBuilderPantryWatch` vigila si queda género para servir algún plato de la carta. Cuando no queda, el juego muestra el aviso **Despensa vacía** con acceso a Proveedores y lo fija como crítico en Actividad. El aviso se retira al reponer. Si el jugador lo cierra, vuelve a salir la próxima vez que se vacíe o al abrir el servicio. Los clientes siguen llegando aunque no haya género.
+
+### Catálogo de platos
+
 La primera tanda del 25/11 llevó el catálogo canónico a 25 platos. Incorporó pan con tomate, tortilla de patatas, flan, merluza al horno, croquetas de bacalao, calamares a la romana, pollo al ajillo y sepia a la plancha. Mercado Central y Hostelería Express añadieron calamar, perejil y vino blanco para cocinar.
 
 La segunda tanda lleva el catálogo a 33 fichas con boquerones en vinagre, queso manchego, albóndigas en salsa, merluza a la marinera, croquetas de merluza, secreto a la plancha, natillas y champiñones al ajillo. Los platos conservan la fotografía, el precio y la receta para un comensal del Catálogo Maestro. La selección aprovecha merluza, patata, leche, huevo, perejil y vino ya disponibles. Los platos recorren su estación de preparación y el emplatado. En las partidas existentes se añaden a la carta desde Platos. Los ingredientes nuevos se compran antes de ofrecer los platos que los necesitan.
@@ -32,6 +42,12 @@ La preparación fría y el emplatado usan la mesa de trabajo. Cada ruta caliente
 El puesto de lavado y el cubo son requisitos de apertura. El fregadero cubre el lavado manual y el lavavajillas cubre la misma función por cargas. La vajilla la lava el **marmitón** (D-051). Cada mesa que un camarero termina de limpiar deja una tanda de platos y el marmitón del turno la lava en ese momento, una detrás de otra si se juntan varias. Con lavavajillas y fregadero instalados a la vez usa siempre el lavavajillas (abrir, colocar los platos, cerrar); sin lavavajillas usa el fregadero (dejar los platos en la pila y fregarlos con la esponja). Los restos de preparación y recogida se llevan al cubo por tandas.
 
 `BistroBuilderKitchenPorterService` cuenta las tandas a partir de `TableCleaningServiceFlow.TableCleaned`. `BistroBuilderInstalledKitchenEquipment` dice qué puestos de lavado son válidos y Staff Schedule quién trabaja. `MarmitonPresencia` y `MarmitonAgente` solo lo representan. Lavar no bloquea la mesa, la comanda ni el cierre del servicio; una tanda a medias no se guarda en la partida. Cualquier fregadero o lavavajillas nuevo se conecta añadiendo `MuebleMarmiton` a su prefab.
+
+### Cocinero en la cocina
+
+`CocineroPresencia` y `CocineroAgente` representan a los cocineros del turno en los puestos reales: corta en la mesa de trabajo y sofríe, remueve y sazona en los fogones, según las tareas de `BistroBuilderAdvancedKitchenService`. No deciden tiempos, asignaciones ni estados. El salteado se representa siempre con la misma pieza y todavía no hay gesto de nevera ni de horno. `CocineroMontaje.Montar` regenera sus prefabs desde `Art/Characters/MeshyCook`.
+
+`CocinaDemostracion` monta una cocina amueblada para revisión. Solo se activa con `--bb-demo-cocina` o con el archivo `DEMO_COCINA.txt` junto al ejecutable, y guarda en una carpeta propia.
 
 ## Camareros
 Gestión por zonas: comedor interior, terraza, barra y apoyo. Asignación automática considera cercanía, carga y prioridad; jefe de sala opcional. No existen descansos manuales como minijuego. Personal laboral y agentes runtime siguen siendo dominios separados.

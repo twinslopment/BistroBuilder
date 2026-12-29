@@ -34,6 +34,8 @@
 
 ## Integración actual
 
+La versión `0.28.63` (29/12/2026) pone al cocinero a trabajar en los puestos reales de la cocina, resuelve las comandas sin existencias y avisa al jugador cuando la despensa está vacía (D-052). [Contrato de servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md).
+
 La versión `0.28.61` (24/12/2026) incorpora el marmitón: puesto contratable en Personal, turnos, nómina y requisito de apertura. En servicio lava la vajilla de cada mesa limpiada, con prioridad del lavavajillas sobre el fregadero. El catálogo de Cocina añade el lavavajillas y un fregadero de una pila, y el fregadero doble existente admite el lavado. [Contrato de servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md).
 
 La revisión `0.28.23-tilos-clima.20261130` añade impactos y salpicaduras sobre el asfalto del Barrio de los Tilos, charcos con reflejo planar y deformación de mallas de hojas y toldos durante las ráfagas. Los efectos consumen el clima canónico. Evidencia en `output/TilosClima`.

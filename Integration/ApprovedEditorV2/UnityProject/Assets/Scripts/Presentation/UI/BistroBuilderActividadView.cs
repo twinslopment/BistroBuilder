@@ -125,6 +125,7 @@ public sealed partial class BistroBuilderActividadView : MonoBehaviour
         if (left != null) left.gameObject.SetActive(showLeft);
         if (right != null) right.gameObject.SetActive(showRight);
         UpdateIndicator(play && !showLeft && PendingCriticalCount > 0);
+        UpdatePantryWarning(play);
         if (!play || shell.HasManagementScreenOpen) DismissModal();
         if (modal != null && Keyboard.current?.escapeKey.wasPressedThisFrame == true) DismissModal();
         if (Time.unscaledTime < nextContext) return;
