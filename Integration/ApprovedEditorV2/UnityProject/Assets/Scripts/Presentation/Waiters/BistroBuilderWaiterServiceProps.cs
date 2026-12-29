@@ -62,6 +62,12 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
     public float IndexContactWeight { get; private set; }
 
     public bool HasTray => tray != null && tray.activeSelf;
+    /// <summary>La bandeja vacía va bajo el brazo izquierdo: se puede trabajar con la mano derecha sin guardarla.</summary>
+    public bool TrayUnderArm => HasTray && CarriedCount == 0 && play != null && play.TrayRaised < .5f;
+    /// <summary>Ha servido la bebida con la bandeja bajo el brazo: ya no hace falta ir a dejarla, se la queda para la siguiente ronda.</summary>
+    public bool KeepsTray { get; private set; }
+    public static bool WorksWithTray(BistroBuilderWaiterGesture gesture) => gesture == BistroBuilderWaiterGesture.PourWater || gesture == BistroBuilderWaiterGesture.PourWine;
+    private BistroBuilderSoftProp softTray; private bool trayKept;
     public int CarriedCount { get { carried.RemoveAll(item => item == null); return carried.Count; } }
     public Transform Tray => tray != null ? tray.transform : null;
     public bool TabletVisible => tablet != null && tablet.activeSelf;
@@ -130,7 +136,7 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
             tray.name = "ServiceTrayLeft";
             tray.transform.SetLocalPositionAndRotation(profile.trayLocalPosition, Quaternion.Euler(profile.trayLocalEuler));
             PreservePropSize(tray.transform);
-            tray.SetActive(false);
+            tray.SetActive(false); softTray = new BistroBuilderSoftProp(tray);
             int capacity = Mathf.Max(1, waiter.FoodDeliveryCapacity);
             // Platos reales de Ø27 cm: van en corona, con los pies (Ø8 cm) sobre la bandeja y las alas asomando por fuera,
             // como se llevan de verdad. La bandeja crece lo justo para que apoyen todos (3 platos: Ø45 cm).
@@ -256,7 +262,7 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
     /// <summary>Echa a andar hacia la mesa con el objeto del gesto ya en la mano (no aparece de golpe al llegar).</summary>
     public void BeginApproach(BistroBuilderWaiterGesture gesture)
     {
-        if (gestureActive || HasTray || play == null) return;
+        if (gestureActive || play == null || (HasTray && !(WorksWithTray(gesture) && CarriedCount == 0))) return;
         GameObject prop = gesture == BistroBuilderWaiterGesture.PresentBill ? bill : gesture == BistroBuilderWaiterGesture.DeliverMenu ? menu : gesture == BistroBuilderWaiterGesture.PourWater ? jug :
             gesture == BistroBuilderWaiterGesture.PourWine ? bottle : gesture == BistroBuilderWaiterGesture.ClearTable ? cloth : null;
         if (prop == null) return;
@@ -430,12 +436,14 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
         rig?.SetRightHandTarget(null, 0f);
         if (authoredProp != null)
         {
-            if (tray != null) tray.SetActive(false);
+            if (WorksWithTray(gesture) && HasTray) KeepsTray = true;
+            else if (tray != null) tray.SetActive(false);
             var shown = authoredProp; bool visible = shown.activeSelf; HideDevices(); shown.SetActive(visible);
             return;
         }
         HideDevices();
-        if (tray != null && gesture != BistroBuilderWaiterGesture.TakeTray) tray.SetActive(true);
+        trayKept = gesture == BistroBuilderWaiterGesture.TakeTray && HasTray; KeepsTray = false;
+        if (tray != null && gesture != BistroBuilderWaiterGesture.TakeTray) { tray.SetActive(true); softTray?.Set(1f); }
         if (gesture == BistroBuilderWaiterGesture.Pickup && order != null)
             currentItem = FindOrCreateItem(order, lineId, target);
         else if (gesture == BistroBuilderWaiterGesture.Serve)
@@ -516,8 +524,10 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
             for (int i = 0; i < pouring.Count; i++) if (pouring[i] != null) pouring[i].SetLevel(level);
             return;
         }
-        if (gesture == BistroBuilderWaiterGesture.TakeTray) { if (tray != null) tray.SetActive(time > .12f); return; }
-        if (gesture == BistroBuilderWaiterGesture.StowTray && tray != null) tray.SetActive(time < .86f);
+        if (tray == null || trayKept) return;
+        // La saca de debajo del brazo y la guarda ahí: va tomando cuerpo, o perdiéndolo, mientras la mano la mueve. Nunca de golpe.
+        if (gesture == BistroBuilderWaiterGesture.TakeTray) { softTray.Set(BistroBuilderWaiterChoreography.TrayTaken(time)); tray.SetActive(time > .03f); }
+        else if (gesture == BistroBuilderWaiterGesture.StowTray) { softTray.Set(BistroBuilderWaiterChoreography.TrayStowed(time)); tray.SetActive(time < .97f); }
     }
 
     public void ConfirmContact(BistroBuilderWaiterGesture gesture, GameObject target, RestaurantOrder order, string lineId)
@@ -571,6 +581,8 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
         if (!contactConfirmed) ReconcileCommittedItems();
         if (gesture == BistroBuilderWaiterGesture.Unload && contactConfirmed && currentItem != null) { currentItem.gameObject.SetActive(false); Destroy(currentItem.gameObject); }
         currentItem = null;
+        if (gesture == BistroBuilderWaiterGesture.StowTray && tray != null) tray.SetActive(false);
+        softTray?.Set(1f); trayKept = false;
         gestureActive = false; authoredProp = null;
         rig?.SetServiceContactOwnership(false);
     }
@@ -578,7 +590,7 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
     public void AbortContact()
     {
         if (currentItem != null) currentItem.InInteraction = false;
-        currentItem = null; gestureActive = false; approaching = false; authoredProp = null;
+        currentItem = null; gestureActive = false; approaching = false; authoredProp = null; softTray?.Set(1f); trayKept = false;
         rig?.SetServiceContactOwnership(false);
         rig?.ClearInteractionTargetsImmediate();
     }
@@ -607,7 +619,7 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
         if (play == null || body == null || !body.Ready) return;
         scene.gesture = activeGesture; scene.active = gestureActive; scene.approaching = approaching; scene.t = gestureTime;
         var timing = BistroBuilderWaiterGestureTimings.For(activeGesture); scene.seconds = timing != null ? timing.Seconds : 1f;
-        scene.hasTray = HasTray; scene.tray = tray != null ? tray.transform : null; scene.trayLoaded = HasTray && CarriedCount > 0; LookAround();
+        scene.hasTray = HasTray; scene.tray = tray != null ? tray.transform : null; scene.trayLoaded = HasTray && CarriedCount > 0; scene.trayKept = trayKept; LookAround();
         Transform plate = tray != null ? tray.transform.Find("TrayBody") : null; if (plate != null) scene.trayHalf = plate.localScale * .5f;
         scene.prop = authoredProp != null ? authoredProp.transform : null; scene.propReleased = leftOnTable;
         if (authoredProp != null) authoredProp.SetActive(!leftOnTable && (approaching || gestureActive));

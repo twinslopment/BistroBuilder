@@ -24,6 +24,8 @@ public sealed class BistroBuilderWaiterServiceItemVisual : MonoBehaviour
 
     private Transform liquid;
     private float level = 1f;
+    private float eaten, eatenGoal, drunk; private int stage; private bool consumptionKnown;
+    private const float FastestMeal = 5f, FastestDrink = 6f;   // segundos: nadie vacía el plato o el vaso de golpe
     private float waitingSince = -1f;
     /// <summary>Agua y vino llegan vacíos y se sirven en la mesa con la jarra o la botella.</summary>
     public bool NeedsPour => IsDrink && level <= 0f && (DrinkKind == BistroBuilderDrinkVisualKind.Water || DrinkKind == BistroBuilderDrinkVisualKind.Wine);
@@ -83,13 +85,42 @@ public sealed class BistroBuilderWaiterServiceItemVisual : MonoBehaviour
     public void SetLevel(float value)
     {
         level = Mathf.Clamp01(value);
+        ShowLevel();
+    }
+
+    private void ShowLevel()
+    {
         if (liquid == null) return;
-        liquid.gameObject.SetActive(level > .01f);
-        liquid.localScale = new Vector3(1f, Mathf.Max(.02f, level), 1f);
+        float shown = level * (1f - .94f * drunk);   // siempre queda un culín
+        liquid.gameObject.SetActive(shown > .01f);
+        liquid.localScale = new Vector3(1f, Mathf.Max(.02f, shown), 1f);
+    }
+
+    /// <summary>Cuánto lleva comido o bebido el comensal (0-1). La primera vez se pone tal cual (partida cargada); después baja poco a poco.</summary>
+    public void SetConsumption(float value)
+    {
+        eatenGoal = Mathf.Max(eatenGoal, Mathf.Clamp01(value));
+        if (consumptionKnown) return;
+        consumptionKnown = true; if (eatenGoal < .99f) return;
+        eaten = eatenGoal; if (level > 0f) drunk = 1f; ShowConsumption();
+    }
+
+    private void ShowConsumption()
+    {
+        if (IsDrink) { ShowLevel(); return; }
+        int wanted = BistroBuilderEatenFood.StageFor(eaten);
+        if (wanted > stage && BistroBuilderEatenFood.Show(transform, wanted)) stage = wanted;
     }
 
     private void Update()
     {
+        if (CarrierId == 0 && !InInteraction && eatenGoal > 0f)
+        {
+            float before = IsDrink ? drunk : eaten;
+            if (!IsDrink) eaten = Mathf.MoveTowards(eaten, eatenGoal, Time.deltaTime / FastestMeal);
+            else if (level > .99f) drunk = Mathf.MoveTowards(drunk, eatenGoal, Time.deltaTime / FastestDrink);
+            if (before != (IsDrink ? drunk : eaten)) ShowConsumption();
+        }
         // Si nadie llega a servirla (ronda interrumpida, camarero sin ruta), la bebida no se queda vacía delante del cliente.
         if (!NeedsPour || CarrierId != 0 || TableSupport == null) { waitingSince = -1f; return; }
         if (waitingSince < 0f) waitingSince = Time.time;

@@ -628,7 +628,7 @@ public sealed class FoodDeliveryServiceFlow : MonoBehaviour
     private IEnumerator ReturnEmptyTray(KitchenSystem kitchen)
     {
         var presenter = GetComponent<BistroBuilderWaiterServicePresentation>();
-        if (presenter == null || !presenter.IsConfigured || presenter.Props == null || !presenter.Props.HasTray || presenter.Props.CarriedCount > 0 || kitchen == null || kitchen.PickupPoint == null) yield break;
+        if (presenter == null || !presenter.IsConfigured || presenter.Props == null || !presenter.Props.HasTray || presenter.Props.KeepsTray || presenter.Props.CarriedCount > 0 || kitchen == null || kitchen.PickupPoint == null) yield break;
         // El PickupPoint esta a la altura de la encimera, no de paso: usar el punto
         // de aproximacion a nivel de suelo (ver WaiterMovementView.GetKitchenPickupFloorApproach).
         Transform pickupFloorApproach = waiterMovementView.GetKitchenPickupFloorApproach(kitchen.PickupPoint);

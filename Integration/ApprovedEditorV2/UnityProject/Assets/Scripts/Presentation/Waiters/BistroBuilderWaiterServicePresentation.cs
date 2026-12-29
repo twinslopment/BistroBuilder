@@ -306,7 +306,7 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
             // Lo que va a dejar o usar lo lleva ya en la mano al acercarse; la bandeja vacía la guarda antes.
             bool carriesProp = !chained && (gesture == BistroBuilderWaiterGesture.DeliverMenu || gesture == BistroBuilderWaiterGesture.PresentBill || gesture == BistroBuilderWaiterGesture.PourWater ||
                 gesture == BistroBuilderWaiterGesture.PourWine || gesture == BistroBuilderWaiterGesture.ClearTable);
-            if (carriesProp && presenter.Props.HasTray && presenter.Props.CarriedCount == 0)
+            if (carriesProp && !BistroBuilderWaiterServiceProps.WorksWithTray(gesture) && presenter.Props.HasTray && presenter.Props.CarriedCount == 0)
             {
                 var stow = new BistroBuilderWaiterGestureResult();
                 yield return presenter.Play(BistroBuilderWaiterGesture.StowTray, target, stow);
@@ -328,7 +328,7 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
         RestaurantOrder order = null, string lineId = null)
     {
         // (17/12) Limpiar la mesa ya no recoge platos en la bandeja: el camarero pasa el paño y los platos y bebidas se desvanecen.
-        if (gesture == BistroBuilderWaiterGesture.Pickup && props != null && !props.HasTray)
+        if (gesture == BistroBuilderWaiterGesture.Pickup && props != null && (!props.HasTray || props.TrayUnderArm))
         {
             var takeTray = new BistroBuilderWaiterGestureResult();
             yield return Play(BistroBuilderWaiterGesture.TakeTray, target, takeTray);
@@ -340,9 +340,12 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
         if (deviceGesture && props != null && props.HasTray)
         {
             if (props.CarriedCount > 0) { result.Error = "Cannot use a tablet while carrying a loaded tray."; yield break; }
-            var stow = new BistroBuilderWaiterGestureResult();
-            yield return Play(BistroBuilderWaiterGesture.StowTray, target, stow);
-            if (!stow.Succeeded) { result.Error = stow.Error; yield break; }
+            if (!BistroBuilderWaiterServiceProps.WorksWithTray(gesture))
+            {
+                var stow = new BistroBuilderWaiterGestureResult();
+                yield return Play(BistroBuilderWaiterGesture.StowTray, target, stow);
+                if (!stow.Succeeded) { result.Error = stow.Error; yield break; }
+            }
         }
         if (IsBusy || !IsConfigured || !profile.TryGet(gesture, out var definition))
         { result.Error = "Waiter presentation unavailable or already occupied."; yield break; }

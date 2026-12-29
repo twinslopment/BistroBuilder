@@ -381,6 +381,43 @@ public sealed class WaiterMovementView : MonoBehaviour
         return false;
     }
 
+    private float backUntil = -1f; private WaiterMovementView backFrom;
+    private bool Stuck(float seconds) => isMoving && progressVersion == movementRequestVersion && BistroBuilderWaiterClock.Now - progressAt > seconds;
+    /// <summary>Quién pasa primero si dos se quedan cara a cara: el que sale de entre dos sillas, luego el que lleva la bandeja cargada.</summary>
+    private int PassingRank => ((chairDoors & 1) != 0 && currentRouteIndex == 0 ? 2 : 0) + (CarriesTray ? 1 : 0);
+
+    /// <summary>Dos camareros atascados uno frente a otro: el que tiene menos prisa da unos pasos atrás, deja salir al otro y luego sigue.</summary>
+    private bool StepBack(out Vector3 to)
+    {
+        to = transform.position; if (!useServiceMotion) return false;
+        if (backUntil < 0f)
+        {
+            if (!Stuck(1.1f)) return false;
+            foreach (var o in onDuty)
+            {
+                if (o == null || o == this || !o.Going || !o.Stuck(.5f) || o.backUntil >= 0f) continue;
+                Vector3 d = o.transform.position - transform.position; d.y = 0f; if (d.magnitude > .95f) continue;
+                int mine = PassingRank, theirs = o.PassingRank;
+                if (mine > theirs || (mine == theirs && waiter.WaiterId < o.waiter.WaiterId)) continue;
+                backFrom = o; backUntil = BistroBuilderWaiterClock.Now + 2.6f; break;
+            }
+            if (backUntil < 0f) return false;
+        }
+        Vector3 off = backFrom != null ? transform.position - backFrom.transform.position : Vector3.forward * 9f; off.y = 0f;
+        if (backFrom == null || BistroBuilderWaiterClock.Now > backUntil || off.magnitude > 1.25f) { backUntil = -1f; backFrom = null; progressAt = BistroBuilderWaiterClock.Now; return false; }
+        Vector3 way = off.sqrMagnitude > 1e-4f ? off.normalized : -transform.forward, dir = backFrom.IntendedDirection, across = Vector3.Cross(Vector3.up, dir != Vector3.zero ? dir : way);
+        if (Vector3.Dot(across, way) < 0f) across = -across;
+        float metres = .85f * Time.deltaTime, here = BistroBuilderWaiterObstacles.Push(transform.position, .20f, true).magnitude;
+        foreach (Vector3 d in new[] { (way + across).normalized, way, across, (way - across).normalized })
+        {
+            Vector3 p = transform.position + d * metres;
+            if (BistroBuilderWaiterObstacles.Push(p, .20f, true).magnitude > here + .0005f || Vector2.Distance(new Vector2(p.x, p.z), new Vector2(backFrom.transform.position.x, backFrom.transform.position.z)) < off.magnitude) continue;
+            bool free = true; foreach (var q in onDuty) if (q != null && q != this && q != backFrom) { Vector3 g = p - q.transform.position, h = transform.position - q.transform.position; g.y = h.y = 0f; if (g.magnitude < .55f && g.magnitude < h.magnitude) free = false; }
+            if (free) { to = p; break; }
+        }
+        return true;   // si no hay por dónde, al menos espera quieto
+    }
+
     /// <summary>Hueco de espera del pase, corrido hacia el lado contrario a la sala: el que sale con la bandeja cargada no se encuentra al siguiente de frente.</summary>
     private Vector3 QueueAside(Vector3 slot)
     {
@@ -535,6 +572,13 @@ public sealed class WaiterMovementView : MonoBehaviour
                 }
             }
             else sidestep = Vector3.zero;
+            if (StepBack(out Vector3 back))
+            {
+                currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, serviceAcceleration * Time.deltaTime);
+                Vector3 look = backFrom != null ? backFrom.transform.position - transform.position : transform.forward; look.y = 0f;
+                if (look.sqrMagnitude > .0001f) transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(look), 120f * Time.deltaTime);
+                transform.position = back; navigationService?.ReportNavigationPosition(ownerId, transform.position); navigationService?.RefreshDestination(ownerId); return;
+            }
         }
 
         float stepSpeed = movementSpeed;

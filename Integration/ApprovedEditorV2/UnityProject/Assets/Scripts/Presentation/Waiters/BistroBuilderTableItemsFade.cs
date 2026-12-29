@@ -81,7 +81,10 @@ public static class BistroBuilderTableItemsFade
             if (items[i] != null) items[i].SetActive(false);
     }
 
-    private static void MakeTransparent(Material mat)
+    /// <summary>El color principal del material, o -1 si no tiene.</summary>
+    public static int ColorOf(Material mat) => mat.HasProperty(BaseColor) ? BaseColor : mat.HasProperty(ColorId) ? ColorId : -1;
+
+    public static void MakeTransparent(Material mat, bool keepsDepth = false)
     {
         if (mat.HasProperty(Surface)) mat.SetFloat(Surface, 1f);
         if (mat.HasProperty(Blend)) mat.SetFloat(Blend, 0f);
@@ -89,7 +92,7 @@ public static class BistroBuilderTableItemsFade
         if (mat.HasProperty(DstBlend)) mat.SetFloat(DstBlend, (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
         if (mat.HasProperty(SrcBlendAlpha)) mat.SetFloat(SrcBlendAlpha, (float)UnityEngine.Rendering.BlendMode.One);
         if (mat.HasProperty(DstBlendAlpha)) mat.SetFloat(DstBlendAlpha, (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
-        if (mat.HasProperty(ZWrite)) mat.SetFloat(ZWrite, 0f);
+        if (mat.HasProperty(ZWrite)) mat.SetFloat(ZWrite, keepsDepth ? 1f : 0f);   // un objeto de una pieza no enseña su interior al desvanecerse
         mat.SetOverrideTag("RenderType", "Transparent");
         mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
         mat.DisableKeyword("_ALPHATEST_ON");

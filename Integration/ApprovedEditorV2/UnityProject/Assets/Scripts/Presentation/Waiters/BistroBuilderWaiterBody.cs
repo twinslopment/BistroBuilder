@@ -3,29 +3,42 @@ using UnityEngine;
 
 /// <summary>
 /// Cuerpo del camarero: el único sitio donde se decide cómo quedan tronco, brazos y dedos en cada fotograma.
-/// - Brazos con el largo decidido para el personal (23 + 26,4 cm) sin romper la malla.
+/// - Hombro y codo están donde los tiene la ropa (medido en la malla), no donde los puso el rig de origen: el codo quedaba
+///   8 cm por encima del de la manga y el hombro 4 cm dentro del pecho, y al doblar el brazo la manga se estiraba.
+/// - Brazo y antebrazo con proporción humana (27 + 22,5 cm; el total, 49,5 cm, no cambia).
 /// - El codo es una bisagra: el giro de la muñeca se reparte por el antebrazo con huesos de torsión y la manga no se estruja.
 /// - La muñeca tiene tope; el codo cuelga por su peso.
 /// - Los dedos se cierran hasta tocar el objeto (vaso, copa, asa, plato, paño...).
 /// </summary>
 public sealed class BistroBuilderWaiterBody
 {
-    private const float UpperLength = .231f, ForeLength = .264f;
-    private const int ForeTwists = 3;
+    private const float UpperLength = .270f, ForeLength = .225f;
+    private const float AnimatedUpper = .231f, AnimatedFore = .264f;   // largos con los que se lee dónde deja la mano la animación de base
+    private const int ForeTwists = 3, Helpers = 7;                      // hombro a medias, 2 de torsión del brazo, codo a medias, 3 del antebrazo
+    private const float ElbowBlend = .045f, MaxElbow = 132f;
+
+    /// <summary>Articulaciones medidas en la malla (metros, ejes de la malla, brazo izquierdo): centro del hombro y del codo de la manga.</summary>
+    private struct Joints { public Vector3 shoulder, elbow, front; public float twistCentre; }
+    private static readonly Joints WaiterJoints = new Joints { shoulder = new Vector3(-.172f, .094f, .463f), elbow = new Vector3(-.346f, .060f, .358f), twistCentre = 75f };
+    private static readonly Joints WaitressJoints = new Joints { shoulder = new Vector3(-.176f, 1.333f, -.049f), elbow = new Vector3(-.410f, 1.309f, -.054f), front = Vector3.forward };
 
     public sealed class Arm
     {
         public bool right;
-        public Transform shoulder, upper, lower, hand, upperTwist;
-        public Transform[] foreTwist;
-        public Vector3 lowerLocal, handLocal;          // desplazamientos con el largo corregido
+        public Transform shoulder, upper, lower, hand, shoulderHalf, elbowHalf;
+        public Transform[] upperTwist, foreTwist;
+        public Vector3 upperAnimated, lowerAnimated, handAnimated;   // desplazamientos con los que se lee la animación de base
+        public Vector3 upperLocal, lowerLocal, handLocal;            // los de verdad: articulaciones en su sitio
+        public Quaternion elbowBind; public float twistCentre;
         public Vector3 upperAxis, upperHinge, lowerAxis, lowerHinge;
         public Quaternion handBind, upperBind;         // giro de reposo de la mano en el antebrazo y del brazo en la clavícula
         public Vector3 palmForward, palmNormal;        // en el espacio de la mano
         public Finger[] fingers;
-        public Vector3 basePosition, baseApex; public Quaternion baseRotation;
-        public float WristBend;
+        public Vector3 basePosition, baseApex, framePosition; public Quaternion baseRotation, frameRotation;   // frame: dónde está la mano antes de mover el tronco
+        public float WristBend, ForeTwist, ElbowEdit;   // ElbowEdit: giro del codo puesto a mano en el editor
         public float swivel, swivelVelocity;
+        public Transform[] added; public bool fine;   // added: falanges puestas aquí (camarera); fine: mano de ella, más larga y fina
+        public float[] fingerEdit;                      // retoque a mano en el editor: por dedo, base, punta y separación (en el pulgar, hacia la palma)
         public Mitten mitten; public float graspShift, held, gather, gatherTarget;   // manos sin huesos de dedos: se los pone esta clase
     }
     /// <summary>Dedos de una mano que viene sin ellos (camarera): los cuatro juntos en dos tramos y el pulgar aparte.</summary>
@@ -84,7 +97,9 @@ public sealed class BistroBuilderWaiterBody
         var list = new List<Transform>(bones); var binds = new List<Matrix4x4>(bind);
         Vector3[] vertices = null; BoneWeight[] weights = null; bool cached = false; Mesh ready = null;
         if (done) return false;
+        var detail = animator.GetBoneTransform(HumanBodyBones.LeftIndexProximal) == null ? BistroBuilderWaiterHandDetail.For(source, bones) : null;
         if (rebuilt.TryGetValue(source, out ready) && ready != null) cached = true;
+        else if (detail != null) { vertices = (Vector3[])detail.vertices.Clone(); weights = (BoneWeight[])detail.weights.Clone(); }
         else if (source.isReadable) { vertices = source.vertices; weights = source.boneWeights; }
         else { Debug.LogWarning("[BRAZOS] La malla " + source.name + " no es legible."); return false; }
         foreach (var arm in new[] { Left, Right })
@@ -93,30 +108,51 @@ public sealed class BistroBuilderWaiterBody
             if (iu < 0 || il < 0 || ih < 0) return false;
             Matrix4x4 mu = bind[iu].inverse, ml = bind[il].inverse, mh = bind[ih].inverse;
             Vector3 pu = mu.GetColumn(3), pl = ml.GetColumn(3), ph = mh.GetColumn(3);
-            Vector3 du = (pl - pu).normalized, dl = (ph - pl).normalized, hinge = Vector3.Cross(du, dl).normalized;
-            float bindUpper = (pl - pu).magnitude, bindFore = (ph - pl).magnitude;
             Quaternion ru = Rotation(mu), rl = Rotation(ml), rh = Rotation(mh);
+            // de metros a unidades de la malla: el hueso del antebrazo mide lo mismo en la escena y en la postura de reposo
+            float unit = (ph - pl).magnitude / Mathf.Max(.01f, arm.hand.localPosition.magnitude * arm.lower.lossyScale.x);
+            Joints joints = animator.GetBoneTransform(HumanBodyBones.LeftIndexProximal) != null ? WaiterJoints : WaitressJoints;
+            Vector3 Side(Vector3 p) => new Vector3(p.x * Mathf.Sign(pu.x) * -1f, p.y, p.z) * unit;
+            Vector3 ps = Side(joints.shoulder), pe = Side(joints.elbow);
+            Vector3 du = (pe - ps).normalized, dl = (ph - pe).normalized, hinge = Vector3.Cross(du, dl);
+            if (hinge.magnitude < .25f) hinge = Vector3.Cross(du, Vector3.ProjectOnPlane(joints.front, du));   // brazo recto en la postura de reposo: el codo dobla hacia delante
+            hinge.Normalize(); float meshUpper = (pe - ps).magnitude, meshFore = (ph - pe).magnitude;
             arm.upperAxis = Quaternion.Inverse(ru) * du; arm.upperHinge = Quaternion.Inverse(ru) * hinge;
             arm.lowerAxis = Quaternion.Inverse(rl) * dl; arm.lowerHinge = Quaternion.Inverse(rl) * hinge;
-            arm.handBind = Quaternion.Inverse(rl) * rh;
+            arm.handBind = Quaternion.Inverse(rl) * rh; arm.elbowBind = Quaternion.Inverse(ru) * rl; arm.twistCentre = joints.twistCentre * (arm.right ? 1f : -1f);
             arm.upperBind = ic >= 0 ? Quaternion.Inverse(Rotation(bind[ic].inverse)) * ru : Quaternion.identity;
             float upperNow = Vector3.Distance(arm.upper.position, arm.lower.position), foreNow = Vector3.Distance(arm.lower.position, arm.hand.position);
-            float ku = Mathf.Clamp(UpperLength / Mathf.Max(.01f, upperNow), 1f, 1.25f), kf = Mathf.Clamp(ForeLength / Mathf.Max(.01f, foreNow), 1f, 1.15f);
+            float ku = Mathf.Clamp(AnimatedUpper / Mathf.Max(.01f, upperNow), 1f, 1.25f), kf = Mathf.Clamp(AnimatedFore / Mathf.Max(.01f, foreNow), 1f, 1.15f);
             if (ku < 1.02f) ku = 1f; if (kf < 1.02f) kf = 1f;
-            arm.lowerLocal = arm.lower.localPosition * ku; arm.handLocal = arm.hand.localPosition * kf;
-            Vector3 su = du * (bindUpper * (ku - 1f)), sf = dl * (bindFore * (kf - 1f));
-            // huesos de torsión
-            arm.upperTwist = Child(arm.upper, "BB_TorsionBrazo"); int iut = list.Count; list.Add(arm.upperTwist); binds.Add(bind[iu]);
-            arm.foreTwist = new Transform[ForeTwists]; var ift = new int[ForeTwists];
-            for (int k = 0; k < ForeTwists; k++) { arm.foreTwist[k] = Child(arm.lower, "BB_TorsionAntebrazo" + k); ift[k] = list.Count; list.Add(arm.foreTwist[k]); binds.Add(bind[il] * Matrix4x4.Translate(-su)); }
-            HandShape shape = null; int id0 = -1, id1 = -1, idt = -1;
-            if (animator.GetBoneTransform(arm.right ? HumanBodyBones.RightIndexProximal : HumanBodyBones.LeftIndexProximal) == null)
+            arm.upperAnimated = arm.upper.localPosition; arm.lowerAnimated = arm.lower.localPosition * ku; arm.handAnimated = arm.hand.localPosition * kf;
+            Vector3 su = du * (UpperLength * unit - meshUpper), sf = dl * (ForeLength * unit - meshFore), elbow = pe + su;
+            Matrix4x4 newUpper = bind[iu] * Matrix4x4.Translate(pu - ps), atElbow = bind[iu] * Matrix4x4.Translate(pu - elbow), newLower = bind[il] * Matrix4x4.Translate(pl - elbow);
+            arm.upperLocal = ic >= 0 ? bind[ic].MultiplyPoint3x4(ps) : arm.upperAnimated; arm.lowerLocal = newUpper.MultiplyPoint3x4(elbow); arm.handLocal = newLower.MultiplyPoint3x4(ph + su + sf);
+            // huesos auxiliares
+            Transform Helper(Transform parent, string name, Vector3 at, Matrix4x4 pose, out int id) { var t = Child(parent, name); t.localPosition = at; id = list.Count; list.Add(t); binds.Add(pose); return t; }
+            arm.shoulderHalf = Helper(arm.shoulder != null ? arm.shoulder : arm.upper, "BB_HombroMedio", arm.shoulder != null ? arm.upperLocal : Vector3.zero, newUpper, out int ish);
+            arm.upperTwist = new Transform[2]; var iut = new int[2]; for (int k = 0; k < 2; k++) arm.upperTwist[k] = Helper(arm.upper, "BB_TorsionBrazo" + k, Vector3.zero, newUpper, out iut[k]);
+            arm.elbowHalf = Helper(arm.upper, "BB_CodoMedio", arm.lowerLocal, atElbow, out int ieh);
+            arm.foreTwist = new Transform[ForeTwists]; var ift = new int[ForeTwists]; for (int k = 0; k < ForeTwists; k++) arm.foreTwist[k] = Helper(arm.lower, "BB_TorsionAntebrazo" + k, Vector3.zero, newLower, out ift[k]);
+            HandShape shape = null; int id0 = -1, id1 = -1, idt = -1; int[] ifi = null;
+            if (detail != null)
+            {
+                ifi = new int[15]; arm.added = new Transform[20]; arm.fine = true; string name = (arm.right ? "Right" : "Left") + "Hand"; Matrix4x4 hb = bind[ih] * Matrix4x4.Translate(-(su + sf));
+                for (int f = 0; f < 5; f++)
+                    for (int s = 0; s < 4; s++)
+                    {
+                        Vector3 at = bind[ih].MultiplyPoint3x4(detail.Joint(arm.right, f, s)), from = s > 0 ? bind[ih].MultiplyPoint3x4(detail.Joint(arm.right, f, s - 1)) : Vector3.zero;
+                        var t = Child(s > 0 ? arm.added[f * 4 + s - 1] : arm.hand, name + BistroBuilderWaiterHandDetail.FingerNames[f] + (s + 1)); t.SetLocalPositionAndRotation(at - from, Quaternion.identity); arm.added[f * 4 + s] = t;
+                        if (s < 3) { ifi[f * 3 + s] = list.Count; list.Add(t); binds.Add(Matrix4x4.Translate(-at) * hb); }
+                    }
+            }
+            else if (animator.GetBoneTransform(arm.right ? HumanBodyBones.RightIndexProximal : HumanBodyBones.LeftIndexProximal) == null)
             {
                 string shapeKey = source.GetInstanceID() + (arm.right ? "R" : "L");
                 if (!shapes.TryGetValue(shapeKey, out shape) && vertices != null) shapes[shapeKey] = shape = Measure(vertices, weights, ih, ph, dl, BindDown(bones, bind));
                 if (shape != null)
                 {
-                    var m = arm.mitten = new Mitten { along = (Quaternion.Inverse(rh) * shape.along).normalized, palm = (Quaternion.Inverse(rh) * shape.palm).normalized }; Vector3 In(Vector3 p) => bind[ih].MultiplyPoint3x4(p);
+                    arm.fine = true; var m = arm.mitten = new Mitten { along = (Quaternion.Inverse(rh) * shape.along).normalized, palm = (Quaternion.Inverse(rh) * shape.palm).normalized }; Vector3 In(Vector3 p) => bind[ih].MultiplyPoint3x4(p);
                     Transform Bone(Transform parent, string name, Vector3 at, Vector3 from) { var t = Child(parent, name); t.SetLocalPositionAndRotation(In(at) - from, Quaternion.identity); return t; }
                     m.knuckle = Bone(arm.hand, "BB_Dedos", shape.knuckle, Vector3.zero); m.middle = Bone(m.knuckle, "BB_Dedos2", shape.middle, In(shape.knuckle)); m.tip = Bone(m.middle, "BB_DedosPunta", shape.tip, In(shape.middle));
                     m.thumb = Bone(arm.hand, "BB_Pulgar", shape.thumb, Vector3.zero); m.thumbTip = Bone(m.thumb, "BB_PulgarPunta", shape.thumbTip, In(shape.thumb));
@@ -126,16 +162,16 @@ public sealed class BistroBuilderWaiterBody
                     idt = list.Count; list.Add(m.thumb); binds.Add(Matrix4x4.Translate(-In(shape.thumb)) * hb);
                 }
             }
-            var kind = new int[bones.Length + 2 * (ForeTwists + 4)];   // 1 brazo, 2 antebrazo, 3 mano y dedos
+            var kind = new int[bones.Length + 2 * (Helpers + 15)];   // 1 brazo, 2 antebrazo, 3 mano y dedos
             for (int i = 0; i < bones.Length; i++)
             {
                 if (bones[i] == null) continue;
                 if (i == iu) kind[i] = 1; else if (i == il) kind[i] = 2; else if (bones[i] == arm.hand || bones[i].IsChildOf(arm.hand)) kind[i] = 3;
             }
-            binds[il] = bind[il] * Matrix4x4.Translate(-su);
+            binds[iu] = newUpper; binds[il] = newLower; Vector3 bisector = (du + dl).normalized;
             for (int i = 0; i < bones.Length; i++) if (kind[i] == 3) binds[i] = bind[i] * Matrix4x4.Translate(-(su + sf));
             if (cached) continue;
-            var pieces = new List<KeyValuePair<int, float>>(10);
+            var pieces = new List<KeyValuePair<int, float>>(16);
             for (int v = 0; v < vertices.Length; v++)
             {
                 BoneWeight w = weights[v]; float own = 0f;
@@ -143,17 +179,28 @@ public sealed class BistroBuilderWaiterBody
                 Sum(w.boneIndex0, w.weight0); Sum(w.boneIndex1, w.weight1); Sum(w.boneIndex2, w.weight2); Sum(w.boneIndex3, w.weight3);
                 if (own <= .001f) continue;
                 Vector3 p = vertices[v];
-                float tu = Mathf.Clamp01(Vector3.Dot(p - pu, du) / bindUpper), tf = Mathf.Clamp01(Vector3.Dot(p - pl, dl) / bindFore);
+                own = Mathf.Min(1f, own);
+                float tu = Mathf.Clamp01(Vector3.Dot(p - ps, du) / meshUpper), tf = Mathf.Clamp01(Vector3.Dot(p - pe, dl) / meshFore), blend = ElbowBlend * unit;
+                float bent = Mathf.Clamp01((Vector3.Dot(p - pe, bisector) + blend) / (2f * blend)); bent = bent * bent * (3f - 2f * bent); float straight = 1f - bent;
                 pieces.Clear();
                 void Add(int b, float x) { if (x <= .0005f) return; for (int i = 0; i < pieces.Count; i++) if (pieces[i].Key == b) { pieces[i] = new KeyValuePair<int, float>(b, pieces[i].Value + x); return; } pieces.Add(new KeyValuePair<int, float>(b, x)); }
+                // Entre el tronco y el brazo, un hueso a medio giro: el hombro no se hunde ni se hincha.
+                Add(ish, 2f * own * (1f - own));
                 void Spread(int b, float x)
                 {
                     if (x <= 0f) return;
-                    if (b == iu) { float near = Mathf.Clamp01(1f - tu / .6f); Add(iut, x * near); Add(iu, x * (1f - near)); }
-                    else if (b == il)
+                    if (kind[b] == 0) { Add(b, x * (1f - own)); return; }
+                    x *= own;
+                    if (b == iu || b == il)
                     {
-                        float s = tf * ForeTwists; int k = Mathf.Min(ForeTwists - 1, (int)s); float f = s - k;
-                        Add(k == 0 ? il : ift[k - 1], x * (1f - f)); Add(ift[k], x * f);
+                        float u = x * straight * straight, k = Mathf.Clamp01(tu / .85f) * 2f; Add(ieh, x * 2f * bent * straight);
+                        Add(iut[0], u * Mathf.Clamp01(1f - k)); Add(iut[1], u * (k < 1f ? k : 2f - k)); Add(iu, u * Mathf.Clamp01(k - 1f));
+                        float l = x * bent * bent, s = tf * ForeTwists; int n0 = Mathf.Min(ForeTwists - 1, (int)s); float f = s - n0; Add(n0 == 0 ? il : ift[n0 - 1], l * (1f - f)); Add(ift[n0], l * f);
+                    }
+                    else if (b == ih && ifi != null)
+                    {
+                        float rest = 1f; for (int k = 0; k < 3; k++) { int which = detail.finger[v * 3 + k]; if (which > 14) continue; float share = detail.fingerWeight[v * 3 + k]; rest -= share; Add(ifi[which], x * share); }
+                        Add(ih, x * Mathf.Max(0f, rest));
                     }
                     else if (b == ih && shape != null)
                     {
@@ -173,19 +220,18 @@ public sealed class BistroBuilderWaiterBody
                 if (n > 2) { r.boneIndex2 = pieces[2].Key; r.weight2 = pieces[2].Value / total; }
                 if (n > 3) { r.boneIndex3 = pieces[3].Key; r.weight3 = pieces[3].Value / total; }
                 weights[v] = r;
-                vertices[v] = p + (su * tu + sf * tf) * Mathf.Clamp01(own);
+                vertices[v] = p + (su * tu + sf * tf) * own;
             }
         }
         if (!cached)
         {
-            ready = Object.Instantiate(source); ready.name = source.name + "_BBArms";
+            ready = detail != null ? detail.Build(source) : Object.Instantiate(source); ready.name = source.name + "_BBArms";
             ready.vertices = vertices; ready.boneWeights = weights; ready.bindposes = binds.ToArray();
             rebuilt[source] = ready;
         }
         skin.sharedMesh = ready; skin.bones = list.ToArray();
         KeepLengths();
-        Debug.Log("[BRAZOS] " + source.name + ": brazo " + (Vector3.Distance(Right.upper.position, Right.lower.position) * 100f).ToString("0.0") + " cm, antebrazo " +
-            (Vector3.Distance(Right.lower.position, Right.hand.position) * 100f).ToString("0.0") + " cm.");
+        Debug.Log("[BRAZOS] " + source.name + ": brazo " + (Right.lowerLocal.magnitude * Right.upper.lossyScale.x * 100f).ToString("0.0") + " cm, antebrazo " + (Right.handLocal.magnitude * Right.lower.lossyScale.x * 100f).ToString("0.0") + " cm.");
         return true;
     }
 
@@ -235,10 +281,10 @@ public sealed class BistroBuilderWaiterBody
 
     private static Quaternion Rotation(Matrix4x4 m) => Quaternion.LookRotation(((Vector3)m.GetColumn(2)).normalized, ((Vector3)m.GetColumn(1)).normalized);
 
-    /// <summary>El Animator puede reescribir la posición de los huesos: se repone el largo de los brazos antes de nada.</summary>
+    /// <summary>Deja los brazos como los entiende la animación de base, para leer dónde pone las manos. Capture los pasa a las articulaciones de verdad.</summary>
     public void KeepLengths()
     {
-        foreach (var arm in new[] { Left, Right }) { arm.lower.localPosition = arm.lowerLocal; arm.hand.localPosition = arm.handLocal; }
+        foreach (var arm in new[] { Left, Right }) { arm.upper.localPosition = arm.upperAnimated; arm.lower.localPosition = arm.lowerAnimated; arm.hand.localPosition = arm.handAnimated; }
     }
 
     // ───────────────────────── manos ─────────────────────────
@@ -246,7 +292,16 @@ public sealed class BistroBuilderWaiterBody
     {
         var first = arm.right ? HumanBodyBones.RightThumbProximal : HumanBodyBones.LeftThumbProximal;
         var list = new List<Finger>();
-        if (profile != null)
+        if (arm.added != null)
+        {
+            for (int f = 0; f < 5; f++)
+            {
+                var finger = new Finger { thumb = f == 0, tip = arm.added[f * 4 + 3] };
+                for (int s = 0; s < 3; s++) { finger.bone[s] = arm.added[f * 4 + s]; finger.position[s] = finger.bone[s].localPosition; finger.rest[s] = Quaternion.identity; }
+                list.Add(finger);
+            }
+        }
+        else if (profile != null)
             for (int f = 0; f < 5; f++)
             {
                 var finger = new Finger { thumb = f == 0 }; bool ok = true;
@@ -262,6 +317,7 @@ public sealed class BistroBuilderWaiterBody
                 finger.tip = finger.bone[2].GetChild(0); list.Add(finger);
             }
         arm.fingers = list.ToArray();
+        if (list.Count == 5 && arm.fine) arm.graspShift = Mathf.Clamp(Vector3.Distance(arm.hand.position, list[2].bone[0].position) - .092f, 0f, .03f);
         if (list.Count == 5) Debug.Log("[BRAZOS] Nudillo a " + (Vector3.Distance(arm.hand.position, list[2].bone[0].position) * 100f).ToString("0.0") + " cm de la muñeca.");
         else if (arm.mitten != null)
         {
@@ -380,11 +436,30 @@ public sealed class BistroBuilderWaiterBody
                 }
                 return false;
             }
+            // Tableta y datáfono descansan en la palma: el pulgar se queda por debajo o al lado, nunca los atraviesa.
+            if (finger.thumb && !arm.right && solid is Box) { while (oppose > -22f && Touches(0)) oppose -= 3f; grip.oppose = oppose; }
             float[] top = finger.thumb ? new[] { 45f, 50f, 45f } : new[] { maxProximal, 95f, 60f };
             for (int s = 0; s < 3; s++)
             {
                 while (angle[s] < top[s] && !Touches(s)) angle[s] += 2f;
                 angle[s] -= s < 2 ? 1f : 0f;
+            }
+            // En su mano, más fina, el pulgar puede empezar ya dentro de una botella o de un tallo: se busca por dónde la rodea de verdad.
+            if (finger.thumb && arm.fine && thumbSolid == null && solid is Cylinder)
+            {
+                float Gap(int s, float at) => solid.Distance(Vector3.Lerp(Local(finger.bone[s].position), Local(s < 2 ? finger.bone[s + 1].position : finger.tip.position), at));
+                float best = float.MaxValue; var kept = (float[])angle.Clone(); float keptOppose = oppose; var trial = new float[3];
+                for (float o = 10f; o <= 70f; o += 6f) for (float b = -24f; b <= 44f; b += 6f)
+                {
+                    trial[0] = b; trial[1] = -2f; trial[2] = 0f; float inside = 0f; Pose(arm, finger, trial, o);
+                    bool Clear(int from) { Pose(arm, finger, trial, o); for (int s = from; s < 3; s++) for (int i = 1; i <= 4; i++) if (Gap(s, i / 4f) < skin) return false; return true; }
+                    if (!Clear(1)) continue;
+                    for (int i = 2; i <= 4; i++) inside += Mathf.Max(0f, skin - Gap(0, i / 4f));
+                    while (trial[1] < 50f && Clear(1)) trial[1] += 4f; trial[1] -= 4f; while (trial[2] < 45f && Clear(2)) trial[2] += 4f; trial[2] -= 4f; Pose(arm, finger, trial, o);
+                    float score = inside * 5f + Mathf.Max(0f, Gap(2, 1f) - skin) + .6f * Mathf.Max(0f, Gap(2, 0f) - skin) + .00012f * Mathf.Abs(o - 40f) + .00012f * Mathf.Abs(b - 5f);
+                    if (score < best) { best = score; kept = (float[])trial.Clone(); keptOppose = o; }
+                }
+                if (best < .05f) { angle = kept; grip.oppose = keptOppose; }
             }
             for (int s = 0; s < 3; s++) grip.angle[f, s] = angle[s];
         }
@@ -413,11 +488,15 @@ public sealed class BistroBuilderWaiterBody
 
     public static readonly Grip Relaxed = Make(8f, 6f, 10f, 8f, 13f, 20f, 10f, 17f, 25f, 12f, 21f, 28f, 14f, 24f, 30f, 15f);
     public static readonly Grip Walk = Make(12f, 10f, 16f, 12f, 28f, 30f, 12f, 32f, 34f, 14f, 35f, 37f, 15f, 38f, 38f, 16f);
+    /// <summary>Al andar, en la mano de ella: en reposo sus dedos van rectos y con los ángulos de él quedaría en puño.</summary>
+    public static readonly Grip WalkFine = Make(8f, 6f, 10f, 8f, 14f, 19f, 9f, 17f, 23f, 10f, 20f, 26f, 11f, 23f, 28f, 12f);
     public static readonly Grip Open = Make(14f, 0f, 6f, 4f, 6f, 14f, 8f, 7f, 16f, 9f, 8f, 17f, 9f, 9f, 18f, 9f);
     public static readonly Grip Flat = Make(4f, 2f, 4f, 2f, 1f, 5f, 3f, 1f, 5f, 3f, 1f, 5f, 3f, 1f, 6f, 3f);
     /// <summary>Bajo la bandeja: la mano sube hacia los dedos y estos quedan planos contra ella.</summary>
     public static readonly Grip Tray = Make(0f, -4f, 0f, 0f, -15f, 1f, 1f, -16f, 1f, 1f, -15f, 1f, 1f, -13f, 1f, 1f);
     public static readonly Grip PointIndex = Make(40f, 16f, 28f, 20f, 8f, 12f, 8f, 58f, 78f, 40f, 62f, 80f, 42f, 64f, 80f, 42f);
+    /// <summary>Bandeja vacía bajo el brazo: mano plana por fuera y las puntas de los dedos enganchadas bajo el canto.</summary>
+    public static readonly Grip Hook = Make(6f, 0f, 4f, 2f, 2f, 14f, 46f, 2f, 15f, 48f, 2f, 15f, 48f, 2f, 14f, 46f);
     private static Grip Make(float oppose, params float[] a)
     {
         var g = new Grip { oppose = oppose }; for (int f = 0; f < 5; f++) for (int s = 0; s < 3; s++) g.angle[f, s] = a[f * 3 + s]; return g;
@@ -438,6 +517,18 @@ public sealed class BistroBuilderWaiterBody
         arm.mitten.target[2] = Mathf.Lerp(from.oppose, to.oppose, amount);
     }
 
+    private const float MaxSpread = 22f;
+    private static float SpreadSign(int finger) => finger <= 2 ? 1f : -1f;   // abrir: índice y corazón hacia el pulgar, anular y meñique hacia fuera
+    private readonly float[] edited = new float[3];
+    /// <summary>Ángulos de un dedo con el retoque del editor, siempre dentro de lo que da un dedo de verdad.</summary>
+    private float[] Edited(Arm arm, int f, out float oppose)
+    {
+        var finger = arm.fingers[f]; float e0 = arm.fingerEdit[f * 3], e1 = arm.fingerEdit[f * 3 + 1];
+        float Within(float angle, float add, float low, float high) => Mathf.Abs(add) < .01f ? angle : Mathf.Clamp(angle + add, Mathf.Min(low, angle), Mathf.Max(high, angle));
+        edited[0] = Within(finger.angle[0], e0, finger.thumb ? -25f : -20f, finger.thumb ? 50f : 90f); edited[1] = Within(finger.angle[1], e1, -4f, finger.thumb ? 60f : 105f); edited[2] = Within(finger.angle[2], e1 * .7f, -4f, finger.thumb ? 70f : 75f);
+        oppose = finger.thumb ? Within(finger.oppose, arm.fingerEdit[2], -25f, 75f) : finger.oppose; return edited;
+    }
+
     private void ApplyFingers(Arm arm, float dt)
     {
         foreach (var finger in arm.fingers)
@@ -446,6 +537,7 @@ public sealed class BistroBuilderWaiterBody
             finger.oppose = Mathf.SmoothDamp(finger.oppose, finger.opposeTarget, ref finger.opposeVelocity, .045f, 900f, dt);
             Pose(arm, finger, finger.angle, finger.oppose);
         }
+        if (arm.fingerEdit != null) for (int f = 0; f < arm.fingers.Length; f++) Pose(arm, arm.fingers[f], Edited(arm, f, out float turned), turned);
         // Al andar la mano va suelta y recogida: los dedos juntos, no abiertos en abanico como los trae la malla.
         arm.gather = Mathf.MoveTowards(arm.gather, arm.gatherTarget, dt * 5f); arm.gatherTarget = 0f;
         if (arm.gather > .01f && arm.mitten == null)
@@ -456,6 +548,15 @@ public sealed class BistroBuilderWaiterBody
                 Vector3 d = Vector3.ProjectOnPlane(finger.bone[1].position - finger.bone[0].position, palm); if (d.sqrMagnitude < 1e-8f) continue;
                 float open = Mathf.Clamp(Vector3.SignedAngle(d, along, palm), -45f, 45f);
                 finger.bone[0].rotation = Quaternion.AngleAxis(open * arm.gather * (finger.thumb ? .55f : .85f), palm) * finger.bone[0].rotation;
+            }
+        }
+        if (arm.fingerEdit != null && arm.fingers.Length == 5)
+        {
+            Vector3 palm = Palm(arm, arm.hand.rotation), side = Thumb(arm, arm.hand.rotation);
+            for (int f = 1; f < 5; f++)
+            {
+                float open = arm.fingerEdit[f * 3 + 2]; if (Mathf.Abs(open) < .05f) continue; var bone = arm.fingers[f].bone[0]; Vector3 along = arm.fingers[f].bone[1].position - bone.position;
+                bone.rotation = Quaternion.AngleAxis(Mathf.Clamp(open, -MaxSpread, MaxSpread) * SpreadSign(f) * Mathf.Sign(Vector3.Dot(Vector3.Cross(palm, Forward(arm, arm.hand.rotation)), side)), palm) * bone.rotation;
             }
         }
         if (arm.mitten == null) return;
@@ -503,6 +604,14 @@ public sealed class BistroBuilderWaiterBody
         Plant(0, lf, lr); Plant(3, rf, rr);
     }
 
+    /// <summary>Giro de cabeza puesto a mano en el editor: un tercio en el cuello y el resto en la cabeza.</summary>
+    public void TurnHead(float pitch, float yaw)
+    {
+        if (Mathf.Abs(pitch) + Mathf.Abs(yaw) < .05f) return;
+        Quaternion Turn(float k) => Quaternion.AngleAxis(yaw * k, Vector3.up) * Quaternion.AngleAxis(pitch * k, Actor.right);
+        if (neck != null) neck.rotation = Turn(.35f) * neck.rotation; head.rotation = Turn(neck != null ? .65f : 1f) * head.rotation;
+    }
+
     private void Plant(int i, Vector3 target, Quaternion rotation)
     {
         Transform upper = leg[i], lower = leg[i + 1], foot = leg[i + 2]; if (upper == null || lower == null || foot == null) return;
@@ -514,7 +623,7 @@ public sealed class BistroBuilderWaiterBody
 
     private static Vector3 Joint(Vector3 root, Vector3 target, float a, float b, Vector3 pole, float limit, out Vector3 end)
     {
-        Vector3 delta = target - root, d = delta.normalized; float distance = Mathf.Clamp(delta.magnitude, Mathf.Abs(a - b) + .02f, (a + b) * limit);
+        Vector3 delta = target - root, d = delta.normalized; float distance = Mathf.Clamp(delta.magnitude, limit < .999f ? Mathf.Sqrt(a * a + b * b + 2f * a * b * Mathf.Cos(MaxElbow * Mathf.Deg2Rad)) : Mathf.Abs(a - b) + .02f, (a + b) * limit);
         end = root + d * distance; Vector3 bend = Vector3.ProjectOnPlane(pole, d).normalized;
         float along = (a * a - b * b + distance * distance) / (2f * distance);
         return root + d * along + bend * Mathf.Sqrt(Mathf.Max(0f, a * a - along * along));
@@ -532,6 +641,13 @@ public sealed class BistroBuilderWaiterBody
             // casi recto: el codo mira hacia atrás y un poco hacia fuera
             Vector3 natural = Vector3.ProjectOnPlane(-Actor.forward + Actor.right * (arm.right ? .35f : -.35f), d).normalized;
             arm.baseApex = Vector3.Slerp(natural, apex.sqrMagnitude > 1e-6f ? apex.normalized : natural, Mathf.InverseLerp(.008f, .035f, apex.magnitude));
+            // Desde aquí, hombro y codo en su sitio. La mano acompaña al hombro, que queda algo más afuera.
+            arm.upper.localPosition = arm.upperLocal; arm.lower.localPosition = arm.lowerLocal; arm.hand.localPosition = arm.handLocal;
+            arm.framePosition = arm.hand.position; arm.frameRotation = arm.hand.rotation;
+            // En reposo el brazo cuelga suelto: codo apenas doblado, palma hacia el muslo y dedos hacia abajo. De la animación de base solo queda el vaivén.
+            Vector3 out_ = Actor.right * (arm.right ? 1f : -1f), rest = arm.upper.position - Actor.up * .466f + out_ * .042f + Actor.forward * .045f;
+            arm.basePosition = Vector3.Lerp(rest, arm.basePosition + Vector3.ProjectOnPlane(arm.upper.position - s, Actor.up), .18f);
+            arm.baseRotation = Quaternion.Slerp(HandRotation(arm, (-Actor.up * .96f + Actor.forward * .22f - out_ * .05f).normalized, -out_ * .93f - Actor.forward * .30f), arm.baseRotation, .12f);
         }
     }
 
@@ -558,6 +674,7 @@ public sealed class BistroBuilderWaiterBody
         // El codo se abre o se cierra lo justo para que el brazo no se meta en el cuerpo, en un comensal, en la silla o en la mesa.
         arm.swivel = Mathf.SmoothDamp(arm.swivel, Around.Count > 0 || weight > .05f ? Swivel(arm, s, wrist, a, b, apex, d, weight > .05f) : 0f, ref arm.swivelVelocity, .09f, 420f, Mathf.Max(.001f, step));
         if (Mathf.Abs(arm.swivel) > .1f) apex = Quaternion.AngleAxis(arm.swivel, d) * apex;
+        if (Mathf.Abs(arm.ElbowEdit) > .1f) apex = Quaternion.AngleAxis(arm.ElbowEdit, d) * apex;
         Vector3 elbow = Joint(s, wrist, a, b, apex, .995f, out Vector3 end);
         // tope de muñeca
         Vector3 fore = (end - elbow).normalized; float bend = Vector3.Angle(fore, Forward(arm, rotation)); arm.WristBend = bend;
@@ -611,13 +728,16 @@ public sealed class BistroBuilderWaiterBody
         arm.upper.rotation = Aim(du, arm.upperAxis, arm.upperHinge);
         arm.lower.rotation = Aim(dl, arm.lowerAxis, arm.lowerHinge);
         arm.hand.rotation = hand;
-        float twist = Twist(Quaternion.Inverse(arm.lower.rotation) * hand * Quaternion.Inverse(arm.handBind), arm.lowerAxis);
+        float twist = arm.twistCentre + Mathf.DeltaAngle(arm.twistCentre, Twist(Quaternion.Inverse(arm.lower.rotation) * hand * Quaternion.Inverse(arm.handBind), arm.lowerAxis)); arm.ForeTwist = twist - arm.twistCentre;
         for (int k = 0; k < ForeTwists; k++) arm.foreTwist[k].localRotation = Quaternion.AngleAxis(twist * (k + 1f) / ForeTwists, arm.lowerAxis);
+        arm.elbowHalf.localRotation = Quaternion.Slerp(Quaternion.identity, Quaternion.Inverse(arm.upper.rotation) * arm.lower.rotation * Quaternion.Inverse(arm.elbowBind), .5f);
         if (arm.shoulder != null)
         {
             Quaternion local = Quaternion.Inverse(arm.shoulder.rotation) * arm.upper.rotation;
             float roll = Twist(Quaternion.Inverse(arm.upperBind) * local, arm.upperAxis);
-            arm.upperTwist.localRotation = Quaternion.AngleAxis(-roll * .65f, arm.upperAxis);
+            Quaternion free = arm.upper.rotation * Quaternion.AngleAxis(-roll, arm.upperAxis), basis = arm.shoulder.rotation * arm.upperBind;
+            arm.shoulderHalf.rotation = Quaternion.Slerp(basis, free, .5f);
+            arm.upperTwist[0].localRotation = Quaternion.AngleAxis(-roll, arm.upperAxis); arm.upperTwist[1].localRotation = Quaternion.AngleAxis(-roll * .5f, arm.upperAxis);
         }
     }
 
@@ -627,7 +747,7 @@ public sealed class BistroBuilderWaiterBody
         return Mathf.DeltaAngle(0f, angle);
     }
 
-    public void Gather(Arm arm, float amount) => arm.gatherTarget = Mathf.Clamp01(amount);
+    public void Gather(Arm arm, float amount) => arm.gatherTarget = Mathf.Max(arm.gatherTarget, Mathf.Clamp01(amount));
     public void Finish(float dt) { ApplyFingers(Left, dt); ApplyFingers(Right, dt); }
     public void SnapFingers() { foreach (var arm in new[] { Left, Right }) foreach (var f in arm.fingers) { for (int s = 0; s < 3; s++) { f.angle[s] = f.target[s]; f.velocity[s] = 0f; } f.oppose = f.opposeTarget; } foreach (var arm in new[] { Left, Right }) if (arm.mitten != null) for (int s = 0; s < 3; s++) { arm.mitten.angle[s] = arm.mitten.target[s]; arm.mitten.velocity[s] = 0f; } }
     /// <summary>Muñeca desde la que se miden los agarres (en una mano más larga queda un poco adelantada).</summary>

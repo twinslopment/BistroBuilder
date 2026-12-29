@@ -11,6 +11,7 @@ public sealed class BistroBuilderWaiterServiceVisualProjection : MonoBehaviour
     private BistroBuilderCanonicalOrderService canonical;
     private BistroBuilderInteractionService interaction;
     private BistroBuilderDishCatalogService catalog;
+    private BistroBuilderCustomerDiningService dining;
     private BistroBuilderWaiterServiceProfile profile;
     private float nextRefresh;
 
@@ -19,6 +20,7 @@ public sealed class BistroBuilderWaiterServiceVisualProjection : MonoBehaviour
         canonical = GetComponent<BistroBuilderCanonicalOrderService>();
         interaction = FindFirstObjectByType<BistroBuilderInteractionService>();
         catalog = FindFirstObjectByType<BistroBuilderDishCatalogService>();
+        dining = FindFirstObjectByType<BistroBuilderCustomerDiningService>();
         profile = Resources.Load<BistroBuilderWaiterServiceProfile>(BistroBuilderWaiterServiceProfile.ResourcePath);
     }
 
@@ -44,6 +46,7 @@ public sealed class BistroBuilderWaiterServiceVisualProjection : MonoBehaviour
         var seen = new HashSet<string>(StringComparer.Ordinal);
         foreach (var order in orders)
         {
+            BistroBuilderCustomerDiningOrderRuntime meal = null; bool mealRead = false;
             RestaurantTable table = null;
             foreach (var candidate in tables)
                 if (BistroBuilderServiceModeUtility.BuildDestinationReference(candidate, null) == order.ServiceDestinationReferenceId) { table = candidate; break; }
@@ -102,12 +105,42 @@ public sealed class BistroBuilderWaiterServiceVisualProjection : MonoBehaviour
                     view.transform.SetParent(support, false);
                     BistroBuilderWaiterServiceProps.PreservePropSize(view.transform);
                     view.TableSupport = onTable ? support : view.TableSupport;
+                    if (onTable)
+                    {
+                        if (!mealRead) { mealRead = true; if (dining == null) dining = FindFirstObjectByType<BistroBuilderCustomerDiningService>(); if (dining != null) dining.TryGetOrderRuntimeSnapshot(order.OrderId, out meal); }
+                        view.SetConsumption(Waits(view, line, order, table) ? 0f : Consumed(line, meal));
+                    }
                     view.transform.localPosition = onTable ? BistroBuilderWaiterServiceProps.TableOffset(view) : view.PassOffset(support);
                 }
             }
         }
         foreach (var pair in views)
             if (!seen.Contains(pair.Key) && pair.Value != null && !pair.Value.InInteraction) Destroy(pair.Value.gameObject);
+    }
+
+    /// <summary>El comensal no empieza a comer con el vaso vacío delante: espera a que le sirvan, salvo que la mesa ya esté pidiendo la cuenta.</summary>
+    private bool Waits(BistroBuilderWaiterServiceItemVisual view, BistroBuilderCanonicalOrderLine line, BistroBuilderCanonicalOrder order, RestaurantTable table)
+    {
+        if (view.IsDrink || table == null || table.CurrentState == TableState.WaitingForBill || table.CurrentState == TableState.Paying || table.CurrentState == TableState.Dirty) return false;
+        foreach (var other in order.Lines)
+            if (other.PrimaryCustomerId == line.PrimaryCustomerId && views.TryGetValue(other.LineId, out var drink) && drink != null && drink.NeedsPour) return true;
+        return false;
+    }
+
+    /// <summary>Qué parte de esta línea lleva consumida el comensal, según el servicio de comedor (0-1).</summary>
+    private float Consumed(BistroBuilderCanonicalOrderLine line, BistroBuilderCustomerDiningOrderRuntime meal)
+    {
+        if (line.State == BistroBuilderCanonicalOrderLineState.Consumed) return 1f;
+        if (meal == null) return 0f;
+        for (int i = 0; i < meal.Customers.Count; i++)
+        {
+            var customer = meal.Customers[i]; if (customer == null || customer.CustomerId != line.PrimaryCustomerId) continue;
+            if (customer.HasConsumedLine(line.LineId)) return 1f;
+            if (customer.State != BistroBuilderCustomerDiningCustomerState.Eating || customer.CurrentCourseIndex != line.CourseIndex) return 0f;
+            float whole = Mathf.Max(.1f, dining.DefaultEatingDurationSeconds + i * dining.PerCustomerEatingDurationOffsetSeconds);
+            return Mathf.Clamp01(1f - customer.RemainingEatingSeconds / whole);
+        }
+        return 0f;
     }
 
     private static bool HasLine(BistroBuilderDeliveryRun run, string lineId)

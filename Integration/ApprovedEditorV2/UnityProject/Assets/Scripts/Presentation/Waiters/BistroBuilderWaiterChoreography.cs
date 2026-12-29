@@ -18,7 +18,7 @@ public sealed class BistroBuilderWaiterChoreography
         public Vector3 source, destination; public bool confirmed; public Quaternion destinationRotation = Quaternion.identity;
         public System.Func<Vector3, Vector3> fit;   // si el brazo se queda corto: cuánto de esa diferencia cabe en la mesa sin pisar nada
         public BistroBuilderWaiterGrips.Grip plateGrip;
-        public Transform tray; public Vector3 trayHalf; public bool hasTray, trayLoaded; public float trayClear;   // trayClear: altura que debe librar la bandeja (comensales y copas que tiene debajo)
+        public Transform tray; public Vector3 trayHalf; public bool hasTray, trayLoaded, trayKept; public float trayClear;   // trayClear: altura que debe librar la bandeja (comensales y copas que tiene debajo)
         public float tallestCarried;
         public Vector3 slot; public bool hasSlot;   // hueco de la bandeja (local a ella) del que sale o al que va el objeto
         public Transform prop;                  // carta, cuenta, tableta, datáfono, jarra, botella o paño
@@ -65,6 +65,11 @@ public sealed class BistroBuilderWaiterChoreography
         itemHeld = false; landed = false; Landing = Vector3.zero;
     }
     private bool rebase;
+    /// <summary>0 = bajo el brazo, 1 = en alto sobre la palma.</summary>
+    public float TrayRaised => loaded;
+    /// <summary>Opacidad de la bandeja al cogerla y al guardarla (t del gesto).</summary>
+    public static float TrayTaken(float t) => Mathf.SmoothStep(0f, 1f, (t - .03f) / .42f);
+    public static float TrayStowed(float t) => 1f - Mathf.SmoothStep(0f, 1f, (t - .50f) / .46f);
 
     public void Update(Scene s, float dt)
     {
@@ -88,8 +93,8 @@ public sealed class BistroBuilderWaiterChoreography
                 s.gait.Arm(right, arm.upper.position, Vector3.Distance(arm.upper.position, arm.lower.position), Vector3.Distance(arm.lower.position, arm.hand.position), out Vector3 wrist, out Vector3 fingers, out Vector3 palm, out elbow);
                 return new Pose(wrist, body.HandRotation(arm, fingers, palm));
             }
-            R = Mix(R, Swing(body.Right, true, out Vector3 elbowR), striding); pole = Vector3.Slerp((Vector3.down * .80f + side * .34f - forward * .30f).normalized, elbowR.normalized, striding * (1f - Smooth(squeeze)) * (1f - Smooth(approach))); strideR = striding; body.SetFingers(body.Right, BistroBuilderWaiterBody.Relaxed, BistroBuilderWaiterBody.Walk, striding); body.Gather(body.Right, striding);
-            if (!s.hasTray) { L = Mix(L, Swing(body.Left, false, out Vector3 elbowL), striding); leftPole = Vector3.Slerp((Vector3.down * .85f - side * .30f - forward * .32f).normalized, elbowL.normalized, striding); strideL = striding; body.SetFingers(body.Left, BistroBuilderWaiterBody.Relaxed, BistroBuilderWaiterBody.Walk, striding); body.Gather(body.Left, striding); }
+            R = Mix(R, Swing(body.Right, true, out Vector3 elbowR), striding); pole = Vector3.Slerp((Vector3.down * .80f + side * .34f - forward * .30f).normalized, elbowR.normalized, striding * (1f - Smooth(squeeze)) * (1f - Smooth(approach))); strideR = striding; body.SetFingers(body.Right, BistroBuilderWaiterBody.Relaxed, body.Right.fine ? BistroBuilderWaiterBody.WalkFine : BistroBuilderWaiterBody.Walk, striding); body.Gather(body.Right, striding);
+            if (!s.hasTray) { L = Mix(L, Swing(body.Left, false, out Vector3 elbowL), striding); leftPole = Vector3.Slerp((Vector3.down * .85f - side * .30f - forward * .32f).normalized, elbowL.normalized, striding); strideL = striding; body.SetFingers(body.Left, BistroBuilderWaiterBody.Relaxed, body.Right.fine ? BistroBuilderWaiterBody.WalkFine : BistroBuilderWaiterBody.Walk, striding); body.Gather(body.Left, striding); }
         }
         // Entre dos sillas o junto a alguien sentado recoge los brazos delante de la cintura: colgando rozaría los respaldos.
         Vector3 root = actor.position; bool tight = BistroBuilderWaiterObstacles.Room(root, .30f) < -.015f;
@@ -101,7 +106,7 @@ public sealed class BistroBuilderWaiterChoreography
         float qRight = Mathf.Max(q, Smooth(besideR) * .8f), qLeft = s.hasTray ? 0f : Mathf.Max(Smooth(squeezeLeft), Smooth(besideL) * .8f);
         if (qRight > .001f || qLeft > .001f)
         {
-            Vector3 waist = body.Hips.position + up * (s.hasTray ? .025f : body.Right.mitten != null ? .150f : .080f) + forward * (s.hasTray || body.Right.mitten != null ? .205f : .170f);   // con la bandeja encima, algo más baja
+            Vector3 waist = body.Hips.position + up * (s.hasTray ? .025f : body.Right.fine ? .150f : .080f) + forward * (s.hasTray || body.Right.fine ? .205f : .170f);   // con la bandeja encima, algo más baja
             foreach (var t in body.Around) if (t.kind == BistroBuilderWaiterObstacles.Kind.Table && BistroBuilderWaiterObstacles.Flat(t, waist) < .14f) waist.y = Mathf.Max(waist.y, t.Top + .055f);
             Pose Tuck(BistroBuilderWaiterBody.Arm arm, float sign)
             {
@@ -111,20 +116,20 @@ public sealed class BistroBuilderWaiterChoreography
             R = Mix(R, Tuck(body.Right, 1f), qRight); if (qLeft > .001f)
             {
                 Pose tucked = Tuck(body.Left, -1f);
-                if (s.active && s.gesture == BistroBuilderWaiterGesture.ClearTable && body.Right.mitten == null)
+                if (s.active && s.gesture == BistroBuilderWaiterGesture.ClearTable && !body.Right.fine)
                 {   // al inclinarse a limpiar la apoya en la cadera: delante de la cintura quedaría en el aire
                     Vector3 rest = body.Hips.position + up * .03f + forward * .118f - side * .130f, fingers = (side * .60f - up * .45f + forward * .25f).normalized;
                     foreach (var t in body.Around) if (t.kind == BistroBuilderWaiterObstacles.Kind.Table && BistroBuilderWaiterObstacles.Flat(t, rest) < .10f) rest.y = Mathf.Max(rest.y, t.Top + .055f);
                     tucked = Mix(tucked, new Pose(rest, body.HandRotation(body.Left, fingers, -forward * .90f - up * .10f)), Smooth(Phase(s.t, 0f, .14f)) * (1f - Smooth(Phase(s.t, .90f, 1f))));
                 }
-                L = Mix(L, tucked, qLeft); resting = s.active && s.gesture == BistroBuilderWaiterGesture.ClearTable && body.Right.mitten == null ? qLeft : 0f;
+                L = Mix(L, tucked, qLeft); resting = s.active && s.gesture == BistroBuilderWaiterGesture.ClearTable && !body.Right.fine ? qLeft : 0f;
             }
         }
 
         // ── bandeja en la izquierda ──
         bool trayGesture = s.active && (s.gesture == BistroBuilderWaiterGesture.TakeTray || s.gesture == BistroBuilderWaiterGesture.StowTray);
         bool transfer = s.active && s.item != null;
-        float trayWeight = s.hasTray ? trayGesture ? s.gesture == BistroBuilderWaiterGesture.TakeTray ? Phase(s.t, .05f, .85f) : 1f - Phase(s.t, .15f, .95f) : 1f : 0f;
+        float trayWeight = s.hasTray ? trayGesture ? s.gesture == BistroBuilderWaiterGesture.TakeTray ? s.trayKept ? 1f : Phase(s.t, .05f, .85f) : 1f - Phase(s.t, .15f, .95f) : 1f : 0f;
         carry = trayGesture ? trayWeight : Mathf.MoveTowards(carry, s.hasTray ? 1f : 0f, dt / .32f);
         loaded = Mathf.MoveTowards(loaded, s.trayLoaded || transfer || (trayGesture && s.gesture == BistroBuilderWaiterGesture.TakeTray && s.t > .20f) ? 1f : 0f, dt / .45f);
         // Al coger o dejar algo en la bandeja la acerca; mientras trabaja en la mesa la aparta a la izquierda.
@@ -153,7 +158,7 @@ public sealed class BistroBuilderWaiterChoreography
             {
                 // Gira la bandeja hacia la mano derecha: el hueco que toca queda delante del pecho, a mano.
                 Vector3 handy = shoulder - up * .235f + forward * .375f + side * .11f - forward * slot.z - side * slot.x, d = handy - shoulder;
-                close = shoulder - up * drop + forward * Mathf.Clamp(Vector3.Dot(d, forward), .385f, .48f) + side * Mathf.Clamp(Vector3.Dot(d, side), -.08f, .16f);
+                close = shoulder - up * drop + forward * Mathf.Clamp(Vector3.Dot(d, forward), .43f, .49f) + side * Mathf.Clamp(Vector3.Dot(d, side), -.10f, .07f);
             }
             // Al pasar junto a alguien sentado la sube por encima de su cabeza.
             float lift = Mathf.Clamp(s.trayClear - (Mathf.Min(center.y, aside.y) - s.trayHalf.y), 0f, .34f);
@@ -167,8 +172,10 @@ public sealed class BistroBuilderWaiterChoreography
             Vector3 raised = Quaternion.AngleAxis(-17f, Vector3.Cross(up, F)) * F;
             Pose full = new Pose(center - up * (s.trayHalf.y + TrayLift) - F * (.082f + TrayAhead), body.HandRotation(body.Left, raised, Vector3.Cross(raised, Vector3.Cross(up, F))));
             // Vacía: de canto bajo el brazo, pegada al costado (así cabe entre dos sillas y no roza a nadie).
-            Vector3 down = (-up * .86f + forward * .50f).normalized, touch = body.Hips.position + up * .115f - side * TuckSide + forward * .015f - Tucked(forward, up);
-            Pose hang = new Pose(touch - down * .09f - side * .022f, body.HandRotation(body.Left, down, side));
+            // El brazo cae por fuera casi estirado y los dedos se enganchan bajo el canto; la parte de arriba queda sujeta bajo el brazo.
+            Vector3 down = (-up * .975f + forward * .22f).normalized, wristAt = body.Hips.position - side * (TuckSide + .002f + TuckGap) + forward * .035f; wristAt.y = shoulder.y - .422f;
+            Pose hang = new Pose(wristAt, body.HandRotation(body.Left, down, side - up * .10f));
+            leftPole = Vector3.Slerp((Vector3.down * .85f - side * .30f - forward * .32f).normalized, (Vector3.down * .40f - side * .88f - forward * .34f).normalized, 1f - Smooth(loaded));
             // Primero sube pegada al costado y luego se abre delante: así no barre el mostrador ni le roza el cuerpo.
             float rise = Smooth(Mathf.Clamp01(loaded / .62f)), open = Smooth(Mathf.Clamp01((loaded - .16f) / .84f));
             Pose goal = Mix(hang, full, open); goal.p.y = Mathf.Lerp(hang.p.y, full.p.y, rise);
@@ -182,7 +189,7 @@ public sealed class BistroBuilderWaiterChoreography
                         raise = Mathf.Max(raise, (t.Top + s.trayHalf.y + .035f - middle.y) * Mathf.InverseLerp(s.trayHalf.x + .02f, s.trayHalf.x * .45f, BistroBuilderWaiterObstacles.Flat(t, middle)));
                 L.p += up * Mathf.Clamp(raise, 0f, .22f);
             }
-            body.SetFingers(body.Left, BistroBuilderWaiterBody.Flat, BistroBuilderWaiterBody.Tray, Smooth(loaded));
+            body.SetFingers(body.Left, BistroBuilderWaiterBody.Hook, BistroBuilderWaiterBody.Tray, Smooth(loaded));
         }
 
         // ── lo que lleva en la mano mientras se acerca a la mesa ──
@@ -202,7 +209,7 @@ public sealed class BistroBuilderWaiterChoreography
                 case BistroBuilderWaiterGesture.CollectPayment: Device(s, ref L, ref wl, ref R, ref wr, forward, side, up, ref lean, ref yaw); break;
                 case BistroBuilderWaiterGesture.PourWater:
                 case BistroBuilderWaiterGesture.PourWine: Pour(s, ref R, ref wr, forward, side, up, ref pole, dt); break;
-                case BistroBuilderWaiterGesture.ClearTable: Wipe(s, ref R, ref wr, forward, side, up, dt); break;
+                case BistroBuilderWaiterGesture.ClearTable: Wipe(s, ref R, ref wr, forward, side, up, dt); pole = (Vector3.down * .55f + side * .75f - forward * .25f).normalized; break;
             }
 
         // ── continuidad al cambiar de gesto ──
@@ -223,7 +230,11 @@ public sealed class BistroBuilderWaiterChoreography
         yaw -= 9f * q * (s.active && s.item == null ? .4f : 1f);   // en un hueco estrecho adelanta el hombro derecho: pasa y sirve algo de lado
         lean = Mathf.Max(lean, need);
         Reach = Mathf.Clamp01(need / 30f + wr * .35f);
-        Vector3 hipsBefore = body.Hips.position; body.Torso(lean, yaw, dt);
+        Vector3 hipsBefore = body.Hips.position;
+        // Retoques hechos a mano en el editor: mueven los mandos (manos, codos, tronco, cabeza) y el cuerpo se resuelve igual que siempre.
+        var retouch = s.active ? BistroBuilderWaiterRetouches.At(BistroBuilderWaiterRetouches.Name(s.gesture, s.drink), s.t, false, 1f)
+            : BistroBuilderWaiterRetouches.At(!s.hasTray ? "Andar" : s.trayLoaded ? "AndarBandeja" : "AndarVacia", 0f, true, striding);
+        body.Torso(lean + retouch.lean, yaw + retouch.yaw, dt); body.TurnHead(retouch.headPitch, retouch.headYaw);
         if (resting > .001f) L.p = body.OutOfTorso(L.p + (body.Hips.position - hipsBefore) * resting, .030f);   // la mano apoyada va con la cadera cuando esta se echa atrás
 
         // ── brazos ──
@@ -231,9 +242,17 @@ public sealed class BistroBuilderWaiterChoreography
         if (wLeft < .999f) L = Hang(body.Left, L, wLeft);
         if (wRight < .999f) R = Hang(body.Right, R, wRight);
         L = Clear(body.Left, L); R = Clear(body.Right, R); R.p = body.OutOfTorso(R.p, .034f);
+        body.Left.ElbowEdit = retouch.left.elbow; body.Right.ElbowEdit = retouch.right.elbow; body.Left.fingerEdit = retouch.left.fingers; body.Right.fingerEdit = retouch.right.fingers;
+        if (retouch.any)
+        {
+            Quaternion basis = Quaternion.LookRotation(forward, up);
+            Pose Moved(Pose p, BistroBuilderWaiterRetouches.Hand h) => h.offset.sqrMagnitude > 1e-8f || h.turn != Quaternion.identity ? new Pose(body.OutOfTorso(p.p + basis * h.offset, .034f), basis * h.turn * Quaternion.Inverse(basis) * p.r) : p;
+            L = Moved(L, retouch.left); R = Moved(R, retouch.right);
+        }
         body.Solve(body.Left, L.p, L.r, wLeft, leftPole.HasValue && qLeft < .5f ? leftPole.Value : Vector3.down * .85f - side * Mathf.Lerp(.30f, .02f, q) - forward * .32f);
         wanted = R.p;
         body.Solve(body.Right, R.p, R.r, wRight, pole);
+        body.Gather(body.Left, .8f * (1f - wLeft)); body.Gather(body.Right, .8f * (1f - wRight));   // manos sueltas, sin los dedos en abanico
         RightWrist = body.Wrist(body.Right); ReachError = wRight > .5f ? Vector3.Distance(RightWrist, R.p) : 0f;
         Remember(left, body.Left, wLeft); Remember(right, body.Right, wRight);
         body.Finish(dt);
@@ -276,7 +295,7 @@ public sealed class BistroBuilderWaiterChoreography
         Vector3 now = arm.hand.position; Quaternion turn = arm.hand.rotation;
         Vector3 shoulder = arm.upper.position; Quaternion upright = Quaternion.AngleAxis(-body.LeanShown * .75f, actor.right);
         now = shoulder + upright * (now - shoulder); turn = upright * turn;
-        Vector3 shift = now - arm.basePosition; Quaternion spin = turn * Quaternion.Inverse(arm.baseRotation);
+        Vector3 shift = now - arm.framePosition; Quaternion spin = turn * Quaternion.Inverse(arm.frameRotation);
         return new Pose(goal.p + shift * (1f - weight), Quaternion.Slerp(Quaternion.identity, spin, 1f - weight) * goal.r);
     }
 
@@ -315,7 +334,7 @@ public sealed class BistroBuilderWaiterChoreography
             case BistroBuilderWaiterGesture.PresentBill: return body.Close(body.Right, "cuenta", new BistroBuilderWaiterBody.Box { center = new Vector3(0f, .022f, .112f + .081f), half = new Vector3(.12f, .010f, .081f) }, 40f, 24f);
             case BistroBuilderWaiterGesture.PourWater: return body.Close(body.Right, "jarra", new BistroBuilderWaiterBody.Cylinder { center = new Vector3(0f, .024f, .088f), radius = .009f, half = .055f }, 55f);
             case BistroBuilderWaiterGesture.PourWine: return body.Close(body.Right, "botella", new BistroBuilderWaiterBody.Cylinder { center = new Vector3(0f, .016f + .037f, Grasp), radius = .037f, half = .10f }, 62f);
-            case BistroBuilderWaiterGesture.ClearTable: return body.Close(body.Right, "pano", new BistroBuilderWaiterBody.Box { center = new Vector3(0f, .020f + .0155f, .088f), half = new Vector3(.10f, .0155f, .077f) }, 8f, 22f);
+            case BistroBuilderWaiterGesture.ClearTable: return body.Close(body.Right, "pano", new BistroBuilderWaiterBody.Box { center = new Vector3(0f, .020f + .0155f, ClothAhead), half = new Vector3(.10f, .0155f, body.Right.fine ? .13f : .077f) }, 8f, body.Right.fine ? 4f : 22f);
             default: return BistroBuilderWaiterBody.Relaxed;
         }
     }
@@ -422,14 +441,15 @@ public sealed class BistroBuilderWaiterChoreography
     // ───────────────────────── bandeja ─────────────────────────
     private float spinGoal, spinVelocity, overVelocity; private bool spinSet;
     private const float TuckSide = .188f;
-    /// <summary>Del punto donde la palma sujeta la bandeja vacía contra el costado a su centro.</summary>
-    private static Vector3 Tucked(Vector3 forward, Vector3 up) => up * .085f - forward * .055f;
+    /// <summary>De la muñeca al centro del canto, con la bandeja bajo el brazo: el puño de la camisa de él abulta más.</summary>
+    private float TuckGap => body.Right.fine ? .026f : .037f;
     private void PlaceTray(Scene s, Vector3 up)
     {
         var arm = body.Left; Quaternion hand = arm.hand.rotation; Vector3 F = body.Forward(arm, hand), P = body.Palm(arm, hand);
-        float full = Smooth(loaded);
+        // Del costado a la palma la bandeja gira con la mano y se desliza sobre ella; solo al final, ya arriba, se pone horizontal.
+        float full = Smooth((loaded - .60f) / .40f), slide = Smooth(Mathf.Clamp01((loaded - .16f) / .84f));
         Vector3 ahead_ = Vector3.ProjectOnPlane(actor.forward, up).normalized;
-        Vector3 center = Vector3.Lerp(body.Wrist(arm) + F * .09f + P * .022f + Tucked(ahead_, up), body.Wrist(arm) + Vector3.ProjectOnPlane(F, up).normalized * (.082f + TrayAhead) + up * (TrayLift + s.trayHalf.y), full);
+        Vector3 center = Vector3.Lerp(body.Wrist(arm) + F * Mathf.Lerp(-.055f, .082f + TrayAhead, slide) + P * Mathf.Lerp(TuckGap, TrayLift + s.trayHalf.y, slide) - ahead_ * (.030f * (1f - slide)), body.Wrist(arm) + Vector3.ProjectOnPlane(F, up).normalized * (.082f + TrayAhead) + up * (TrayLift + s.trayHalf.y), full);
         Quaternion flat = Quaternion.LookRotation(ahead_, up) * Quaternion.AngleAxis(spin, Vector3.up);
         Vector3 ahead = Vector3.ProjectOnPlane(actor.forward, P).normalized;
         s.tray.SetPositionAndRotation(center, Quaternion.Slerp(Quaternion.LookRotation(ahead, P), flat, full));
@@ -501,7 +521,7 @@ public sealed class BistroBuilderWaiterChoreography
         Vector3 chest = (body.Left.upper.position + body.Right.upper.position) * .5f;
         Vector3 F = (forward * .62f + side * .72f + up * .12f).normalized;
         Vector3 n = Quaternion.AngleAxis(pay ? -26f : -48f, side) * up;   // pantalla hacia la cara
-        Vector3 device = chest - up * .285f + forward * ((pay ? .315f : .30f) + (body.Right.mitten != null ? .045f : .025f)) - side * .035f;   // más separado del cuerpo si el antebrazo rozaría la cintura
+        Vector3 device = chest - up * .285f + forward * ((pay ? .315f : .30f) + (body.Right.fine ? .045f : .025f)) - side * .035f;   // más separado del cuerpo si el antebrazo rozaría la cintura
         if (pay)
         {
             Vector3 toDiner = s.hasDiner ? Vector3.ProjectOnPlane(s.diner - device, up).normalized : forward;
@@ -579,6 +599,8 @@ public sealed class BistroBuilderWaiterChoreography
     }
 
     // ───────────────────────── limpiar ─────────────────────────
+    /// <summary>De la muñeca al centro del paño. La mano de ella es más larga: el paño va algo más adelante para que no asomen las puntas de los dedos.</summary>
+    private float ClothAhead => body.Right.fine ? .118f : .088f;
     private void Wipe(Scene s, ref Pose R, ref float wr, Vector3 forward, Vector3 side, Vector3 up, float dt)
     {
         float t = s.t; Pose home = R, hold = CarryPose(s, forward, side, up);
@@ -593,7 +615,7 @@ public sealed class BistroBuilderWaiterChoreography
                 float there = Mathf.Clamp01(o.w / .35f);   // un plato que se desvanece sigue estorbando hasta que casi no se ve
                 Vector2 d = new Vector2(at.x - o.x, at.z - o.y); float room = (o.z + .112f) * there;
                 // tampoco pasa la mano ni la muñeca por encima de un vaso: se corre de lado
-                Vector3 wristAt = at - s.wipeForward * .13f; Vector2 h = new Vector2(wristAt.x - o.x, wristAt.z - o.y); float hand = (o.z + .055f) * there;
+                Vector3 wristAt = at - s.wipeForward * (ClothAhead + .042f); Vector2 h = new Vector2(wristAt.x - o.x, wristAt.z - o.y); float hand = (o.z + .055f) * there;
                 if (h.magnitude < hand)
                 {
                     Vector2 r = new Vector2(s.wipeRight.x, s.wipeRight.z); float across = Vector2.Dot(h, r), rest = (h - r * across).magnitude, wide = Mathf.Sqrt(Mathf.Max(0f, hand * hand - rest * rest));
@@ -606,8 +628,8 @@ public sealed class BistroBuilderWaiterChoreography
         at.y = s.surfaceY;
         cloth = clothPrimed && t > .02f ? Vector3.Lerp(cloth, at, 1f - Mathf.Exp(-14f * dt)) : at; clothPrimed = true; at = cloth;
         Vector3 F = Heading(body.Right, at, forward, side, 45f, 25f, out _); Vector3 right_ = Vector3.Cross(up, F);
-        F = Quaternion.AngleAxis(20f, right_) * F; Vector3 P = -Vector3.Cross(F, right_);
-        Pose wipe = new Pose(at + up * (.031f + .020f) - F * .094f, body.HandRotation(body.Right, F, P));
+        F = Quaternion.AngleAxis(body.Right.fine ? 10f : 20f, right_) * F; Vector3 P = -Vector3.Cross(F, right_);
+        Pose wipe = new Pose(at + up * (.031f + .020f) - F * (ClothAhead + .006f), body.HandRotation(body.Right, F, P));
         float down = Phase(t, .0f, .12f), leave = Phase(t, .90f, 1f);
         Pose start = Mix(home, hold, s.chained ? Phase(t, 0f, .08f) : 1f);
         R = Mix(start, wipe, down, .02f); if (leave > 0f) R = Mix(wipe, hold, leave, .03f);
@@ -626,7 +648,7 @@ public sealed class BistroBuilderWaiterChoreography
             case BistroBuilderWaiterGesture.PresentBill: at = o + F * (.112f + .081f) + P * .022f; turn = Quaternion.LookRotation(F, P); break;
             case BistroBuilderWaiterGesture.PourWater: at = o + F * .088f + P * (.024f + .080f); turn = Quaternion.LookRotation(-P, T); break;          // asa en +Z, pico en -Z
             case BistroBuilderWaiterGesture.PourWine: at = o + F * Grasp + P * (.016f + .037f) + T * .035f; turn = Quaternion.LookRotation(F, T); break;
-            case BistroBuilderWaiterGesture.ClearTable: at = o + F * .088f + P * (.022f + .0155f); turn = Quaternion.LookRotation(F, -P); break;
+            case BistroBuilderWaiterGesture.ClearTable: at = o + F * ClothAhead + P * (.022f + .0155f); turn = Quaternion.LookRotation(F, -P); break;
             default:
             {
                 float thick = s.gesture == BistroBuilderWaiterGesture.CollectPayment ? .025f : TabletHalf;
