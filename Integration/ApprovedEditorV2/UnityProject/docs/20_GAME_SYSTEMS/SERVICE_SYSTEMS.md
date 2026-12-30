@@ -41,6 +41,14 @@ La apertura comprueba que las zonas de Cocina operativas tienen una mesa de trab
 
 La preparación fría y el emplatado usan la mesa de trabajo. Cada ruta caliente exige sus fogones, plancha, horno o freidora según el catálogo. En pastelería la tarta de queso y el flan necesitan horno, mientras que el arroz con leche, las natillas y las torrijas necesitan fogones. La freidora necesita un apoyo y una campana situada encima en la misma cocina. Las fichas de barra usan un puesto de servicio de barra.
 
+### Puestos de trabajo
+
+Cada estación trabaja delante de los muebles que instaló el jugador: `BistroBuilderInstalledKitchenEquipment.TryGetWorkPoint` reparte sus huecos entre los muebles de ese tipo. Los puntos fijos del contrato espacial solo valen para escenas sin cocina instalada. Un plato aceptado siempre se puede cocinar: ni una pared ni un mueble vecino bloquean su puesto, y solo espera si el hueco lo ocupa otra tarea. El punto de recogida de los camareros (`KitchenSystem.PickupPoint`) sigue siendo fijo.
+
+### Llegada de clientes
+
+Los grupos entran de uno en uno aunque lleguen a la vez, por ejemplo dos reservas a la misma hora. Un grupo sin ruta la vuelve a pedir. Uno que lleva 6 segundos sin poder avanzar pasa de lado siguiendo su ruta. Sin barra instalada, quien venía a la barra pide mesa.
+
 ### Lavado y residuos
 
 El puesto de lavado y el cubo son requisitos de apertura. El fregadero cubre el lavado manual y el lavavajillas cubre la misma función por cargas. La vajilla la lava el **marmitón** (D-051). Cada mesa que un camarero termina de limpiar deja una tanda de platos y el marmitón del turno la lava en ese momento, una detrás de otra si se juntan varias. Con lavavajillas y fregadero instalados a la vez usa siempre el lavavajillas (abrir, colocar los platos, cerrar); sin lavavajillas usa el fregadero (dejar los platos en la pila y fregarlos con la esponja). Los restos de preparación y recogida se llevan al cubo por tandas.

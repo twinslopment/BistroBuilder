@@ -15,6 +15,7 @@ public sealed class BistroBuilderKitchenSpatialAdapter :
 
     [SerializeField] private KitchenSystem kitchenSystem;
     [SerializeField] private BistroBuilderSpatialSubject subject;
+    private BistroBuilderInstalledKitchenEquipment installedKitchen;
 
     public string SpatialSubjectId =>
         subject != null ? subject.SubjectId : string.Empty;
@@ -124,13 +125,21 @@ public sealed class BistroBuilderKitchenSpatialAdapter :
         if (subject == null || subject.Contract == null)
             return 0;
 
+        // Con la cocina del jugador instalada, los puestos están en sus muebles, que ya protegen su sitio. Los puntos fijos
+        // del contrato dejarían zonas invisibles donde no se podría colocar nada.
+        if (installedKitchen == null)
+            installedKitchen = FindFirstObjectByType<
+                BistroBuilderInstalledKitchenEquipment>();
+        bool fixedStations = installedKitchen == null;
+
         int before = results.Count;
         for (int i = 0; i < subject.Contract.Ports.Count; i++)
         {
             BistroBuilderSpatialPortDefinition port =
                 subject.Contract.Ports[i];
             if (port == null ||
-                (port.kind != BistroBuilderSpatialPortKind.Work &&
+                ((!fixedStations ||
+                  port.kind != BistroBuilderSpatialPortKind.Work) &&
                  port.kind != BistroBuilderSpatialPortKind.Transfer))
                 continue;
             if (!TryBuildPortVolume(

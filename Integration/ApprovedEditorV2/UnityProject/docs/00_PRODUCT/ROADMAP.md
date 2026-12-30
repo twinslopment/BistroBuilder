@@ -34,6 +34,8 @@
 
 ## Integración actual
 
+La versión `0.28.68` (29/12/2026) liga los puestos de cocina a los muebles instalados y evita que los clientes se queden parados en la entrada. [Contrato de servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md).
+
 El 29/12/2026 se integra el servicio de camareros con gestos naturales y vajilla real: carta, comanda en tableta, pase, servicio, agua, vino, cuenta, cobro y limpieza, además del nuevo andar y del orden en el pase. Cada comensal recibe un plato y una bebida (D-053). Quedan roces breves de piernas y antebrazos con las sillas al llegar a la mesa. [Contrato de servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md).
 
 La versión `0.28.63` (29/12/2026) pone al cocinero a trabajar en los puestos reales de la cocina, resuelve las comandas sin existencias y avisa al jugador cuando la despensa está vacía (D-052). [Contrato de servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md).

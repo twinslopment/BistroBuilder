@@ -96,6 +96,8 @@ public sealed class CustomerGroupSpawner :
     [Min(1)]
     private int firstGroupId = 1;
 
+    private BistroBuilderBarServiceRegistry barRegistry;
+
     private Coroutine spawnRoutine;
 
     private int nextGroupId;
@@ -851,6 +853,14 @@ public sealed class CustomerGroupSpawner :
         BistroBuilderCustomerAcquisitionProfile acquisition = null
     )
     {
+        // Sin barra instalada, quien venía a la barra se quedaba de pie en la entrada hasta el cierre: pide mesa.
+        if (serviceMode == BistroBuilderServiceMode.BarService)
+        {
+            if (barRegistry == null) barRegistry = FindFirstObjectByType<BistroBuilderBarServiceRegistry>();
+            if (barRegistry == null || barRegistry.RegisteredSpotCount == 0)
+                serviceMode = BistroBuilderServiceMode.TableService;
+        }
+
         CustomerGroup newGroup =
             Instantiate(
                 customerGroupPrefab,

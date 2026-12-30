@@ -196,6 +196,7 @@ namespace BistroBuilder.Cocinero
         private CustomerGroupSpawner _llegadas;
         private GameClock _reloj;
         private float _otroGrupo;
+        private bool _estorbos;
 
         /// <summary>El dia normal trae pocos clientes: aqui siguen llegando para que no falten comandas, y no se hace de noche.</summary>
         private void SeguirAbierto()
@@ -205,8 +206,18 @@ namespace BistroBuilder.Cocinero
             if (_reloj.Hour >= 21 && _lavado.IsServiceRunning) _reloj.TryRestoreState(13, 0, _reloj.SpeedMultiplier, _reloj.IsPaused, 0f, true);
             if (!_llegadas.HasCompletedSpawnSchedule || Time.time < _otroGrupo) return;
             _otroGrupo = Time.time + 30f;
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--bb-demo-estorbos") >= 0 && !_estorbos)
+            {
+                // Tres personas plantadas en la entrada todo el servicio: los demas tienen que poder pasar.
+                _estorbos = true;
+                for (int i = 0; i < 3; i++)
+                    if (_llegadas.TrySpawnExternalTableServiceGroup(1, out CustomerGroup g, out _))
+                        typeof(CustomerGroup).GetField("requestedServiceMode", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(g, BistroBuilderServiceMode.BarService);
+                return;
+            }
             if (_mesas.RegisteredTables.Count(m => m != null && m.CurrentState == TableState.Free && m.AssignedCustomerGroup == null) < 3) return;
-            if (!_llegadas.TrySpawnExternalTableServiceGroup(UnityEngine.Random.Range(1, 5), out _, out string error)) Debug.Log("DEMO COCINA: no llega otro grupo: " + error);
+            for (int i = Array.IndexOf(Environment.GetCommandLineArgs(), "--bb-demo-llegadas") >= 0 ? 3 : 1; i > 0; i--)
+                if (!_llegadas.TrySpawnExternalTableServiceGroup(UnityEngine.Random.Range(1, 5), out _, out string error)) Debug.Log("DEMO COCINA: no llega otro grupo: " + error);
         }
 
         /// <summary>Mientras los clientes aun comen no hay platos: si el marmiton lleva un rato parado, se ensucia otra mesa.</summary>

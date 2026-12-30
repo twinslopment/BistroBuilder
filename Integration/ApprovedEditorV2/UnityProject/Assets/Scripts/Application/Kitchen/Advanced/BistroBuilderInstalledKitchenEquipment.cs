@@ -26,6 +26,7 @@ public sealed class BistroBuilderInstalledKitchenEquipment : MonoBehaviour
     private readonly List<(RestaurantPlaceableObject item, RestaurantArea area)> fryers = new();
     private readonly List<(RestaurantPlaceableObject item, RestaurantArea area)> extractors = new();
     private readonly List<(RestaurantPlaceableObject item, BistroBuilderKitchenEquipment role)> installed = new();
+    private readonly List<RestaurantPlaceableObject> workFurniture = new();
     private readonly List<string> route = new(3);
     private readonly List<BistroBuilderMenuOfferItemSnapshot> offer = new(64);
     private RestaurantPlaceableRegistry placeables;
@@ -205,25 +206,59 @@ public sealed class BistroBuilderInstalledKitchenEquipment : MonoBehaviour
                 reason = "Falta una estación de preparación de este plato.";
                 return false;
             }
-            required |= station.kind switch
-            {
-                BistroBuilderKitchenStationKind.ColdPrep or BistroBuilderKitchenStationKind.Plating =>
-                    BistroBuilderKitchenEquipment.Workbench,
-                BistroBuilderKitchenStationKind.Range => BistroBuilderKitchenEquipment.Range,
-                BistroBuilderKitchenStationKind.Grill => BistroBuilderKitchenEquipment.Grill,
-                BistroBuilderKitchenStationKind.Oven => BistroBuilderKitchenEquipment.Oven,
-                BistroBuilderKitchenStationKind.Pastry => pastry != BistroBuilderKitchenEquipment.None
-                    ? pastry : BistroBuilderKitchenEquipment.Range,
-                BistroBuilderKitchenStationKind.Fryer => BistroBuilderKitchenEquipment.Fryer,
-                BistroBuilderKitchenStationKind.Bar => BistroBuilderKitchenEquipment.Bar,
-                _ => BistroBuilderKitchenEquipment.None
-            };
+            required |= EquipmentFor(station.kind,
+                pastry != BistroBuilderKitchenEquipment.None ? pastry : BistroBuilderKitchenEquipment.Range);
         }
 
         var missing = required & ~equipment;
         if (missing == BistroBuilderKitchenEquipment.None) return true;
         reason = "Equipo necesario: " + Describe(missing) + ".";
         return false;
+    }
+
+    private static BistroBuilderKitchenEquipment EquipmentFor(
+        BistroBuilderKitchenStationKind kind, BistroBuilderKitchenEquipment pastry) => kind switch
+    {
+        BistroBuilderKitchenStationKind.ColdPrep or BistroBuilderKitchenStationKind.Plating =>
+            BistroBuilderKitchenEquipment.Workbench,
+        BistroBuilderKitchenStationKind.Range => BistroBuilderKitchenEquipment.Range,
+        BistroBuilderKitchenStationKind.Grill => BistroBuilderKitchenEquipment.Grill,
+        BistroBuilderKitchenStationKind.Oven => BistroBuilderKitchenEquipment.Oven,
+        BistroBuilderKitchenStationKind.Pastry => pastry,
+        BistroBuilderKitchenStationKind.Fryer => BistroBuilderKitchenEquipment.Fryer,
+        BistroBuilderKitchenStationKind.Bar => BistroBuilderKitchenEquipment.Bar,
+        _ => BistroBuilderKitchenEquipment.None
+    };
+
+    /// <summary>
+    /// Suelo desde el que se trabaja en un puesto: delante del mueble que tiene instalado el jugador. Los huecos de una
+    /// misma estación se reparten entre sus muebles y a lo largo del frente. Falso si no hay mueble de ese tipo.
+    /// </summary>
+    public bool TryGetWorkPoint(string stationId, int slot, out Vector3 point)
+    {
+        const float standingDistance = .32f, slotSpacing = .5f;
+        point = default;
+        if (!stations.TryGetStation(stationId, out var station)) return false;
+        Refresh();
+        var role = EquipmentFor(station.kind, BistroBuilderKitchenEquipment.Range | BistroBuilderKitchenEquipment.Oven);
+        workFurniture.Clear();
+        foreach (var entry in installed)
+            if (entry.item != null && (entry.role & role) != 0) workFurniture.Add(entry.item);
+        if (workFurniture.Count == 0) return false;
+
+        slot = Mathf.Max(0, slot);
+        var furniture = workFurniture[slot % workFurniture.Count];
+        point = furniture.transform.position;
+        if (!furniture.TryGetComponent<RestaurantPlacementFootprint>(out var footprint)) return true;
+        var shape = footprint.BuildCurrentShape();
+        int along = slot / workFurniture.Count;
+        float side = (along % 2 == 0 ? 1f : -1f) * ((along + 1) / 2) * slotSpacing;
+        float reach = Mathf.Max(0f, shape.HalfWidth - .25f);
+        float height = point.y;
+        point = shape.Center + shape.ForwardAxis * (shape.HalfDepth + standingDistance) +
+            shape.RightAxis * Mathf.Clamp(side, -reach, reach);
+        point.y = height;
+        return true;
     }
 
     private void Refresh()

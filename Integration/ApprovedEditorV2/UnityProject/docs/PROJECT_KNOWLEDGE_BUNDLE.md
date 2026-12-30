@@ -462,6 +462,8 @@ Category: CANONICAL
 
 ## Integración actual
 
+La versión `0.28.68` (29/12/2026) liga los puestos de cocina a los muebles instalados y evita que los clientes se queden parados en la entrada. [Contrato de servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md).
+
 El 29/12/2026 se integra el servicio de camareros con gestos naturales y vajilla real: carta, comanda en tableta, pase, servicio, agua, vino, cuenta, cobro y limpieza, además del nuevo andar y del orden en el pase. Cada comensal recibe un plato y una bebida (D-053). Quedan roces breves de piernas y antebrazos con las sillas al llegar a la mesa. [Contrato de servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md).
 
 La versión `0.28.63` (29/12/2026) pone al cocinero a trabajar en los puestos reales de la cocina, resuelve las comandas sin existencias y avisa al jugador cuando la despensa está vacía (D-052). [Contrato de servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md).
@@ -2681,6 +2683,14 @@ El puesto de emplatado tiene tres plazas simultáneas. Cada preparación, inclui
 La apertura comprueba que las zonas de Cocina operativas tienen una mesa de trabajo, un puesto de lavado (fregadero o lavavajillas), una nevera y un cubo de basura instalados. Además, debe quedar al menos un plato de comida disponible para el servicio. La carta conserva la selección del jugador y muestra el equipo que falta en cada receta bloqueada. Los pedidos aceptados y las etapas guardadas conservan su ejecución.
 
 La preparación fría y el emplatado usan la mesa de trabajo. Cada ruta caliente exige sus fogones, plancha, horno o freidora según el catálogo. En pastelería la tarta de queso y el flan necesitan horno, mientras que el arroz con leche, las natillas y las torrijas necesitan fogones. La freidora necesita un apoyo y una campana situada encima en la misma cocina. Las fichas de barra usan un puesto de servicio de barra.
+
+### Puestos de trabajo
+
+Cada estación trabaja delante de los muebles que instaló el jugador: `BistroBuilderInstalledKitchenEquipment.TryGetWorkPoint` reparte sus huecos entre los muebles de ese tipo. Los puntos fijos del contrato espacial solo valen para escenas sin cocina instalada. Un plato aceptado siempre se puede cocinar: ni una pared ni un mueble vecino bloquean su puesto, y solo espera si el hueco lo ocupa otra tarea. El punto de recogida de los camareros (`KitchenSystem.PickupPoint`) sigue siendo fijo.
+
+### Llegada de clientes
+
+Los grupos entran de uno en uno aunque lleguen a la vez, por ejemplo dos reservas a la misma hora. Un grupo sin ruta la vuelve a pedir. Uno que lleva 6 segundos sin poder avanzar pasa de lado siguiendo su ruta. Sin barra instalada, quien venía a la barra pide mesa.
 
 ### Lavado y residuos
 

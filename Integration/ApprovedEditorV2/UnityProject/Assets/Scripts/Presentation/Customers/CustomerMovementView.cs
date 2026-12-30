@@ -55,6 +55,16 @@ public sealed class CustomerMovementView : MonoBehaviour
     private float blockedSince = -1f;
     private int plannedNavigationRevision;
 
+    // Un grupo sin ruta o encajado con otro se quedaba de pie para siempre, con su mesa ocupada. Sin ruta se vuelve a pedir;
+    // y quien lleva un rato sin poder avanzar pasa de lado, siguiendo su ruta, en vez de ceder sin fin.
+    private const float RouteRetrySeconds = 1f;
+    private const float StuckSeconds = 6f;
+    private const float SqueezeSeconds = 2.5f;
+    private Transform pendingDestination;
+    private float retryRouteAt;
+    private float stuckFor;
+    private float squeezeUntil;
+
     private void Awake()
     {
         if (customerGroup == null)
@@ -97,6 +107,7 @@ public sealed class CustomerMovementView : MonoBehaviour
 
         navigationService?.CancelNavigation(GetNavigationOwnerId());
         navigationService?.RemoveAgentPresence(GetNavigationOwnerId());
+        pendingDestination = null;
         isMoving = false;
         currentDestination = null;
         hasReservedArrival = false;
@@ -108,6 +119,8 @@ public sealed class CustomerMovementView : MonoBehaviour
         try
         {
         string ownerId = GetNavigationOwnerId();
+        // Quien todavía no ha entrado no ocupa la puerta: CustomerArrivalFlow lo hace pasar cuando está libre.
+        if (customerGroup.CurrentState == CustomerGroupState.Entering) return;
         if (navigationService != null)
         {
             navigationService.UpdateAgentPresence(
@@ -119,6 +132,8 @@ public sealed class CustomerMovementView : MonoBehaviour
             navigationService.ReportNavigationPosition(ownerId, transform.position);
         }
 
+        if (!isMoving && pendingDestination != null && Time.time >= retryRouteAt)
+            BeginMovement(pendingDestination);
         if (!isMoving || currentDestination == null) return;
 
         if (!EnsureScheduledRouteReady(ownerId)) return;
@@ -151,6 +166,20 @@ public sealed class CustomerMovementView : MonoBehaviour
             proposed = Vector3.MoveTowards(
                 transform.position, target, movementSpeed * Time.deltaTime);
             decision = default;
+            canMove = true;
+        }
+
+        stuckFor = canMove ? Mathf.Max(0f, stuckFor - Time.deltaTime) : stuckFor + Time.deltaTime;
+        if (!canMove && Time.time >= squeezeUntil && stuckFor >= StuckSeconds)
+        {
+            squeezeUntil = Time.time + SqueezeSeconds;
+            stuckFor = 0f;
+            Debug.Log("[NAV] " + ownerId + " llevaba " + StuckSeconds + " s sin poder pasar (" + decision.waitingReason +
+                (string.IsNullOrEmpty(decision.yieldingTo) ? "" : ", " + decision.yieldingTo) + "): pasa de lado.", this);
+        }
+        if (!canMove && Time.time < squeezeUntil)
+        {
+            proposed = Vector3.MoveTowards(transform.position, target, movementSpeed * .6f * Time.deltaTime);
             canMove = true;
         }
 
@@ -389,6 +418,7 @@ public sealed class CustomerMovementView : MonoBehaviour
     )
     {
         currentDestination = destination;
+        pendingDestination = null;
         HasReachedDestination = false;
         isMoving = true;
         blockedSince = -1f;
@@ -552,6 +582,11 @@ public sealed class CustomerMovementView : MonoBehaviour
             return false;
         }
 
+        Debug.Log("[NAV] " + ownerId + " no tiene ruta" +
+            (trace != null ? " (" + trace.state + ": " + trace.lastDecision + ")" : "") + "; la vuelve a pedir.", this);
+        pendingDestination = currentDestination;
+        retryRouteAt = Time.time + RouteRetrySeconds;
+        navigationService.CancelNavigation(ownerId);
         navigationService.ReleaseDestination(ownerId);
         hasReservedArrival = false;
         isMoving = false;

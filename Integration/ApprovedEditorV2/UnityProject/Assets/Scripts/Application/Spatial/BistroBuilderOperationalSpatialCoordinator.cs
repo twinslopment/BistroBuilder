@@ -26,6 +26,8 @@ public sealed class BistroBuilderOperationalSpatialCoordinator :
 
     private readonly Dictionary<string, string> leaseByOwner =
         new Dictionary<string, string>(StringComparer.Ordinal);
+    private readonly Dictionary<string, string> workPortByOwner =
+        new Dictionary<string, string>(StringComparer.Ordinal);
     private readonly HashSet<string> activeOwners =
         new HashSet<string>(StringComparer.Ordinal);
     private readonly List<string> removalBuffer =
@@ -33,6 +35,7 @@ public sealed class BistroBuilderOperationalSpatialCoordinator :
     private readonly List<BistroBuilderBarSpatialAdapter> barAdapters =
         new List<BistroBuilderBarSpatialAdapter>(16);
 
+    private BistroBuilderInstalledKitchenEquipment installedKitchen;
     private float nextReconciliationAt;
     private BistroBuilderBarServiceRegistry subscribedBarRegistry;
 
@@ -137,6 +140,11 @@ public sealed class BistroBuilderOperationalSpatialCoordinator :
         if (TryRefresh(ownerId, 0f))
             return true;
 
+        if (ResolveInstalledKitchen())
+            return TryAcquireInstalledWork(
+                stationId, ownerId, Mathf.Max(0, preferredSlot),
+                out rejectionReason);
+
         if (!kitchenAdapter.TryGetStationWorkVolume(
                 stationId,
                 preferredSlot,
@@ -159,6 +167,56 @@ public sealed class BistroBuilderOperationalSpatialCoordinator :
             90,
             0f,
             out rejectionReason);
+    }
+
+    private bool ResolveInstalledKitchen()
+    {
+        if (installedKitchen == null && advancedKitchenService != null)
+            installedKitchen = advancedKitchenService.GetComponent<
+                BistroBuilderInstalledKitchenEquipment>();
+        return installedKitchen != null;
+    }
+
+    /// <summary>
+    /// El puesto está delante del mueble que colocó el jugador, no en un punto fijo del local. El mueble ya se validó al
+    /// instalarlo y al abrir, y la carta solo ofrece platos con su equipo: una pared o un mueble vecino no pueden dejar
+    /// un plato pedido sin cocinar. Lo único que excluye a otra tarea es ocupar el mismo hueco del mismo puesto.
+    /// </summary>
+    private bool TryAcquireInstalledWork(
+        string stationId,
+        string ownerId,
+        int slot,
+        out string rejectionReason)
+    {
+        string portId = "work." +
+            BistroBuilderStaffStableIdUtility.Normalize(stationId) + "." + slot;
+        foreach (KeyValuePair<string, string> pair in workPortByOwner)
+        {
+            if (string.Equals(pair.Value, portId, StringComparison.Ordinal) &&
+                !string.Equals(pair.Key, ownerId, StringComparison.Ordinal))
+            {
+                rejectionReason = "El hueco " + portId + " está ocupado.";
+                return false;
+            }
+        }
+
+        // Una comanda ya aceptada se termina aunque su mueble ya no esté.
+        if (!installedKitchen.TryGetWorkPoint(stationId, slot, out Vector3 point))
+            point = kitchenAdapter.transform.position;
+        if (!TryAcquire(
+                ownerId,
+                kitchenAdapter.Subject.SubjectId,
+                portId,
+                BistroBuilderSpatialClaimKind.Work,
+                BistroBuilderSpatialConflictMode.Compatible,
+                BistroBuilderSpatialVolume.Circle(point, .28f),
+                90,
+                0f,
+                out rejectionReason,
+                false))
+            return false;
+        workPortByOwner[ownerId] = portId;
+        return true;
     }
 
     public void ReleaseKitchenWork(string workId)
@@ -209,7 +267,8 @@ public sealed class BistroBuilderOperationalSpatialCoordinator :
             volume,
             95,
             Mathf.Max(0.1f, durationSeconds),
-            out string rejection);
+            out string rejection,
+            !ResolveInstalledKitchen());
         decision.granted = granted;
         decision.failure = granted
             ? BistroBuilderSpatialLeaseFailure.None
@@ -368,7 +427,8 @@ public sealed class BistroBuilderOperationalSpatialCoordinator :
         BistroBuilderSpatialVolume volume,
         int priority,
         float duration,
-        out string rejection)
+        out string rejection,
+        bool validateAgainstStaticGeometry = true)
     {
         rejection = string.Empty;
         var request = new BistroBuilderSpatialClaimRequest
@@ -381,7 +441,7 @@ public sealed class BistroBuilderOperationalSpatialCoordinator :
             volume = volume,
             priority = priority,
             durationSeconds = duration,
-            validateAgainstStaticGeometry = true
+            validateAgainstStaticGeometry = validateAgainstStaticGeometry
         };
         if (!spatialService.TryAcquireLease(
                 request,
@@ -406,6 +466,7 @@ public sealed class BistroBuilderOperationalSpatialCoordinator :
             spatialService.RefreshLease(leaseId, duration))
             return true;
         leaseByOwner.Remove(ownerId);
+        workPortByOwner.Remove(ownerId);
         return false;
     }
 
@@ -439,6 +500,7 @@ public sealed class BistroBuilderOperationalSpatialCoordinator :
             return;
         spatialService?.ReleaseLease(leaseId);
         leaseByOwner.Remove(ownerId);
+        workPortByOwner.Remove(ownerId);
     }
 
     private void ReleaseAllManagedLeases()
