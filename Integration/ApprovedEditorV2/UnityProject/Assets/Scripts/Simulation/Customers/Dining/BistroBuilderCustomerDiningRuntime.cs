@@ -24,6 +24,11 @@ public sealed class BistroBuilderCustomerDiningCustomerRuntime
     [SerializeField]
     private float remainingEatingSeconds;
 
+    // Duración total del pase en curso. Vale 0 en partidas guardadas antes de
+    // 0.28.70; quien la lea debe tener un valor de reserva.
+    [SerializeField]
+    private float eatingDurationSeconds;
+
     [SerializeField]
     private List<string> consumedLineIds = new List<string>();
 
@@ -34,6 +39,7 @@ public sealed class BistroBuilderCustomerDiningCustomerRuntime
     public BistroBuilderCustomerDiningCustomerState State => state;
     public int CurrentCourseIndex => currentCourseIndex;
     public float RemainingEatingSeconds => remainingEatingSeconds;
+    public float EatingDurationSeconds => eatingDurationSeconds;
     public IReadOnlyList<string> ConsumedLineIds => consumedLineIds;
     public int Revision => revision;
     public bool IsTerminal => BistroBuilderCustomerDiningPolicy.IsTerminal(state);
@@ -97,6 +103,7 @@ public sealed class BistroBuilderCustomerDiningCustomerRuntime
 
         currentCourseIndex = courseIndex;
         remainingEatingSeconds = durationSeconds;
+        eatingDurationSeconds = durationSeconds;
         state = BistroBuilderCustomerDiningCustomerState.Eating;
         revision++;
         error = string.Empty;
@@ -248,6 +255,7 @@ public sealed class BistroBuilderCustomerDiningCustomerRuntime
             state = state,
             currentCourseIndex = currentCourseIndex,
             remainingEatingSeconds = remainingEatingSeconds,
+            eatingDurationSeconds = eatingDurationSeconds,
             consumedLineIds = new List<string>(consumedLineIds),
             revision = revision
         };

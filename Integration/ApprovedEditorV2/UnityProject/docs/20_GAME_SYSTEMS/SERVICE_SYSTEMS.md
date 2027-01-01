@@ -49,6 +49,17 @@ Cada estación trabaja delante de los muebles que instaló el jugador: `BistroBu
 
 Los grupos entran de uno en uno aunque lleguen a la vez, por ejemplo dos reservas a la misma hora. Un grupo sin ruta la vuelve a pedir. Uno que lleva 6 segundos sin poder avanzar pasa de lado siguiendo su ruta. Sin barra instalada, quien venía a la barra pide mesa.
 
+### Ritmo de una visita (D-054)
+
+A velocidad ×1, un segundo real es un minuto de juego. Una visita dura, desde que el grupo se sienta hasta que se levanta, unos 55 segundos para una persona, 75 para dos y 90 para cuatro, y cerca de la mitad es comer. `BistroBuilderServiceTempo` es la única fuente de estos tiempos: los servicios los adoptan al arrancar la partida y prevalecen sobre los valores guardados en la escena.
+
+- **Pedir:** carta y nota duran más cuantos más comensales hay.
+- **Cocinar:** un minuto de receta es un segundo real, entre 1,5 y 20 segundos por plato.
+- **Servir:** el primer plato listo espera hasta 8 segundos de juego a los demás platos del mismo pase, para llevar la mesa junta. Un camarero lleva hasta cuatro platos por viaje. Los camareros con gestos conservan los tres para los que está compuesta su bandeja.
+- **Comer:** depende del tamaño del grupo y de la elaboración del plato. Si un comensal pide varios pases, el tiempo se reparte entre ellos.
+- **Paciencia:** la espera de comida que un cliente considera normal es la cocción en segundos reales más 25 segundos de servicio. Antes se comparaba con los segundos de receta sin convertir y casi nunca le parecía larga.
+- **Llegadas:** los grupos llegan más espaciados porque cada mesa se ocupa más tiempo.
+
 ### Lavado y residuos
 
 El puesto de lavado y el cubo son requisitos de apertura. El fregadero cubre el lavado manual y el lavavajillas cubre la misma función por cargas. La vajilla la lava el **marmitón** (D-051). Cada mesa que un camarero termina de limpiar deja una tanda de platos y el marmitón del turno la lava en ese momento, una detrás de otra si se juntan varias. Con lavavajillas y fregadero instalados a la vez usa siempre el lavavajillas (abrir, colocar los platos, cerrar); sin lavavajillas usa el fregadero (dejar los platos en la pila y fregarlos con la esponja). Los restos de preparación y recogida se llevan al cubo por tandas.

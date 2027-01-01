@@ -52,7 +52,19 @@ public sealed class Waiter : MonoBehaviour
     }
 
     public int WaiterId => waiterId;
-    public int FoodDeliveryCapacity => Mathf.Max(1, foodDeliveryCapacity);
+    public int FoodDeliveryCapacity =>
+        Application.isPlaying && !keepsAuthoredDeliveryCapacity
+            ? Mathf.Max(BistroBuilderServiceTempo.PlatesPerTrip, foodDeliveryCapacity)
+            : Mathf.Max(1, foodDeliveryCapacity);
+
+    private bool keepsAuthoredDeliveryCapacity;
+
+    /// <summary>
+    /// Conserva la capacidad fijada en el prefab en vez de la general de
+    /// BistroBuilderServiceTempo.
+    /// </summary>
+    public void KeepAuthoredDeliveryCapacity() =>
+        keepsAuthoredDeliveryCapacity = true;
     public WaiterState CurrentState => currentState;
     public RestaurantTable AssignedTable => assignedTable;
     public BistroBuilderBarServiceSpot AssignedBarSpot => assignedBarSpot;

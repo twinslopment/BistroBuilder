@@ -137,7 +137,7 @@ public sealed class BistroBuilderWaiterServiceVisualProjection : MonoBehaviour
             var customer = meal.Customers[i]; if (customer == null || customer.CustomerId != line.PrimaryCustomerId) continue;
             if (customer.HasConsumedLine(line.LineId)) return 1f;
             if (customer.State != BistroBuilderCustomerDiningCustomerState.Eating || customer.CurrentCourseIndex != line.CourseIndex) return 0f;
-            float whole = Mathf.Max(.1f, dining.DefaultEatingDurationSeconds + i * dining.PerCustomerEatingDurationOffsetSeconds);
+            float whole = Mathf.Max(.1f, customer.EatingDurationSeconds > 0f ? customer.EatingDurationSeconds : dining.DefaultEatingDurationSeconds + i * dining.PerCustomerEatingDurationOffsetSeconds);
             return Mathf.Clamp01(1f - customer.RemainingEatingSeconds / whole);
         }
         return 0f;

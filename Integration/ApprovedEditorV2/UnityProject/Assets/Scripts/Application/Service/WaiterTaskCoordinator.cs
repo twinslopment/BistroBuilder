@@ -335,6 +335,14 @@ public sealed class WaiterTaskCoordinator : MonoBehaviour
 
     private void Awake()
     {
+        if (Application.isPlaying)
+        {
+            maxDeliveryRunSize = Mathf.Max(
+                maxDeliveryRunSize,
+                BistroBuilderServiceTempo.PlatesPerTrip
+            );
+        }
+
         EnsureTaskQueueCreated();
         ResolveLineExecutionService();
     }
@@ -1828,11 +1836,77 @@ public sealed class WaiterTaskCoordinator : MonoBehaviour
             readyAt = now;
         }
 
-        return CalculateConsolidationRemainingSeconds(
+        float remaining = CalculateConsolidationRemainingSeconds(
             readyAt,
             now,
             DeliveryRunConsolidationSeconds
         );
+
+        if (remaining > 0f)
+            return remaining;
+
+        // La mesa se sirve entera: el primer plato listo aguarda un poco a los
+        // que la cocina todavía prepara para ese mismo pase. El margen es
+        // tiempo de juego y por eso se acorta al acelerar.
+        float hold = CalculateConsolidationRemainingSeconds(
+            readyAt,
+            now,
+            BistroBuilderServiceTempo.WholeTableHoldSeconds /
+                Mathf.Max(1f, Time.timeScale)
+        );
+
+        return hold > 0f && IsCourseStillCooking(task) ? hold : 0f;
+    }
+
+    /// <summary>
+    /// Indica si la cocina todavía tiene en marcha otro plato del mismo pase
+    /// de la mesa.
+    /// </summary>
+    private bool IsCourseStillCooking(WaiterTask task)
+    {
+        BistroBuilderCanonicalOrderService orders =
+            lineExecutionService != null
+                ? lineExecutionService.CanonicalOrderService
+                : null;
+
+        if (orders == null || task == null || task.Table == null ||
+            task.Order == null ||
+            !orders.TryGetOrderSnapshot(
+                task.Order.CanonicalOrderId,
+                out BistroBuilderCanonicalOrder snapshot
+            ) ||
+            snapshot == null)
+        {
+            return false;
+        }
+
+        int course = int.MinValue;
+
+        for (int index = 0; index < snapshot.Lines.Count; index++)
+        {
+            BistroBuilderCanonicalOrderLine line = snapshot.Lines[index];
+
+            if (line != null && string.Equals(
+                    line.LineId, task.OrderLineId, StringComparison.Ordinal))
+            {
+                course = line.CourseIndex;
+                break;
+            }
+        }
+
+        for (int index = 0; index < snapshot.Lines.Count; index++)
+        {
+            BistroBuilderCanonicalOrderLine line = snapshot.Lines[index];
+
+            if (line != null && line.CourseIndex == course &&
+                (line.State == BistroBuilderCanonicalOrderLineState.Queued ||
+                 line.State == BistroBuilderCanonicalOrderLineState.Preparing))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private bool HasReachedFunctionalDiagnosticTarget()

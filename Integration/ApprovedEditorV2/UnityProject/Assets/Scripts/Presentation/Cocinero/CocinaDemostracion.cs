@@ -336,9 +336,27 @@ namespace BistroBuilder.Cocinero
                 if (!Colocar(item, En(u, v), Quaternion.LookRotation(frente), out string porque)) { Fallo(item.DisplayName + ": " + porque); yield break; }
                 yield return null;
             }
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--bb-demo-barra") >= 0) yield return PonerBarra();
             _edicion.ClearSelection();
             _edicion.SetWorldInputSuppressed(false);
             yield return new WaitForSecondsRealtime(0.3f);
+        }
+
+        /// <summary>Con barra la carta ofrece bebidas y cada comensal pide plato y bebida: es la comanda larga para medir tiempos.</summary>
+        private IEnumerator PonerBarra()
+        {
+            const string id = "bb_roomkit_arctic_curve_four_seats";
+            var catalogo = Resources.FindObjectsOfTypeAll<RestaurantPlaceableCatalogDefinition>().FirstOrDefault(c => c.TryGetItem(id, out _));
+            if (catalogo == null) { Fallo("no está en el catálogo: " + id); yield break; }
+            catalogo.TryGetItem(id, out RestaurantPlaceableItemDefinition barra);
+            string porque = "";
+            for (float z = 3f; z >= -7f; z -= 1.5f)
+            for (float x = -8f; x <= 10f; x += 1.5f)
+            {
+                if (Colocar(barra, new Vector3(x, 0f, z), Quaternion.identity, out porque)) { Debug.Log($"DEMO COCINA: barra en {x}, {z}"); yield break; }
+                yield return null;
+            }
+            Fallo("barra: " + porque);
         }
 
         private bool Colocar(RestaurantPlaceableItemDefinition item, Vector3 sitio, Quaternion giro, out string porque)

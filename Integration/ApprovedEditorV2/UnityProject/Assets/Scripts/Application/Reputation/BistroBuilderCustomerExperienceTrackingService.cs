@@ -845,7 +845,9 @@ public sealed class BistroBuilderCustomerExperienceTrackingService : MonoBehavio
         }
 
         visit.referenceAmountCents = Math.Max(0L, reference);
-        visit.expectedFoodSeconds = Mathf.Max(4f, expected);
+        // La receta está en segundos de cocina; el cliente espera segundos reales.
+        visit.expectedFoodSeconds =
+            BistroBuilderServiceTempo.ExpectedFoodSeconds(expected);
         if (qualityCount > 0)
             visit.foodQualityPotentialBasisPoints =
                 Mathf.Clamp((int)Math.Round(quality / (double)qualityCount), 0, 10000);

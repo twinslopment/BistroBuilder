@@ -107,8 +107,13 @@ public sealed class BistroBuilderCustomerDiningService : MonoBehaviour
     public int ActiveOrderCount => activeOrders != null ? activeOrders.Count : 0;
     public int Revision { get; private set; }
 
+    // Las autopruebas de Editor crean el servicio sin Awake de partida y
+    // conservan las duraciones que ellas mismas fijan.
+    private bool usesServiceTempo;
+
     private void Awake()
     {
+        usesServiceTempo = Application.isPlaying;
         ResolveDependencies();
 
         if (!RebuildRuntimeIndex(out string error))
@@ -1179,7 +1184,7 @@ public sealed class BistroBuilderCustomerDiningService : MonoBehaviour
 
             if (customer.TryStartCourse(
                     courseIndex,
-                    CalculateEatingDuration(runtime, customer),
+                    CalculateEatingDuration(runtime, customer, canonical, courseIndex),
                     out _
                 ))
             {
@@ -1839,7 +1844,9 @@ public sealed class BistroBuilderCustomerDiningService : MonoBehaviour
 
     private float CalculateEatingDuration(
         BistroBuilderCustomerDiningOrderRuntime runtime,
-        BistroBuilderCustomerDiningCustomerRuntime customer
+        BistroBuilderCustomerDiningCustomerRuntime customer,
+        BistroBuilderCanonicalOrder canonical,
+        int courseIndex
     )
     {
         int ordinal = 0;
@@ -1861,10 +1868,89 @@ public sealed class BistroBuilderCustomerDiningService : MonoBehaviour
             }
         }
 
+        if (usesServiceTempo && runtime != null && customer != null &&
+            canonical != null)
+        {
+            return CalculateTempoEatingDuration(
+                runtime, customer, canonical, courseIndex, ordinal);
+        }
+
         return Mathf.Max(
             0.1f,
             defaultEatingDurationSeconds +
             ordinal * perCustomerEatingDurationOffsetSeconds
+        );
+    }
+
+    /// <summary>
+    /// Reparte la comida del cliente entre los pases que ha pedido según el
+    /// plato más largo de cada uno (BistroBuilderServiceTempo).
+    /// </summary>
+    private float CalculateTempoEatingDuration(
+        BistroBuilderCustomerDiningOrderRuntime runtime,
+        BistroBuilderCustomerDiningCustomerRuntime customer,
+        BistroBuilderCanonicalOrder canonical,
+        int courseIndex,
+        int ordinal
+    )
+    {
+        BistroBuilderDishCatalogService catalog =
+            canonicalOrderService != null &&
+            canonicalOrderService.MenuService != null
+                ? canonicalOrderService.MenuService.CatalogService
+                : null;
+        var weights = new Dictionary<int, float>();
+        int recipeSeconds = 0;
+
+        for (int index = 0; index < canonical.Lines.Count; index++)
+        {
+            BistroBuilderCanonicalOrderLine line = canonical.Lines[index];
+
+            if (line == null ||
+                line.State == BistroBuilderCanonicalOrderLineState.Cancelled ||
+                line.State == BistroBuilderCanonicalOrderLineState.Failed ||
+                !BistroBuilderCustomerDiningPolicy.ContainsNormalizedId(
+                    line.ConsumerCustomerIds, customer.CustomerId))
+            {
+                continue;
+            }
+
+            float weight = 1f;
+
+            if (catalog != null &&
+                catalog.TryGetDefinition(
+                    line.DishId, out BistroBuilderDishDefinition dish) &&
+                dish != null)
+            {
+                weight = BistroBuilderServiceTempo.CourseWeight(dish.Course);
+
+                if (line.CourseIndex == courseIndex)
+                {
+                    recipeSeconds = Mathf.Max(
+                        recipeSeconds, dish.BasePreparationSeconds);
+                }
+            }
+
+            weights.TryGetValue(line.CourseIndex, out float current);
+            weights[line.CourseIndex] = Mathf.Max(current, weight);
+        }
+
+        float total = 0f;
+
+        foreach (float weight in weights.Values)
+        {
+            total += weight;
+        }
+
+        weights.TryGetValue(courseIndex, out float courseWeight);
+
+        return BistroBuilderServiceTempo.EatingSeconds(
+            runtime.Customers.Count,
+            ordinal,
+            recipeSeconds,
+            courseWeight,
+            total,
+            weights.Count
         );
     }
 

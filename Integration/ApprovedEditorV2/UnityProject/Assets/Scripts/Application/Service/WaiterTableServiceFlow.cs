@@ -148,8 +148,19 @@ public sealed class WaiterTableServiceFlow : MonoBehaviour
             yield return BistroBuilderWaiterServicePresentation.Perform(waiter, BistroBuilderWaiterGesture.DeliverMenu, table.gameObject, 0.1f, deliverMenu);
             if (!deliverMenu.Completed) Debug.LogWarning("Camarero " + waiter.WaiterId + ": no pudo entregar la carta (" + deliverMenu.Error + ").", this);
         }
+        // El grupo echa un vistazo a la carta y después pide cada comensal: cuantos más son, más tarda la mesa.
         var takeOrder = new BistroBuilderWaiterGestureResult();
-        yield return BistroBuilderWaiterServicePresentation.Perform(waiter, BistroBuilderWaiterGesture.TakeOrder, table.gameObject, takingOrderDuration, takeOrder);
+        bool hasGestures = presentation != null && presentation.IsConfigured;
+        int orderGestures = hasGestures ? BistroBuilderServiceTempo.OrderGestures(customerGroup.GroupSize) : 1;
+        float orderSeconds = hasGestures ? takingOrderDuration : BistroBuilderServiceTempo.OrderSeconds(customerGroup.GroupSize);
+        for (int diner = 0; diner < orderGestures; diner++)
+        {
+            yield return new WaitForSeconds(BistroBuilderServiceTempo.MenuReadingSeconds);
+            if (waiter.AssignedTable != table || table.AssignedCustomerGroup != customerGroup) break;
+            takeOrder = new BistroBuilderWaiterGestureResult();
+            yield return BistroBuilderWaiterServicePresentation.Perform(waiter, BistroBuilderWaiterGesture.TakeOrder, table.gameObject, orderSeconds, takeOrder);
+            if (!takeOrder.Completed) break;
+        }
         if (!takeOrder.Completed)
         {
             Debug.LogWarning("Camarero " + waiter.WaiterId + ": no pudo reproducir TomarNota (" + takeOrder.Error + ").", this);

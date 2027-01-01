@@ -137,6 +137,8 @@ public sealed class BistroBuilderWaiterServiceProps : MonoBehaviour
             tray.transform.SetLocalPositionAndRotation(profile.trayLocalPosition, Quaternion.Euler(profile.trayLocalEuler));
             PreservePropSize(tray.transform);
             tray.SetActive(false); softTray = new BistroBuilderSoftProp(tray);
+            // La bandeja con gestos está compuesta y probada para los platos del prefab; no adopta los cuatro por viaje.
+            waiter.KeepAuthoredDeliveryCapacity();
             int capacity = Mathf.Max(1, waiter.FoodDeliveryCapacity);
             // Platos reales de Ø27 cm: van en corona, con los pies (Ø8 cm) sobre la bandeja y las alas asomando por fuera,
             // como se llevan de verdad. La bandeja crece lo justo para que apoyen todos (3 platos: Ø45 cm).

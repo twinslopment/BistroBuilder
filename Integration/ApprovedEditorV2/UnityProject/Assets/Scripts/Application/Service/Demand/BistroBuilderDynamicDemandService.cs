@@ -50,7 +50,20 @@ public sealed class BistroBuilderDynamicDemandService : MonoBehaviour
         }
     }
 
-    private void Awake() => CacheDependencies();
+    private void Awake()
+    {
+        if (Application.isPlaying && settings != null)
+        {
+            settings.baseArrivalSpacingSeconds =
+                BistroBuilderServiceTempo.BaseArrivalSpacingSeconds;
+            settings.minimumArrivalSpacingSeconds =
+                BistroBuilderServiceTempo.MinimumArrivalSpacingSeconds;
+            settings.maximumArrivalSpacingSeconds =
+                BistroBuilderServiceTempo.MaximumArrivalSpacingSeconds;
+        }
+
+        CacheDependencies();
+    }
 
     public bool ValidateConfiguration(out string error)
     {

@@ -462,6 +462,8 @@ Category: CANONICAL
 
 ## Integración actual
 
+La versión `0.28.70` (30/12/2026) da a cada visita un ritmo creíble: se come más tiempo, la mesa se sirve junta y la paciencia del cliente se mide en segundos reales (D-054). [Contrato de servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md).
+
 La versión `0.28.68` (29/12/2026) liga los puestos de cocina a los muebles instalados y evita que los clientes se queden parados en la entrada. [Contrato de servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md).
 
 El 29/12/2026 se integra el servicio de camareros con gestos naturales y vajilla real: carta, comanda en tableta, pase, servicio, agua, vino, cuenta, cobro y limpieza, además del nuevo andar y del orden en el pase. Cada comensal recibe un plato y una bebida (D-053). Quedan roces breves de piernas y antebrazos con las sillas al llegar a la mesa. [Contrato de servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md).
@@ -2691,6 +2693,17 @@ Cada estación trabaja delante de los muebles que instaló el jugador: `BistroBu
 ### Llegada de clientes
 
 Los grupos entran de uno en uno aunque lleguen a la vez, por ejemplo dos reservas a la misma hora. Un grupo sin ruta la vuelve a pedir. Uno que lleva 6 segundos sin poder avanzar pasa de lado siguiendo su ruta. Sin barra instalada, quien venía a la barra pide mesa.
+
+### Ritmo de una visita (D-054)
+
+A velocidad ×1, un segundo real es un minuto de juego. Una visita dura, desde que el grupo se sienta hasta que se levanta, unos 55 segundos para una persona, 75 para dos y 90 para cuatro, y cerca de la mitad es comer. `BistroBuilderServiceTempo` es la única fuente de estos tiempos: los servicios los adoptan al arrancar la partida y prevalecen sobre los valores guardados en la escena.
+
+- **Pedir:** carta y nota duran más cuantos más comensales hay.
+- **Cocinar:** un minuto de receta es un segundo real, entre 1,5 y 20 segundos por plato.
+- **Servir:** el primer plato listo espera hasta 8 segundos de juego a los demás platos del mismo pase, para llevar la mesa junta. Un camarero lleva hasta cuatro platos por viaje. Los camareros con gestos conservan los tres para los que está compuesta su bandeja.
+- **Comer:** depende del tamaño del grupo y de la elaboración del plato. Si un comensal pide varios pases, el tiempo se reparte entre ellos.
+- **Paciencia:** la espera de comida que un cliente considera normal es la cocción en segundos reales más 25 segundos de servicio. Antes se comparaba con los segundos de receta sin convertir y casi nunca le parecía larga.
+- **Llegadas:** los grupos llegan más espaciados porque cada mesa se ocupa más tiempo.
 
 ### Lavado y residuos
 
@@ -8055,6 +8068,7 @@ Category: CANONICAL
 | D-051 | VIGENTE | El 24/12/2026 el creador añade el puesto de **marmitón**, contratable en la lista de empleados. Sin marmitón no se puede abrir el restaurante. Lava la vajilla cada vez que se limpia una mesa. Si hay lavavajillas y fregadero instalados a la vez, usa el lavavajillas. Sustituye el lavado por tandas en pausas y cierre. [Servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md#lavado-y-residuos). |
 | D-052 | VIGENTE | El 29/12/2026 el creador pide que una mesa sin existencias no deje al camarero en bucle y que el jugador reciba un **aviso cuando la despensa está vacía**. La mesa pide lo que alcanza para todo el grupo; si no hay para todos, se marcha. [Servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md#falta-de-existencias-d-052). |
 | D-053 | VIGENTE | El 29/12/2026 el creador confirma que cada comensal recibe **un solo plato y una sola bebida**. Se retira de la comanda de sala el plato de centro compartido, que acababa encima del plato de un comensal. Nada se retira durante la comida; platos y bebidas se desvanecen a la segunda pasada del paño, con la mesa ya vacía. [Servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md#un-plato-y-una-bebida-por-comensal-d-053). |
+| D-054 | VIGENTE | El 30/12/2026 el creador aprueba el **ritmo de una visita** a velocidad ×1: unos 55 segundos una persona, 75 dos y 90 cuatro, con cerca de la mitad del tiempo comiendo. La referencia es una comida real de unos 75 minutos con el reloj del juego a un minuto por segundo. [Servicio](../20_GAME_SYSTEMS/SERVICE_SYSTEMS.md#ritmo-de-una-visita-d-054). |
 
 ---
 

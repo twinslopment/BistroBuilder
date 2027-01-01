@@ -183,6 +183,12 @@ public sealed class BistroBuilderBarServiceSystem : MonoBehaviour
 
     private void Awake()
     {
+        if (Application.isPlaying)
+        {
+            consumptionDuration =
+                BistroBuilderServiceTempo.BarConsumptionSeconds;
+        }
+
         ResolveDependencies();
     }
 

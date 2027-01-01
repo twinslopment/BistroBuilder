@@ -113,6 +113,17 @@ public sealed class KitchenSystem : MonoBehaviour
     private void Awake()
     {
         kitchenId = BistroBuilderOrderIdUtility.Normalize(kitchenId);
+
+        if (Application.isPlaying)
+        {
+            preparationDurationScale =
+                BistroBuilderServiceTempo.KitchenSecondsPerRecipeSecond;
+            minimumPreparationDuration =
+                BistroBuilderServiceTempo.MinimumPreparationSeconds;
+            maximumPreparationDuration =
+                BistroBuilderServiceTempo.MaximumPreparationSeconds;
+        }
+
         ResolveCanonicalDependency();
         ResolveAdvancedKitchenDependency();
     }
