@@ -38,6 +38,7 @@ public sealed class BistroBuilderAdvancedCustomerMemberVisualGroup : MonoBehavio
     private const float SeatedScaleFactor = 0.62f;
     private const float SeatBlendRate = 7f;
     private int builtForSize;
+    private readonly BistroBuilderGuestFile file = new BistroBuilderGuestFile();   // andan en fila, no en corro
 
     public int VisualCount => visuals.Count;
     public CustomerGroup CustomerGroup => customerGroup;
@@ -89,6 +90,11 @@ public sealed class BistroBuilderAdvancedCustomerMemberVisualGroup : MonoBehavio
         if (seated && seatsResolvedFor != customerGroup.AssignedTable) ResolveTableSeats(customerGroup.AssignedTable);
         if (!seated) seatsResolvedFor = null;
 
+        // Hasta que le toca entrar está en la calle: no se le ve encima del grupo que cruza la puerta.
+        bool outside = customerGroup.CurrentState == CustomerGroupState.Entering;
+        foreach (GameObject visual in visuals) if (visual != null && visual.activeSelf == outside) visual.SetActive(!outside);
+        if (outside) return;
+
         float blend = 1f - Mathf.Exp(-SeatBlendRate * Time.deltaTime);
         for (int i = 0; i < visuals.Count; i++)
         {
@@ -110,9 +116,33 @@ public sealed class BistroBuilderAdvancedCustomerMemberVisualGroup : MonoBehavio
             // stationary member of the queue or already seated party.
             var position = member.localPosition;
             var scale = member.localScale;
+            if (seat == null)
+            {
+                Vector3 ring = transform.TransformPoint(targetLocal), at = file.Place(customerGroup, i, member.position, ring, true);
+                // De pie en el suelo, esté a la altura que esté el punto del grupo (unos salían hundidos y otros flotando en la entrada).
+                at.y = Mathf.Lerp(member.position.y, GroundUnder(i, at, ring.y) + targetScale.y * Mathf.Max(0.001f, Mathf.Abs(transform.lossyScale.y)), blend); member.position = at;
+                if (scale != targetScale) member.localScale = Vector3.Lerp(scale, targetScale, blend);
+                continue;
+            }
+            file.Sit(customerGroup, i, member.position);
             if (position != targetLocal) member.localPosition = Vector3.Lerp(position, targetLocal, blend);
             if (scale != targetScale) member.localScale = Vector3.Lerp(scale, targetScale, blend);
         }
+    }
+
+    private readonly List<Vector4> ground = new List<Vector4>(8);
+    private static readonly RaycastHit[] groundHits = new RaycastHit[16];
+    private float GroundUnder(int index, Vector3 at, float fallback)
+    {
+        while (ground.Count <= index) ground.Add(new Vector4(float.PositiveInfinity, 0f, 0f, fallback));
+        Vector4 known = ground[index];
+        if (Mathf.Abs(known.x - at.x) + Mathf.Abs(known.z - at.z) < 0.4f) return known.w;
+        float lowest = fallback; bool found = false;
+        int hits = Physics.RaycastNonAlloc(new Vector3(at.x, fallback + 1.5f, at.z), Vector3.down, groundHits, 5f, ~0, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < hits; i++)
+            if (groundHits[i].normal.y > 0.7f && (!found || groundHits[i].point.y < lowest)) { lowest = groundHits[i].point.y; found = true; }
+        ground[index] = new Vector4(at.x, 0f, at.z, lowest);
+        return lowest;
     }
 
     private void ResolveTableSeats(RestaurantTable table)

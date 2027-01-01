@@ -882,7 +882,8 @@ public sealed class BistroBuilderCustomerDiningService : MonoBehaviour
         if (currentCustomer.State !=
                 BistroBuilderCustomerDiningCustomerState.Eating ||
             currentCustomer.CurrentCourseIndex != expectedCourseIndex ||
-            currentCustomer.RemainingEatingSeconds > 0f)
+            currentCustomer.RemainingEatingSeconds >
+                BistroBuilderCustomerDiningCustomerRuntime.FinishedRemainder)
         {
             // El evento pudo quedar obsoleto por una restauración o por otra
             // mutación válida. Se considera idempotente y no se fuerza nada.

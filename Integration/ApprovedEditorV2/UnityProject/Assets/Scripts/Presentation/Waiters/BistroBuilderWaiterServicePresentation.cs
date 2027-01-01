@@ -78,14 +78,35 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
     private void Awake() { waiter = GetComponent<Waiter>(); }
     private void Start()
     {
+        if (profile != null && !IsConfigured && IsCopy)
+        {   // puede ser copia de una camarera: el perfil de partida es siempre el general
+            var general = Resources.Load<BistroBuilderWaiterServiceProfile>(BistroBuilderWaiterServiceProfile.ResourcePath); if (general != null) profile = general;
+        }
         if (profile != null && !IsConfigured) Configure(profile.waitress != null && waiter != null && IsWaitress != null && IsWaitress(waiter.WaiterId) ? profile.waitress : profile);
     }
     private void OnDisable() { Cancel("Waiter disabled."); }
+
+    /// <summary>
+    /// Los camareros de más de cada turno se crean copiando a uno que ya está vestido. La copia traía el cuerpo y las cosas del otro sin medir el suelo
+    /// (salían hundidos hasta la cintura y sin andar propio): se le quita todo eso y se viste desde cero.
+    /// </summary>
+    private bool IsCopy => characterVisual == null && transform.Find(VisualName) != null;
+    private const string VisualName = "WaiterCharacter";
+    private static readonly string[] Belongings = { VisualName, "ServiceTrayLeft", "OrderTablet", "PaymentTerminal", "Menu", "BillFolder", "WaterJug", "WineBottle", "CleaningCloth" };
+    private void UndressCopy()
+    {
+        for (int i = transform.childCount - 1; i >= 0; i--)
+        {
+            Transform child = transform.GetChild(i);
+            if (System.Array.IndexOf(Belongings, child.name) >= 0 || child.GetComponent<BistroBuilderWaiterServiceItemVisual>() != null) DestroyImmediate(child.gameObject);
+        }
+    }
 
     public void Configure(BistroBuilderWaiterServiceProfile configuredProfile)
     {
         profile = configuredProfile;
         if (waiter == null) waiter = GetComponent<Waiter>();
+        if (IsCopy) UndressCopy();
         animator = GetComponentInChildren<Animator>(true);
         if (animator == null && profile != null && profile.characterPrefab != null)
         {
@@ -117,7 +138,7 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
                 }
             }
             GameObject visual = Instantiate(profile.characterPrefab, transform);
-            visual.name = "WaiterCharacter";
+            visual.name = VisualName;
             Vector3 scale = transform.lossyScale;
             visual.transform.localScale = new Vector3(1f / Mathf.Max(0.001f, Mathf.Abs(scale.x)), 1f / Mathf.Max(0.001f, Mathf.Abs(scale.y)), 1f / Mathf.Max(0.001f, Mathf.Abs(scale.z)));
             visual.transform.localPosition = Vector3.zero;
@@ -191,9 +212,7 @@ public sealed class BistroBuilderWaiterServicePresentation : MonoBehaviour
             else if (moving)
             {
                 Vector3 root = transform.position; root.y = characterVisual.position.y;
-                // Lo que falte para pasar limpio junto a un compañero lo pone el cuerpo, abriéndose un poco más.
-                Vector3 aside = Vector3.ClampMagnitude(movementView.Sidestep(root, true) * .75f, .24f);
-                stepGoal = Vector3.ClampMagnitude(aside + BistroBuilderWaiterObstacles.Push(root + aside, .17f, true), .30f);
+                stepGoal = Vector3.ClampMagnitude(BistroBuilderWaiterObstacles.Push(root, .17f, true), .30f);
             }
             else stepGoal = tableStep + BistroBuilderWaiterObstacles.Push(characterVisual.position, BistroBuilderWaiterObstacles.Body, false);   // parado, tampoco dentro de una silla
             tableStep = Vector3.SmoothDamp(tableStep, stepGoal, ref tableStepVelocity, .15f, 1.2f, Mathf.Max(.0001f, Time.deltaTime));

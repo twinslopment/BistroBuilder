@@ -27,6 +27,7 @@ public static class BistroBuilderWaiterPreviewDebugBootstrap
         Object.DontDestroyOnLoad(go);
         go.AddComponent<BistroBuilderWaiterPreviewDebugOpener>();
         go.AddComponent<BistroBuilderWaiterPreviewRecorder>();
+        if (BistroBuilderCrowdProbe.Requested) go.AddComponent<BistroBuilderCrowdProbe>();
         if (BistroBuilderWaiterClipProbe.Requested) go.AddComponent<BistroBuilderWaiterClipProbe>();
     }
 }
@@ -139,7 +140,7 @@ public sealed class BistroBuilderWaiterPreviewDebugOpener : MonoBehaviour
     }
 
     private float quitAt = -1f;
-    private const float MaxTestSeconds = 600f;
+    private static float MaxTestSeconds => BistroBuilderCrowdProbe.Requested ? 540f : 600f;
 
     // Cierra el juego solo al acabar la prueba (o si se atasca 8 minutos), para que los logs queden completos
     // sin que nadie tenga que intervenir.
@@ -182,7 +183,8 @@ public sealed class BistroBuilderWaiterPreviewDebugOpener : MonoBehaviour
                 Trace("Esperando para abrir: el servicio esta en estado " + service.CurrentState + ".");
         }
 
-        if (soloServiceOpened && !soloSpawnStopped && groupsSpawned >= expectedGroups)
+        TickCrowd();
+        if (soloServiceOpened && !soloSpawnStopped && crowd.Count == 0 && groupsSpawned >= expectedGroups)
         {
             var spawner = Object.FindFirstObjectByType<CustomerGroupSpawner>();
             if (spawner != null) spawner.StopForRuntimeLoad();
@@ -257,11 +259,36 @@ public sealed class BistroBuilderWaiterPreviewDebugOpener : MonoBehaviour
         if (SoloMode) sizes.Add(soloGroupSize);
         else foreach (int size in MultiGroupSizes) sizes.Add(Mathf.Clamp(size, 1, Mathf.Max(1, largest)));
         foreach (int unused in sizes) modes.Add(BistroBuilderServiceMode.TableService);
+        if (BistroBuilderCrowdProbe.Requested)
+        {   // local lleno: un grupo por mesa hasta juntar los clientes pedidos; los que no quepan, en segunda tanda
+            var seats = new List<int>(); foreach (var table in Object.FindObjectsByType<RestaurantTable>(FindObjectsSortMode.None)) if (table.UsableCapacity > 0) seats.Add(Mathf.Min(6, table.UsableCapacity));
+            seats.Sort((a, b) => b.CompareTo(a)); sizes.Clear(); modes.Clear(); int left = BistroBuilderCrowdProbe.Diners;
+            for (int i = 0; left > 0 && seats.Count > 0; i++) { int n = Mathf.Min(left, seats[i % seats.Count]); sizes.Add(n); left -= n; }
+            Trace("Local lleno: mesas " + string.Join("/", seats) + ", grupos " + string.Join("/", sizes) + ".");
+            for (int i = 3; i < sizes.Count; i++) crowd.Enqueue(sizes[i]);
+            int total = sizes.Count; if (sizes.Count > 3) sizes.RemoveRange(3, sizes.Count - 3); foreach (int unused in sizes) modes.Add(BistroBuilderServiceMode.TableService);
+            spawner.TryConfigureDiagnosticGroupSizes(sizes, out _); spawner.TryConfigureDiagnosticServiceModes(modes, out _); expectedGroups = total; return;
+        }
         expectedGroups = sizes.Count;
         spawner.TryConfigureDiagnosticGroupSizes(sizes, out string sizeError);
         spawner.TryConfigureDiagnosticServiceModes(modes, out string modeError);
         Trace("Clientes: " + sizes.Count + " grupo(s) de " + string.Join("/", sizes) + " persona(s), servicio en mesa " +
             "(mesa mas grande: " + largest + " plazas). " + sizeError + " " + modeError);
+    }
+
+    private readonly Queue<int> crowd = new Queue<int>(); private float nextCrowdAt; private bool crowdStaff;
+    private void TickCrowd()
+    {
+        if (!BistroBuilderCrowdProbe.Requested || !soloServiceOpened) return;
+        if (!crowdStaff)
+        {
+            crowdStaff = true; var tasks = Object.FindFirstObjectByType<WaiterTaskCoordinator>(); string error = "sin coordinador";
+            bool ok = tasks != null && tasks.TryEnsureShiftCapacity(BistroBuilderCrowdProbe.Waiters, out error); Trace("Turno de " + BistroBuilderCrowdProbe.Waiters + " camareros: " + (ok ? "listo" : error)); ForceAllWaitersEligible();
+        }
+        if (crowd.Count == 0 || Time.time < nextCrowdAt) return;
+        nextCrowdAt = Time.time + 3f; var spawner = Object.FindFirstObjectByType<CustomerGroupSpawner>();
+        string why = "sin generador";
+        if (spawner != null && spawner.TrySpawnExternalTableServiceGroup(crowd.Peek(), out _, out why)) crowd.Dequeue(); else Trace("Grupo en espera: " + why);
     }
 
     private void ForceSoloWaiter()

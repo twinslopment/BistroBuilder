@@ -21,6 +21,9 @@ public sealed class BistroBuilderCustomerDiningCustomerRuntime
     [SerializeField]
     private int currentCourseIndex;
 
+    /// <summary>Resto que conserva quien ya ha terminado y espera a que se cierre su pase.</summary>
+    public const float FinishedRemainder = 0.0001f;
+
     [SerializeField]
     private float remainingEatingSeconds;
 
@@ -118,12 +121,14 @@ public sealed class BistroBuilderCustomerDiningCustomerRuntime
             return false;
         }
 
-        remainingEatingSeconds = Mathf.Max(
-            0f,
-            remainingEatingSeconds - deltaSeconds
-        );
+        // Quien termina conserva un resto mínimo hasta que se cierra su pase: si dos comensales de la mesa acababan en el mismo
+        // fotograma, el que quedaba a cero invalidaba el cierre del otro y la mesa se quedaba comiendo para siempre.
+        bool finished = remainingEatingSeconds <= deltaSeconds;
+        remainingEatingSeconds = finished
+            ? FinishedRemainder
+            : remainingEatingSeconds - deltaSeconds;
 
-        return remainingEatingSeconds <= 0f;
+        return finished;
     }
 
     internal bool AddConsumedLineClaim(string lineId)

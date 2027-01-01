@@ -148,18 +148,13 @@ public sealed class CustomerMovementView : MonoBehaviour
 
         Vector3 proposed = transform.position;
         BistroBuilderNavigationLocalMoveDecision decision = default;
-        bool canMove = navigationService == null ||
-            navigationService.TryResolveMovementStep(
-                ownerId,
-                BistroBuilderNavigationAgentMask.Customer,
-                transform.position,
-                target,
-                movementSpeed,
-                circulationRadius,
-                0,
-                Time.deltaTime,
-                out proposed,
-                out decision);
+        // Clientes y camareros se cruzan con la misma regla.
+        bool canMove = true;
+        if (navigationService != null)
+        {
+            proposed = BistroBuilderCrowd.StepGuest(navigationService, this, customerGroup, target, movementSpeed, routePoints, currentRouteIndex, GetArrivalPosition(), out bool newRoute);
+            if (newRoute) ReplanCurrentRoute(BistroBuilderNavigationReplanLevel.RouteSuffixRepair);
+        }
 
         if (navigationService == null)
         {
@@ -218,10 +213,7 @@ public sealed class CustomerMovementView : MonoBehaviour
         navigationService?.ReportNavigationPosition(ownerId, transform.position);
         navigationService?.RefreshDestination(ownerId);
 
-        if ((transform.position - target).sqrMagnitude <=
-            arrivalDistance * arrivalDistance &&
-            currentRouteIndex < routePoints.Count - 1)
-            currentRouteIndex++;
+        while (BistroBuilderCrowd.Reached(transform.position, routePoints, currentRouteIndex, arrivalDistance)) currentRouteIndex++;
 
         if ((transform.position - GetArrivalPosition()).sqrMagnitude <=
             arrivalDistance * arrivalDistance)
@@ -580,6 +572,13 @@ public sealed class CustomerMovementView : MonoBehaviour
                 BistroBuilderNavigationWaitingReason.AwaitingCorridor);
             navigationService.RefreshDestination(ownerId);
             return false;
+        }
+
+        if (BistroBuilderCrowd.GuestRoute(navigationService, transform.position, GetArrivalPosition(), routePoints))
+        {
+            currentRouteIndex = 0;
+            plannedNavigationRevision = navigationService.Revision;
+            return true;
         }
 
         Debug.Log("[NAV] " + ownerId + " no tiene ruta" +

@@ -1004,8 +1004,8 @@ public sealed class WaiterTaskCoordinator : MonoBehaviour
                 foreach (var anchor in active)
                 {
                     Vector3 point = anchor.transform.position + offset;
-                    if (active.Exists(w => (w.transform.position - point).sqrMagnitude < 1f) ||
-                        positions.Exists(p => (p - point).sqrMagnitude < 1f) ||
+                    if (active.Exists(w => Vector3.ProjectOnPlane(w.transform.position - point, Vector3.up).sqrMagnitude < 1f) ||
+                        positions.Exists(p => Vector3.ProjectOnPlane(p - point, Vector3.up).sqrMagnitude < 1f) ||
                         (navigation != null && !navigation.IsFreeWaiterStart(point, .28f))) continue;
                     positions.Add(point);
                     found = true;

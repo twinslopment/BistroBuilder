@@ -274,6 +274,7 @@ public sealed class CustomerWaitingAreaSystem : MonoBehaviour
                 break;
 
             assignedWaitingPoints[customerGroup] = waitingPoint;
+            BistroBuilderCrowd.Release(customerGroup);
 
             bool alreadyAtSamePoint =
                 previousAssignments.TryGetValue(
@@ -305,6 +306,11 @@ public sealed class CustomerWaitingAreaSystem : MonoBehaviour
                 waitingPoint
             );
         }
+
+        // Quien no tiene punto de espera aguarda en un rincón, no en el umbral de la puerta.
+        for (int index = 0; index < waitingGroups.Count; index++)
+            if (waitingGroups[index] != null && !waitingGroups[index].IsOccupyingBar && !assignedWaitingPoints.ContainsKey(waitingGroups[index]))
+                BistroBuilderCrowd.WaitAside(waitingGroups[index]);
     }
 
     /// <summary>

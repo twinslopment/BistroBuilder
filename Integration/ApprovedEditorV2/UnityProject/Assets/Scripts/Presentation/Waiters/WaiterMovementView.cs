@@ -300,16 +300,8 @@ public sealed class WaiterMovementView : MonoBehaviour
     private int currentRouteIndex;
     private Vector3 reservedArrivalPosition;
     private bool hasReservedArrival;
-    private float blockedSince = -1f, squeezedSince = -1f, walledSince = -1f, replanAfter = -1f, elbowSince = -1f, elbowLast = -1f; private Vector3 sidestep;
-    private uint progressVersion = uint.MaxValue, finishingVersion = uint.MaxValue; private float progressBest, progressAt;
+    private float blockedSince = -1f, walledSince = -1f, replanAfter = -1f; private BistroBuilderCrowd.Body crowd;
     private static readonly List<WaiterMovementView> onDuty = new List<WaiterMovementView>();
-    private float Nearest(Vector3 p)
-    {
-        float near = 9f;
-        for (int i = 0; i < onDuty.Count; i++) if (onDuty[i] != null && onDuty[i] != this) near = Mathf.Min(near, Vector2.Distance(new Vector2(p.x, p.z), new Vector2(onDuty[i].transform.position.x, onDuty[i].transform.position.z)));
-        return near;
-    }
-
     // ───────── cruzarse con un compañero ─────────
     /// <summary>Hacia dónde quiere ir ahora (cero si está parado) y lo que se mueve de verdad.</summary>
     public Vector3 IntendedDirection { get; private set; }
@@ -319,122 +311,91 @@ public sealed class WaiterMovementView : MonoBehaviour
     public bool CarriesTray { get; set; }
     public Vector3 BodyPosition { get; set; }
     public static IReadOnlyList<WaiterMovementView> OnDuty => onDuty;
-    private bool Going => isMoving && !passQueueHolding && IntendedDirection != Vector3.zero;
+    /// <summary>Espera su turno en la fila del pase.</summary>
+    public bool IsQueued => passQueueHolding || passQueueWaiting;
 
-    /// <summary>
-    /// Cuánto apartarse de lado (en metros) para pasar limpio junto a los compañeros con los que se va a cruzar en el próximo segundo y medio.
-    /// Los dos se abren a su izquierda, así las bandejas (mano izquierda) quedan por fuera; si el otro ya va claramente por un lado, se respeta.
-    /// </summary>
-    public Vector3 Sidestep(Vector3 me, bool body)
+    private BistroBuilderWaiterServicePresentation presentation; private float returnToSpotAt = -1f, nextLook, replaceAfter;
+    /// <summary>Se apunta entre la gente que hay de pie en la sala: así todos cuentan con él y él con todos (BistroBuilderCrowd).</summary>
+    private void JoinCrowd()
     {
-        if (!Going) return Vector3.zero;
-        Vector3 dir = IntendedDirection, left = Vector3.Cross(dir, Vector3.up), v = dir * Mathf.Max(currentSpeed, .8f), total = Vector3.zero;
-        for (int i = 0; i < onDuty.Count; i++)
-        {
-            var o = onDuty[i]; if (o == null || o == this) continue;
-            Vector3 rel = (body ? o.BodyPosition : o.transform.position) - me; rel.y = 0f; float away = rel.magnitude; if (away > 2.8f || away < .001f) continue;
-            if (Vector3.Dot(rel, dir) < -.15f) continue;   // ya ha quedado atrás
-            Vector3 ov = o.Going ? o.IntendedDirection * Mathf.Max(o.currentSpeed, .8f) : Vector3.zero, rv = ov - v;
-            float t = rv.sqrMagnitude > .01f ? Mathf.Clamp(-Vector3.Dot(rel, rv) / rv.sqrMagnitude, 0f, 1.8f) : 0f;
-            Vector3 c = rel + rv * t; float x = -Vector3.Dot(c, left), along = Vector3.Dot(c, dir);
-            bool onRight = x > -.12f; float need = .74f + (CarriesTray && !onRight ? .14f : 0f) + (o.CarriesTray && !o.Going ? .10f : 0f);
-            if (c.magnitude >= need || Mathf.Abs(along) > need) continue;
-            float shift = Mathf.Max(0f, onRight ? need - x : need + x);
-            bool also = o.Going && Vector3.Dot(-rel, o.IntendedDirection) > -.15f && !(o.aligningContact && o.ServiceApproachDistance < .9f);
-            total += left * ((onRight ? 1f : -1f) * shift * (also ? .60f : 1f) * Mathf.InverseLerp(1.8f, .7f, t));
-        }
-        // Los clientes que llegan o se van andan en grupo y no se apartan: les cede el paso entero.
-        if (BistroBuilderWaiterObstacles.WalkingGroup(me, left, 3.2f, out Vector3 centre, out Vector3 theirs, out float spread))
-        {
-            Vector3 rel = centre - me, rv = theirs - v; rel.y = 0f;
-            float t = rv.sqrMagnitude > .01f ? Mathf.Clamp(-Vector3.Dot(rel, rv) / rv.sqrMagnitude, 0f, 2f) : 0f; Vector3 c = rel + rv * t;
-            float x = -Vector3.Dot(c, left), need = .46f + spread; bool onRight = x > -.12f;
-            if (Mathf.Abs(x) < need && Mathf.Abs(Vector3.Dot(c, dir)) < need && Vector3.Dot(rel, dir) > -.3f)
-                return Vector3.ClampMagnitude(total + left * ((onRight ? need - x : -(need + x)) * Mathf.InverseLerp(2f, 1.1f, t)), 1.05f);
-        }
-        return Vector3.ClampMagnitude(total, .62f);
+        if (presentation == null) presentation = GetComponent<BistroBuilderWaiterServicePresentation>();
+        bool going = isMoving && !passQueueHolding && currentDestination != null;
+        crowd = BistroBuilderCrowd.Report(this, 0, transform.position, .24f);
+        crowd.going = crowd.steers = going; crowd.tray = CarriesTray ? .10f : 0f; crowd.face = transform.forward;
+        crowd.movable = passQueueHolding || !isMoving && waiter.CurrentState == WaiterState.Idle && !(presentation != null && presentation.IsBusy);
+        crowd.rank = (going && LeavingRail ? 4 : going && EnteringRail ? 2 : 0) + (CarriesTray ? 2 : 1); crowd.path = routePoints; crowd.next = currentRouteIndex; Vector3 end = GetArrivalPosition(); end.y = 0f; crowd.end = end;
+        if (!going) { crowd.wish = crowd.v = Vector3.zero; crowd.heldSince = -1f; crowd.yieldTo = null; }
+    }
+    /// <summary>Entre dos sillas no se puede abrir: sigue recto o espera.</summary>
+    private bool OnRail => LeavingRail || EnteringRail && Time.time > railOffUntil;
+    // Detrás de la barra hay sitio para cruzarse: no cuenta como hueco entre sillas.
+    private bool LeavingRail => (chairDoors & 1) != 0 && (behindBar & 1) == 0 && currentRouteIndex == 0;
+    private bool EnteringRail => (chairDoors & 2) != 0 && (behindBar & 2) == 0 && currentRouteIndex >= routePoints.Count - 1 && routePoints.Count > 1;
+    private int behindBar; private float railOffUntil = -1f;
+    /// <summary>De pie encima de otro o metido en una silla (al colocarse el turno, por ejemplo).</summary>
+    private bool Cramped => crowd != null && (BistroBuilderCrowd.Taken(crowd, crowd.at, .45f) || BistroBuilderWaiterObstacles.Push(transform.position, .17f, true).magnitude > .03f);
+    private bool Asked(out Vector3 aside)
+    {
+        aside = default; if (crowd == null || crowd.asideFor == null) return false; aside = crowd.aside; aside.y = transform.position.y; crowd.asideFor = null;
+        Vector3 d = aside - transform.position; d.y = 0f; return d.magnitude > .12f;
     }
 
-    /// <summary>¿Estoy en medio del camino de un compañero que sale con la bandeja cargada? Entonces, un paso a un lado.</summary>
-    private bool MakeWay(out Vector3 to)
+    /// <summary>Anda hacia el siguiente punto de su camino contando con los que tiene cerca. Sustituye a los apaños de antes (apartarse, dar pasos atrás, codos).</summary>
+    private void CrowdStep(string ownerId, Vector3 goal)
     {
-        to = transform.position; if (CarriesTray) return false;
-        foreach (var o in onDuty)
+        float dt = Time.deltaTime; if (dt <= 0f) return; Vector3 here = transform.position, arrival = GetArrivalPosition(), heading = goal - here; heading.y = 0f;
+        float distance = Vector3.Distance(here, arrival);
+        // Entrando a un hueco se encuentra de frente al que sale: puede echarse atrás, no se quedan los dos clavados.
+        if (EnteringRail && crowd.heldSince >= 0f && Time.time - crowd.heldSince > .6f && !BistroBuilderCrowd.Taken(crowd, crowd.end, .5f)) railOffUntil = Time.time + 2.5f;
+        bool rail = OnRail;
+        IntendedDirection = heading.magnitude > .02f ? heading.normalized : Vector3.zero;
+        float stoppingSpeed = Mathf.Sqrt(2f * serviceAcceleration * Mathf.Max(0f, distance - arrivalDistance * 0.5f));
+        currentSpeed = Mathf.MoveTowards(currentSpeed, Mathf.Min(movementSpeed, stoppingSpeed), serviceAcceleration * dt);
+        float pace = Mathf.Max(.025f, currentSpeed);
+        // Primero se gira y luego echa a andar; al llegar se va encarando a la mesa en el último medio metro.
+        bool last = distance <= arrivalDistance * 2f; Vector3 facing = last ? ArrivalFacing() : crowd.v.magnitude > .30f ? crowd.v : heading; facing.y = 0f;
+        if (!last && facing.sqrMagnitude > .0001f)
         {
-            if (o == null || o == this || !o.CarriesTray || !o.isMoving || o.IntendedDirection == Vector3.zero) continue;
-            Vector3 rel = transform.position - o.transform.position, dir = o.IntendedDirection; rel.y = 0f; float ahead = Vector3.Dot(rel, dir);
-            if (rel.magnitude > 1.25f || ahead < -.10f) continue;
-            Vector3 left = Vector3.Cross(dir, Vector3.up), aside = rel - dir * ahead; float off = aside.magnitude; if (off > .72f) continue;
-            // La bandeja va a su izquierda: si duda, se aparta hacia la derecha de él.
-            Vector3 way = off > .08f ? aside / off : -left; float metres = 1.05f * Time.deltaTime;
-            foreach (Vector3 d in new[] { way, (way + dir).normalized, dir })
-            {
-                Vector3 p = transform.position + d * metres; bool free = BistroBuilderWaiterObstacles.Push(p, .2f, true).magnitude < .01f;
-                for (int i = 0; free && i < onDuty.Count; i++)
-                {
-                    var q = onDuty[i]; if (q == null || q == this) continue; Vector3 g = p - q.transform.position, h = transform.position - q.transform.position; g.y = h.y = 0f;
-                    if (g.magnitude < .50f && g.magnitude < h.magnitude) free = false;
-                }
-                if (free) { to = p; return true; }
-            }
+            Vector3 way = heading.sqrMagnitude > .0001f ? heading : facing;
+            pace *= Mathf.Lerp(.12f, 1f, Mathf.InverseLerp(95f, 40f, Mathf.Min(Vector3.Angle(transform.forward, way), Vector3.Angle(transform.forward, facing))));
+            Vector3 arrive = ArrivalFacing(); arrive.y = 0f;
+            if (distance < .55f && currentRouteIndex >= routePoints.Count - 1 && arrive.sqrMagnitude > .0001f && Vector3.Angle(facing, arrive) < 110f)
+                facing = Vector3.Slerp(facing.normalized, arrive.normalized, Mathf.SmoothStep(0f, .75f, 1f - distance / .55f));
         }
-        return false;
+        if (facing.sqrMagnitude > .0001f) transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(facing), TurnStep(facing));
+
+        Vector3 to = BistroBuilderCrowd.Step(navigationService, BistroBuilderNavigationAgentMask.Waiter, crowd, goal, pace, rail, dt);
+        to.y = Mathf.MoveTowards(here.y, goal.y, Mathf.Max(.2f, pace) * dt); transform.position = to;
+        // Si ha tenido que frenar o dar un rodeo, vuelve a coger velocidad desde lo que lleva, no de golpe.
+        currentSpeed = Mathf.Min(currentSpeed, crowd.v.magnitude / Mathf.Max(.12f, pace / Mathf.Max(.025f, currentSpeed)) + .10f + serviceAcceleration * dt);
+        navigationService.ReportNavigationPosition(ownerId, to); navigationService.RefreshDestination(ownerId);
+
+        // Si se ha apartado tanto que en línea recta tiene un mueble por medio, vuelve a buscar el camino.
+        bool walled = !rail && distance > 1f && !crowd.Yielding && (chairDoors & 2) == 0 | currentRouteIndex < routePoints.Count - 2 && BistroBuilderCrowd.Walled(navigationService, BistroBuilderNavigationAgentMask.Waiter, to, goal, .9f);
+        if (!walled) walledSince = -1f; else if (walledSince < 0f) walledSince = Time.time;
+        if (crowd.wantsRoute || walledSince >= 0f && Time.time - walledSince > .35f && Time.time > replanAfter)
+        {
+            crowd.wantsRoute = false; walledSince = -1f; replanAfter = Time.time + 1.5f;
+            RebuildRouteTo(arrival, BistroBuilderNavigationReplanLevel.RouteSuffixRepair); return;
+        }
+        while (currentRouteIndex < routePoints.Count - 1)
+        {
+            Vector3 off = to - routePoints[currentRouteIndex]; off.y = 0f;
+            bool door = LeavingRail || (chairDoors & 2) != 0 && (behindBar & 2) == 0 && currentRouteIndex == routePoints.Count - 2;
+            if (off.magnitude <= WaypointDistance || door && currentRouteIndex == 0 && off.magnitude < .35f && BistroBuilderCrowd.Taken(crowd, routePoints[0], .55f) || !door && BistroBuilderCrowd.Reached(to, routePoints, currentRouteIndex, .10f)) currentRouteIndex++; else break;
+        }
+        // Iba a esperar a un rincón y alguien se ha puesto ahí: se queda donde está o se busca otro, no empuja.
+        if (distance < 1.3f && crowd.heldSince >= 0f && Time.time - crowd.heldSince > .8f && Time.time > replaceAfter && BistroBuilderCrowd.Taken(crowd, crowd.end, .5f))
+        {
+            replaceAfter = Time.time + 2f;
+            if (passQueueWaiting) { passQueueSlot = QueuePlace(to); RetargetQueueMovement(ownerId, passQueueSlot); return; }
+            // Tampoco hace falta pisar el punto exacto de la barra o de la mesa si un compañero trabaja ahí: atiende desde al lado.
+            bool beside = distance < .85f && !aligningContact && currentDestination != kitchenPickupFloorApproach && currentDestination != contactApproach && Time.time - crowd.heldSince > 1.4f;
+            if (currentDestination == idleSpot || currentDestination == trayStation || beside) { hasReservedArrival = true; reservedArrivalPosition = to; }
+            else replaceAfter = Time.time + .3f;
+        }
+        TryCompleteCurrentMovement();
     }
-
-    private float backUntil = -1f; private WaiterMovementView backFrom;
-    private bool Stuck(float seconds) => isMoving && progressVersion == movementRequestVersion && BistroBuilderWaiterClock.Now - progressAt > seconds;
-    /// <summary>Quién pasa primero si dos se quedan cara a cara: el que sale de entre dos sillas, luego el que lleva la bandeja cargada.</summary>
-    private int PassingRank => ((chairDoors & 1) != 0 && currentRouteIndex == 0 ? 2 : 0) + (CarriesTray ? 1 : 0);
-
-    /// <summary>Dos camareros atascados uno frente a otro: el que tiene menos prisa da unos pasos atrás, deja salir al otro y luego sigue.</summary>
-    private bool StepBack(out Vector3 to)
-    {
-        to = transform.position; if (!useServiceMotion) return false;
-        if (backUntil < 0f)
-        {
-            if (!Stuck(1.1f)) return false;
-            foreach (var o in onDuty)
-            {
-                if (o == null || o == this || !o.Going || !o.Stuck(.5f) || o.backUntil >= 0f) continue;
-                Vector3 d = o.transform.position - transform.position; d.y = 0f; if (d.magnitude > .95f) continue;
-                int mine = PassingRank, theirs = o.PassingRank;
-                if (mine > theirs || (mine == theirs && waiter.WaiterId < o.waiter.WaiterId)) continue;
-                backFrom = o; backUntil = BistroBuilderWaiterClock.Now + 2.6f; break;
-            }
-            if (backUntil < 0f) return false;
-        }
-        Vector3 off = backFrom != null ? transform.position - backFrom.transform.position : Vector3.forward * 9f; off.y = 0f;
-        if (backFrom == null || BistroBuilderWaiterClock.Now > backUntil || off.magnitude > 1.25f) { backUntil = -1f; backFrom = null; progressAt = BistroBuilderWaiterClock.Now; return false; }
-        Vector3 way = off.sqrMagnitude > 1e-4f ? off.normalized : -transform.forward, dir = backFrom.IntendedDirection, across = Vector3.Cross(Vector3.up, dir != Vector3.zero ? dir : way);
-        if (Vector3.Dot(across, way) < 0f) across = -across;
-        float metres = .85f * Time.deltaTime, here = BistroBuilderWaiterObstacles.Push(transform.position, .20f, true).magnitude;
-        foreach (Vector3 d in new[] { (way + across).normalized, way, across, (way - across).normalized })
-        {
-            Vector3 p = transform.position + d * metres;
-            if (BistroBuilderWaiterObstacles.Push(p, .20f, true).magnitude > here + .0005f || Vector2.Distance(new Vector2(p.x, p.z), new Vector2(backFrom.transform.position.x, backFrom.transform.position.z)) < off.magnitude) continue;
-            bool free = true; foreach (var q in onDuty) if (q != null && q != this && q != backFrom) { Vector3 g = p - q.transform.position, h = transform.position - q.transform.position; g.y = h.y = 0f; if (g.magnitude < .55f && g.magnitude < h.magnitude) free = false; }
-            if (free) { to = p; break; }
-        }
-        return true;   // si no hay por dónde, al menos espera quieto
-    }
-
-    /// <summary>Hueco de espera del pase, corrido hacia el lado contrario a la sala: el que sale con la bandeja cargada no se encuentra al siguiente de frente.</summary>
-    private Vector3 QueueAside(Vector3 slot)
-    {
-        if (!useServiceMotion || currentDestination == null || navigationService == null) return slot;
-        Vector3 away = PassAwayDirection(currentDestination), lateral = Vector3.Cross(Vector3.up, away), mean = Vector3.zero; int n = 0;
-        foreach (var s in BistroBuilderWaiterObstacles.Still) if (s.kind == BistroBuilderWaiterObstacles.Kind.Table) { mean += s.center; n++; }
-        if (n == 0) return slot;
-        float side = Vector3.Dot(mean / n - currentDestination.position, lateral) > 0f ? -1f : 1f; string owner = GetNavigationOwnerId();
-        foreach (float metres in new[] { .85f, .60f })
-        {
-            Vector3 p = slot + lateral * (side * metres);
-            if (BistroBuilderWaiterObstacles.Push(p, .25f, true).sqrMagnitude > .0004f || !navigationService.IsStandPointFree(owner, p, circulationRadius, true)) continue;
-            if (navigationService.TryBuildRoute(owner + ":probe", BistroBuilderNavigationAgentMask.Waiter, transform.position, p, circulationRadius, probeRoute, out _, out _)) return p;
-        }
-        return slot;
-    }
-
     private int plannedNavigationRevision;
     public BistroBuilderWaiterRouteKind CurrentRouteKind =>
         routingService != null ? routingService.LastRouteKind : BistroBuilderWaiterRouteKind.DirectFallback;
@@ -491,7 +452,7 @@ public sealed class WaiterMovementView : MonoBehaviour
 
     private void OnDisable()
     {
-        onDuty.Remove(this);
+        onDuty.Remove(this); BistroBuilderCrowd.Forget(this, 0); BistroBuilderCrowd.Release(this);
         if (waiter != null)
         {
             waiter.StateChanged -= HandleWaiterStateChanged;
@@ -534,7 +495,24 @@ public sealed class WaiterMovementView : MonoBehaviour
         }
         driftFrom = transform.position; driftPrimed = true;
 
-        if (!isMoving || currentDestination == null) { IntendedDirection = Vector3.zero; return; }
+        if (useServiceMotion && navigationService != null) JoinCrowd();
+        if (!isMoving || currentDestination == null)
+        {
+            IntendedDirection = Vector3.zero;
+            // Libre y parado en medio del paso de alguien: se quita de ahí andando.
+            if (Asked(out Vector3 aside) && waiter.CurrentState == WaiterState.Idle && !(presentation != null && presentation.IsBusy))
+            {
+                if (idleRelocationRoutine != null) { StopCoroutine(idleRelocationRoutine); idleRelocationRoutine = null; }
+                WalkToIdleSpot(aside, transform.forward); returnToSpotAt = BistroBuilderWaiterClock.Now + 3f;
+            }
+            else if (crowd != null && crowd.movable && Time.time > nextLook)
+            {   // dos libres en el mismo sitio (al empezar el turno, por ejemplo): uno se busca otro
+                nextLook = Time.time + 1f + (waiter.WaiterId % 5) * .23f;
+                if (idleRelocationRoutine == null && Cramped) ScheduleIdleRelocationAwayFromPass();
+            }
+            if (returnToSpotAt > 0f && BistroBuilderWaiterClock.Now > returnToSpotAt) { returnToSpotAt = -1f; if (waiter.CurrentState == WaiterState.Idle) ScheduleIdleRelocationAwayFromPass(); }
+            return;
+        }
 
         if ((passQueueWaiting || passQueuePending) && TickPassQueue(ownerId)) return;
 
@@ -545,42 +523,20 @@ public sealed class WaiterMovementView : MonoBehaviour
             ReplanCurrentRoute(BistroBuilderNavigationReplanLevel.RouteSuffixRepair);
 
         // Si al dejar pasar a alguien lo han sacado del hueco entre dos sillas, vuelve a entrar por delante: en diagonal se queda atascado en el respaldo.
-        if (useServiceMotion && (chairDoors & 2) != 0 && routePoints.Count >= 2 && currentRouteIndex == routePoints.Count - 1)
+        if (useServiceMotion && (chairDoors & 2) != 0 && (behindBar & 2) == 0 && Time.time > railOffUntil && routePoints.Count >= 2 && currentRouteIndex == routePoints.Count - 1)
         {
             Vector3 door = routePoints[currentRouteIndex - 1], axis = routePoints[currentRouteIndex] - door, off = transform.position - door; axis.y = off.y = 0f;
             float length = axis.magnitude, inward = length > .01f ? Vector3.Dot(off, axis / length) : 0f;
             if (length > .15f && inward < length * .7f && (off - axis / length * inward).magnitude > .17f) currentRouteIndex--;
         }
 
+        if (useServiceMotion && navigationService != null && !((chairDoors & 1) != 0 && currentRouteIndex == 0))
+            BistroBuilderCrowd.Around(navigationService, BistroBuilderNavigationAgentMask.Waiter, crowd, routePoints, currentRouteIndex, (chairDoors & 2) != 0 ? 1 : 0);
+
         Vector3 movementTarget = currentRouteIndex < routePoints.Count
             ? routePoints[currentRouteIndex]
             : GetArrivalPosition();
-        Vector3 plannedTarget = movementTarget;
-        if (useServiceMotion)
-        {
-            Vector3 heading = movementTarget - transform.position; heading.y = 0f; float ahead = heading.magnitude;
-            IntendedDirection = ahead > .02f ? heading / ahead : Vector3.zero;
-            bool door = (chairDoors & 1) != 0 && currentRouteIndex == 0 || (chairDoors & 2) != 0 && currentRouteIndex >= routePoints.Count - 2;
-            if (!door && ahead > .05f && Vector3.Distance(transform.position, GetArrivalPosition()) > .9f)
-            {
-                Vector3 aside = Sidestep(transform.position, false);
-                sidestep = Vector3.Lerp(sidestep, aside, 1f - Mathf.Exp(-7f * Time.deltaTime));
-                if (sidestep.magnitude > .03f)
-                {
-                    Vector3 aim = transform.position + IntendedDirection * .85f + sidestep * 1.25f; aim.y = movementTarget.y;
-                    if (BistroBuilderWaiterObstacles.Push(Vector3.Lerp(transform.position, aim, .45f), .22f, true).magnitude < .02f) movementTarget = aim;
-                }
-            }
-            else sidestep = Vector3.zero;
-            if (StepBack(out Vector3 back))
-            {
-                currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, serviceAcceleration * Time.deltaTime);
-                Vector3 look = backFrom != null ? backFrom.transform.position - transform.position : transform.forward; look.y = 0f;
-                if (look.sqrMagnitude > .0001f) transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(look), 120f * Time.deltaTime);
-                transform.position = back; navigationService?.ReportNavigationPosition(ownerId, transform.position); navigationService?.RefreshDestination(ownerId); return;
-            }
-        }
-
+        if (useServiceMotion && navigationService != null) { CrowdStep(ownerId, movementTarget); return; }
         float stepSpeed = movementSpeed;
         if (useServiceMotion)
         {
@@ -604,21 +560,7 @@ public sealed class WaiterMovementView : MonoBehaviour
 
         Vector3 proposed = transform.position;
         BistroBuilderNavigationLocalMoveDecision decision = default;
-        // Junto a su sitio y sin nadie cerca no hay nada que negociar: si lleva casi un segundo sin acercarse, termina él los últimos pasos.
-        bool finishing = false;
-        if (useServiceMotion && navigationService != null)
-        {
-            float left = Vector3.Distance(transform.position, GetArrivalPosition());
-            if (progressVersion != movementRequestVersion || left < progressBest - .015f) { progressVersion = movementRequestVersion; progressBest = left; progressAt = BistroBuilderWaiterClock.Now; }
-            if (left < 1.1f && (finishingVersion == movementRequestVersion || BistroBuilderWaiterClock.Now - progressAt > .8f))
-            {
-                Vector3 step = Vector3.MoveTowards(transform.position, plannedTarget, Mathf.Clamp(currentSpeed, .35f, .9f) * Time.deltaTime);
-                float near = Nearest(step);
-                finishing = (near > .50f || near >= Nearest(transform.position)) && BistroBuilderWaiterObstacles.Push(step, .12f, true).magnitude <= BistroBuilderWaiterObstacles.Push(transform.position, .12f, true).magnitude + .002f;
-                if (finishing) { finishingVersion = movementRequestVersion; movementTarget = plannedTarget; proposed = step; }
-            }
-        }
-        bool canMove = finishing || navigationService == null ||
+        bool canMove = navigationService == null ||
             navigationService.TryResolveMovementStep(
                 ownerId,
                 BistroBuilderNavigationAgentMask.Waiter,
@@ -630,13 +572,6 @@ public sealed class WaiterMovementView : MonoBehaviour
                 Time.deltaTime,
                 out proposed,
                 out decision);
-        if (!canMove && navigationService != null && movementTarget != plannedTarget)
-        {   // por ese lado no cabe: por donde iba
-            movementTarget = plannedTarget;
-            canMove = navigationService.TryResolveMovementStep(ownerId, BistroBuilderNavigationAgentMask.Waiter, transform.position, movementTarget,
-                stepSpeed, circulationRadius, 0, Time.deltaTime, out proposed, out decision);
-        }
-
         if (navigationService == null)
         {
             proposed = Vector3.MoveTowards(
@@ -678,66 +613,6 @@ public sealed class WaiterMovementView : MonoBehaviour
         }
 
         blockedSince = -1f;
-        // Al apartarse de un compañero no se mete en una silla ni en un comensal: sigue recto o espera a que pase.
-        if (useServiceMotion && navigationService != null && !finishing)
-        {
-            float before = BistroBuilderWaiterObstacles.Push(transform.position, .15f, true).magnitude, after = BistroBuilderWaiterObstacles.Push(proposed, .15f, true).magnitude;
-            if (after > .02f && after > before + .0005f && (currentRouteIndex < routePoints.Count - 1 || BistroBuilderWaiterObstacles.Push(GetArrivalPosition(), .15f, true).magnitude < .02f))
-            {
-                Vector3 straight = Vector3.MoveTowards(transform.position, movementTarget, stepSpeed * Time.deltaTime);
-                float now = Nearest(transform.position), then = Nearest(straight);
-                if (BistroBuilderWaiterObstacles.Push(straight, .15f, true).magnitude <= Mathf.Max(before, .02f) + .0005f && (then > .52f || then >= now)) { proposed = straight; squeezedSince = -1f; }
-                else
-                {   // espera un momento a que pase; si sigue ahí, resbala por el borde de la silla, nunca a través
-                    if (squeezedSince < 0f) squeezedSince = Time.time;
-                    if (now < .85f && Time.time - squeezedSince < .8f) proposed = transform.position;
-                    else proposed = Vector3.MoveTowards(transform.position, proposed + BistroBuilderWaiterObstacles.Push(proposed, .15f, true), Mathf.Max(.6f, stepSpeed) * Time.deltaTime);
-                }
-            }
-            else squeezedSince = -1f;
-            // Si lo han apartado tanto que en línea recta tiene sillas por medio, no insiste contra ellas: busca otra vez el camino.
-            Vector3 toward = movementTarget - transform.position; toward.y = 0f; bool walled = false;
-            for (float m = .15f; !walled && m < Mathf.Min(.9f, toward.magnitude - .10f); m += .15f) walled = BistroBuilderWaiterObstacles.Push(transform.position + toward.normalized * m, .10f, true).magnitude > .06f;
-            if (!walled) walledSince = -1f;
-            else if (walledSince < 0f) walledSince = Time.time;
-            else if (Time.time - walledSince > .5f && Time.time > replanAfter)
-            {
-                walledSince = -1f; replanAfter = Time.time + 1.5f; transform.position = proposed;
-                navigationService.ReportNavigationPosition(ownerId, transform.position); navigationService.RefreshDestination(ownerId);
-                RebuildRouteTo(GetArrivalPosition(), BistroBuilderNavigationReplanLevel.RouteSuffixRepair); return;
-            }
-        }
-        // Quien va de vacío al pase cede el sitio al que sale con la bandeja cargada: se aparta de su camino en vez de quedarse los dos cara a cara.
-        if (useServiceMotion && (passQueueWaiting || passQueuePending || inPassQueue) && MakeWay(out Vector3 way)) proposed = way;
-        // Dos camareros no ocupan nunca el mismo sitio: si el paso lo mete en un compañero, le bordea; y si no hay por dónde, espera.
-        if (useServiceMotion && navigationService != null)
-        {
-            const float Elbow = .47f; float now = Nearest(transform.position), then = Nearest(proposed);
-            // Un cliente que se marcha cuenta igual que un compañero.
-            bool walker = BistroBuilderWaiterObstacles.Walker(proposed, Mathf.Min(then, .44f), out Vector3 customer);
-            if (walker) { then = Vector2.Distance(new Vector2(customer.x, customer.z), new Vector2(proposed.x, proposed.z)); now = Vector2.Distance(new Vector2(customer.x, customer.z), new Vector2(transform.position.x, transform.position.z)); }
-            if (then < Elbow && then < now - .0003f)
-            {
-                if (elbowSince < 0f || Time.time - elbowLast > .6f) elbowSince = Time.time;
-                elbowLast = Time.time;
-                if (Time.time - elbowSince < 3f || then < .30f)
-                {
-                    Vector3 other = walker ? customer : proposed; float close = 9f;
-                    if (!walker) foreach (var o in onDuty) if (o != null && o != this) { float d = Vector2.Distance(new Vector2(o.transform.position.x, o.transform.position.z), new Vector2(proposed.x, proposed.z)); if (d < close) { close = d; other = o.transform.position; } }
-                    Vector3 step = proposed - transform.position, away = transform.position - other; away.y = 0f; away = away.sqrMagnitude > 1e-5f ? away.normalized : -transform.forward; float height = step.y; step.y = 0f;
-                    float wanted = step.magnitude; step += away * Mathf.Max(0f, -Vector3.Dot(step, away));
-                    if (step.magnitude < wanted * .35f) step += Vector3.Cross(-away, Vector3.up) * (wanted * .5f);   // de frente: cada uno por su izquierda
-                    if (walker && now < .42f) step += away * (.7f * Time.deltaTime);
-                    step.y = height; Vector3 round = transform.position + step;
-                    proposed = BistroBuilderWaiterObstacles.Push(round, .15f, true).magnitude <= BistroBuilderWaiterObstacles.Push(transform.position, .15f, true).magnitude + .001f ? round : transform.position;
-                }
-            }
-        }
-        if (Trace && Time.time > traceAt && BistroBuilderWaiterObstacles.Push(proposed, .12f, false).magnitude > .03f)
-        {
-            traceAt = Time.time + .25f; BistroBuilderNavigationDecisionTrace seen = null; navigationService?.TryGetNavigationTrace(ownerId, out seen);
-            Debug.Log("[ROCE] Camarero " + waiter.WaiterId + " en " + transform.position.ToString("0.00") + " hacia " + movementTarget.ToString("0.00") + " (punto " + currentRouteIndex + " de " + routePoints.Count + "), paso a " + proposed.ToString("0.000") + ", velocidad " + decision.velocity.ToString("0.00") + ": " + (seen != null ? seen.lastDecision : ""), this);
-        }
         transform.position = proposed;
         navigationService?.ReportNavigationPosition(ownerId, transform.position);
         navigationService?.RefreshDestination(ownerId);
@@ -746,11 +621,6 @@ public sealed class WaiterMovementView : MonoBehaviour
         {
             Vector3 point = routePoints[currentRouteIndex], off = transform.position - point; off.y = 0f;
             if (off.sqrMagnitude <= WaypointDistance * WaypointDistance) currentRouteIndex++;
-            else if (useServiceMotion && off.magnitude < .75f && !((chairDoors & 1) != 0 && currentRouteIndex == 0) && !((chairDoors & 2) != 0 && currentRouteIndex >= routePoints.Count - 2))
-            {   // si al apartarse ya lo ha dejado al lado, no vuelve atrás a pisarlo
-                Vector3 next = routePoints[currentRouteIndex + 1] - point; next.y = 0f;
-                if (Vector3.Dot(off, next) > 0f) currentRouteIndex++;
-            }
         }
 
         TryCompleteCurrentMovement();
@@ -1110,7 +980,7 @@ public sealed class WaiterMovementView : MonoBehaviour
     {
         foreach (var o in onDuty)
         {
-            if (o == null || o == this || !o.Going) continue; Vector3 d = transform.position - o.transform.position; d.y = 0f;
+            if (o == null || o == this || !o.isMoving || o.IntendedDirection == Vector3.zero) continue; Vector3 d = transform.position - o.transform.position; d.y = 0f;
             if (d.magnitude < .95f && Vector3.Dot(d.normalized, o.IntendedDirection) > .3f) return true;
         }
         return false;
@@ -1132,32 +1002,40 @@ public sealed class WaiterMovementView : MonoBehaviour
         bool amongTables = offset.magnitude > 1.6f;
         if (amongTables && !useServiceMotion) yield break;
 
-        Vector3 away = new Vector3(-pass.x, 0f, -pass.z);
-        if (away.sqrMagnitude < 0.01f) { away = -kitchen.PickupPoint.forward; away.y = 0f; }
-        if (away.sqrMagnitude < 0.01f) away = Vector3.back;
-        away.Normalize();
-        Vector3 lateral = Vector3.Cross(Vector3.up, away);
-        Vector3 spot = pass + WaitingSpotOffset(away, lateral);
-        spot.y = transform.position.y;
         if (amongTables)
         {
-            // Libre entre las mesas tapa el pasillo a los demás: si no le sale otra cosa enseguida, vuelve a su sitio junto a la cocina.
+            // Libre entre las mesas tapa el pasillo a los demás: si no le sale otra cosa enseguida, se va a un sitio tranquilo.
             // Si alguien ya está intentando pasar por ahí, se va sin esperar.
-            for (float waited = 0f; waited < 1.5f && !InTheWay(); waited += .2f)
+            for (float waited = 0f; waited < 1.5f && !InTheWay() && !Cramped; waited += .2f)
             {
                 yield return new WaitForSeconds(.2f);
                 if (waiter == null || waiter.CurrentState != WaiterState.Idle || isMoving) yield break;
             }
-            Vector3 already = spot - transform.position; already.y = 0f; if (already.magnitude < .8f) yield break;
         }
-
-        if (navigationService != null && !navigationService.TryBuildRoute(GetNavigationOwnerId() + ":probe",
-                BistroBuilderNavigationAgentMask.Waiter, transform.position, spot, circulationRadius, probeRoute, out _, out _))
-            yield break;
+        if (!QuietSpot(pass, IdleFromPass, out Vector3 spot)) yield break;
+        Vector3 already = spot - transform.position; already.y = 0f; if (already.magnitude < .3f) yield break;
         if (waiter.CurrentState != WaiterState.Idle || isMoving) yield break;
+        WalkToIdleSpot(spot, pass - spot);
+    }
 
+    private const float IdleFromPass = 2.6f; private const int NearPass = 3;
+    /// <summary>Un rincón donde esperar sin estorbar (junto a la pared, fuera de los caminos entre cocina, mesas y puerta), uno para cada camarero.</summary>
+    private bool QuietSpot(Vector3 pass, float fromPass, out Vector3 spot)
+    {
+        spot = transform.position; return navigationService != null && BistroBuilderCrowd.Claim(navigationService, this, transform.position, pass, transform.position.y, circulationRadius, fromPass, out spot);
+    }
+    private bool queueNear;
+    /// <summary>Junto al pase solo esperan los tres siguientes, a un lado; el resto aguarda en un rincón hasta que le falte poco, en vez de hacer fila por mitad de la sala.</summary>
+    private Vector3 QueuePlace(Vector3 slot)
+    {
+        if (!useServiceMotion || currentDestination == null) return slot;
+        queueNear = navigationService.GetServiceQueueIndex(PassQueueId, GetNavigationOwnerId()) <= NearPass;
+        return QuietSpot(currentDestination.position, queueNear ? 1.3f : 3.6f, out Vector3 spot) ? new Vector3(spot.x, slot.y, spot.z) : slot;
+    }
+    private void WalkToIdleSpot(Vector3 spot, Vector3 facing)
+    {
         if (idleSpot == null) idleSpot = new GameObject("BB_WaiterIdleSpot_" + waiter.WaiterId).transform;
-        idleSpot.SetPositionAndRotation(spot, Quaternion.LookRotation(-away));
+        facing.y = 0f; idleSpot.SetPositionAndRotation(spot, Quaternion.LookRotation(facing.sqrMagnitude > .01f ? facing : Vector3.forward));
         BeginMovement(idleSpot);
     }
 
@@ -1199,6 +1077,7 @@ public sealed class WaiterMovementView : MonoBehaviour
     )
     {
         CancelDeferredArrival();
+        if (destination != idleSpot && destination != trayStation) BistroBuilderCrowd.Release(this);
         currentDestination = destination;
         routePoints.Clear();
         currentRouteIndex = 0;
@@ -1244,7 +1123,7 @@ public sealed class WaiterMovementView : MonoBehaviour
                         PassAwayDirection(destination), BistroBuilderNavigationAgentMask.Waiter, circulationRadius, out Vector3 slot))
                 {
                     passQueueWaiting = true;
-                    slot = QueueAside(slot);
+                    slot = QueuePlace(slot);
                     passQueueSlot = slot;
                     target = slot;
                 }
@@ -1482,6 +1361,8 @@ public sealed class WaiterMovementView : MonoBehaviour
             BistroBuilderNavigationReplanLevel.Steering)
     {
         currentRouteIndex = 0;
+        behindBar = 0;
+        if (useServiceMotion && navigationService != null && RouteBehindBar(target)) return;
 
         if (navigationService != null)
         {
@@ -1534,13 +1415,31 @@ public sealed class WaiterMovementView : MonoBehaviour
             routePoints.Add(target);
     }
 
+    /// <summary>Camino que empieza o acaba detrás de la barra: se entra y se sale por su abertura. False si no es el caso.</summary>
+    private bool RouteBehindBar(Vector3 target)
+    {
+        Vector3 from = transform.position; bool leaves = BistroBuilderCrowd.Gate(navigationService, from, out Vector3 outside), enters = BistroBuilderCrowd.Gate(navigationService, target, out Vector3 inside);
+        if (!leaves && !enters) return false;
+        var path = new List<Vector3>(); int doors = 0; Vector3 straight = target - from; straight.y = 0f;
+        if (leaves && enters && straight.magnitude < 2.2f) path.Add(target);
+        else
+        {
+            var middle = new List<Vector3>(); Vector3 a = from, b = target;
+            if (leaves) { a = outside; doors |= 1; } else if (BistroBuilderWaiterObstacles.TryGetDoor(from, out Vector3 exit)) { a = exit; a.y = from.y; doors |= 1; }
+            if (enters) { b = inside; doors |= 2; } else if (BistroBuilderWaiterObstacles.TryGetDoor(target, out Vector3 entry)) { b = entry; b.y = target.y; doors |= 2; }
+            if (!BistroBuilderCrowd.Route(navigationService, a, b, middle)) return false;
+            if ((doors & 1) != 0) path.Add(a); path.AddRange(middle); if ((doors & 2) != 0) path.Add(target);
+        }
+        navigationService.CancelNavigation(GetNavigationOwnerId()); routePoints.Clear(); routePoints.AddRange(path); chairDoors = doors; behindBar = (leaves ? 1 : 0) | (enters ? 2 : 0); plannedNavigationRevision = navigationService.Revision; return true;
+    }
+
     /// <summary>
     /// Junto a una mesa se entra y se sale en línea recta por el hueco entre dos sillas (hasta detrás de los respaldos),
     /// en vez de cortar en diagonal por encima de ellas. Navigation sigue calculando el camino entre un hueco y otro.
     /// </summary>
     private void ThreadChairs(Vector3 target)
     {
-        chairDoors = 0;
+        chairDoors = behindBar = 0;
         if (routePoints.Count == 0 || !useServiceMotion || passQueueWaiting) return;
         Vector3 from = transform.position; bool leaves = BistroBuilderWaiterObstacles.TryGetDoor(from, out Vector3 exit), enters = BistroBuilderWaiterObstacles.TryGetDoor(target, out Vector3 entry);
         if (!leaves && !enters)
@@ -1602,7 +1501,7 @@ public sealed class WaiterMovementView : MonoBehaviour
             path.Clear(); path.AddRange(whole); return;
         }
     }
-    public static bool Trace; private float traceAt;
+    public static bool Trace;
     private int chairDoors;
     private const float WalkingRoom = .23f;
     /// <summary>En los puntos de paso no hace falta clavar el sitio: así no se frena en cada esquina.</summary>
@@ -1671,7 +1570,7 @@ public sealed class WaiterMovementView : MonoBehaviour
             {
                 passQueueWaiting = true;
                 passQueueHolding = false;
-                slot = QueueAside(slot);
+                slot = QueuePlace(slot);
                 passQueueSlot = slot;
                 RetargetQueueMovement(ownerId, slot);
                 return true;
@@ -1684,9 +1583,14 @@ public sealed class WaiterMovementView : MonoBehaviour
         if (index < 0) index = navigationService.JoinServiceQueue(PassQueueId, ownerId);
         if (index > 0)
         {
+            if (useServiceMotion)
+            {
+                // Le toca pronto: deja el rincón donde esperaba y se acerca. O alguien le pide paso: se aparta andando y sigue esperando ahí.
+                bool closer = !queueNear && index <= NearPass, aside = Asked(out Vector3 away) && passQueueHolding;
+                if (closer || aside) { passQueueHolding = false; passQueueSlot = closer ? QueuePlace(passQueueSlot) : away; RetargetQueueMovement(ownerId, passQueueSlot); return true; }
+            }
             if (!passQueueHolding) return false;
             navigationService.RefreshDestination(ownerId);
-            if (useServiceMotion && MakeWay(out Vector3 clear)) transform.position = clear;
             Vector3 facing = currentDestination.position - transform.position; facing.y = 0f;
             if (facing.sqrMagnitude > 0.0001f)
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(facing), TurnStep(facing));
@@ -1695,6 +1599,7 @@ public sealed class WaiterMovementView : MonoBehaviour
 
         passQueueWaiting = false;
         passQueueHolding = false;
+        BistroBuilderCrowd.Release(this);
         Debug.Log("Camarero " + (waiter != null ? waiter.WaiterId.ToString() : "?") + ": turno de pase, va a recoger.", this);
         RetargetQueueMovement(ownerId, currentDestination.position);
         return true;
@@ -1733,7 +1638,8 @@ public sealed class WaiterMovementView : MonoBehaviour
     {
         Vector3 away = PassAwayDirection(pass);
         Vector3 lateral = Vector3.Cross(Vector3.up, away);
-        Vector3 spot = pass.position + WaitingSpotOffset(away, lateral);
+        if (!QuietSpot(pass.position, IdleFromPass, out Vector3 spot)) spot = pass.position + WaitingSpotOffset(away, lateral);
+        Vector3 look = pass.position - spot; look.y = 0f; if (look.sqrMagnitude > .01f) away = -look.normalized;
         if (trayStation == null) trayStation = new GameObject("BB_WaiterTrayStation_" + (waiter != null ? waiter.WaiterId : 0)).transform;
         trayStation.SetPositionAndRotation(spot, Quaternion.LookRotation(-away));
         return trayStation;
